@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. 反応拡散系とは &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="3. 拡散" href="03_diffusion.html" />
+    <link rel="prev" title="1. はじめに" href="01_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. 反応拡散系とは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.1. 反応と拡散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.2. 自然界のパターン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">2.3. 研究の歴史</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.4. 本書で扱うモデル</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>反応拡散系とは</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">2. </span>反応拡散系とは<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">2.1. </span>反応と拡散<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>インクを水に 1 滴落とすと、インクはしだいに広がり、最後には水全体が一様に薄く色づく。このように、濃度の高いところから低いところへ物質が移動して濃度の差がならされる現象を拡散という。拡散だけが起こる系では、どんな初期状態から始めても最終的には一様な状態になる。</p>
+<p>一方、化学反応では物質が作られたり消費されたりする。反応の速さは、その場所にある物質の濃度で決まる。反応だけが起こる系では、各場所は隣の場所と無関係に、それぞれ独立に時間変化する。</p>
+<p>反応拡散系は、この 2 つを組み合わせたものである。2 種類の物質の濃度を <span class="math notranslate nohighlight">\(u(\mathbf{x}, t)\)</span>、<span class="math notranslate nohighlight">\(v(\mathbf{x}, t)\)</span> とすると、反応拡散系は次の連立偏微分方程式で表される。</p>
+<div class="math notranslate nohighlight" id="equation-eq-rd">
+<span class="eqno">(2.1)<a class="headerlink" href="#equation-eq-rd" title="Link to this equation"></a></span>\[\frac{\partial u}{\partial t} = D_u \nabla^2 u + f(u, v), \qquad
+\frac{\partial v}{\partial t} = D_v \nabla^2 v + g(u, v)\]</div>
+<p>右辺の第 1 項が拡散、第 2 項が反応を表す。拡散は濃度の差をならし、反応は場所ごとの濃度を変える。どちらか一方だけでは模様は生まれない。ところが、両者を組み合わせると、一様な状態から自発的に斑点や縞が現れることがある。これが本書の主題である。</p>
+<p>「ならす」働きしか持たない拡散が、なぜ模様を作るのに役立つのか。直観的には次のように説明できる。ある物質 <span class="math notranslate nohighlight">\(u\)</span> が自分自身の生成を促進し（自己活性化）、同時に <span class="math notranslate nohighlight">\(u\)</span> の生成を妨げる物質 <span class="math notranslate nohighlight">\(v\)</span> も作るとする。<span class="math notranslate nohighlight">\(v\)</span> が <span class="math notranslate nohighlight">\(u\)</span> よりずっと速く拡散するなら、<span class="math notranslate nohighlight">\(u\)</span> が少し多い場所では <span class="math notranslate nohighlight">\(u\)</span> がさらに増える一方、そこで作られた <span class="math notranslate nohighlight">\(v\)</span> は周囲に広がって、周囲での <span class="math notranslate nohighlight">\(u\)</span> の生成を抑える。その結果、<span class="math notranslate nohighlight">\(u\)</span> の多い場所と少ない場所が一定の間隔で並ぶ。この「近くでは活性化し、遠くでは抑制する」という仕組みは 7 章で数式を使って正確に説明する。</p>
+<figure class="align-default" id="id6">
+<div class="graphviz"><object data="_images/graphviz-6c4a77461ede255c8bc74eb4fdf78572d417abb1.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph activator_inhibitor {
+  rankdir=LR;
+  node [shape=circle, style=filled, fontsize=14, width=1.2];
+  u [label=&quot;活性因子 u\n（拡散が遅い）&quot;, fillcolor=&quot;#f8c9a0&quot;];
+  v [label=&quot;抑制因子 v\n（拡散が速い）&quot;, fillcolor=&quot;#a9c8ee&quot;];
+  u -&gt; u [label=&quot;自分を増やす&quot;, fontsize=11];
+  u -&gt; v [label=&quot;v を作る&quot;, fontsize=11];
+  v -&gt; u [label=&quot;u を減らす&quot;, fontsize=11, arrowhead=tee];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 2.1 </span><span class="caption-text">活性因子と抑制因子の相互作用</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><span class="section-number">2.2. </span>自然界のパターン<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>反応拡散系で説明できる、あるいは説明が試みられている現象には次のようなものがある。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>現象</p></th>
+<th class="head"><p>概要</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>動物の体表の模様</p></td>
+<td><p>熱帯魚の縞、ネコ科の動物の斑点など。ゼブラフィッシュでは、色素細胞の相互作用が反応拡散系と同じ構造を持つことが実験で示されている（<a class="reference internal" href="12_biology_cases.html"><span class="doc">生物のパターン形成（事例と実験）</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>貝殻の模様</p></td>
+<td><p>貝殻の縁で模様が少しずつ描き足されていくため、時間変化がそのまま 2 次元の模様として記録される。Meinhardt が多くの模様を反応拡散系で再現した。</p></td>
+</tr>
+<tr class="row-even"><td><p>化学反応の波</p></td>
+<td><p>Belousov-Zhabotinsky 反応（BZ 反応）では、皿の中に同心円や螺旋の波が現れる（<a class="reference internal" href="11_excitable.html"><span class="doc">興奮系と螺旋波</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>細胞の集団の波</p></td>
+<td><p>細胞性粘菌は、飢餓状態になると cAMP という物質の螺旋波を作り、それに導かれて集合する。</p></td>
+</tr>
+<tr class="row-even"><td><p>心臓の興奮の波</p></td>
+<td><p>心筋を伝わる興奮の波が螺旋状に回り続けると、頻脈性の不整脈の原因になる（<a class="reference internal" href="11_excitable.html"><span class="doc">興奮系と螺旋波</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>発生の過程</p></td>
+<td><p>指の本数、毛包の間隔、口蓋のひだなどの周期的な構造の形成に、反応拡散系と同じ仕組みが関わることが示されている（<a class="reference internal" href="12_biology_cases.html"><span class="doc">生物のパターン形成（事例と実験）</span></a>）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2><span class="section-number">2.3. </span>研究の歴史<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>反応拡散系の研究の主な出来事を次の表にまとめる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 88.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>年</p></th>
+<th class="head"><p>出来事</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1937</p></td>
+<td><p>Fisher、および Kolmogorov・Petrovsky・Piskunov が、有利な遺伝子が集団に広がる様子を反応拡散方程式で表し、進行波の速さを求めた（<a class="reference internal" href="06_traveling_waves.html"><span class="doc">進行波</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1951</p></td>
+<td><p>Belousov が、色が周期的に変わる化学反応を発見した。論文はなかなか受理されず、研究は 1960 年代に Zhabotinsky に引き継がれた。</p></td>
+</tr>
+<tr class="row-even"><td><p>1952</p></td>
+<td><p>Turing が論文「The Chemical Basis of Morphogenesis」で、拡散によって一様な状態が不安定になり、パターンが自発的に生じうることを示した（<a class="reference internal" href="07_turing.html"><span class="doc">チューリング不安定性</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1961〜1962</p></td>
+<td><p>FitzHugh と南雲らが、神経の興奮を表す簡単なモデルを提案した（<a class="reference internal" href="11_excitable.html"><span class="doc">興奮系と螺旋波</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p>1970〜1972</p></td>
+<td><p>Zaikin と Zhabotinsky が BZ 反応で同心円状の波を、Winfree が螺旋波を報告した。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1972</p></td>
+<td><p>Gierer と Meinhardt が、活性因子と抑制因子による生物のパターン形成の理論を発表した（<a class="reference internal" href="09_models.html"><span class="doc">代表的なモデル</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p>1979〜1984</p></td>
+<td><p>Schnakenberg が簡単な化学反応のモデルを、Gray と Scott が自己触媒反応のモデルを提案した（<a class="reference internal" href="09_models.html"><span class="doc">代表的なモデル</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1990〜1991</p></td>
+<td><p>Castets らと Ouyang・Swinney が、化学反応でチューリングパターンを実験的に初めて観察した。</p></td>
+</tr>
+<tr class="row-even"><td><p>1993</p></td>
+<td><p>Pearson が Gray-Scott モデルの数値計算で多様なパターンを示した（<a class="reference internal" href="10_gray_scott.html"><span class="doc">Gray-Scott モデルでパターンを観察する</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1995</p></td>
+<td><p>近藤と浅井が、成長する熱帯魚の縞の変化が反応拡散系の予測と一致することを示した（<a class="reference internal" href="12_biology_cases.html"><span class="doc">生物のパターン形成（事例と実験）</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p>2000 年代以降</p></td>
+<td><p>ゼブラフィッシュの色素細胞、毛包、指などで、チューリング型の仕組みを担う分子や細胞が特定され始めた。</p></td>
+</tr>
+</tbody>
+</table>
+<p>Turing の論文は発表当時から理論として注目されたが、生物の現実の模様を本当に説明するのかは長く議論が続いた。化学反応で実際にチューリングパターンが観察されたのは、論文から 40 年近く後のことである。生物での証拠が積み上がったのは 1990 年代以降であり、議論は現在も続いている。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">2.4. </span>本書で扱うモデル<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>本書で扱う主なモデルと章の関係を次の図に示す。</p>
+<figure class="align-default" id="id7">
+<div class="graphviz"><object data="_images/graphviz-5e6652340fc004d269714f396219ce693422df79.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph models {
+  rankdir=LR;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#eef3fb&quot;, fontsize=12];
+  edge [fontsize=10];
+  diffusion [label=&quot;拡散方程式\n（3 章）&quot;];
+  reaction [label=&quot;反応の常微分方程式\n（4 章）&quot;];
+  fisher [label=&quot;Fisher-KPP 方程式\n（6 章）&quot;];
+  turing [label=&quot;チューリング不安定性\n（7 章）&quot;, fillcolor=&quot;#fde3c8&quot;];
+  sh [label=&quot;Swift-Hohenberg 方程式\n（8 章）&quot;];
+  models [label=&quot;Schnakenberg / Brusselator\nGierer-Meinhardt / FitzHugh-Nagumo\n（9 章）&quot;];
+  gs [label=&quot;Gray-Scott\n（10 章）&quot;];
+  excitable [label=&quot;Barkley モデル\n（11 章）&quot;];
+  bio [label=&quot;生物のモデル\n（12〜13 章）&quot;];
+  diffusion -&gt; fisher;
+  reaction -&gt; fisher;
+  diffusion -&gt; turing;
+  reaction -&gt; turing;
+  turing -&gt; sh [label=&quot;パターンの選択&quot;];
+  turing -&gt; models;
+  models -&gt; gs;
+  reaction -&gt; excitable [label=&quot;興奮性&quot;];
+  models -&gt; bio;
+  gs -&gt; bio [style=dashed];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 2.2 </span><span class="caption-text">本書で扱うモデルと章の関係</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の図は、9 章で扱う 5 つのモデルが作るパターンである。式の形は少しずつ異なるが、いずれも一様な状態に小さな乱れを加えただけの初期値から、ほぼ一定の間隔を持つ模様が自発的に現れる。</p>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="_images/gallery.png"><img alt="_images/gallery.png" src="_images/gallery.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.3 </span><span class="caption-text">5 つのモデルが作るパターン（<a class="reference internal" href="09_models.html"><span class="doc">代表的なモデル</span></a>）</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>興奮系では、静止した模様ではなく、動き続ける波が現れる。</p>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="_images/spiral_snapshots.png"><img alt="_images/spiral_snapshots.png" src="_images/spiral_snapshots.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.4 </span><span class="caption-text">途切れた波の端が巻き込んで螺旋波になる様子（<a class="reference internal" href="11_excitable.html"><span class="doc">興奮系と螺旋波</span></a>）</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01_introduction.html" class="btn btn-neutral float-left" title="1. はじめに" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="03_diffusion.html" class="btn btn-neutral float-right" title="3. 拡散" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

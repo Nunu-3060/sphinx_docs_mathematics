@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. パターンの選択 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="9. 代表的なモデル" href="09_models.html" />
+    <link rel="prev" title="7. チューリング不安定性" href="07_turing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. パターンの選択</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">8.1. 線形解析で分かることと分からないこと</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#swift-hohenberg">8.2. Swift-Hohenberg 方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">8.3. 振幅方程式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">8.3.1. 振幅方程式の形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">8.3.2. 定常解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">8.3.3. 安定性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">8.4. 反応拡散系でのパターンの選択</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">8.5. 初期値・領域の大きさ・境界条件の影響</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">8.6. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>パターンの選択</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">8. </span>パターンの選択<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>7 章の線形解析で分かるのは、どの波数の成分が成長し始めるかである。しかし、7 章の最後で見たように、同じ波数の成分の組み合わせ方には自由度がある。1 方向の波だけなら縞、3 方向の波を組み合わせれば斑点（六方格子）になる。どちらが現れるかは線形解析では決まらず、非線形の項によって決まる。本章では、この「パターンの選択」の問題を、最も簡単なモデルである Swift-Hohenberg 方程式を使って調べる。</p>
+<section id="id2">
+<h2><span class="section-number">8.1. </span>線形解析で分かることと分からないこと<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>線形解析の結果をまとめると、次のようになる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>線形解析で分かること</p></th>
+<th class="head"><p>線形解析では分からないこと</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一様な状態が不安定になる条件</p></td>
+<td><p>成長した後のパターンの振幅</p></td>
+</tr>
+<tr class="row-odd"><td><p>成長する波数の範囲と、最も速く成長する波数</p></td>
+<td><p>最終的なパターンの波長（成長が速い波数とは少し異なる）</p></td>
+</tr>
+<tr class="row-even"><td><p>成長率（パターンができるまでの時間の目安）</p></td>
+<td><p>縞・斑点・穴などのパターンの種類</p></td>
+</tr>
+</tbody>
+</table>
+<p>線形の範囲では、波数ベクトルの大きさが同じであれば、向きの異なる成分はすべて同じ速さで成長する。2 次元の場合、成長する成分の組み合わせとして代表的なのは次の 2 つである。</p>
+<ul class="simple">
+<li><p>縞: 1 方向の波 <span class="math notranslate nohighlight">\(u \propto \cos(\mathbf{k}_1\cdot\mathbf{x})\)</span></p></li>
+<li><p>六方格子: 互いに 120° をなす 3 方向の波の和 <span class="math notranslate nohighlight">\(u \propto \cos(\mathbf{k}_1\cdot\mathbf{x}) + \cos(\mathbf{k}_2\cdot\mathbf{x}) + \cos(\mathbf{k}_3\cdot\mathbf{x})\)</span>。<span class="math notranslate nohighlight">\(|\mathbf{k}_j| = k\)</span> で、<span class="math notranslate nohighlight">\(\mathbf{k}_1 + \mathbf{k}_2 + \mathbf{k}_3 = \mathbf{0}\)</span> を満たす。</p></li>
+</ul>
+<p>六方格子では、3 つの余弦がすべて 1 になる点が三角格子状に並び、そこが斑点になる。振幅が負なら、同じ点が穴（周囲より値が低い点）になる。</p>
+</section>
+<section id="swift-hohenberg">
+<h2><span class="section-number">8.2. </span>Swift-Hohenberg 方程式<a class="headerlink" href="#swift-hohenberg" title="Link to this heading"></a></h2>
+<p>反応拡散系のパターンの選択を直接調べるのは計算が複雑なので、まず次の方程式で考える。</p>
+<div class="math notranslate nohighlight" id="equation-eq-sh">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-eq-sh" title="Link to this equation"></a></span>\[\frac{\partial u}{\partial t} = \varepsilon u - (1 + \nabla^2)^2 u + g u^2 - u^3\]</div>
+<p>これは Swift と Hohenberg が流体の対流の模様を調べるために導いた方程式に、2 次の項 <span class="math notranslate nohighlight">\(gu^2\)</span> を加えたものである。反応拡散系ではないが、チューリング不安定性の近くで起こることを最も簡単な形で表した方程式（標準形）として広く使われている。</p>
+<p>線形の部分を調べよう。<span class="math notranslate nohighlight">\(u = e^{\sigma t} e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> を線形の項だけの方程式に代入すると、<span class="math notranslate nohighlight">\(\nabla^2 \to -k^2\)</span> なので</p>
+<div class="math notranslate nohighlight">
+\[\sigma(k) = \varepsilon - (1 - k^2)^2\]</div>
+<p>を得る。成長率は <span class="math notranslate nohighlight">\(k = 1\)</span> で最大値 <span class="math notranslate nohighlight">\(\varepsilon\)</span> をとり、<span class="math notranslate nohighlight">\(\varepsilon &gt; 0\)</span> で <span class="math notranslate nohighlight">\(k = 1\)</span> の近くの成分が不安定になる。つまり <span class="math notranslate nohighlight">\(\varepsilon\)</span> は、7 章の <span class="math notranslate nohighlight">\(d - d_c\)</span> に当たる「しきい値からの距離」を表す。最も不安定な波長は <span class="math notranslate nohighlight">\(2\pi\)</span> に固定されている。</p>
+<p>非線形の項は 2 つある。<span class="math notranslate nohighlight">\(-u^3\)</span> は振幅が大きくなりすぎないように抑える項である。<span class="math notranslate nohighlight">\(gu^2\)</span> は <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(-u\)</span> の対称性を破る項で、<span class="math notranslate nohighlight">\(g = 0\)</span> なら方程式は <span class="math notranslate nohighlight">\(u \to -u\)</span> と置き換えても変わらない。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(\varepsilon\)</span> と <span class="math notranslate nohighlight">\(g\)</span> を変えて、小さな乱れから計算した結果である。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/sh_patterns.png"><img alt="_images/sh_patterns.png" src="_images/sh_patterns.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.1 </span><span class="caption-text">Swift-Hohenberg 方程式のパターン。左から、縞（<span class="math notranslate nohighlight">\(g = 0\)</span>）、斑点（<span class="math notranslate nohighlight">\(g = 0.3\)</span>）、穴（<span class="math notranslate nohighlight">\(g = -0.3\)</span>）、縞（<span class="math notranslate nohighlight">\(g = 0.3\)</span>、しきい値から遠い場合）。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><span class="math notranslate nohighlight">\(g = 0\)</span> では縞が、<span class="math notranslate nohighlight">\(g \ne 0\)</span> でしきい値に近い（<span class="math notranslate nohighlight">\(\varepsilon\)</span> が小さい）ときは六方格子が現れる。<span class="math notranslate nohighlight">\(g\)</span> の符号によって、<span class="math notranslate nohighlight">\(u\)</span> の高い点が並ぶか（斑点）、低い点が並ぶか（穴）が変わる。しきい値から遠い（<span class="math notranslate nohighlight">\(\varepsilon\)</span> が大きい）ときは、<span class="math notranslate nohighlight">\(g \ne 0\)</span> でも縞になる。この振る舞いを振幅方程式で説明する。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">8.3. </span>振幅方程式<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">8.3.1. </span>振幅方程式の形<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>しきい値の近く（<span class="math notranslate nohighlight">\(\varepsilon\)</span> が小さい）では、成長するのは <span class="math notranslate nohighlight">\(|\mathbf{k}| = 1\)</span> の近くの成分だけで、振幅も小さい。そこで解を、<span class="math notranslate nohighlight">\(|\mathbf{k}_j| = 1\)</span>、<span class="math notranslate nohighlight">\(\mathbf{k}_1 + \mathbf{k}_2 + \mathbf{k}_3 = \mathbf{0}\)</span> を満たす 3 つの波の重ね合わせ</p>
+<div class="math notranslate nohighlight">
+\[u = \sum_{j=1}^{3}\left(A_j e^{\mathrm{i}\mathbf{k}_j\cdot\mathbf{x}} + \bar{A}_j e^{-\mathrm{i}\mathbf{k}_j\cdot\mathbf{x}}\right)\]</div>
+<p>と仮定する（<span class="math notranslate nohighlight">\(\bar{A}_j\)</span> は <span class="math notranslate nohighlight">\(A_j\)</span> の複素共役で、これで <span class="math notranslate nohighlight">\(u\)</span> は実数になる）。振幅 <span class="math notranslate nohighlight">\(A_j\)</span> は時間とともにゆっくり変化する。これを方程式 <a class="reference internal" href="#equation-eq-sh">(8.1)</a> に代入し、両辺の <span class="math notranslate nohighlight">\(e^{\mathrm{i}\mathbf{k}_1\cdot\mathbf{x}}\)</span> の係数を比べて <span class="math notranslate nohighlight">\(A_1\)</span> の時間変化を求める。</p>
+<p><strong>線形の項。</strong> <span class="math notranslate nohighlight">\((1 + \nabla^2)^2 e^{\mathrm{i}\mathbf{k}_1\cdot\mathbf{x}} = (1 - |\mathbf{k}_1|^2)^2 e^{\mathrm{i}\mathbf{k}_1\cdot\mathbf{x}} = 0\)</span> なので、線形の項からは <span class="math notranslate nohighlight">\(\varepsilon A_1\)</span> だけが残る。</p>
+<p><strong>2 次の項。</strong> <span class="math notranslate nohighlight">\(u^2\)</span> は 6 つの項の和の 2 乗で、各項は 2 つの指数関数の積 <span class="math notranslate nohighlight">\(e^{\mathrm{i}(\pm\mathbf{k}_j \pm \mathbf{k}_l)\cdot\mathbf{x}}\)</span> である。このうち波数が <span class="math notranslate nohighlight">\(\mathbf{k}_1\)</span> になるのは、<span class="math notranslate nohighlight">\(-\mathbf{k}_2 - \mathbf{k}_3 = \mathbf{k}_1\)</span> より、<span class="math notranslate nohighlight">\(\bar{A}_2 e^{-\mathrm{i}\mathbf{k}_2\cdot\mathbf{x}}\)</span> と <span class="math notranslate nohighlight">\(\bar{A}_3 e^{-\mathrm{i}\mathbf{k}_3\cdot\mathbf{x}}\)</span> の積である。2 乗を展開すると、この積は掛ける順序を入れ替えた 2 通りで現れるので、係数は <span class="math notranslate nohighlight">\(2\bar{A}_2\bar{A}_3\)</span> である。</p>
+<p><strong>3 次の項。</strong> <span class="math notranslate nohighlight">\(u^3\)</span> を展開して波数が <span class="math notranslate nohighlight">\(\mathbf{k}_1\)</span> になる組み合わせは、<span class="math notranslate nohighlight">\(\mathbf{k}_1 + \mathbf{k}_1 - \mathbf{k}_1\)</span> と <span class="math notranslate nohighlight">\(\mathbf{k}_1 + \mathbf{k}_j - \mathbf{k}_j\)</span>（<span class="math notranslate nohighlight">\(j = 2, 3\)</span>）である（他に <span class="math notranslate nohighlight">\(\mathbf{k}_1\)</span> になる組み合わせはない）。3 つの因子の並べ方を数えると、前者は <span class="math notranslate nohighlight">\(A_1, A_1, \bar{A}_1\)</span> の並べ方で 3 通り、後者は <span class="math notranslate nohighlight">\(A_1, A_j, \bar{A}_j\)</span> がすべて異なるので 6 通りある。したがって係数は <span class="math notranslate nohighlight">\(3|A_1|^2 A_1 + 6(|A_2|^2 + |A_3|^2)A_1\)</span> である。</p>
+<p>以上をまとめると、振幅方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-amplitude">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-eq-amplitude" title="Link to this equation"></a></span>\[\frac{dA_1}{dt} = \varepsilon A_1 + \gamma\bar{A}_2\bar{A}_3 - g_1|A_1|^2 A_1 - g_2(|A_2|^2 + |A_3|^2)A_1\]</div>
+<p>を得る。Swift-Hohenberg 方程式では <span class="math notranslate nohighlight">\(\gamma = 2g\)</span>、<span class="math notranslate nohighlight">\(g_1 = 3\)</span>、<span class="math notranslate nohighlight">\(g_2 = 6\)</span> である。<span class="math notranslate nohighlight">\(A_2, A_3\)</span> についても添字を入れ替えた同じ形の式が成り立つ。</p>
+<p>ここでは振幅が場所によらないと仮定した。厳密には、振幅が場所によってゆっくり変わることを許す多重尺度法によって導く必要があり、そうすると空間微分の項が加わる。また、反応拡散系では 2 種類の物質を扱うため、係数 <span class="math notranslate nohighlight">\(\gamma, g_1, g_2\)</span> を求める計算はかなり長くなる。しかし、得られる振幅方程式の形は式 <a class="reference internal" href="#equation-eq-amplitude">(8.2)</a> と同じで、モデルの違いは係数の値にだけ現れる。以下では、この形から分かることを調べる。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">8.3.2. </span>定常解<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>振幅方程式 <a class="reference internal" href="#equation-eq-amplitude">(8.2)</a> の時間変化しない解（定常解）を求める。</p>
+<p><strong>縞。</strong> <span class="math notranslate nohighlight">\(A_1 = R\)</span>、<span class="math notranslate nohighlight">\(A_2 = A_3 = 0\)</span> とおくと、<span class="math notranslate nohighlight">\(0 = \varepsilon R - g_1R^3\)</span> から</p>
+<div class="math notranslate nohighlight">
+\[R^2 = \frac{\varepsilon}{g_1}\]</div>
+<p>で、<span class="math notranslate nohighlight">\(\varepsilon &gt; 0\)</span> で存在する。</p>
+<p><strong>六方格子。</strong> <span class="math notranslate nohighlight">\(A_1 = A_2 = A_3 = R\)</span>（実数）とおくと、<span class="math notranslate nohighlight">\(0 = \varepsilon R + \gamma R^2 - (g_1 + 2g_2)R^3\)</span> から</p>
+<div class="math notranslate nohighlight">
+\[R = \frac{\gamma \pm \sqrt{\gamma^2 + 4\varepsilon(g_1 + 2g_2)}}{2(g_1 + 2g_2)}\]</div>
+<p>で、根号の中が正になる <span class="math notranslate nohighlight">\(\varepsilon &gt; -\gamma^2/(4(g_1 + 2g_2))\)</span> で存在する。<span class="math notranslate nohighlight">\(\gamma \ne 0\)</span> なら、六方格子は <span class="math notranslate nohighlight">\(\varepsilon &lt; 0\)</span>（一様な状態が線形には安定な範囲）でも存在できる。これは、2 次の項 <span class="math notranslate nohighlight">\(\gamma\bar{A}_2\bar{A}_3\)</span> によって 3 つの波が互いに強め合うからである。<span class="math notranslate nohighlight">\(\varepsilon &gt; 0\)</span> では、振幅の大きい（安定になりうる）方の解の符号が <span class="math notranslate nohighlight">\(\gamma\)</span> の符号と同じになり、<span class="math notranslate nohighlight">\(\gamma &gt; 0\)</span> なら斑点、<span class="math notranslate nohighlight">\(\gamma &lt; 0\)</span> なら穴になる。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">8.3.3. </span>安定性<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>それぞれの定常解に小さな乱れを加えて線形化すると（計算は長くなるので省略する）、次の結果が得られる。</p>
+<div class="math notranslate nohighlight">
+\[\text{縞が安定}: \varepsilon &gt; \frac{\gamma^2 g_1}{(g_2 - g_1)^2}, \qquad
+\text{六方格子が安定}: \varepsilon &lt; \frac{\gamma^2 (2g_1 + g_2)}{(g_2 - g_1)^2}\]</div>
+<p>Swift-Hohenberg 方程式の係数を代入すると、六方格子が存在するのは <span class="math notranslate nohighlight">\(\varepsilon &gt; -g^2/15\)</span>、縞が安定なのは <span class="math notranslate nohighlight">\(\varepsilon &gt; 4g^2/3\)</span>、六方格子が安定なのは <span class="math notranslate nohighlight">\(\varepsilon &lt; 16g^2/3\)</span> となる。</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/amplitude_branches.png"><img alt="_images/amplitude_branches.png" src="_images/amplitude_branches.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.2 </span><span class="caption-text"><span class="math notranslate nohighlight">\(g = 0.3\)</span> のときの定常解の振幅。縦の破線は縞が安定になる <span class="math notranslate nohighlight">\(\varepsilon = 0.12\)</span> と、六方格子が不安定になる <span class="math notranslate nohighlight">\(\varepsilon = 0.48\)</span>。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/sh_diagram.png"><img alt="_images/sh_diagram.png" src="_images/sh_diagram.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.3 </span><span class="caption-text"><span class="math notranslate nohighlight">\((g, \varepsilon)\)</span> 平面での安定領域。赤い領域では六方格子が、青い領域では縞が安定（重なった部分ではどちらも安定）。黒い点は前の図の 4 つの計算。</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この結果から、次のことが分かる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\gamma = 0\)</span>（<span class="math notranslate nohighlight">\(u \to -u\)</span> の対称性がある）なら、六方格子が安定な範囲はなく、縞が現れる。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\gamma \ne 0\)</span> なら、しきい値のすぐ近くでは六方格子（斑点か穴）が現れる。</p></li>
+<li><p>しきい値から離れると縞も安定になり、2 つが共に安定な範囲では、初期値によってどちらが現れるかが変わる。さらに離れると縞だけが安定になる。</p></li>
+</ul>
+<p>前の図の 4 つの計算は、いずれもこの予測と一致している。<span class="math notranslate nohighlight">\((g, \varepsilon) = (0.3, 0.8)\)</span> は六方格子が不安定な範囲なので縞になる。</p>
+</section>
+</section>
+<section id="id7">
+<h2><span class="section-number">8.4. </span>反応拡散系でのパターンの選択<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>反応拡散系でも、同じ考え方で斑点と縞の選択を理解できる。鍵になるのは、一様な状態の周りで展開したときの 2 次の項である。</p>
+<ul class="simple">
+<li><p>9 章の FitzHugh-Nagumo 型のモデル <span class="math notranslate nohighlight">\(f = u - u^3 - v\)</span>、<span class="math notranslate nohighlight">\(g = \epsilon(u - a_1 v)\)</span> は、<span class="math notranslate nohighlight">\((u, v) \to (-u, -v)\)</span> と置き換えても形が変わらない。そのため振幅方程式の <span class="math notranslate nohighlight">\(\gamma\)</span> は 0 になり、縞（迷路）が現れる。</p></li>
+<li><p>Schnakenberg モデルや Gierer-Meinhardt モデルの反応項は <span class="math notranslate nohighlight">\(u^2 v\)</span> や <span class="math notranslate nohighlight">\(u^2/v\)</span> を含み、一様な状態の周りで展開すると 2 次の項が残る。そのため斑点が現れやすい。</p></li>
+<li><p>Gierer-Meinhardt モデルで、活性因子の自己活性化に飽和（<span class="math notranslate nohighlight">\(u^2/v\)</span> を <span class="math notranslate nohighlight">\(u^2/(v(1 + \kappa u^2))\)</span> に置き換える）を入れると、山の高さが抑えられ、縞が現れるようになる。</p></li>
+</ul>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/rd_selection.png"><img alt="_images/rd_selection.png" src="_images/rd_selection.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.4 </span><span class="caption-text">反応拡散系のパターン。Schnakenberg と Gierer-Meinhardt（<span class="math notranslate nohighlight">\(\kappa = 0\)</span>）は斑点、FitzHugh-Nagumo 型と飽和のある Gierer-Meinhardt（<span class="math notranslate nohighlight">\(\kappa = 0.1\)</span>）は縞になる。</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id8">
+<h2><span class="section-number">8.5. </span>初期値・領域の大きさ・境界条件の影響<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>パターンの種類が同じでも、細部は初期値や境界条件によって変わる。次の図は、FitzHugh-Nagumo 型のモデルを、乱数の種（初期値の乱れ）と境界条件を変えて計算した結果である。縞の幅はどれも同じだが、縞の曲がり方や分岐点の位置は異なる。ノイマン境界では、縞が壁にほぼ垂直に接する傾向がある。</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/initial_boundary.png"><img alt="_images/initial_boundary.png" src="_images/initial_boundary.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.5 </span><span class="caption-text">初期値と境界条件による違い（FitzHugh-Nagumo 型、96 × 96）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>領域の大きさも影響する。長さ <span class="math notranslate nohighlight">\(L\)</span> の周期境界の領域では、波数は <span class="math notranslate nohighlight">\(k = 2\pi m/L\)</span>（<span class="math notranslate nohighlight">\(m\)</span> は整数）に限られる。不安定な帯域の中にこの形の波数が 1 つもなければ、一様な状態は安定なままで、パターンは現れない。たとえば 7 章の Schnakenberg モデル（<span class="math notranslate nohighlight">\(d = 40\)</span>）で不安定になる波長は約 7.3 から約 34 までなので、長さ 5 の周期境界の領域では、どの波数の成分も成長せず、パターンは生じない。領域が波長の数倍程度のときは、領域に収まる山の数が整数に限られるので、パターンの波長は領域の大きさに応じて少しずつ変わる。13 章では、領域が成長するとこの山の数がどう変わるかを調べる。</p>
+<p>縞の波長にも選択の問題がある。7 章で見たように、最終的なパターンの波長は最も速く成長する波長と少し異なる。また、ある範囲の波長の縞はそのまま安定に存在できるが、その範囲から外れた波長の縞は不安定になり、縞が途中で途切れたり、新しい縞が割り込んだりして波長が調整される（Eckhaus 不安定性、ジグザグ不安定性）。13 章では、縞の間隔が狭すぎるときに分岐点が移動して縞の本数が減る様子を観察する。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">8.6. </span>サンプルコード<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/c7a1d352fc19ff8209d3177e878f3c67/swift_hohenberg.py"><code class="xref download docutils literal notranslate"><span class="pre">swift_hohenberg.py</span></code></a> は、Swift-Hohenberg 方程式を 5 章と同じ半陰的スペクトル法で解く。線形の項 <span class="math notranslate nohighlight">\(\varepsilon - (1 - k^2)^2\)</span> はフーリエ空間で掛け算になるので、まとめて陰的に扱う。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">eps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">128</span><span class="p">,</span> <span class="n">cells_per_wavelength</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+<span class="linenos"> 2</span>             <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;小さな乱れから t_end まで計算し、最後の u を返す。</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    最も不安定な波数は |k| = 1（波長 2π）なので、1 波長を cells_per_wavelength 点で表す。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">dx</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">cells_per_wavelength</span>
+<span class="linenos"> 8</span>    <span class="n">ky</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">dx</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">kx</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">dx</span><span class="p">)</span>
+<span class="linenos">10</span>    <span class="n">k2</span> <span class="o">=</span> <span class="n">ky</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">kx</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">11</span>    <span class="n">linear</span> <span class="o">=</span> <span class="n">eps</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">k2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">12</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">t_end</span> <span class="o">/</span> <span class="n">dt</span><span class="p">))):</span>
+<span class="linenos">15</span>        <span class="n">nonlinear</span> <span class="o">=</span> <span class="n">g</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">u</span> <span class="o">-</span> <span class="n">u</span><span class="o">**</span><span class="mi">3</span>
+<span class="linenos">16</span>        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfft2</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft2</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft2</span><span class="p">(</span><span class="n">nonlinear</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">linear</span><span class="p">),</span> <span class="n">s</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">u</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">swift_hohenberg.py</span> <span class="pre">--eps</span> <span class="pre">0.05</span> <span class="pre">--g</span> <span class="pre">0.3</span></code> のように実行すると、振幅方程式から求めた安定性の境界が表示され、計算結果が <code class="docutils literal notranslate"><span class="pre">out/swift_hohenberg.png</span></code> に保存される。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="07_turing.html" class="btn btn-neutral float-left" title="7. チューリング不安定性" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="09_models.html" class="btn btn-neutral float-right" title="9. 代表的なモデル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. 興奮系と螺旋波 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="12. 生物のパターン形成（事例と実験）" href="12_biology_cases.html" />
+    <link rel="prev" title="10. Gray-Scott モデルでパターンを観察する" href="10_gray_scott.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. 興奮系と螺旋波</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">11.1. 興奮性</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fitzhugh-nagumo">11.1.1. FitzHugh-Nagumo モデル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#barkley">11.1.2. Barkley モデル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">11.2. パルスの伝播と消滅</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">11.3. 標的パターン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">11.4. 螺旋波</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">11.4.1. 螺旋波の生成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">11.4.2. 螺旋波の破断</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#bz-oregonator">11.5. BZ 反応と Oregonator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">11.6. 心臓の興奮の波</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">11.7. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>興奮系と螺旋波</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">11. </span>興奮系と螺旋波<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>ここまで扱ってきたのは、時間が経つと止まって見える（定常な）パターンだった。反応拡散系には、動き続けるパターンを作るものもある。本章では、神経や心筋、BZ 反応に共通する「興奮性」を持つ系を扱い、パルス、標的パターン、螺旋波を観察する。</p>
+<section id="id2">
+<h2><span class="section-number">11.1. </span>興奮性<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>興奮性を持つ系（興奮系）は、次の性質を持つ。</p>
+<ul class="simple">
+<li><p>静止状態は安定で、小さな刺激を与えても元に戻る。</p></li>
+<li><p>ある大きさ（しきい値）を超える刺激を与えると、大きく変化してから（興奮）、元に戻る。</p></li>
+<li><p>興奮した直後の一定の時間は、刺激を与えても再び興奮しない（不応期）。</p></li>
+</ul>
+<p>神経細胞の膜電位はその典型である。小さな電流を流しても膜電位はすぐ元に戻るが、しきい値を超えると活動電位と呼ばれる大きなパルスが発生し、その後しばらくは次のパルスが出にくい。</p>
+<section id="fitzhugh-nagumo">
+<h3><span class="section-number">11.1.1. </span>FitzHugh-Nagumo モデル<a class="headerlink" href="#fitzhugh-nagumo" title="Link to this heading"></a></h3>
+<p>興奮性を最も簡単な形で表すのが FitzHugh-Nagumo モデルである。拡散を除いた形を、FitzHugh の元の論文の変数の取り方で書くと</p>
+<div class="math notranslate nohighlight">
+\[\frac{du}{dt} = u - \frac{u^3}{3} - v, \qquad \frac{dv}{dt} = \epsilon(u + a - bv)\]</div>
+<p>である。<span class="math notranslate nohighlight">\(u\)</span> は膜電位に当たる速い変数、<span class="math notranslate nohighlight">\(v\)</span> は回復を表す遅い変数で、<span class="math notranslate nohighlight">\(\epsilon\)</span> が小さいほど <span class="math notranslate nohighlight">\(v\)</span> はゆっくり変化する。ここでは FitzHugh が使った <span class="math notranslate nohighlight">\(a = 0.7\)</span>、<span class="math notranslate nohighlight">\(b = 0.8\)</span>、<span class="math notranslate nohighlight">\(\epsilon = 0.08\)</span> を使う。</p>
+<p><span class="math notranslate nohighlight">\(u\)</span> のヌルクライン <span class="math notranslate nohighlight">\(v = u - u^3/3\)</span> は 3 次関数の形をしており、<span class="math notranslate nohighlight">\(v\)</span> のヌルクライン <span class="math notranslate nohighlight">\(v = (u + a)/b\)</span> は直線である。2 本は 1 点で交わり、平衡点は <span class="math notranslate nohighlight">\(u - u^3/3 = (u + a)/b\)</span> の実数解 <span class="math notranslate nohighlight">\(u^* \approx -1.199\)</span> と <span class="math notranslate nohighlight">\(v^* = (u^* + a)/b \approx -0.624\)</span> である。ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} 1 - (u^*)^2 &amp; -1 \\ \epsilon &amp; -\epsilon b \end{pmatrix} \approx \begin{pmatrix} -0.439 &amp; -1 \\ 0.08 &amp; -0.064 \end{pmatrix}\end{split}\]</div>
+<p>で、<span class="math notranslate nohighlight">\(\operatorname{tr}J \approx -0.50 &lt; 0\)</span>、<span class="math notranslate nohighlight">\(\det J \approx 0.108 &gt; 0\)</span> なので、平衡点は安定である。平衡点が 3 次関数の左側の下り坂（<span class="math notranslate nohighlight">\(|u| &gt; 1\)</span> の部分）にあることが、安定であることを保証する十分条件 <span class="math notranslate nohighlight">\(1 - (u^*)^2 &lt; 0\)</span>（このとき <span class="math notranslate nohighlight">\(\operatorname{tr}J &lt; 0\)</span>、<span class="math notranslate nohighlight">\(\det J &gt; 0\)</span> となる）に対応する。</p>
+<p>次の図は、平衡点から <span class="math notranslate nohighlight">\(u\)</span> だけを 0.4 と 0.7 ずらしたときの軌道である。0.4 のずれはすぐに平衡点に戻る。0.7 のずれは 3 次関数の真ん中の上り坂（しきい値）を越えるので、<span class="math notranslate nohighlight">\(u\)</span> が右側の枝まで一気に増加し（興奮）、<span class="math notranslate nohighlight">\(v\)</span> がゆっくり増えるのに従って右側の枝を上り、極大点を越えたところで左側の枝へ戻り、最後に平衡点に帰る。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/fhn_excitable.png"><img alt="_images/fhn_excitable.png" src="_images/fhn_excitable.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.1 </span><span class="caption-text">FitzHugh-Nagumo モデルの興奮性。左: 相平面、右: <span class="math notranslate nohighlight">\(u\)</span> の時間変化</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="barkley">
+<h3><span class="section-number">11.1.2. </span>Barkley モデル<a class="headerlink" href="#barkley" title="Link to this heading"></a></h3>
+<p>空間の中を伝わる興奮の波を計算するには、Barkley が 1991 年に提案した次のモデルが便利である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-barkley">
+<span class="eqno">(11.1)<a class="headerlink" href="#equation-eq-barkley" title="Link to this equation"></a></span>\[\frac{\partial u}{\partial t} = \nabla^2 u + \frac{1}{\epsilon}u(1 - u)\left(u - \frac{v + b}{a}\right), \qquad
+\frac{\partial v}{\partial t} = u - v\]</div>
+<p><span class="math notranslate nohighlight">\(u\)</span> は興奮を表す速い変数（<span class="math notranslate nohighlight">\(\epsilon\)</span> が小さいので速く変化する）、<span class="math notranslate nohighlight">\(v\)</span> は回復を表す遅い変数で、拡散しない。<span class="math notranslate nohighlight">\(u\)</span> の反応項は 6 章の双安定な系と同じ 3 次式の形をしており、しきい値 <span class="math notranslate nohighlight">\((v + b)/a\)</span> を超えた <span class="math notranslate nohighlight">\(u\)</span> は 1 へ、下回った <span class="math notranslate nohighlight">\(u\)</span> は 0 へ速やかに向かう。興奮して <span class="math notranslate nohighlight">\(u = 1\)</span> になると、<span class="math notranslate nohighlight">\(v\)</span> がしだいに増えてしきい値が上がり、やがて <span class="math notranslate nohighlight">\(u\)</span> は 0 に戻る。その後 <span class="math notranslate nohighlight">\(v\)</span> が減ってしきい値が下がるまでの間が不応期になる。本書では Barkley の論文に合わせて <span class="math notranslate nohighlight">\(a = 0.75\)</span>、<span class="math notranslate nohighlight">\(b = 0.06\)</span>、<span class="math notranslate nohighlight">\(\epsilon = 0.02\)</span> を使う。</p>
+<p><span class="math notranslate nohighlight">\(v\)</span> が拡散しないので、この系はチューリング不安定性を起こさない。パターンを作るのは、6 章で見た双安定な系の進行波（興奮の伝播）と、その後の回復である。</p>
+</section>
+</section>
+<section id="id3">
+<h2><span class="section-number">11.2. </span>パルスの伝播と消滅<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>1 次元の Barkley モデルで、両端を同時に興奮させた結果を次の図に示す。それぞれの端から一定の速さのパルスが伝わり、中央でぶつかると、両方とも消える。パルスの後ろは不応期になっているので、ぶつかったパルスはお互いの後ろへ進むことができない。これは、水面の波のように重なり合ったり通り抜けたりする線形の波とは大きく異なる、興奮系の波の特徴である。</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/pulses_1d.png"><img alt="_images/pulses_1d.png" src="_images/pulses_1d.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.2 </span><span class="caption-text">1 次元の Barkley モデルの時空間図。両端から出たパルスがぶつかって消える。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><span class="section-number">11.3. </span>標的パターン<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>2 次元の興奮系で、中央の小さな領域を一定の周期で繰り返し興奮させると、同心円状の波が次々に広がる。これを標的パターンという。BZ 反応では、ほこりの粒や容器の傷などが周期的に興奮を起こすペースメーカーとなり、そこから標的パターンが生じる。</p>
+<div class="video-figure"><video src="_static/videos/ch11_excitable__target.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">中央を周期 8 で刺激したときの標的パターン（Barkley モデル）</span></p></div><p>ペースメーカーの周期が不応期より短いと、刺激の一部は不応期に当たって波を起こさない。そのため、波の間隔は刺激の周期だけでなく、媒質の不応期によっても制限される。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">11.4. </span>螺旋波<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3><span class="section-number">11.4.1. </span>螺旋波の生成<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>興奮系の波面が途中で途切れると、その端（自由端）は波面の他の部分より遅く進む。6 章で見たように、曲率の大きい波面は遅く進むからである。その結果、端が内側に巻き込み、波面は端の周りを回転する螺旋になる。次の図と動画は、下半分に縦長の興奮した帯を置き、その左側を不応期にした初期値から計算した結果である。帯は右にしか進めず、上端が自由端になるので、そこが巻き込んで螺旋波ができる。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/spiral_snapshots.png"><img alt="_images/spiral_snapshots.png" src="_images/spiral_snapshots.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.3 </span><span class="caption-text">途切れた波の端が巻き込んで螺旋波になる様子（Barkley モデル）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="video-figure"><video src="_static/videos/ch11_excitable__spiral.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">螺旋波の回転（Barkley モデル、:math:`a = 0.75`、:math:`b = 0.06`、:math:`\epsilon = 0.02`）</span></p></div><p>いったんできた螺旋波は、中心（コア）の周りを一定の周期で回転し続け、外へ一定の間隔の波を送り出す。標的パターンと違ってペースメーカーを必要とせず、自分自身で回り続けることが特徴である。螺旋の回転の周期は、媒質の性質で決まり、初期値にはほとんどよらない。2 つの螺旋が同じ媒質の中にあると、回転の速い方が出す波が遅い方の螺旋を押し流してしまう。</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">11.4.2. </span>螺旋波の破断<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>パラメータによっては、螺旋波が安定に回り続けず、波面が途中で切れて多数の小さな螺旋に分裂し、乱れた状態になることがある。これを螺旋波の破断という。Bär と Eiswirth は、Barkley モデルの <span class="math notranslate nohighlight">\(v\)</span> の式を</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{\partial v}{\partial t} = h(u) - v, \qquad
+h(u) = \begin{cases} 0 &amp; (u &lt; 1/3) \\ 1 - 6.75u(u - 1)^2 &amp; (1/3 \le u \le 1) \\ 1 &amp; (u &gt; 1) \end{cases}\end{split}\]</div>
+<p>に変えたモデルで、<span class="math notranslate nohighlight">\(\epsilon\)</span> を大きくすると螺旋波が破断することを示した。<span class="math notranslate nohighlight">\(h(u)\)</span> を使うと、<span class="math notranslate nohighlight">\(u\)</span> が 1/3 を超えるまで回復変数 <span class="math notranslate nohighlight">\(v\)</span> が増えない。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(a = 0.84\)</span>、<span class="math notranslate nohighlight">\(b = 0.07\)</span> として、<span class="math notranslate nohighlight">\(\epsilon = 0.06\)</span> と <span class="math notranslate nohighlight">\(\epsilon = 0.08\)</span> で同じ初期値から計算した結果である。<span class="math notranslate nohighlight">\(\epsilon = 0.06\)</span> では螺旋は安定に回り続けるが、<span class="math notranslate nohighlight">\(\epsilon = 0.08\)</span> では螺旋の腕が切れて新しい螺旋が次々に生まれ、全体が乱れた状態になる。</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/breakup.png"><img alt="_images/breakup.png" src="_images/breakup.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.4 </span><span class="caption-text">安定な螺旋（左）と螺旋の破断（右）。いずれも <span class="math notranslate nohighlight">\(t = 200\)</span>。</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="video-figure"><video src="_static/videos/ch11_excitable__breakup.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">螺旋波の破断（Bär-Eiswirth のモデル、:math:`\epsilon = 0.08`）</span></p></div></section>
+</section>
+<section id="bz-oregonator">
+<h2><span class="section-number">11.5. </span>BZ 反応と Oregonator<a class="headerlink" href="#bz-oregonator" title="Link to this heading"></a></h2>
+<p>Belousov-Zhabotinsky 反応（BZ 反応）は、臭素酸イオンによるマロン酸の酸化反応で、触媒（セリウムや鉄のイオン）の酸化状態が変わるたびに溶液の色が変わる。よく混ぜた溶液では色が周期的に変わり（振動）、薄い層にして静かに置くと、標的パターンや螺旋波が現れる。</p>
+<p>Field、Kőrös、Noyes は BZ 反応の詳しい反応機構を明らかにし、Field と Noyes はそれを 3 つの変数に簡略化したモデル Oregonator を提案した。さらに速い変数を消去した 2 変数の形が、反応拡散系の計算によく使われる。</p>
+<div class="math notranslate nohighlight">
+\[\epsilon\frac{\partial u}{\partial t} = u - u^2 - fv\frac{u - q}{u + q} + D_u\nabla^2 u, \qquad
+\frac{\partial v}{\partial t} = u - v + D_v\nabla^2 v\]</div>
+<p><span class="math notranslate nohighlight">\(u\)</span> は亜臭素酸（反応を自己触媒的に進める物質）、<span class="math notranslate nohighlight">\(v\)</span> は酸化型の触媒の濃度を表す。<span class="math notranslate nohighlight">\(q\)</span> は小さな定数（<span class="math notranslate nohighlight">\(10^{-3}\)</span> 程度）、<span class="math notranslate nohighlight">\(f\)</span> は 1 程度の定数である。<span class="math notranslate nohighlight">\(\epsilon\)</span> が小さく <span class="math notranslate nohighlight">\(u\)</span> が速く変化すること、<span class="math notranslate nohighlight">\(u\)</span> の反応項が 3 つの零点を持つ形であること、<span class="math notranslate nohighlight">\(v\)</span> が遅く回復することなど、Barkley モデルと同じ構造を持っている。Barkley モデルは、このような興奮系に共通する構造を、計算しやすい形に取り出したものと言える。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">11.6. </span>心臓の興奮の波<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>心臓では、洞結節がペースメーカーとなって周期的に興奮を起こし、その波が心筋を伝わって規則正しい収縮を起こす。これは標的パターンの一種と見なせる。ところが、心筋の一部が傷ついているなどの理由で波面が途切れると、螺旋状の興奮の波（旋回）が生じることがある。螺旋波はペースメーカーより速く回転することが多いので、心臓全体が螺旋の周期で興奮するようになり、頻脈性の不整脈の原因になる。Davidenko らは、心筋の標本で螺旋波が回転する様子を観察した。</p>
+<p>さらに、螺旋波が破断して乱れた状態になることが、心室細動（心室が無秩序に興奮し、血液を送り出せなくなる状態）の仕組みの 1 つと考えられている。心臓の電気的な興奮を表すモデルは Barkley モデルよりずっと複雑だが、螺旋波の生成や破断の基本的な仕組みは、本章で見たものと共通している。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">11.7. </span>サンプルコード<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/b9931aa765890a47245a43b3b162ad62/spiral_wave.py"><code class="xref download docutils literal notranslate"><span class="pre">spiral_wave.py</span></code></a> では、Barkley モデルと Bär-Eiswirth のモデルを次のクラスで表す。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="k">class</span><span class="w"> </span><span class="nc">ExcitableMedium</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;興奮系のパラメータ。&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span>
+<span class="linenos"> 6</span>    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.06</span>
+<span class="linenos"> 7</span>    <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="linenos"> 8</span>    <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span> <span class="o">=</span> <span class="s2">&quot;barkley&quot;</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="k">def</span><span class="w"> </span><span class="nf">recovery</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">11</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;回復変数 v の目標値 h(u)。&quot;&quot;&quot;</span>
+<span class="linenos">12</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">variant</span> <span class="o">==</span> <span class="s2">&quot;barkley&quot;</span><span class="p">:</span>
+<span class="linenos">13</span>            <span class="k">return</span> <span class="n">u</span>
+<span class="linenos">14</span>        <span class="c1"># Bär と Eiswirth のモデル: u が 1/3 を超えるまでは回復変数が増えない。</span>
+<span class="linenos">15</span>        <span class="n">cubic</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="mf">6.75</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">16</span>        <span class="n">result</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">u</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">cubic</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">20</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;陽的オイラー法で 1 ステップ進める。境界は流れが 0（ノイマン境界）。&quot;&quot;&quot;</span>
+<span class="linenos">21</span>        <span class="n">threshold</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span>
+<span class="linenos">22</span>        <span class="n">u</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">laplacian_2d</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">u</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">threshold</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="n">v</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">recovery</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">step</span></code> メソッドは陽的オイラー法で 1 ステップ進める。<span class="math notranslate nohighlight">\(\epsilon\)</span> が小さいと反応項の変化が速いので、<span class="math notranslate nohighlight">\(\Delta t\)</span> は 0.02 程度に小さくとる。<span class="math notranslate nohighlight">\(\Delta x = 0.5\)</span> なので、拡散による安定条件 <span class="math notranslate nohighlight">\(\Delta t \le \Delta x^2/4 = 0.0625\)</span> は十分に満たしている。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">python spiral_wave.py --png out/spiral.png</span>
+<span class="linenos">2</span><span class="go">python spiral_wave.py --variant breakup --eps 0.08 --time 200 --mp4 out/breakup.mp4</span>
+</pre></div>
+</div>
+<p>14 章では、同じ計算を WebGL で実行し、マウスで波を切って螺旋を作るデモを紹介する。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="10_gray_scott.html" class="btn btn-neutral float-left" title="10. Gray-Scott モデルでパターンを観察する" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="12_biology_cases.html" class="btn btn-neutral float-right" title="12. 生物のパターン形成（事例と実験）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

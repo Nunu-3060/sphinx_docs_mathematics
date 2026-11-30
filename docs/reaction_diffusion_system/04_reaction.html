@@ -1,0 +1,290 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. 反応 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="5. 数値計算の基礎" href="05_numerics.html" />
+    <link rel="prev" title="3. 拡散" href="03_diffusion.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. 反応</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">4.1. 反応速度論</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">4.1.1. 質量作用の法則</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4.1.2. 反応項を常微分方程式として扱う</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">4.2. 平衡点と線形化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">4.2.1. 固有値による安定性の判定</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">4.3. 相平面とヌルクライン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">4.4. ホップ分岐とリミットサイクル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">4.5. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>反応</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">4. </span>反応<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本章では、反応拡散系のもう一方の要素である反応を、拡散と切り離して調べる。拡散がなければ、各場所の濃度は隣の場所と無関係に変化し、常微分方程式に従う。ここで導く「平衡点の安定性」の判定方法は、7 章のチューリング不安定性の解析でそのまま使う。</p>
+<section id="id2">
+<h2><span class="section-number">4.1. </span>反応速度論<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">4.1.1. </span>質量作用の法則<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>化学反応の速さ（単位時間・単位体積あたりに反応する量）は、反応に関わる分子が出会う頻度に比例する。分子が十分に多く、よく混ざっているとすれば、出会う頻度は各物質の濃度の積に比例する。これを質量作用の法則という。たとえば反応 <span class="math notranslate nohighlight">\(\mathrm{A} + \mathrm{B} \to \mathrm{C}\)</span> の速さは <span class="math notranslate nohighlight">\(k[\mathrm{A}][\mathrm{B}]\)</span> である（<span class="math notranslate nohighlight">\(k\)</span> は速度定数、<span class="math notranslate nohighlight">\([\cdot]\)</span> は濃度）。</p>
+<p>反応式の左辺に同じ物質が 2 つあれば、その濃度の 2 乗が現れる。本書で特に重要なのは、生成物が自分自身の生成を促進する自己触媒反応である。たとえば</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{U} + 2\mathrm{V} \to 3\mathrm{V}\]</div>
+<p>では、V が 2 分子あると U を V に変える。反応の速さは <span class="math notranslate nohighlight">\(k u v^2\)</span>（<span class="math notranslate nohighlight">\(u = [\mathrm{U}]\)</span>、<span class="math notranslate nohighlight">\(v = [\mathrm{V}]\)</span>）で、V が多いほど V が速く増える。10 章の Gray-Scott モデルはこの反応を含む。同じ形の項 <span class="math notranslate nohighlight">\(u^2 v\)</span> は、9 章の Schnakenberg モデルや Brusselator にも現れる。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">4.1.2. </span>反応項を常微分方程式として扱う<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>2 種類の物質の濃度 <span class="math notranslate nohighlight">\(u, v\)</span> が反応だけで変化するとき、その変化は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ode">
+<span class="eqno">(4.1)<a class="headerlink" href="#equation-eq-ode" title="Link to this equation"></a></span>\[\frac{du}{dt} = f(u, v), \qquad \frac{dv}{dt} = g(u, v)\]</div>
+<p>と書ける。反応拡散系 <a class="reference internal" href="02_what_is_rd.html#equation-eq-rd">(2.1)</a> から拡散項を除いたもの、あるいは濃度が空間的に一様な場合の反応拡散系がこれに当たる。式 <a class="reference internal" href="#equation-eq-ode">(4.1)</a> の解は、<span class="math notranslate nohighlight">\((u, v)\)</span> 平面（相平面）上の曲線（軌道）として表せる。</p>
+</section>
+</section>
+<section id="id5">
+<h2><span class="section-number">4.2. </span>平衡点と線形化<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(f(u^*, v^*) = 0\)</span> かつ <span class="math notranslate nohighlight">\(g(u^*, v^*) = 0\)</span> となる点 <span class="math notranslate nohighlight">\((u^*, v^*)\)</span> を平衡点（定常状態）という。平衡点では濃度が変化しない。問題は、平衡点から少しずれたときに元に戻るか（安定）、離れていくか（不安定）である。</p>
+<p>平衡点からのずれを <span class="math notranslate nohighlight">\(\delta u = u - u^*\)</span>、<span class="math notranslate nohighlight">\(\delta v = v - v^*\)</span> とし、<span class="math notranslate nohighlight">\(f\)</span> を平衡点の周りでテイラー展開する。</p>
+<div class="math notranslate nohighlight">
+\[f(u^* + \delta u, v^* + \delta v) = \underbrace{f(u^*, v^*)}_{=0} + f_u \, \delta u + f_v \, \delta v + O(\delta^2)\]</div>
+<p>ここで <span class="math notranslate nohighlight">\(f_u = \partial f/\partial u\)</span> などは平衡点での値である。<span class="math notranslate nohighlight">\(g\)</span> も同様に展開し、2 次以上の項を無視すると、ずれは線形の方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-linearized">
+<span class="eqno">(4.2)<a class="headerlink" href="#equation-eq-linearized" title="Link to this equation"></a></span>\[\begin{split}\frac{d}{dt}\begin{pmatrix} \delta u \\ \delta v \end{pmatrix} = J \begin{pmatrix} \delta u \\ \delta v \end{pmatrix}, \qquad
+J = \begin{pmatrix} f_u &amp; f_v \\ g_u &amp; g_v \end{pmatrix}\end{split}\]</div>
+<p>に従う。<span class="math notranslate nohighlight">\(J\)</span> をヤコビ行列という。ずれが十分に小さい間は、平衡点の安定性はこの線形の方程式で決まる。</p>
+<section id="id6">
+<h3><span class="section-number">4.2.1. </span>固有値による安定性の判定<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>式 <a class="reference internal" href="#equation-eq-linearized">(4.2)</a> の解を <span class="math notranslate nohighlight">\((\delta u, \delta v) = \mathbf{e}\, e^{\lambda t}\)</span> の形で探すと、<span class="math notranslate nohighlight">\(J\mathbf{e} = \lambda\mathbf{e}\)</span> となる。つまり <span class="math notranslate nohighlight">\(\lambda\)</span> は <span class="math notranslate nohighlight">\(J\)</span> の固有値、<span class="math notranslate nohighlight">\(\mathbf{e}\)</span> は固有ベクトルである。一般の解は 2 つの固有値 <span class="math notranslate nohighlight">\(\lambda_1, \lambda_2\)</span> に対応する解の重ね合わせになるので、ずれが時間とともに 0 に近づく（平衡点が安定である）のは、2 つの固有値の実部がどちらも負のときである。</p>
+<p>2 × 2 行列の固有値は、特性方程式</p>
+<div class="math notranslate nohighlight">
+\[\det(J - \lambda I) = (f_u - \lambda)(g_v - \lambda) - f_v g_u = \lambda^2 - \tau \lambda + \Delta = 0\]</div>
+<p>の解である。ここで <span class="math notranslate nohighlight">\(\tau = \operatorname{tr} J = f_u + g_v\)</span>（トレース）、<span class="math notranslate nohighlight">\(\Delta = \det J = f_u g_v - f_v g_u\)</span>（行列式）とおいた。解の公式から</p>
+<div class="math notranslate nohighlight" id="equation-eq-eigen">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-eq-eigen" title="Link to this equation"></a></span>\[\lambda = \frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta}\]</div>
+<p>となる。2 つの解について <span class="math notranslate nohighlight">\(\lambda_1 + \lambda_2 = \tau\)</span>、<span class="math notranslate nohighlight">\(\lambda_1 \lambda_2 = \Delta\)</span> が成り立つ（解と係数の関係）。これを使って場合分けする。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\Delta &lt; 0\)</span> のとき、根号の中は正で、2 つの実数解の積が負なので、一方は正、他方は負である。正の固有値の方向にずれが増大するので不安定である。このような平衡点を鞍点という。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta &gt; 0\)</span> かつ <span class="math notranslate nohighlight">\(\tau^2 \ge 4\Delta\)</span> のとき、2 つの実数解の積は正なので同符号であり、和 <span class="math notranslate nohighlight">\(\tau\)</span> の符号と一致する。<span class="math notranslate nohighlight">\(\tau &lt; 0\)</span> なら安定、<span class="math notranslate nohighlight">\(\tau &gt; 0\)</span> なら不安定である。このような平衡点を結節点という。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta &gt; 0\)</span> かつ <span class="math notranslate nohighlight">\(\tau^2 &lt; 4\Delta\)</span> のとき、2 つの解は共役な複素数で、実部はどちらも <span class="math notranslate nohighlight">\(\tau/2\)</span> である。ずれは回転しながら、<span class="math notranslate nohighlight">\(\tau &lt; 0\)</span> なら減衰し、<span class="math notranslate nohighlight">\(\tau &gt; 0\)</span> なら増大する。このような平衡点を渦状点という。</p></li>
+</ul>
+<p>まとめると、平衡点が安定であるための必要十分条件は</p>
+<div class="math notranslate nohighlight" id="equation-eq-stability">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-eq-stability" title="Link to this equation"></a></span>\[\tau = f_u + g_v &lt; 0 \quad \text{かつ} \quad \Delta = f_u g_v - f_v g_u &gt; 0\]</div>
+<p>である。この 2 つの条件は、7 章のチューリング不安定化の 4 条件のうちの 2 つになる。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/trace_det.png"><img alt="_images/trace_det.png" src="_images/trace_det.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.1 </span><span class="caption-text">トレースと行列式による平衡点の分類。緑色の領域が安定。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/phase_portraits.png"><img alt="_images/phase_portraits.png" src="_images/phase_portraits.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.2 </span><span class="caption-text">線形な系 <span class="math notranslate nohighlight">\(d\mathbf{x}/dt = A\mathbf{x}\)</span> の相平面図の例</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id7">
+<h2><span class="section-number">4.3. </span>相平面とヌルクライン<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>非線形な系 <a class="reference internal" href="#equation-eq-ode">(4.1)</a> の振る舞いを相平面上で調べるには、ヌルクラインが便利である。<span class="math notranslate nohighlight">\(f(u, v) = 0\)</span> となる曲線を <span class="math notranslate nohighlight">\(u\)</span> のヌルクライン、<span class="math notranslate nohighlight">\(g(u, v) = 0\)</span> となる曲線を <span class="math notranslate nohighlight">\(v\)</span> のヌルクラインという。<span class="math notranslate nohighlight">\(u\)</span> のヌルクラインの上では <span class="math notranslate nohighlight">\(du/dt = 0\)</span> なので、軌道はそこを縦（<span class="math notranslate nohighlight">\(v\)</span> 方向）に横切る。<span class="math notranslate nohighlight">\(v\)</span> のヌルクラインの上では軌道は横に横切る。2 本のヌルクラインの交点が平衡点である。</p>
+<p>例として、Brusselator と呼ばれる反応を調べる。これは Prigogine と Lefever が提案した仮想的な化学反応</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{A} \to \mathrm{X}, \quad 2\mathrm{X} + \mathrm{Y} \to 3\mathrm{X}, \quad \mathrm{B} + \mathrm{X} \to \mathrm{Y} + \mathrm{D}, \quad \mathrm{X} \to \mathrm{E}\]</div>
+<p>で、A と B の濃度を一定に保つと、X と Y の濃度 <span class="math notranslate nohighlight">\(u, v\)</span> は適当に単位をとって</p>
+<div class="math notranslate nohighlight" id="equation-eq-brusselator-ode">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-eq-brusselator-ode" title="Link to this equation"></a></span>\[\frac{du}{dt} = a - (b + 1)u + u^2 v, \qquad \frac{dv}{dt} = bu - u^2 v\]</div>
+<p>に従う（<span class="math notranslate nohighlight">\(a, b\)</span> は A、B の濃度に比例する正の定数）。右辺を 0 とおくと、2 つ目の式から <span class="math notranslate nohighlight">\(uv = b\)</span>（<span class="math notranslate nohighlight">\(u \ne 0\)</span> のとき）、これを 1 つ目の式に代入して <span class="math notranslate nohighlight">\(a - (b+1)u + bu = a - u = 0\)</span> となるので、平衡点はただ 1 つ <span class="math notranslate nohighlight">\((u^*, v^*) = (a, b/a)\)</span> である。平衡点では <span class="math notranslate nohighlight">\(u^*v^* = b\)</span>、<span class="math notranslate nohighlight">\((u^*)^2 = a^2\)</span> なので、ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} -(b+1) + 2u^*v^* &amp; (u^*)^2 \\ b - 2u^*v^* &amp; -(u^*)^2 \end{pmatrix}
+  = \begin{pmatrix} b - 1 &amp; a^2 \\ -b &amp; -a^2 \end{pmatrix}\end{split}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(\Delta = -(b-1)a^2 + a^2 b = a^2 &gt; 0\)</span> なので鞍点にはならず、安定性はトレース <span class="math notranslate nohighlight">\(\tau = b - 1 - a^2\)</span> の符号だけで決まる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(b &lt; 1 + a^2\)</span> なら <span class="math notranslate nohighlight">\(\tau &lt; 0\)</span> で、平衡点は安定である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(b &gt; 1 + a^2\)</span> なら <span class="math notranslate nohighlight">\(\tau &gt; 0\)</span> で、平衡点は不安定である。</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(a = 1\)</span> として、<span class="math notranslate nohighlight">\(b = 1.5\)</span>（安定）と <span class="math notranslate nohighlight">\(b = 2.5\)</span>（不安定）の相平面図を次に示す。赤と緑の曲線がヌルクライン、青の曲線が 4 つの初期値から出発した軌道である。<span class="math notranslate nohighlight">\(b = 1.5\)</span> ではすべての軌道が平衡点（黒い点）に渦を巻きながら吸い込まれる。<span class="math notranslate nohighlight">\(b = 2.5\)</span> では平衡点の近くから出発した軌道も遠くから出発した軌道も、平衡点を囲む 1 本の閉曲線に近づく。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/brusselator_phase.png"><img alt="_images/brusselator_phase.png" src="_images/brusselator_phase.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.3 </span><span class="caption-text">Brusselator の相平面図（<span class="math notranslate nohighlight">\(a = 1\)</span>）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/brusselator_time.png"><img alt="_images/brusselator_time.png" src="_images/brusselator_time.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.4 </span><span class="caption-text"><span class="math notranslate nohighlight">\(u, v\)</span> の時間変化（<span class="math notranslate nohighlight">\(a = 1\)</span>）</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id8">
+<h2><span class="section-number">4.4. </span>ホップ分岐とリミットサイクル<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(b = 2.5\)</span> で現れた閉曲線をリミットサイクルという。リミットサイクルの上では、濃度が一定の周期で振動し続ける。近くの軌道がリミットサイクルに引き寄せられるので、この振動は初期値によらず、乱れを加えても元に戻る。BZ 反応の色の周期的な変化は、このような振動の例である。</p>
+<p>Brusselator では、<span class="math notranslate nohighlight">\(b\)</span> を大きくしていくと <span class="math notranslate nohighlight">\(b = 1 + a^2\)</span> でトレースが 0 になり、2 つの複素共役な固有値 <span class="math notranslate nohighlight">\(\lambda = \tau/2 \pm i\sqrt{\Delta - \tau^2/4}\)</span> が、虚軸を左から右へ同時に横切る。このとき安定な平衡点が不安定になり、その周りに小さなリミットサイクルが生まれる。パラメータの変化によって振る舞いの質が変わることを分岐といい、特にこの型の分岐をホップ分岐という。ホップ分岐の直後の振動の周期は、およそ <span class="math notranslate nohighlight">\(2\pi/\sqrt{\Delta} = 2\pi/a\)</span> である。</p>
+<p>ホップ分岐では、空間的に一様なまま全体が振動を始める。これに対して 7 章で扱うチューリング不安定性では、一様な状態が空間的に周期的な模様へと変わる。9 章では、Brusselator で 2 つの不安定性がどのように競合するかを調べる。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">4.5. </span>サンプルコード<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/ab8f69f97d8560f3d822a0fda4f0d588/reaction_ode.py"><code class="xref download docutils literal notranslate"><span class="pre">reaction_ode.py</span></code></a> は、反応項だけの常微分方程式を SciPy の <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> で解く。<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> は、刻み幅を自動で調整する 4 次・5 次のルンゲ・クッタ法（RK45）を既定で使う。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">ReactionDiffusionModel</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 2</span>              <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;(u, v) = start から t_end まで解き、(t, u(t), v(t)) を返す。</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    刻み幅を自動で調整する 4 次・5 次のルンゲ・クッタ法（RK45）を使う。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="k">def</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="n">_t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="linenos"> 9</span>        <span class="n">fu</span><span class="p">,</span> <span class="n">fv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">reaction</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
+<span class="linenos">10</span>        <span class="k">return</span> <span class="p">[</span><span class="n">fu</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fv</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="n">t_eval</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">,</span> <span class="n">samples</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">solution</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">rhs</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">t_eval</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">solution</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">solution</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>モデルの反応項 <code class="docutils literal notranslate"><span class="pre">model.reaction</span></code> は配列を受け取るように作ってあるので、内側の関数 <code class="docutils literal notranslate"><span class="pre">rhs</span></code> では長さ 1 の配列 <code class="docutils literal notranslate"><span class="pre">y[0:1]</span></code> を渡している。平衡点の分類は、式 <a class="reference internal" href="#equation-eq-eigen">(4.3)</a> の場合分けをそのまま書いた次の関数で行う。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="n">jacobian</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;トレースと行列式から平衡点の種類を判定する。&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">trace</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">jacobian</span><span class="p">))</span>
+<span class="linenos"> 4</span>    <span class="n">det</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">jacobian</span><span class="p">))</span>
+<span class="linenos"> 5</span>    <span class="k">if</span> <span class="n">det</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos"> 6</span>        <span class="k">return</span> <span class="s2">&quot;鞍点（不安定）&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">kind</span> <span class="o">=</span> <span class="s2">&quot;結節点&quot;</span> <span class="k">if</span> <span class="n">trace</span><span class="o">**</span><span class="mi">2</span> <span class="o">&gt;=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">det</span> <span class="k">else</span> <span class="s2">&quot;渦状点&quot;</span>
+<span class="linenos"> 8</span>    <span class="k">if</span> <span class="n">trace</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos"> 9</span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;安定な</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">10</span>    <span class="k">if</span> <span class="n">trace</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;不安定な</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="s2">&quot;中心（線形近似では判定できない）&quot;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">reaction_ode.py</span></code> を実行すると、<span class="math notranslate nohighlight">\(b = 1.5\)</span> と <span class="math notranslate nohighlight">\(b = 2.5\)</span> について平衡点の固有値と種類、および十分に時間が経った後の振動の振れ幅が表示される。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="03_diffusion.html" class="btn btn-neutral float-left" title="3. 拡散" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="05_numerics.html" class="btn btn-neutral float-right" title="5. 数値計算の基礎" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

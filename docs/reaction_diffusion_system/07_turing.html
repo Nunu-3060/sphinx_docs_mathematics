@@ -1,0 +1,440 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. チューリング不安定性 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="8. パターンの選択" href="08_pattern_selection.html" />
+    <link rel="prev" title="6. 進行波" href="06_traveling_waves.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. チューリング不安定性</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">7.1. 拡散が安定な状態を不安定にする</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">7.2. 線形安定性解析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">7.2.1. ずれのフーリエモード展開</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">7.2.2. 分散関係</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">7.3. チューリング不安定化の 4 条件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7.3.1. 導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">7.3.2. 条件が意味すること</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">7.3.3. 活性因子・抑制因子型と基質枯渇型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">7.4. 臨界波数とパターンの間隔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#schnakenberg">7.5. Schnakenberg モデルでの具体的な計算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">7.6. 数値計算による確認</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">7.6.1. 成長率の測定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">7.6.2. パターンの形成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">7.6.3. 2 次元のパターン</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">7.7. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>チューリング不安定性</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">7. </span>チューリング不安定性<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本章は本書の中心である。3 章で見たように、拡散は濃度の差をならす働きしか持たない。4 章で見たように、反応だけの系で安定な平衡点は、少し乱しても元に戻る。ところが、安定な反応と、ならす働きしか持たない拡散を組み合わせると、一様な状態が不安定になり、一定の間隔を持つパターンが自発的に現れることがある。1952 年に Turing が示したこの現象を、チューリング不安定性という。本章ではその条件を省略せずに導き、数値計算で確かめる。</p>
+<section id="id2">
+<h2><span class="section-number">7.1. </span>拡散が安定な状態を不安定にする<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>2 種類の物質の反応拡散系</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial u}{\partial t} = D_u \nabla^2 u + f(u, v), \qquad
+\frac{\partial v}{\partial t} = D_v \nabla^2 v + g(u, v)\]</div>
+<p>が、一様な定常状態 <span class="math notranslate nohighlight">\((u^*, v^*)\)</span>（<span class="math notranslate nohighlight">\(f(u^*, v^*) = g(u^*, v^*) = 0\)</span>）を持つとする。どこでも <span class="math notranslate nohighlight">\(u = u^*\)</span>、<span class="math notranslate nohighlight">\(v = v^*\)</span> なら、ラプラシアンは 0 で反応項も 0 なので、この状態は時間が経っても変わらない。</p>
+<p>この一様な状態は、拡散がなければ安定であるとする。つまり、4 章の条件 <a class="reference internal" href="04_reaction.html#equation-eq-stability">(4.4)</a> が成り立つ。</p>
+<div class="math notranslate nohighlight">
+\[f_u + g_v &lt; 0, \qquad f_u g_v - f_v g_u &gt; 0\]</div>
+<p>これは、空間的に一様な乱れ（どこでも同じだけ <span class="math notranslate nohighlight">\(u, v\)</span> がずれる乱れ）が減衰することを意味する。一様な乱れに対してはラプラシアンが 0 なので、拡散は何の働きもしない。問題は、空間的に一様でない乱れに対して何が起こるかである。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">7.2. </span>線形安定性解析<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">7.2.1. </span>ずれのフーリエモード展開<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>一様な状態からの小さなずれを <span class="math notranslate nohighlight">\(\delta u(\mathbf{x}, t)\)</span>、<span class="math notranslate nohighlight">\(\delta v(\mathbf{x}, t)\)</span> とし、4 章と同じように反応項を線形化する。拡散項はもともと線形なので、ずれは</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{\partial}{\partial t}\begin{pmatrix} \delta u \\ \delta v \end{pmatrix}
+= J \begin{pmatrix} \delta u \\ \delta v \end{pmatrix}
++ \begin{pmatrix} D_u &amp; 0 \\ 0 &amp; D_v \end{pmatrix} \nabla^2 \begin{pmatrix} \delta u \\ \delta v \end{pmatrix}\end{split}\]</div>
+<p>に従う。<span class="math notranslate nohighlight">\(J\)</span> は一様な状態でのヤコビ行列である。この方程式は線形で係数が場所によらないので、3 章と同じようにフーリエモードごとに独立に扱える。ずれを</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} \delta u \\ \delta v \end{pmatrix} = \mathbf{e}\, e^{\lambda t} e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\end{split}\]</div>
+<p>の形で探す。<span class="math notranslate nohighlight">\(\mathbf{k}\)</span> は波数ベクトル、<span class="math notranslate nohighlight">\(k = |\mathbf{k}|\)</span> は波数で、このずれは波長 <span class="math notranslate nohighlight">\(2\pi/k\)</span> の正弦波の形をしている。<span class="math notranslate nohighlight">\(\nabla^2 e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}} = -k^2 e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> なので、代入して <span class="math notranslate nohighlight">\(e^{\lambda t} e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> で割ると</p>
+<div class="math notranslate nohighlight" id="equation-eq-turing-matrix">
+<span class="eqno">(7.1)<a class="headerlink" href="#equation-eq-turing-matrix" title="Link to this equation"></a></span>\[\begin{split}\lambda \mathbf{e} = A(k)\,\mathbf{e}, \qquad
+A(k) = J - k^2 \begin{pmatrix} D_u &amp; 0 \\ 0 &amp; D_v \end{pmatrix}
+= \begin{pmatrix} f_u - D_u k^2 &amp; f_v \\ g_u &amp; g_v - D_v k^2 \end{pmatrix}\end{split}\]</div>
+<p>を得る。<span class="math notranslate nohighlight">\(\lambda\)</span> は行列 <span class="math notranslate nohighlight">\(A(k)\)</span> の固有値である。波数 <span class="math notranslate nohighlight">\(k\)</span> の成分は、<span class="math notranslate nohighlight">\(A(k)\)</span> の固有値の実部が正なら成長し、負なら減衰する。<span class="math notranslate nohighlight">\(k = 0\)</span> は一様な乱れに当たり、<span class="math notranslate nohighlight">\(A(0) = J\)</span> である。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">7.2.2. </span>分散関係<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> を波数 <span class="math notranslate nohighlight">\(k\)</span> の関数として表したものを分散関係という。4 章の式 <a class="reference internal" href="04_reaction.html#equation-eq-eigen">(4.3)</a> と同じく、<span class="math notranslate nohighlight">\(\lambda\)</span> は <span class="math notranslate nohighlight">\(A(k)\)</span> のトレースと行列式で決まる。</p>
+<div class="math notranslate nohighlight">
+\[\lambda(k) = \frac{\operatorname{tr}A(k)}{2} \pm \sqrt{\frac{(\operatorname{tr}A(k))^2}{4} - \det A(k)}\]</div>
+<p>トレースと行列式は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\operatorname{tr}A(k) &amp;= f_u + g_v - (D_u + D_v)k^2 \\
+\det A(k) &amp;= (f_u - D_u k^2)(g_v - D_v k^2) - f_v g_u = D_u D_v k^4 - (D_v f_u + D_u g_v) k^2 + \det J\end{split}\]</div>
+<p>である。</p>
+</section>
+</section>
+<section id="id6">
+<h2><span class="section-number">7.3. </span>チューリング不安定化の 4 条件<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">7.3.1. </span>導出<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>ある <span class="math notranslate nohighlight">\(k &gt; 0\)</span> で固有値の実部が正になる条件を求める。4 章の議論から、2 × 2 行列の固有値の実部が正になるのは、トレースが正か、行列式が負のときである。</p>
+<p>まずトレースを見る。<span class="math notranslate nohighlight">\(f_u + g_v &lt; 0\)</span>（拡散がないときの安定性）で、拡散係数は正なので、</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{tr}A(k) = f_u + g_v - (D_u + D_v)k^2 &lt; f_u + g_v &lt; 0\]</div>
+<p>が、すべての <span class="math notranslate nohighlight">\(k\)</span> で成り立つ。トレースは決して正にならない。したがって、不安定になるのは <span class="math notranslate nohighlight">\(\det A(k) &lt; 0\)</span> となる <span class="math notranslate nohighlight">\(k\)</span> があるときに限られる。このとき 2 つの固有値は実数で、その積が負なので、一方が正になる。</p>
+<p><span class="math notranslate nohighlight">\(q = k^2\)</span> とおくと、<span class="math notranslate nohighlight">\(\det A\)</span> は <span class="math notranslate nohighlight">\(q\)</span> の 2 次関数</p>
+<div class="math notranslate nohighlight">
+\[h(q) = D_u D_v q^2 - p\,q + \det J, \qquad p = D_v f_u + D_u g_v\]</div>
+<p>である。<span class="math notranslate nohighlight">\(q^2\)</span> の係数 <span class="math notranslate nohighlight">\(D_u D_v\)</span> は正で、<span class="math notranslate nohighlight">\(h(0) = \det J &gt; 0\)</span> である。この放物線が <span class="math notranslate nohighlight">\(q &gt; 0\)</span> の範囲で負になるには、次の 2 つが必要である。</p>
+<ul class="simple">
+<li><p>頂点が <span class="math notranslate nohighlight">\(q &gt; 0\)</span> の側にあること。頂点は <span class="math notranslate nohighlight">\(q_m = p/(2D_uD_v)\)</span> なので、<span class="math notranslate nohighlight">\(p &gt; 0\)</span>。</p></li>
+<li><p>頂点での値が負であること。<span class="math notranslate nohighlight">\(h(q_m) = \det J - p^2/(4D_uD_v) &lt; 0\)</span>、すなわち <span class="math notranslate nohighlight">\(p^2 &gt; 4D_uD_v\det J\)</span>。</p></li>
+</ul>
+<p>拡散がないときの安定性の 2 条件と合わせて、チューリング不安定化の 4 条件を得る。</p>
+<div class="math notranslate nohighlight" id="equation-eq-turing-conditions">
+<span class="eqno">(7.2)<a class="headerlink" href="#equation-eq-turing-conditions" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+&amp;\text{(1)}\quad f_u + g_v &lt; 0 \\
+&amp;\text{(2)}\quad f_u g_v - f_v g_u &gt; 0 \\
+&amp;\text{(3)}\quad D_v f_u + D_u g_v &gt; 0 \\
+&amp;\text{(4)}\quad (D_v f_u + D_u g_v)^2 &gt; 4 D_u D_v (f_u g_v - f_v g_u)
+\end{aligned}\end{split}\]</div>
+<p>条件 (1)・(2) は拡散がないときに一様な状態が安定であること、条件 (3)・(4) は拡散によってある波数の範囲で不安定になることを表す。不安定になる波数の範囲（不安定な帯域）は、<span class="math notranslate nohighlight">\(h(q) = 0\)</span> の 2 つの解の間</p>
+<div class="math notranslate nohighlight">
+\[q_\pm = \frac{p \pm \sqrt{p^2 - 4D_uD_v\det J}}{2D_uD_v}, \qquad \sqrt{q_-} &lt; k &lt; \sqrt{q_+}\]</div>
+<p>である。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">7.3.2. </span>条件が意味すること<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>条件 (1) と (3) を比べる。(1) は <span class="math notranslate nohighlight">\(f_u + g_v &lt; 0\)</span>、(3) は <span class="math notranslate nohighlight">\(D_v f_u + D_u g_v &gt; 0\)</span> である。もし <span class="math notranslate nohighlight">\(f_u\)</span> と <span class="math notranslate nohighlight">\(g_v\)</span> がどちらも負なら (3) は成り立たず、どちらも正なら (1) が成り立たないので、<span class="math notranslate nohighlight">\(f_u\)</span> と <span class="math notranslate nohighlight">\(g_v\)</span> は異符号でなければならない。<span class="math notranslate nohighlight">\(u\)</span> を <span class="math notranslate nohighlight">\(f_u &gt; 0\)</span> の方とすると、<span class="math notranslate nohighlight">\(u\)</span> は自分自身を増やす物質（自己活性化する物質）で、<span class="math notranslate nohighlight">\(g_v &lt; 0\)</span> である。</p>
+<p>さらに、(3) を <span class="math notranslate nohighlight">\(D_u f_u\)</span> で割ると <span class="math notranslate nohighlight">\(D_v/D_u &gt; -g_v/f_u\)</span> となる。(1) より <span class="math notranslate nohighlight">\(-g_v &gt; f_u\)</span> なので <span class="math notranslate nohighlight">\(-g_v/f_u &gt; 1\)</span> であり、</p>
+<div class="math notranslate nohighlight">
+\[\frac{D_v}{D_u} &gt; -\frac{g_v}{f_u} &gt; 1\]</div>
+<p>を得る。つまり、自己活性化しない方の物質 <span class="math notranslate nohighlight">\(v\)</span> は、自己活性化する物質 <span class="math notranslate nohighlight">\(u\)</span> より速く拡散しなければならない。拡散係数が等しい場合（<span class="math notranslate nohighlight">\(D_u = D_v\)</span>）には、チューリング不安定性は決して起こらない。</p>
+<p>この結論は 2 章の直観的な説明と一致する。<span class="math notranslate nohighlight">\(u\)</span> が少し多い場所では <span class="math notranslate nohighlight">\(u\)</span> の自己活性化によって <span class="math notranslate nohighlight">\(u\)</span> がさらに増える。<span class="math notranslate nohighlight">\(u\)</span> は <span class="math notranslate nohighlight">\(v\)</span> の量にも影響するが、<span class="math notranslate nohighlight">\(v\)</span> は速く拡散するので、その影響は広い範囲に及ぶ。結果として、<span class="math notranslate nohighlight">\(u\)</span> の山は近くでは自分を強め、遠くでは他の山ができるのを妨げる。これを「近距離の活性化と遠距離の抑制（local activation and long-range inhibition）」という。</p>
+</section>
+<section id="id9">
+<h3><span class="section-number">7.3.3. </span>活性因子・抑制因子型と基質枯渇型<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>条件 (2) から <span class="math notranslate nohighlight">\(f_u g_v - f_v g_u &gt; 0\)</span> で、<span class="math notranslate nohighlight">\(f_u g_v &lt; 0\)</span> なので <span class="math notranslate nohighlight">\(f_v g_u &lt; 0\)</span> でなければならない。つまり <span class="math notranslate nohighlight">\(f_v\)</span> と <span class="math notranslate nohighlight">\(g_u\)</span> も異符号である。ヤコビ行列の符号のパターンは、次の 2 種類に限られる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(J\)</span> の符号</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>活性因子・抑制因子型</p></td>
+<td><p><span class="math notranslate nohighlight">\(\begin{pmatrix} + &amp; - \\ + &amp; - \end{pmatrix}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(u\)</span> は自分と <span class="math notranslate nohighlight">\(v\)</span> を増やし（活性因子）、<span class="math notranslate nohighlight">\(v\)</span> は <span class="math notranslate nohighlight">\(u\)</span> を減らす（抑制因子）。例: Gierer-Meinhardt モデル</p></td>
+</tr>
+<tr class="row-odd"><td><p>基質枯渇型</p></td>
+<td><p><span class="math notranslate nohighlight">\(\begin{pmatrix} + &amp; + \\ - &amp; - \end{pmatrix}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(u\)</span> は <span class="math notranslate nohighlight">\(v\)</span> を消費して自分を増やす。<span class="math notranslate nohighlight">\(v\)</span> は <span class="math notranslate nohighlight">\(u\)</span> の材料（基質）で、<span class="math notranslate nohighlight">\(v\)</span> が多いほど <span class="math notranslate nohighlight">\(u\)</span> が増える。例: Schnakenberg モデル、Gray-Scott モデル</p></td>
+</tr>
+</tbody>
+</table>
+<p>2 つの型では、パターンの中での <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> の位置関係が異なる。不安定な波数では、成長する固有ベクトル <span class="math notranslate nohighlight">\(\mathbf{e} = (e_u, e_v)\)</span> について、式 <a class="reference internal" href="#equation-eq-turing-matrix">(7.1)</a> の 1 行目から</p>
+<div class="math notranslate nohighlight">
+\[\frac{e_v}{e_u} = \frac{\lambda - (f_u - D_uk^2)}{f_v}\]</div>
+<p>が成り立つ。不安定な帯域では <span class="math notranslate nohighlight">\(\det A(k) = (f_u - D_uk^2)(g_v - D_vk^2) - f_vg_u &lt; 0\)</span> で、<span class="math notranslate nohighlight">\(-f_v g_u &gt; 0\)</span>、<span class="math notranslate nohighlight">\(g_v - D_vk^2 &lt; 0\)</span> なので、<span class="math notranslate nohighlight">\(f_u - D_uk^2 &gt; 0\)</span> でなければならない。さらに、固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> は <span class="math notranslate nohighlight">\((\lambda - a_{11})(\lambda - a_{22}) = f_v g_u &lt; 0\)</span>（<span class="math notranslate nohighlight">\(a_{11} = f_u - D_uk^2\)</span>、<span class="math notranslate nohighlight">\(a_{22} = g_v - D_vk^2\)</span>）を満たすので、成長する固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> は <span class="math notranslate nohighlight">\(a_{22}\)</span> と <span class="math notranslate nohighlight">\(a_{11}\)</span> の間にあり、<span class="math notranslate nohighlight">\(\lambda &lt; f_u - D_uk^2\)</span> である。つまり分子は常に負になる。したがって <span class="math notranslate nohighlight">\(e_v/e_u\)</span> の符号は <span class="math notranslate nohighlight">\(-f_v\)</span> の符号と一致する。</p>
+<ul class="simple">
+<li><p>活性因子・抑制因子型（<span class="math notranslate nohighlight">\(f_v &lt; 0\)</span>）では <span class="math notranslate nohighlight">\(e_v/e_u &gt; 0\)</span> で、<span class="math notranslate nohighlight">\(u\)</span> の山と <span class="math notranslate nohighlight">\(v\)</span> の山が同じ場所にある。</p></li>
+<li><p>基質枯渇型（<span class="math notranslate nohighlight">\(f_v &gt; 0\)</span>）では <span class="math notranslate nohighlight">\(e_v/e_u &lt; 0\)</span> で、<span class="math notranslate nohighlight">\(u\)</span> の山の場所では <span class="math notranslate nohighlight">\(v\)</span> が谷になる（<span class="math notranslate nohighlight">\(u\)</span> が <span class="math notranslate nohighlight">\(v\)</span> を使い尽くしている）。</p></li>
+</ul>
+<p>次の図は、9 章で詳しく扱う 2 つのモデルの 1 次元のパターンで、この違いを確かめたものである。</p>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="_images/phase_relation.png"><img alt="_images/phase_relation.png" src="_images/phase_relation.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.1 </span><span class="caption-text">基質枯渇型（左）では <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> の山が互い違いに、活性因子・抑制因子型（右）では同じ場所に並ぶ。</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id10">
+<h2><span class="section-number">7.4. </span>臨界波数とパターンの間隔<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>拡散係数の比 <span class="math notranslate nohighlight">\(d = D_v/D_u\)</span> を大きくしていくと、ある値 <span class="math notranslate nohighlight">\(d_c\)</span> で初めて条件 (4) が等号で成り立つ。このとき <span class="math notranslate nohighlight">\(h(q)\)</span> の頂点がちょうど 0 になり、波数</p>
+<div class="math notranslate nohighlight">
+\[k_c^2 = q_m = \frac{p}{2D_uD_v} = \sqrt{\frac{\det J}{D_u D_v}}\]</div>
+<p>の成分だけが、成長も減衰もしない（2 つ目の等号は、等号 <span class="math notranslate nohighlight">\(p^2 = 4D_uD_v\det J\)</span> から <span class="math notranslate nohighlight">\(p = 2\sqrt{D_uD_v\det J}\)</span> を代入して得る）。<span class="math notranslate nohighlight">\(k_c\)</span> を臨界波数という。<span class="math notranslate nohighlight">\(d\)</span> がわずかに <span class="math notranslate nohighlight">\(d_c\)</span> を超えると、<span class="math notranslate nohighlight">\(k_c\)</span> の近くの成分だけが成長し始め、波長 <span class="math notranslate nohighlight">\(2\pi/k_c\)</span> 程度のパターンができる。</p>
+<p>パターンの間隔は、拡散係数と反応の速さで決まり、領域の大きさにはよらない（領域が十分に大きければ）。これがチューリングパターンの重要な性質である。<span class="math notranslate nohighlight">\(D_u, D_v\)</span> を両方とも <span class="math notranslate nohighlight">\(s\)</span> 倍にすると、<span class="math notranslate nohighlight">\(k_c\)</span> は <span class="math notranslate nohighlight">\(1/\sqrt{s}\)</span> 倍になり、パターンの間隔は <span class="math notranslate nohighlight">\(\sqrt{s}\)</span> 倍になる。反応を速くする（<span class="math notranslate nohighlight">\(J\)</span> を <span class="math notranslate nohighlight">\(\gamma\)</span> 倍にする）と、間隔は <span class="math notranslate nohighlight">\(1/\sqrt{\gamma}\)</span> 倍になる。13 章では、この性質を使って場所によって間隔の異なるパターンを作る。</p>
+</section>
+<section id="schnakenberg">
+<h2><span class="section-number">7.5. </span>Schnakenberg モデルでの具体的な計算<a class="headerlink" href="#schnakenberg" title="Link to this heading"></a></h2>
+<p>具体的なモデルで 4 条件を確かめる。9 章で扱う Schnakenberg モデルは</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = a - u + u^2 v, \qquad g(u, v) = b - u^2 v\]</div>
+<p>である（<span class="math notranslate nohighlight">\(a, b &gt; 0\)</span>）。<span class="math notranslate nohighlight">\(f + g = a + b - u = 0\)</span> から <span class="math notranslate nohighlight">\(u^* = a + b\)</span>、<span class="math notranslate nohighlight">\(g = 0\)</span> から <span class="math notranslate nohighlight">\(v^* = b/(a+b)^2\)</span> を得る。ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} -1 + 2u^*v^* &amp; (u^*)^2 \\ -2u^*v^* &amp; -(u^*)^2 \end{pmatrix}
+  = \begin{pmatrix} \dfrac{b - a}{a + b} &amp; (a+b)^2 \\ -\dfrac{2b}{a+b} &amp; -(a+b)^2 \end{pmatrix}\end{split}\]</div>
+<p>である。符号のパターンは <span class="math notranslate nohighlight">\(b &gt; a\)</span> のとき <span class="math notranslate nohighlight">\(\begin{pmatrix} + &amp; + \\ - &amp; - \end{pmatrix}\)</span> で、基質枯渇型になる。<span class="math notranslate nohighlight">\(a = 0.1\)</span>、<span class="math notranslate nohighlight">\(b = 0.9\)</span> とすると <span class="math notranslate nohighlight">\(u^* = 1\)</span>、<span class="math notranslate nohighlight">\(v^* = 0.9\)</span> で、</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} 0.8 &amp; 1 \\ -1.8 &amp; -1 \end{pmatrix}, \qquad \operatorname{tr}J = -0.2, \qquad \det J = -0.8 + 1.8 = 1\end{split}\]</div>
+<p>となり、条件 (1)・(2) を満たす。<span class="math notranslate nohighlight">\(D_u = 1\)</span>、<span class="math notranslate nohighlight">\(D_v = d\)</span> とすると、条件 (3) は <span class="math notranslate nohighlight">\(0.8d - 1 &gt; 0\)</span>、条件 (4) は</p>
+<div class="math notranslate nohighlight">
+\[(0.8d - 1)^2 &gt; 4d \quad \Longleftrightarrow \quad 0.64d^2 - 5.6d + 1 &gt; 0\]</div>
+<p>である。2 次方程式 <span class="math notranslate nohighlight">\(0.64d^2 - 5.6d + 1 = 0\)</span> の解は <span class="math notranslate nohighlight">\(d = 0.182\)</span> と <span class="math notranslate nohighlight">\(d = 8.568\)</span> で、条件 (3) も満たすのは大きい方なので、<span class="math notranslate nohighlight">\(d_c = 8.568\)</span> である。つまり <span class="math notranslate nohighlight">\(v\)</span> が <span class="math notranslate nohighlight">\(u\)</span> の 8.6 倍より速く拡散すれば、一様な状態は不安定になる。このときの臨界波数は <span class="math notranslate nohighlight">\(k_c^2 = \sqrt{1/8.568} = 0.342\)</span> から <span class="math notranslate nohighlight">\(k_c = 0.584\)</span> で、波長は <span class="math notranslate nohighlight">\(2\pi/k_c = 10.8\)</span> である。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(d\)</span> を変えたときの分散関係（固有値の実部の大きい方）である。<span class="math notranslate nohighlight">\(d = 4\)</span> ではすべての波数で負、<span class="math notranslate nohighlight">\(d = d_c\)</span> では <span class="math notranslate nohighlight">\(k_c\)</span> でちょうど 0 に接し、<span class="math notranslate nohighlight">\(d = 20, 40\)</span> では正になる波数の帯域が現れる。小さい波数で曲線が折れ曲がっているのは、そこで 2 つの固有値が複素共役になり、実部が <span class="math notranslate nohighlight">\(\operatorname{tr}A(k)/2\)</span> に等しくなるからである。</p>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="_images/dispersion.png"><img alt="_images/dispersion.png" src="_images/dispersion.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.2 </span><span class="caption-text">Schnakenberg モデル（<span class="math notranslate nohighlight">\(a = 0.1\)</span>、<span class="math notranslate nohighlight">\(b = 0.9\)</span>、<span class="math notranslate nohighlight">\(D_u = 1\)</span>）の分散関係</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この計算は <a class="reference download internal" download="" href="_downloads/25c903f840cd2189e32f62386bf30225/turing_analysis.py"><code class="xref download docutils literal notranslate"><span class="pre">turing_analysis.py</span></code></a> で行える。成長率を計算する関数は次のとおりである。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">growth_rates</span><span class="p">(</span><span class="n">jacobian</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">du</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dv</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;波数 k の摂動の成長率（行列 J - k² diag(du, dv) の固有値の実部の大きい方）を返す。&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">k2</span> <span class="o">=</span> <span class="n">k</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos"> 4</span>    <span class="n">a11</span> <span class="o">=</span> <span class="n">jacobian</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">du</span> <span class="o">*</span> <span class="n">k2</span>
+<span class="linenos"> 5</span>    <span class="n">a22</span> <span class="o">=</span> <span class="n">jacobian</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">dv</span> <span class="o">*</span> <span class="n">k2</span>
+<span class="linenos"> 6</span>    <span class="n">trace</span> <span class="o">=</span> <span class="n">a11</span> <span class="o">+</span> <span class="n">a22</span>
+<span class="linenos"> 7</span>    <span class="n">det</span> <span class="o">=</span> <span class="n">a11</span> <span class="o">*</span> <span class="n">a22</span> <span class="o">-</span> <span class="n">jacobian</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">jacobian</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="linenos"> 8</span>    <span class="c1"># λ = tr/2 ± sqrt(tr²/4 - det)。根号の中が負なら複素数になる。</span>
+<span class="linenos"> 9</span>    <span class="n">root</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">trace</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mf">4.0</span> <span class="o">-</span> <span class="n">det</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">complex</span><span class="p">))</span>
+<span class="linenos">10</span>    <span class="n">rates</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">trace</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">root</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="k">return</span> <span class="n">rates</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">turing_analysis.py</span></code> を実行すると、4 条件の判定結果と、最も速く成長する波数が表示される。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>一様な定常状態: u = 1.000, v = 0.900
+<span class="linenos"> 2</span>ヤコビ行列:
+<span class="linenos"> 3</span>[[ 0.8  1. ]
+<span class="linenos"> 4</span> [-1.8 -1. ]]
+<span class="linenos"> 5</span>条件 1  tr J = -0.200 &lt; 0: True
+<span class="linenos"> 6</span>条件 2  det J = 1.000 &gt; 0: True
+<span class="linenos"> 7</span>条件 3  p = 31.000 &gt; 0: True
+<span class="linenos"> 8</span>条件 4  p^2 - 4 du dv det J = 801.000 &gt; 0: True
+<span class="linenos"> 9</span>dv の下限（du = 1）: 8.568
+<span class="linenos">10</span>最も速く成長する波数: k = 0.4205（波長 14.94、成長率 0.4110）
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h2><span class="section-number">7.6. </span>数値計算による確認<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3><span class="section-number">7.6.1. </span>成長率の測定<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>線形解析の予測を、数値計算で直接確かめる。1 次元の Schnakenberg モデル（<span class="math notranslate nohighlight">\(d = 40\)</span>）を、一様な状態に非常に小さな乱れ（振幅 <span class="math notranslate nohighlight">\(10^{-6}\)</span>）を加えた初期値から計算する。乱れが小さい間は線形の方程式がよく成り立つので、各波数の成分の振幅は <span class="math notranslate nohighlight">\(e^{\lambda(k)t}\)</span> で変化するはずである。そこで、各時刻の <span class="math notranslate nohighlight">\(u\)</span> をフーリエ変換し、振幅の対数の傾きから波数ごとの成長率を測った。</p>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="_images/linear_growth.png"><img alt="_images/linear_growth.png" src="_images/linear_growth.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.3 </span><span class="caption-text">線形解析による成長率（曲線）と、数値計算で測った成長率（点）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>測った成長率は、分散関係の曲線とよく一致する。正の成長率を持つ波数の成分だけが増幅され、最も速く成長するのは <span class="math notranslate nohighlight">\(k^* \approx 0.42\)</span> の成分である。</p>
+</section>
+<section id="id13">
+<h3><span class="section-number">7.6.2. </span>パターンの形成<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>乱れの振幅を 0.01 にして、パターンができるまで計算する。次の図の左は、1 次元の計算の時空間図（横軸が位置、縦軸が時間）である。最初は一様に見えるが、<span class="math notranslate nohighlight">\(t = 10\)</span> 程度から一定の間隔の縞が浮かび上がり、<span class="math notranslate nohighlight">\(t = 30\)</span> 程度で山の位置がほぼ決まる。右は <span class="math notranslate nohighlight">\(t = 100\)</span> の <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> の分布で、基質枯渇型なので <span class="math notranslate nohighlight">\(u\)</span> の山と <span class="math notranslate nohighlight">\(v\)</span> の谷が一致している。</p>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="_images/turing_1d.png"><img alt="_images/turing_1d.png" src="_images/turing_1d.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.4 </span><span class="caption-text">1 次元の Schnakenberg モデル（<span class="math notranslate nohighlight">\(d = 40\)</span>、長さ 200、周期境界）</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の表は、<span class="math notranslate nohighlight">\(d\)</span> を変えて長さ 800 の領域で計算し、最終的にできたパターンの山の数から波長を求めた結果である。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>dv</p></th>
+<th class="head"><p>不安定な波長の範囲</p></th>
+<th class="head"><p>最も速く成長する波長 2π/k*</p></th>
+<th class="head"><p>山の数（長さ 800）</p></th>
+<th class="head"><p>パターンの波長</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>7.9〜19.3</p></td>
+<td><p>12.2</p></td>
+<td><p>66</p></td>
+<td><p>12.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>7.6〜23.1</p></td>
+<td><p>12.9</p></td>
+<td><p>60</p></td>
+<td><p>13.3</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>7.3〜34.2</p></td>
+<td><p>14.9</p></td>
+<td><p>51</p></td>
+<td><p>15.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>80</p></td>
+<td><p>7.2〜49.4</p></td>
+<td><p>17.4</p></td>
+<td><p>42</p></td>
+<td><p>19.0</p></td>
+</tr>
+</tbody>
+</table>
+<p>パターンの波長は不安定な帯域の中にあり、最も速く成長する波長 <span class="math notranslate nohighlight">\(2\pi/k^*\)</span> に近い。ただし、<span class="math notranslate nohighlight">\(d\)</span> が大きいほど、実際の波長は <span class="math notranslate nohighlight">\(2\pi/k^*\)</span> より長くなる傾向がある。線形解析が予測するのは乱れが小さいときの成長の速さだけで、パターンが大きく育った後には非線形の効果で山の間隔が調整されるからである。最終的な間隔がどう決まるかは、8 章で扱う非線形の問題である。</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">7.6.3. </span>2 次元のパターン<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>2 次元でも同じ計算をした。次の動画は、一様な状態に小さな乱れを加えた初期値から、斑点のパターンが現れる様子である。</p>
+<div class="video-figure"><video src="_static/videos/ch07_turing__schnakenberg_2d.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">2 次元の Schnakenberg モデル（:math:`d = 40`、128 × 128、周期境界、:math:`t = 0` から 150）</span></p></div><p>最後のパターンを 2 次元のフーリエ変換で調べると、パワーは波数ベクトルの大きさ <span class="math notranslate nohighlight">\(|\mathbf{k}| \approx k^*\)</span> の円環の上に集中している。パターンの「向き」はさまざまだが、「間隔」は線形解析の予測どおりにそろっている。</p>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="_images/spectrum.png"><img alt="_images/spectrum.png" src="_images/spectrum.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.5 </span><span class="caption-text">2 次元のパターン（左）と、そのパワースペクトル（右）。破線は最も速く成長する波数 <span class="math notranslate nohighlight">\(k^*\)</span>。</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この計算で現れたのは斑点であり、縞ではなかった。線形解析は <span class="math notranslate nohighlight">\(|\mathbf{k}|\)</span> だけを決め、波数ベクトルの向きは決めない。どの向きの波をどう組み合わせるか（1 方向の波なら縞、3 方向の波の組み合わせなら斑点）は、非線形の項によって決まる。次の 8 章では、この「パターンの選択」の問題を扱う。</p>
+</section>
+</section>
+<section id="id15">
+<h2><span class="section-number">7.7. </span>サンプルコード<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<p>2 次元の計算は、5 章の <code class="docutils literal notranslate"><span class="pre">SpectralSolver</span></code> を使って次のように書ける。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schnakenberg</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">render</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_image</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralSolver</span><span class="p">,</span> <span class="n">random_perturbation</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">model</span> <span class="o">=</span> <span class="n">Schnakenberg</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">du</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">dv</span><span class="o">=</span><span class="mf">40.0</span><span class="p">)</span>
+<span class="linenos"> 8</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">random_perturbation</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">homogeneous_state</span><span class="p">(),</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 9</span><span class="n">solver</span> <span class="o">=</span> <span class="n">SpectralSolver</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="linenos">10</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>  <span class="c1"># t = 150 まで計算する</span>
+<span class="linenos">11</span><span class="n">save_image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;out/schnakenberg.png&quot;</span><span class="p">),</span> <span class="n">u</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>8 行目の <code class="docutils literal notranslate"><span class="pre">random_perturbation</span></code> は、一様な定常状態に正規分布の乱れを加えた初期値を作る。10 行目で <span class="math notranslate nohighlight">\(\Delta t = 0.05\)</span> の 3000 ステップ、つまり <span class="math notranslate nohighlight">\(t = 150\)</span> まで計算する。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="06_traveling_waves.html" class="btn btn-neutral float-left" title="6. 進行波" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="08_pattern_selection.html" class="btn btn-neutral float-right" title="8. パターンの選択" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

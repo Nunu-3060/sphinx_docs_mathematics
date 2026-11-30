@@ -1,0 +1,421 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 D 参考文献 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="prev" title="付録 C 用語集" href="appendix_c_glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 D 参考文献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">教科書・解説</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">反応拡散系とチューリング不安定性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">進行波</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">興奮系と螺旋波</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">生物のパターン形成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">コンピュータグラフィックスと計算</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 D 参考文献</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d">
+<h1>付録 D 参考文献<a class="headerlink" href="#d" title="Link to this heading"></a></h1>
+<p>本書で言及した文献と、さらに学ぶための文献を分野ごとに挙げる。論文には DOI へのリンクを付けた。</p>
+<section id="id1">
+<h2>教科書・解説<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="4">
+<li><p>Murray (2002, 2003). <em>Mathematical Biology I: An Introduction</em>, <em>Mathematical Biology II: Spatial Models and Biomedical Applications</em>, 3rd ed. Springer. 反応拡散系を含む数理生物学の定番の教科書。動物の模様、進行波、成長する領域などを扱う。</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><ol class="upperalpha simple" start="3">
+<li><p>Cross and H. Greenside (2009). <em>Pattern Formation and Dynamics in Nonequilibrium Systems</em>. Cambridge University Press. パターン形成の理論（線形安定性解析、振幅方程式、Swift-Hohenberg 方程式など）の教科書。</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><p>Hoyle (2006). <em>Pattern Formation: An Introduction to Methods</em>. Cambridge University Press. 振幅方程式と対称性によるパターンの選択を詳しく扱う。</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="8">
+<li><p>Meinhardt (2009). <em>The Algorithmic Beauty of Sea Shells</em>, 4th ed. Springer. 貝殻の模様を反応拡散系で再現する。</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><ol class="upperalpha simple" start="3">
+<li><p>Cross and P. C. Hohenberg (1993). Pattern formation outside of equilibrium. <em>Reviews of Modern Physics</em>, 65, 851–1112. <a class="reference external" href="https://doi.org/10.1103/RevModPhys.65.851">https://doi.org/10.1103/RevModPhys.65.851</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="19">
+<li><p>Kondo and T. Miura (2010). Reaction-diffusion model as a framework for understanding biological pattern formation. <em>Science</em>, 329, 1616–1620. <a class="reference external" href="https://doi.org/10.1126/science.1179047">https://doi.org/10.1126/science.1179047</a></p></li>
+</ol>
+</li>
+<li><p>近藤滋 (2019). 『波紋と螺旋とフィボナッチ』. 角川ソフィア文庫. 生物の模様と反応拡散系についての一般向けの解説。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>反応拡散系とチューリング不安定性<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="13">
+<li><p>Turing (1952). The chemical basis of morphogenesis. <em>Philosophical Transactions of the Royal Society of London B</em>, 237, 37–72. <a class="reference external" href="https://doi.org/10.1098/rstb.1952.0012">https://doi.org/10.1098/rstb.1952.0012</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><p>Gierer and H. Meinhardt (1972). A theory of biological pattern formation. <em>Kybernetik</em>, 12, 30–39. <a class="reference external" href="https://doi.org/10.1007/BF00289234">https://doi.org/10.1007/BF00289234</a></p></li>
+</ol>
+</li>
+<li><ol class="upperroman simple">
+<li><p>Prigogine and R. Lefever (1968). Symmetry breaking instabilities in dissipative systems. II. <em>The Journal of Chemical Physics</em>, 48, 1695–1700. <a class="reference external" href="https://doi.org/10.1063/1.1668896">https://doi.org/10.1063/1.1668896</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Schnakenberg (1979). Simple chemical reaction systems with limit cycle behaviour. <em>Journal of Theoretical Biology</em>, 81, 389–400. <a class="reference external" href="https://doi.org/10.1016/0022-5193(79)90042-0">https://doi.org/10.1016/0022-5193(79)90042-0</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="16">
+<li><p>Gray and S. K. Scott (1984). Autocatalytic reactions in the isothermal, continuous stirred tank reactor: Oscillations and instabilities in the system A + 2B → 3B; B → C. <em>Chemical Engineering Science</em>, 39, 1087–1097. <a class="reference external" href="https://doi.org/10.1016/0009-2509(84)87017-7">https://doi.org/10.1016/0009-2509(84)87017-7</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="5">
+<li><p>Pearson (1993). Complex patterns in a simple system. <em>Science</em>, 261, 189–192. <a class="reference external" href="https://doi.org/10.1126/science.261.5118.189">https://doi.org/10.1126/science.261.5118.189</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="22">
+<li><p>Castets, E. Dulos, J. Boissonade and P. De Kepper (1990). Experimental evidence of a sustained standing Turing-type nonequilibrium chemical pattern. <em>Physical Review Letters</em>, 64, 2953–2956. <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.64.2953">https://doi.org/10.1103/PhysRevLett.64.2953</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="17">
+<li><p>Ouyang and H. L. Swinney (1991). Transition from a uniform state to hexagonal and striped Turing patterns. <em>Nature</em>, 352, 610–612. <a class="reference external" href="https://doi.org/10.1038/352610a0">https://doi.org/10.1038/352610a0</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Swift and P. C. Hohenberg (1977). Hydrodynamic fluctuations at the convective instability. <em>Physical Review A</em>, 15, 319–328. <a class="reference external" href="https://doi.org/10.1103/PhysRevA.15.319">https://doi.org/10.1103/PhysRevA.15.319</a></p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h2>進行波<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple">
+<li><p>Fisher (1937). The wave of advance of advantageous genes. <em>Annals of Eugenics</em>, 7, 355–369. <a class="reference external" href="https://doi.org/10.1111/j.1469-1809.1937.tb02153.x">https://doi.org/10.1111/j.1469-1809.1937.tb02153.x</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Kolmogorov, I. G. Petrovsky and N. S. Piskunov (1937). Étude de l'équation de la diffusion avec croissance de la quantité de matière et son application à un problème biologique. <em>Bulletin of Moscow University, Mathematics and Mechanics</em>, 1, 1–26.</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><p>Bramson (1983). Convergence of solutions of the Kolmogorov equation to travelling waves. <em>Memoirs of the American Mathematical Society</em>, 44(285). <a class="reference external" href="https://doi.org/10.1090/memo/0285">https://doi.org/10.1090/memo/0285</a></p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id4">
+<h2>興奮系と螺旋波<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="18">
+<li><p>FitzHugh (1961). Impulses and physiological states in theoretical models of nerve membrane. <em>Biophysical Journal</em>, 1, 445–466. <a class="reference external" href="https://doi.org/10.1016/S0006-3495(61)86902-6">https://doi.org/10.1016/S0006-3495(61)86902-6</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Nagumo, S. Arimoto and S. Yoshizawa (1962). An active pulse transmission line simulating nerve axon. <em>Proceedings of the IRE</em>, 50, 2061–2070. <a class="reference external" href="https://doi.org/10.1109/JRPROC.1962.288235">https://doi.org/10.1109/JRPROC.1962.288235</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="2">
+<li><ol class="upperalpha simple" start="16">
+<li><p>Belousov (1959). A periodic reaction and its mechanism（ロシア語）. <em>Collection of Abstracts on Radiation Medicine</em>, 145–147. BZ 反応の最初の報告。</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Zaikin and A. M. Zhabotinsky (1970). Concentration wave propagation in two-dimensional liquid-phase self-oscillating system. <em>Nature</em>, 225, 535–537. <a class="reference external" href="https://doi.org/10.1038/225535b0">https://doi.org/10.1038/225535b0</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="20">
+<li><p>Winfree (1972). Spiral waves of chemical activity. <em>Science</em>, 175, 634–636. <a class="reference external" href="https://doi.org/10.1126/science.175.4022.634">https://doi.org/10.1126/science.175.4022.634</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Field, E. Kőrös and R. M. Noyes (1972). Oscillations in chemical systems. II. Thorough analysis of temporal oscillation in the bromate-cerium-malonic acid system. <em>Journal of the American Chemical Society</em>, 94, 8649–8664. <a class="reference external" href="https://doi.org/10.1021/ja00780a001">https://doi.org/10.1021/ja00780a001</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Field and R. M. Noyes (1974). Oscillations in chemical systems. IV. Limit cycle behavior in a model of a real chemical reaction. <em>The Journal of Chemical Physics</em>, 60, 1877–1884. <a class="reference external" href="https://doi.org/10.1063/1.1681288">https://doi.org/10.1063/1.1681288</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="4">
+<li><p>Barkley (1991). A model for fast computer simulation of waves in excitable media. <em>Physica D</em>, 49, 61–70. <a class="reference external" href="https://doi.org/10.1016/0167-2789(91)90194-E">https://doi.org/10.1016/0167-2789(91)90194-E</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><p>Bär and M. Eiswirth (1993). Turbulence due to spiral breakup in a continuous excitable medium. <em>Physical Review E</em>, 48, R1635–R1637. <a class="reference external" href="https://doi.org/10.1103/PhysRevE.48.R1635">https://doi.org/10.1103/PhysRevE.48.R1635</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="13">
+<li><p>Davidenko, A. V. Pertsov, R. Salomonsz, W. Baxter and J. Jalife (1992). Stationary and drifting spiral waves of excitation in isolated cardiac muscle. <em>Nature</em>, 355, 349–351. <a class="reference external" href="https://doi.org/10.1038/355349a0">https://doi.org/10.1038/355349a0</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id5">
+<h2>生物のパターン形成<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="19">
+<li><p>Kondo and R. Asai (1995). A reaction–diffusion wave on the skin of the marine angelfish <em>Pomacanthus</em>. <em>Nature</em>, 376, 765–768. <a class="reference external" href="https://doi.org/10.1038/376765a0">https://doi.org/10.1038/376765a0</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><p>Yamaguchi, E. Yoshimoto and S. Kondo (2007). Pattern regulation in the stripe of zebrafish suggests an underlying dynamic and autonomous mechanism. <em>Proceedings of the National Academy of Sciences</em>, 104, 4790–4793. <a class="reference external" href="https://doi.org/10.1073/pnas.0607790104">https://doi.org/10.1073/pnas.0607790104</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><p>Nakamasu, G. Takahashi, A. Kanbe and S. Kondo (2009). Interactions between zebrafish pigment cells responsible for the generation of Turing patterns. <em>Proceedings of the National Academy of Sciences</em>, 106, 8429–8434. <a class="reference external" href="https://doi.org/10.1073/pnas.0808622106">https://doi.org/10.1073/pnas.0808622106</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="13">
+<li><p>Watanabe, M. Iwashita, M. Ishii, Y. Kurachi, A. Kawakami, S. Kondo and N. Okada (2006). Spot pattern of <em>leopard</em> <em>Danio</em> is caused by mutation in the zebrafish connexin41.8 gene. <em>EMBO Reports</em>, 7, 893–897. <a class="reference external" href="https://doi.org/10.1038/sj.embor.7400757">https://doi.org/10.1038/sj.embor.7400757</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="19">
+<li><p>Sick, S. Reinker, J. Timmer and T. Schlake (2006). WNT and DKK determine hair follicle spacing through a reaction-diffusion mechanism. <em>Science</em>, 314, 1447–1450. <a class="reference external" href="https://doi.org/10.1126/science.1130088">https://doi.org/10.1126/science.1130088</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="4">
+<li><p>Economou, A. Ohazama, T. Porntaveetus, P. T. Sharpe, S. Kondo, M. A. Basson, A. Gritli-Linde, M. T. Cobourne and J. B. A. Green (2012). Periodic stripe formation by a Turing mechanism operating at growth zones in the mammalian palate. <em>Nature Genetics</em>, 44, 348–351. <a class="reference external" href="https://doi.org/10.1038/ng.1090">https://doi.org/10.1038/ng.1090</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><p>Sheth, L. Marcon, M. F. Bastida, M. Junco, L. Quintana, R. Dahn, M. Kmita, J. Sharpe and M. A. Ros (2012). Hox genes regulate digit patterning by controlling the wavelength of a Turing-type mechanism. <em>Science</em>, 338, 1476–1480. <a class="reference external" href="https://doi.org/10.1126/science.1226804">https://doi.org/10.1126/science.1226804</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Raspopovic, L. Marcon, L. Russo and J. Sharpe (2014). Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients. <em>Science</em>, 345, 566–570. <a class="reference external" href="https://doi.org/10.1126/science.1252960">https://doi.org/10.1126/science.1252960</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="4">
+<li><p>Murray (1981). A pre-pattern formation mechanism for animal coat markings. <em>Journal of Theoretical Biology</em>, 88, 161–199. <a class="reference external" href="https://doi.org/10.1016/0022-5193(81)90334-9">https://doi.org/10.1016/0022-5193(81)90334-9</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="5">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Crampin, E. A. Gaffney and P. K. Maini (1999). Reaction and diffusion on growing domains: Scenarios for robust pattern formation. <em>Bulletin of Mathematical Biology</em>, 61, 1093–1120. <a class="reference external" href="https://doi.org/10.1006/bulm.1999.0131">https://doi.org/10.1006/bulm.1999.0131</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="4">
+<li><ol class="upperalpha simple">
+<li><p>Young (1984). A local activator-inhibitor model of vertebrate skin patterns. <em>Mathematical Biosciences</em>, 72, 51–58. <a class="reference external" href="https://doi.org/10.1016/0025-5564(84)90060-9">https://doi.org/10.1016/0025-5564(84)90060-9</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="19">
+<li><p>Kondo (2017). An updated kernel-based Turing model for studying the mechanisms of biological pattern formation. <em>Journal of Theoretical Biology</em>, 414, 120–127. <a class="reference external" href="https://doi.org/10.1016/j.jtbi.2016.11.003">https://doi.org/10.1016/j.jtbi.2016.11.003</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="12">
+<li><p>Wolpert (1969). Positional information and the spatial pattern of cellular differentiation. <em>Journal of Theoretical Biology</em>, 25, 1–47. <a class="reference external" href="https://doi.org/10.1016/S0022-5193(69)80016-0">https://doi.org/10.1016/S0022-5193(69)80016-0</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="23">
+<li><p>Driever and C. Nüsslein-Volhard (1988). A gradient of bicoid protein in <em>Drosophila</em> embryos. <em>Cell</em>, 54, 83–93. <a class="reference external" href="https://doi.org/10.1016/0092-8674(88)90182-1">https://doi.org/10.1016/0092-8674(88)90182-1</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="2">
+<li><ol class="upperalpha simple">
+<li><p>Green and J. Sharpe (2015). Positional information and reaction-diffusion: two big ideas in developmental biology combine. <em>Development</em>, 142, 1203–1211. <a class="reference external" href="https://doi.org/10.1242/dev.114991">https://doi.org/10.1242/dev.114991</a></p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h2>コンピュータグラフィックスと計算<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="7">
+<li><p>Turk (1991). Generating textures on arbitrary surfaces using reaction-diffusion. <em>Computer Graphics (SIGGRAPH '91 Proceedings)</em>, 25(4), 289–298. <a class="reference external" href="https://doi.org/10.1145/127719.122749">https://doi.org/10.1145/127719.122749</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><p>Witkin and M. Kass (1991). Reaction-diffusion textures. <em>Computer Graphics (SIGGRAPH '91 Proceedings)</em>, 25(4), 299–308. <a class="reference external" href="https://doi.org/10.1145/127719.122750">https://doi.org/10.1145/127719.122750</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>McCabe (2010). Cyclic symmetric multi-scale Turing patterns. <em>Proceedings of Bridges 2010: Mathematics, Music, Art, Architecture, Culture</em>, 387–390. <a class="reference external" href="https://archive.bridgesmathart.org/2010/bridges2010-387.html">https://archive.bridgesmathart.org/2010/bridges2010-387.html</a></p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="11">
+<li><p>Sims. Reaction-Diffusion Tutorial. <a class="reference external" href="https://www.karlsims.com/rd.html">https://www.karlsims.com/rd.html</a> Gray-Scott モデルの計算方法と、パラメータによるパターンの違いを図で解説している。</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><p>Munafo. Reaction-Diffusion by the Gray-Scott Model: Pearson's Parametrization. <a class="reference external" href="https://www.mrob.com/pub/comp/xmorphia/">https://www.mrob.com/pub/comp/xmorphia/</a> Gray-Scott モデルのパラメータ空間を詳しく調べたウェブサイト。</p></li>
+</ol>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_c_glossary.html" class="btn btn-neutral float-left" title="付録 C 用語集" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

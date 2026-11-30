@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. 代表的なモデル &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="10. Gray-Scott モデルでパターンを観察する" href="10_gray_scott.html" />
+    <link rel="prev" title="8. パターンの選択" href="08_pattern_selection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. 代表的なモデル</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">9.1. 無次元化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#schnakenberg">9.2. Schnakenberg モデル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#brusselator">9.3. Brusselator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gierer-meinhardt">9.4. Gierer-Meinhardt モデル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gray-scott">9.5. Gray-Scott モデル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fitzhugh-nagumo">9.6. FitzHugh-Nagumo 型のモデル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">9.7. モデルの比較</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>代表的なモデル</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">9. </span>代表的なモデル<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本章では、反応拡散系のパターン形成の研究でよく使われる 5 つのモデルを紹介する。いずれも 2 種類の物質の濃度 <span class="math notranslate nohighlight">\(u, v\)</span> についての方程式</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial u}{\partial t} = D_u\nabla^2 u + f(u, v), \qquad \frac{\partial v}{\partial t} = D_v\nabla^2 v + g(u, v)\]</div>
+<p>の形をしており、反応項 <span class="math notranslate nohighlight">\(f, g\)</span> だけが異なる。各モデルについて、一様な定常状態とヤコビ行列を求め、7 章の 4 条件を当てはめる。</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="_images/gallery.png"><img alt="_images/gallery.png" src="_images/gallery.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.1 </span><span class="caption-text">5 つのモデルが作るパターン（Gray-Scott は <span class="math notranslate nohighlight">\(v\)</span>、他は <span class="math notranslate nohighlight">\(u\)</span> を表示）</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 9.1 </span><span class="caption-text">本章で扱うモデル</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>反応項 <span class="math notranslate nohighlight">\(f, g\)</span></p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>主なパターン</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Schnakenberg</p></td>
+<td><p><span class="math notranslate nohighlight">\(a - u + u^2v\)</span>、<span class="math notranslate nohighlight">\(b - u^2v\)</span></p></td>
+<td><p>基質枯渇型</p></td>
+<td><p>斑点</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brusselator</p></td>
+<td><p><span class="math notranslate nohighlight">\(a - (b+1)u + u^2v\)</span>、<span class="math notranslate nohighlight">\(bu - u^2v\)</span></p></td>
+<td><p>基質枯渇型</p></td>
+<td><p>縞・斑点、振動</p></td>
+</tr>
+<tr class="row-even"><td><p>Gierer-Meinhardt</p></td>
+<td><p><span class="math notranslate nohighlight">\(u^2/v - \mu u\)</span>、<span class="math notranslate nohighlight">\(u^2 - \nu v\)</span></p></td>
+<td><p>活性因子・抑制因子型</p></td>
+<td><p>斑点（飽和を入れると縞）</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gray-Scott</p></td>
+<td><p><span class="math notranslate nohighlight">\(-uv^2 + F(1-u)\)</span>、<span class="math notranslate nohighlight">\(uv^2 - (F+k)v\)</span></p></td>
+<td><p>基質枯渇型</p></td>
+<td><p>多様（10 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>FitzHugh-Nagumo 型</p></td>
+<td><p><span class="math notranslate nohighlight">\(u - u^3 - v\)</span>、<span class="math notranslate nohighlight">\(\epsilon(u - a_1v - a_0)\)</span></p></td>
+<td><p>活性因子・抑制因子型</p></td>
+<td><p>縞・迷路</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id2">
+<h2><span class="section-number">9.1. </span>無次元化<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>化学反応のモデルは、もともと速度定数や拡散係数など、単位を持つ多くのパラメータを含む。変数の単位を適切に選び直して、パラメータの数を減らすことを無次元化という。Schnakenberg モデルを例に、その手順を示す。</p>
+<p>Schnakenberg は、次の仮想的な化学反応を考えた。</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{A} \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \mathrm{X}, \qquad
+\mathrm{B} \xrightarrow{k_2} \mathrm{Y}, \qquad
+2\mathrm{X} + \mathrm{Y} \xrightarrow{k_3} 3\mathrm{X}\]</div>
+<p>A と B の濃度 <span class="math notranslate nohighlight">\(A, B\)</span> を一定とし、X と Y の濃度を <span class="math notranslate nohighlight">\(X, Y\)</span> とすると、質量作用の法則から</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{\partial X}{\partial t} &amp;= D_X\nabla^2 X + k_1 A - k_{-1}X + k_3 X^2 Y \\
+\frac{\partial Y}{\partial t} &amp;= D_Y\nabla^2 Y + k_2 B - k_3 X^2 Y\end{split}\]</div>
+<p>を得る。パラメータは <span class="math notranslate nohighlight">\(k_1A, k_{-1}, k_2B, k_3, D_X, D_Y\)</span> の 6 つである。ここで、濃度・時間・長さの単位をそれぞれ <span class="math notranslate nohighlight">\(C, T, L\)</span> として、<span class="math notranslate nohighlight">\(X = Cu\)</span>、<span class="math notranslate nohighlight">\(Y = Cv\)</span>、<span class="math notranslate nohighlight">\(t = T\tau\)</span>、<span class="math notranslate nohighlight">\(\mathbf{x} = L\boldsymbol{\xi}\)</span> と置き換える。1 つ目の式は</p>
+<div class="math notranslate nohighlight">
+\[\frac{C}{T}\frac{\partial u}{\partial \tau} = \frac{D_X C}{L^2}\nabla_\xi^2 u + k_1A - k_{-1}Cu + k_3C^3u^2v\]</div>
+<p>となる。両辺を <span class="math notranslate nohighlight">\(k_{-1}C\)</span> で割ると</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{k_{-1}T}\frac{\partial u}{\partial \tau} = \frac{D_X}{k_{-1}L^2}\nabla_\xi^2 u + \frac{k_1A}{k_{-1}C} - u + \frac{k_3C^2}{k_{-1}}u^2v\]</div>
+<p>である。そこで、係数が 1 になるように単位を選ぶ。</p>
+<div class="math notranslate nohighlight">
+\[T = \frac{1}{k_{-1}}, \qquad C = \sqrt{\frac{k_{-1}}{k_3}}, \qquad L = \sqrt{\frac{D_X}{k_{-1}}}\]</div>
+<p>すると、2 つ目の式も同じように変形でき、無次元化された方程式</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial u}{\partial \tau} = \nabla^2 u + a - u + u^2v, \qquad
+\frac{\partial v}{\partial \tau} = d\,\nabla^2 v + b - u^2v\]</div>
+<p>を得る。ここで</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{k_1A}{k_{-1}C}, \qquad b = \frac{k_2B}{k_{-1}C}, \qquad d = \frac{D_Y}{D_X}\]</div>
+<p>である。6 つのパラメータが 3 つ（<span class="math notranslate nohighlight">\(a, b, d\)</span>）にまとまった。パターンの形はこの 3 つだけで決まり、残りは濃度・時間・長さの単位を決めるだけである。たとえば、パターンの実際の間隔は、無次元の間隔に <span class="math notranslate nohighlight">\(L = \sqrt{D_X/k_{-1}}\)</span> を掛けたものになる。本書の Schnakenberg モデルの式（7 章）は、この無次元化された形で <span class="math notranslate nohighlight">\(D_u = 1\)</span>、<span class="math notranslate nohighlight">\(D_v = d\)</span> としたものである。</p>
+</section>
+<section id="schnakenberg">
+<h2><span class="section-number">9.2. </span>Schnakenberg モデル<a class="headerlink" href="#schnakenberg" title="Link to this heading"></a></h2>
+<p>前節の無次元化された方程式で、反応項は</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = a - u + u^2v, \qquad g(u, v) = b - u^2v\]</div>
+<p>である。7 章で求めたように、一様な定常状態は <span class="math notranslate nohighlight">\((u^*, v^*) = (a + b, b/(a+b)^2)\)</span> で、<span class="math notranslate nohighlight">\(b &gt; a\)</span> のとき基質枯渇型になる。本書では <span class="math notranslate nohighlight">\(a = 0.1\)</span>、<span class="math notranslate nohighlight">\(b = 0.9\)</span>、<span class="math notranslate nohighlight">\(d = 40\)</span> を使う。</p>
+<p>自己触媒反応 <span class="math notranslate nohighlight">\(2\mathrm{X} + \mathrm{Y} \to 3\mathrm{X}\)</span> で、X（<span class="math notranslate nohighlight">\(u\)</span>）は Y（<span class="math notranslate nohighlight">\(v\)</span>）を消費して増える。X が多い場所では Y が使い尽くされて X の増加が止まり、周囲から拡散してくる Y で山が維持される。拡散の速い Y が周囲に供給されないと X は増えられないので、X の山どうしは Y を奪い合い、一定の間隔を保つ。</p>
+<p>サンプルコードでは、モデルを次のようなクラスで表す。<code class="docutils literal notranslate"><span class="pre">reaction</span></code> は反応項を、<code class="docutils literal notranslate"><span class="pre">homogeneous_state</span></code> と <code class="docutils literal notranslate"><span class="pre">jacobian</span></code> は線形解析に必要な量を計算する。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="k">class</span><span class="w"> </span><span class="nc">Schnakenberg</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Schnakenberg モデル（基質枯渇型）。</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    f = a - u + u²v、g = b - u²v</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="linenos"> 9</span>    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span>
+<span class="linenos">10</span>    <span class="n">du</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="linenos">11</span>    <span class="n">dv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">40.0</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="k">def</span><span class="w"> </span><span class="nf">reaction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos">14</span>        <span class="n">u2v</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">v</span>
+<span class="linenos">15</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">-</span> <span class="n">u</span> <span class="o">+</span> <span class="n">u2v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">-</span> <span class="n">u2v</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">def</span><span class="w"> </span><span class="nf">homogeneous_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos">18</span>        <span class="n">u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span>
+<span class="linenos">19</span>        <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">/</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="k">def</span><span class="w"> </span><span class="nf">jacobian</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">22</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">1.0</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">u</span> <span class="o">*</span> <span class="n">u</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="o">-</span><span class="n">u</span> <span class="o">*</span> <span class="n">u</span><span class="p">]])</span>
+</pre></div>
+</div>
+</section>
+<section id="brusselator">
+<h2><span class="section-number">9.3. </span>Brusselator<a class="headerlink" href="#brusselator" title="Link to this heading"></a></h2>
+<p>4 章で扱った Brusselator に拡散を加えたものである。</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = a - (b + 1)u + u^2v, \qquad g(u, v) = bu - u^2v\]</div>
+<p>4 章で求めたように、一様な定常状態は <span class="math notranslate nohighlight">\((a, b/a)\)</span>、ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} b - 1 &amp; a^2 \\ -b &amp; -a^2 \end{pmatrix}\end{split}\]</div>
+<p>で、<span class="math notranslate nohighlight">\(b &gt; 1\)</span> のとき基質枯渇型の符号になる。このモデルは、ホップ分岐とチューリング不安定性の両方を起こしうるのが特徴である。</p>
+<p><strong>ホップ分岐。</strong> 4 章で見たように、<span class="math notranslate nohighlight">\(\operatorname{tr}J = b - 1 - a^2 &gt; 0\)</span>、つまり <span class="math notranslate nohighlight">\(b &gt; 1 + a^2\)</span> で一様な状態が振動的に不安定になる。</p>
+<p><strong>チューリング不安定性。</strong> 7 章の条件 (3)・(4) に当てはめる。<span class="math notranslate nohighlight">\(\eta = \sqrt{D_u/D_v}\)</span> とおく。<span class="math notranslate nohighlight">\(\det J = a^2\)</span> なので、条件 (4) は</p>
+<div class="math notranslate nohighlight">
+\[\left(D_v(b-1) - D_ua^2\right)^2 &gt; 4D_uD_va^2\]</div>
+<p>である。条件 (3) から左辺の括弧の中は正なので、両辺の平方根をとり <span class="math notranslate nohighlight">\(D_v\)</span> で割ると</p>
+<div class="math notranslate nohighlight">
+\[b - 1 - \eta^2a^2 &gt; 2\eta a \quad \Longleftrightarrow \quad b &gt; (1 + \eta a)^2\]</div>
+<p>を得る。この不等式が成り立てば条件 (3) も成り立つ。条件 (1) は <span class="math notranslate nohighlight">\(b &lt; 1 + a^2\)</span> である。</p>
+<p>2 つの境界 <span class="math notranslate nohighlight">\(b = 1 + a^2\)</span>（ホップ）と <span class="math notranslate nohighlight">\(b = (1 + \eta a)^2\)</span>（チューリング）の大小関係は <span class="math notranslate nohighlight">\(a\)</span> によって変わる。<span class="math notranslate nohighlight">\(\eta &lt; 1\)</span> なら、<span class="math notranslate nohighlight">\(a\)</span> が大きいほどチューリングの境界の方が低くなる。具体的には、<span class="math notranslate nohighlight">\((1 + \eta a)^2 &lt; 1 + a^2\)</span> は <span class="math notranslate nohighlight">\(a &gt; 2\eta/(1 - \eta^2)\)</span> と同値で、<span class="math notranslate nohighlight">\(D_u = 2\)</span>、<span class="math notranslate nohighlight">\(D_v = 16\)</span>（<span class="math notranslate nohighlight">\(\eta \approx 0.354\)</span>）ではおよそ <span class="math notranslate nohighlight">\(a &gt; 0.81\)</span> である。このとき、<span class="math notranslate nohighlight">\(b\)</span> を大きくしていくとまずチューリング不安定性が起こる。<span class="math notranslate nohighlight">\(a\)</span> が小さいと、ホップ分岐が先に起こる。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(D_u = 2\)</span>、<span class="math notranslate nohighlight">\(D_v = 16\)</span> で 3 つの場合を計算したものである。「ホップのみ」では、静止したパターンはできず、中央の点の <span class="math notranslate nohighlight">\(u\)</span> が周期的に鋭く立ち上がる振動が続く（右上のグラフの青い線）。この場合も空間的に完全に一様にはならず、ゆっくり変化する大きな濃淡が残っている。「チューリングのみ」では縞のパターンが、「両方」では斑点のパターンができ、どちらも振動は見られない。2 つの不安定性が同時に起こる場合に、どちらの性質が現れるか、あるいは振動するパターンになるかは、パラメータによって異なる。</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="_images/brusselator_regions.png"><img alt="_images/brusselator_regions.png" src="_images/brusselator_regions.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.2 </span><span class="caption-text">Brusselator のホップ分岐とチューリング不安定性（<span class="math notranslate nohighlight">\(D_u = 2\)</span>、<span class="math notranslate nohighlight">\(D_v = 16\)</span>）</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="gierer-meinhardt">
+<h2><span class="section-number">9.4. </span>Gierer-Meinhardt モデル<a class="headerlink" href="#gierer-meinhardt" title="Link to this heading"></a></h2>
+<p>Gierer と Meinhardt が 1972 年に提案した、活性因子・抑制因子型の代表的なモデルである。ヒドラ（淡水に住む小さな動物）の頭部が再生する位置が決まる仕組みを説明するために考えられた。</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = \frac{u^2}{v} - \mu u, \qquad g(u, v) = u^2 - \nu v\]</div>
+<p>活性因子 <span class="math notranslate nohighlight">\(u\)</span> は自分自身の 2 乗に比例して作られ、その生成は抑制因子 <span class="math notranslate nohighlight">\(v\)</span> によって妨げられる（<span class="math notranslate nohighlight">\(v\)</span> で割る）。抑制因子は活性因子によって作られる。<span class="math notranslate nohighlight">\(\mu, \nu\)</span> はそれぞれの分解の速さである（式を簡単にするため、生成の速さの係数は 1 とした）。</p>
+<p><span class="math notranslate nohighlight">\(g = 0\)</span> から <span class="math notranslate nohighlight">\(v = u^2/\nu\)</span>、これを <span class="math notranslate nohighlight">\(f = 0\)</span> に代入して <span class="math notranslate nohighlight">\(\nu - \mu u = 0\)</span> なので、一様な定常状態は</p>
+<div class="math notranslate nohighlight">
+\[u^* = \frac{\nu}{\mu}, \qquad v^* = \frac{\nu}{\mu^2}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(u^*/v^* = \mu\)</span> を使うと、ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} 2u^*/v^* - \mu &amp; -(u^*/v^*)^2 \\ 2u^* &amp; -\nu \end{pmatrix}
+  = \begin{pmatrix} \mu &amp; -\mu^2 \\ 2\nu/\mu &amp; -\nu \end{pmatrix}\end{split}\]</div>
+<p>となる。符号のパターンは <span class="math notranslate nohighlight">\(\begin{pmatrix} + &amp; - \\ + &amp; - \end{pmatrix}\)</span> で、活性因子・抑制因子型である。<span class="math notranslate nohighlight">\(\operatorname{tr}J = \mu - \nu\)</span>、<span class="math notranslate nohighlight">\(\det J = -\mu\nu + 2\mu\nu = \mu\nu &gt; 0\)</span> なので、条件 (1) は <span class="math notranslate nohighlight">\(\nu &gt; \mu\)</span>（抑制因子の方が速く分解する）である。条件 (3)・(4) は</p>
+<div class="math notranslate nohighlight">
+\[D_v\mu - D_u\nu &gt; 0, \qquad (D_v\mu - D_u\nu)^2 &gt; 4D_uD_v\mu\nu\]</div>
+<p>となる。本書では <span class="math notranslate nohighlight">\(\mu = 1\)</span>、<span class="math notranslate nohighlight">\(\nu = 1.5\)</span>、<span class="math notranslate nohighlight">\(D_u = 1\)</span>、<span class="math notranslate nohighlight">\(D_v = 30\)</span> を使う。<span class="math notranslate nohighlight">\(D_u = 1\)</span>、<span class="math notranslate nohighlight">\(\mu = 1\)</span> のとき条件 (4) は <span class="math notranslate nohighlight">\(D_v^2 - 6\nu D_v + \nu^2 &gt; 0\)</span>、つまり <span class="math notranslate nohighlight">\(D_v &gt; (3 + 2\sqrt{2})\nu \approx 5.83\nu = 8.74\)</span> で、<span class="math notranslate nohighlight">\(D_v = 30\)</span> はこれを満たす。</p>
+<p>Gierer-Meinhardt モデルには、次のような拡張がよく使われる。</p>
+<ul class="simple">
+<li><p><strong>基礎生成。</strong> 活性因子が場所によらず少しずつ作られる項 <span class="math notranslate nohighlight">\(\rho_0\)</span> を <span class="math notranslate nohighlight">\(f\)</span> に加える。山と山の間が離れすぎると、そこで新しい山が生まれやすくなる（13 章）。</p></li>
+<li><p><strong>飽和。</strong> <span class="math notranslate nohighlight">\(u^2/v\)</span> を <span class="math notranslate nohighlight">\(u^2/(v(1 + \kappa u^2))\)</span> に置き換えると、活性因子が多くなると自己活性化が頭打ちになる。8 章で見たように、これによって斑点ではなく縞が現れるようになる。</p></li>
+</ul>
+<p>サンプルコードの <code class="docutils literal notranslate"><span class="pre">GiererMeinhardt</span></code> クラスは、どちらの拡張も扱える。一様な定常状態は、<span class="math notranslate nohighlight">\(v = u^2/\nu\)</span> を <span class="math notranslate nohighlight">\(f = 0\)</span> に代入した 3 次方程式を <code class="docutils literal notranslate"><span class="pre">np.roots</span></code> で解いて求める。</p>
+</section>
+<section id="gray-scott">
+<h2><span class="section-number">9.5. </span>Gray-Scott モデル<a class="headerlink" href="#gray-scott" title="Link to this heading"></a></h2>
+<p>Gray と Scott が、連続的に原料を供給する反応槽の中の自己触媒反応</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{U} + 2\mathrm{V} \to 3\mathrm{V}, \qquad \mathrm{V} \to \mathrm{P}\]</div>
+<p>を表すモデルとして調べたものである。</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = -uv^2 + F(1 - u), \qquad g(u, v) = uv^2 - (F + k)v\]</div>
+<p><span class="math notranslate nohighlight">\(F\)</span> は原料 U の供給（と、反応槽からの流出）の速さ、<span class="math notranslate nohighlight">\(k\)</span> は V が反応しない物質 P に変わる速さである。<span class="math notranslate nohighlight">\(F(1-u)\)</span> は U を濃度 1 の状態へ戻そうとする項で、<span class="math notranslate nohighlight">\(-(F+k)v\)</span> は V の流出と分解を表す。<span class="math notranslate nohighlight">\((u, v) = (1, 0)\)</span> はどんな <span class="math notranslate nohighlight">\(F, k\)</span> でも安定な一様な定常状態であり、V の「種」がなければ何も起こらない。</p>
+<p>このモデルは、拡散係数の比が 2 程度と小さいにもかかわらず、パラメータによって斑点、縞、迷路、自己複製する斑点、波、カオスなど非常に多様なパターンを示す。その多くはチューリング不安定性ではなく、種から広がる波や、局在した構造の分裂によって生じる。10 章で詳しく観察する。</p>
+</section>
+<section id="fitzhugh-nagumo">
+<h2><span class="section-number">9.6. </span>FitzHugh-Nagumo 型のモデル<a class="headerlink" href="#fitzhugh-nagumo" title="Link to this heading"></a></h2>
+<p>FitzHugh と南雲らのモデルは、もともと神経の興奮を表すために作られた（11 章）。拡散係数と反応のパラメータを適切に選ぶと、チューリングパターンを作るモデルにもなる。本書では次の形を使う。</p>
+<div class="math notranslate nohighlight">
+\[f(u, v) = u - u^3 - v, \qquad g(u, v) = \epsilon(u - a_1v - a_0)\]</div>
+<p><span class="math notranslate nohighlight">\(a_0 = 0\)</span> のとき、<span class="math notranslate nohighlight">\((u^*, v^*) = (0, 0)\)</span> は一様な定常状態で、ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} 1 &amp; -1 \\ \epsilon &amp; -\epsilon a_1 \end{pmatrix}\end{split}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(\operatorname{tr}J = 1 - \epsilon a_1\)</span>、<span class="math notranslate nohighlight">\(\det J = \epsilon(1 - a_1)\)</span> なので、条件 (1)・(2) は <span class="math notranslate nohighlight">\(\epsilon a_1 &gt; 1\)</span> かつ <span class="math notranslate nohighlight">\(a_1 &lt; 1\)</span> である。本書では <span class="math notranslate nohighlight">\(\epsilon = 4\)</span>、<span class="math notranslate nohighlight">\(a_1 = 0.5\)</span> とする（<span class="math notranslate nohighlight">\(\operatorname{tr}J = -1\)</span>、<span class="math notranslate nohighlight">\(\det J = 2\)</span>）。<span class="math notranslate nohighlight">\(D_u = 1\)</span> とすると、条件 (3) は <span class="math notranslate nohighlight">\(D_v - 2 &gt; 0\)</span>、条件 (4) は <span class="math notranslate nohighlight">\((D_v - 2)^2 &gt; 8D_v\)</span>、つまり <span class="math notranslate nohighlight">\(D_v^2 - 12D_v + 4 &gt; 0\)</span> で、<span class="math notranslate nohighlight">\(D_v &gt; 6 + 4\sqrt{2} \approx 11.7\)</span> である。本書では <span class="math notranslate nohighlight">\(D_v = 20\)</span> を使う。</p>
+<p>8 章で説明したように、<span class="math notranslate nohighlight">\(a_0 = 0\)</span> のこのモデルは <span class="math notranslate nohighlight">\((u, v) \to (-u, -v)\)</span> の対称性を持つので、斑点ではなく縞（迷路）を作る。<span class="math notranslate nohighlight">\(a_0 \ne 0\)</span> にすると対称性が破れ、斑点も現れるようになる。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">9.7. </span>モデルの比較<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>5 つのモデルの性質を次の表にまとめる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>本書のパラメータ</p></th>
+<th class="head"><p>一様な定常状態</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Schnakenberg</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = 0.1, b = 0.9, d = 40\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 0.9)\)</span></p></td>
+<td><p>解析が最も簡単。7 章の例</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brusselator</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = 4.5, b = 7.5, D_u = 2, D_v = 16\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((4.5, 1.67)\)</span></p></td>
+<td><p>ホップ分岐とチューリング不安定性が競合する</p></td>
+</tr>
+<tr class="row-even"><td><p>Gierer-Meinhardt</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu = 1, \nu = 1.5, D_u = 1, D_v = 30\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1.5, 1.5)\)</span></p></td>
+<td><p>活性因子・抑制因子型の代表。生物学で多く使われる</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gray-Scott</p></td>
+<td><p><span class="math notranslate nohighlight">\(D_u = 0.2, D_v = 0.1\)</span>、<span class="math notranslate nohighlight">\(F, k\)</span> はさまざま</p></td>
+<td><p><span class="math notranslate nohighlight">\((1, 0)\)</span> ほか</p></td>
+<td><p>拡散係数の比が小さくても多様なパターン</p></td>
+</tr>
+<tr class="row-even"><td><p>FitzHugh-Nagumo 型</p></td>
+<td><p><span class="math notranslate nohighlight">\(\epsilon = 4, a_1 = 0.5, D_u = 1, D_v = 20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, 0)\)</span></p></td>
+<td><p>対称性があり縞を作る。興奮系にもなる</p></td>
+</tr>
+</tbody>
+</table>
+<p>付録 B に、本書で使ったパラメータを章ごとにまとめた。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="08_pattern_selection.html" class="btn btn-neutral float-left" title="8. パターンの選択" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="10_gray_scott.html" class="btn btn-neutral float-right" title="10. Gray-Scott モデルでパターンを観察する" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

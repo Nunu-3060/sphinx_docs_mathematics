@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. 生物のパターン形成（事例と実験） &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="13. 生物のパターン形成（モデル化）" href="13_biology_models.html" />
+    <link rel="prev" title="11. 興奮系と螺旋波" href="11_excitable.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. 生物のパターン形成（事例と実験）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">12.1. 反応拡散系で生物を説明するときの論点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">12.2. 熱帯魚の縞の変化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">12.3. ゼブラフィッシュの色素細胞</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">12.4. 発生の過程での周期的な構造</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">12.5. 実験で確かめられていることと、残っている問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>生物のパターン形成（事例と実験）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">12. </span>生物のパターン形成（事例と実験）<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Turing の 1952 年の論文の題は「形態形成の化学的基礎」であり、もともと生物の形や模様ができる仕組みを説明するための理論だった。しかし、生物の現実のパターンが本当にチューリング型の仕組みで作られているのかは、長い間はっきりしなかった。本章では、生物のパターン形成に反応拡散系の考え方が当てはまることを示した代表的な研究を紹介する。次の 13 章では、それらを数値計算のモデルとして取り上げる。</p>
+<p>本章で扱う内容は研究が続いている分野である。以下では、実験で確かめられた事実と、それをモデルで解釈した説明を、できるだけ区別して書く。</p>
+<section id="id2">
+<h2><span class="section-number">12.1. </span>反応拡散系で生物を説明するときの論点<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>生物のパターンが反応拡散系で作られていると主張するには、次のような点が問題になる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>論点</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>担い手は何か</p></td>
+<td><p>活性因子と抑制因子に当たる分子（あるいは細胞）は何か。それらは実際に拡散するのか。</p></td>
+</tr>
+<tr class="row-odd"><td><p>動的か</p></td>
+<td><p>チューリングパターンは、乱されても自律的に作り直される動的な状態である。生物のパターンも、乱すと理論の予測どおりに変化するか。</p></td>
+</tr>
+<tr class="row-even"><td><p>予測が当たるか</p></td>
+<td><p>パラメータ（たとえば拡散の速さや反応の強さ）を変えたとき、パターンの間隔や形が理論の予測どおりに変わるか。</p></td>
+</tr>
+<tr class="row-odd"><td><p>他の仕組みでは説明できないか</p></td>
+<td><p>位置情報（13 章）など、別の仕組みでも同じパターンが作れる場合、どちらが働いているのかを区別できるか。</p></td>
+</tr>
+</tbody>
+</table>
+<p>以下の事例は、これらの論点のいくつかに答えを与えたものである。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">12.2. </span>熱帯魚の縞の変化<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>1995 年に近藤と浅井は、海水魚のサザナミヤッコ（<em>Pomacanthus semicirculatus</em>）とタテジマキンチャクダイ（<em>Pomacanthus imperator</em>）の縞を観察し、それが反応拡散系の予測どおりに変化することを示した。</p>
+<p>多くの動物では、体が大きくなっても模様は相似形に拡大されるだけで、縞の本数は変わらない。ところがサザナミヤッコの幼魚では、体が大きくなると縞の間隔が広がり、ある大きさに達すると既存の縞の間に新しい縞が現れて、縞の間隔がほぼ一定に保たれる。これは 7 章で見たように、チューリングパターンの間隔が領域の大きさによらず、反応と拡散の速さで決まることと一致する。</p>
+<p>また、タテジマキンチャクダイの縞には、1 本の縞が 2 本に分かれる分岐点がある。近藤と浅井は、数か月にわたって同じ個体を観察し、分岐点がファスナーを閉じるようにゆっくり移動していく様子を記録した。模様が「作られて固定される」のではなく、成長した後も動的に変化し続けていることを示した観察である。彼らは反応拡散系のモデルの計算で、新しい縞の挿入と分岐点の移動の両方を再現した。13 章では、これらの現象を数値計算で確かめる。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">12.3. </span>ゼブラフィッシュの色素細胞<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ゼブラフィッシュ（<em>Danio rerio</em>）は、体の側面に青い縞と金色の縞を持つ小型の淡水魚で、遺伝学の研究によく使われる。縞は主に、黒色素胞（メラニンを含む黒い細胞）、黄色素胞（黄色の細胞）、虹色素胞（光を反射する細胞）の 3 種類の色素細胞が並ぶことで作られる。</p>
+<p>ゼブラフィッシュの研究では、反応拡散系の「担い手」が分子ではなく細胞であることが明らかになった。</p>
+<p><strong>パターンの再生。</strong> Yamaguchi らは 2007 年に、成魚の縞の一部の黒色素胞をレーザーで取り除き、模様が再生する様子を観察した。再生した模様は元の模様と同じではなく、反応拡散系のモデルの計算が予測した形に近いものだった。これは、ゼブラフィッシュの縞が成魚になっても自律的に作り直される動的な状態であることを示している。</p>
+<p><strong>細胞間の相互作用。</strong> Nakamasu らは 2009 年に、黒色素胞と黄色素胞の間の相互作用を、細胞を取り除く実験で調べた。その結果、次のことが分かった。</p>
+<ul class="simple">
+<li><p>近くにいる黒色素胞と黄色素胞は、互いを排除し合う（短距離の相互抑制）。</p></li>
+<li><p>黄色素胞は、離れた場所にいる黒色素胞の生存を助ける（長距離の促進）。</p></li>
+</ul>
+<p>この関係は、細胞を「物質」とみなすと、7 章の活性因子・抑制因子の関係と同じ構造を持つ。次の図にその関係を示す。</p>
+<figure class="align-default" id="id7">
+<div class="graphviz"><object data="_images/graphviz-f8c9d0c33c1f3338421e1aa8a29ca822599506ae.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph zebrafish {
+  rankdir=LR;
+  node [shape=box, style=&quot;rounded,filled&quot;, fontsize=13];
+  M [label=&quot;黒色素胞&quot;, fillcolor=&quot;#555555&quot;, fontcolor=&quot;white&quot;];
+  X [label=&quot;黄色素胞&quot;, fillcolor=&quot;#f2d15c&quot;];
+  M -&gt; X [label=&quot;近距離で排除&quot;, arrowhead=tee, fontsize=11];
+  X -&gt; M [label=&quot;近距離で排除&quot;, arrowhead=tee, fontsize=11];
+  X -&gt; M [label=&quot;遠距離で生存を助ける&quot;, style=dashed, fontsize=11];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 12.1 </span><span class="caption-text">ゼブラフィッシュの色素細胞の相互作用（Nakamasu ら 2009 による）</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>細胞は分子のように自由に拡散するわけではない。しかし、細胞が伸ばす突起や、細胞どうしの接触を介した信号によって、「近くでは排除し合い、遠くでは生存を助ける」という相互作用が実現されている。これは 7 章の「近距離の活性化と遠距離の抑制」と同じ構造として読める。黒色素胞が近くの黄色素胞を排除すると、そこにはさらに黒色素胞が増えやすくなるので、黒色素胞は実質的に自分自身を増やしている（自己活性化）。一方、黒色素胞は遠くの黄色素胞に生存を支えられているが、黒色素胞が増えて黄色素胞が排除されると、その支えが失われる。つまり、黒色素胞が増えることは、遠くの黒色素胞を減らす方向に働く（遠距離の抑制）。反応拡散系の数学は、担い手が拡散する分子でなくても、相互作用の距離の関係が同じであれば成り立つ。13 章では、このような相互作用を直接表すモデルを紹介する。</p>
+<p><strong>模様を変える変異。</strong> ゼブラフィッシュには、縞が斑点に変わる <em>leopard</em> という変異体がある。Watanabe らは 2006 年に、この変異の原因が、細胞どうしをつなぐギャップ結合の部品（コネキシン 41.8）の遺伝子にあることを示した。細胞間の相互作用の強さが変わると、反応拡散系のパラメータが変わったのと同じようにパターンの種類が変わる、と解釈できる。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">12.4. </span>発生の過程での周期的な構造<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>動物の体の発生の過程で作られる周期的な構造にも、チューリング型の仕組みが関わっていることが分かってきた。主な例を次の表にまとめる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>構造</p></th>
+<th class="head"><p>分かったこと</p></th>
+<th class="head"><p>主な報告</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>毛包の配置</p></td>
+<td><p>マウスの皮膚で、WNT が活性因子、その阻害因子 DKK が抑制因子として働き、毛包の間隔が決まる。</p></td>
+<td><p>Sick ら（2006）</p></td>
+</tr>
+<tr class="row-odd"><td><p>口蓋のひだ</p></td>
+<td><p>マウスの口の天井のひだが、FGF と SHH の相互作用で 1 本ずつ追加されていく。</p></td>
+<td><p>Economou ら（2012）</p></td>
+</tr>
+<tr class="row-even"><td><p>指の本数</p></td>
+<td><p>指の元になる組織の周期的な配置が、Bmp・Sox9・Wnt の 3 つの分子の相互作用（チューリング型のネットワーク）で決まる。</p></td>
+<td><p>Raspopovic ら（2014）</p></td>
+</tr>
+<tr class="row-odd"><td><p>指の本数の変化</p></td>
+<td><p>Hox 遺伝子の量を減らすと指の本数が増え、1 本 1 本が細くなる。Hox 遺伝子がパターンの波長を調節していると解釈される。</p></td>
+<td><p>Sheth ら（2012）</p></td>
+</tr>
+</tbody>
+</table>
+<p>指の例は特に興味深い。手足の元になる組織（肢芽）は扇のような形をしており、その中で Sox9 という分子が濃い領域が周期的に並んで、指の骨の元になる。Raspopovic らは、Bmp、Sox9、Wnt の 3 つの分子の相互作用がチューリング型のネットワークを作ることを、実験と計算の両方で示した。また Sheth らの結果は、7 章で見た「パラメータを変えるとパターンの間隔が変わる」という予測と一致する。</p>
+<figure class="align-default" id="id8">
+<div class="graphviz"><object data="_images/graphviz-fa1f5084c7bdc496067a6e9640043c818c1eac39.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph bsw {
+  rankdir=LR;
+  node [shape=ellipse, style=filled, fillcolor=&quot;#eef3fb&quot;, fontsize=13];
+  Bmp; Sox9 [fillcolor=&quot;#fde3c8&quot;]; Wnt;
+  Bmp -&gt; Sox9 [label=&quot;促進&quot;, fontsize=11];
+  Wnt -&gt; Sox9 [label=&quot;抑制&quot;, arrowhead=tee, fontsize=11];
+  Sox9 -&gt; Bmp [label=&quot;抑制&quot;, arrowhead=tee, fontsize=11];
+  Sox9 -&gt; Wnt [label=&quot;抑制&quot;, arrowhead=tee, fontsize=11];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 12.2 </span><span class="caption-text">指の形成に関わる Bmp・Sox9・Wnt のネットワーク（Raspopovic ら 2014 の考え方を簡略化）</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>これらの例では、パターンの担い手となる分子が特定され、その分子の働きを変えたときにパターンが理論の予測どおりに変化することが確かめられている。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">12.5. </span>実験で確かめられていることと、残っている問題<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>ここまでの事例をまとめると、次のことが実験で確かめられている。</p>
+<ul class="simple">
+<li><p>熱帯魚の縞は、体の成長に伴って新しい縞の挿入や分岐点の移動を起こし、動的に変化する。</p></li>
+<li><p>ゼブラフィッシュの縞は、一部を壊すと自律的に作り直される。その担い手は色素細胞であり、細胞間の相互作用は「近距離の抑制と遠距離の促進」という構造を持つ。</p></li>
+<li><p>毛包、口蓋のひだ、指などの周期的な構造で、チューリング型の仕組みを担う分子が特定されている。</p></li>
+</ul>
+<p>一方で、次のような問題が残っている。</p>
+<ul class="simple">
+<li><p>生物のパターンの多くは、反応拡散系だけで作られるのではなく、濃度の勾配による位置情報や、組織の成長、細胞の移動などと組み合わさって作られる（13 章）。</p></li>
+<li><p>生物の分子のネットワークは 2 種類の物質のモデルよりずっと複雑であり、簡単なモデルのパラメータと実際の分子の性質を対応させることは難しい。</p></li>
+<li><p>チューリングパターンが生じるには拡散の速さに大きな差が必要だが、実際の分子でそれがどう実現されているのかは、多くの場合まだ分かっていない。</p></li>
+</ul>
+<p>反応拡散系は、生物のパターンをすべて説明する理論ではない。しかし、「近くで強め、遠くで抑える」という単純な原理で多様なパターンが生まれることを示し、実験を設計するための指針を与える枠組みとして、現在も有効に使われている。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="11_excitable.html" class="btn btn-neutral float-left" title="11. 興奮系と螺旋波" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="13_biology_models.html" class="btn btn-neutral float-right" title="13. 生物のパターン形成（モデル化）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

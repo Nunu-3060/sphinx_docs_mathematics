@@ -1,0 +1,368 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13. 生物のパターン形成（モデル化） &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="14. 発展的な話題" href="14_advanced.html" />
+    <link rel="prev" title="12. 生物のパターン形成（事例と実験）" href="12_biology_cases.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">13. 生物のパターン形成（モデル化）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">13.1. 成長する領域上のパターン</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">13.1.1. 一様な成長のモデル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">13.1.2. ピークの分裂と挿入</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">13.2. 縞の分岐点の移動</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">13.3. 体の形と模様</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">13.3.1. 細い領域では縞になる</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">13.4. パラメータの勾配と波長の変化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">13.5. 細胞の相互作用のモデル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#young">13.5.1. Young のセル・オートマトン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">13.5.2. 相互作用の核と分散関係</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">13.6. 位置情報モデルとの比較</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">13.6.1. フランス国旗モデル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">13.6.2. 2 つの考え方の比較</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">13.7. 議論の現状とモデルの限界</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">13. </span>生物のパターン形成（モデル化）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">13. </span>生物のパターン形成（モデル化）<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>12 章で紹介した事例のいくつかを、数値計算のモデルとして取り上げる。生物のパターンを考えるときには、これまでの章では扱わなかった要素が重要になる。体が成長すること、体が特有の形をしていること、場所によって性質が異なること、担い手が分子ではなく細胞であることなどである。本章では、これらの要素を反応拡散系に取り入れると何が起こるかを調べる。</p>
+<section id="id2">
+<h2><span class="section-number">13.1. </span>成長する領域上のパターン<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">13.1.1. </span>一様な成長のモデル<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>12 章で見たように、サザナミヤッコの幼魚では、体が大きくなると既存の縞の間に新しい縞が現れる。これを 1 次元のモデルで調べる。</p>
+<p>領域の長さ <span class="math notranslate nohighlight">\(L(t)\)</span> が <span class="math notranslate nohighlight">\(L(t) = L_0 e^{rt}\)</span> のように、どの場所も同じ割合で伸びる（一様に成長する）とする。厳密には、成長する領域の上の反応拡散系には、物質が引き伸ばされて薄まる効果（希釈）と、物質が流れに乗って運ばれる効果（移流）を表す項が加わる。本書では簡単のため、格子の間隔 <span class="math notranslate nohighlight">\(\Delta x\)</span> を一定に保ち、領域が 1 格子分伸びるたびに、配列を 1 点長い配列へ線形補間し直すことにする。補間では各点の値をそのまま引き伸ばすので、移流は表現されるが、希釈は無視している。成長がパターン形成に比べて十分にゆっくりなら、この近似で定性的な振る舞いは変わらない。</p>
+<p><a class="reference download internal" download="" href="_downloads/e3af1953ecc96d97b979778e2d120303/growing_domain.py"><code class="xref download docutils literal notranslate"><span class="pre">growing_domain.py</span></code></a> の計算の中心は次のとおりである。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">grow</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">ReactionDiffusionModel</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">n0</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0015</span><span class="p">,</span>
+<span class="linenos"> 2</span>         <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1400.0</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">record_every</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GrowthResult</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;長さ n0 dx の領域から始め、t_end まで成長させながら計算する。&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="linenos"> 5</span>    <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n0</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n0</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="n">dt</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">du</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">dv</span><span class="p">))</span>
+<span class="linenos"> 8</span>    <span class="n">length</span> <span class="o">=</span> <span class="n">n0</span> <span class="o">*</span> <span class="n">dx</span>
+<span class="linenos"> 9</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">GrowthResult</span><span class="p">()</span>
+<span class="linenos">10</span>    <span class="n">record</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">record_every</span> <span class="o">/</span> <span class="n">dt</span><span class="p">))</span>
+<span class="linenos">11</span>    <span class="n">steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">t_end</span> <span class="o">/</span> <span class="n">dt</span><span class="p">))</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+<span class="linenos">13</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="n">record</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">14</span>            <span class="n">result</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>
+<span class="linenos">15</span>            <span class="n">result</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+<span class="linenos">16</span>        <span class="n">fu</span><span class="p">,</span> <span class="n">fv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">reaction</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">du</span> <span class="o">*</span> <span class="n">laplacian_1d</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">fu</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="n">v</span> <span class="o">=</span> <span class="n">v</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">dv</span> <span class="o">*</span> <span class="n">laplacian_1d</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">fv</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="n">length</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="k">if</span> <span class="n">length</span> <span class="o">/</span> <span class="n">dx</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">21</span>            <span class="n">u</span> <span class="o">=</span> <span class="n">resample</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">22</span>            <span class="n">v</span> <span class="o">=</span> <span class="n">resample</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3><span class="section-number">13.1.2. </span>ピークの分裂と挿入<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>長さ 40 の領域から始め、成長率 <span class="math notranslate nohighlight">\(r = 0.0015\)</span> で時刻 1400 まで（長さが約 8 倍になるまで）計算した結果を次の図に示す。横軸が位置、縦軸が時間で、領域が広がっていく様子が三角形のような形で表れている。</p>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="_images/growing_1d.png"><img alt="_images/growing_1d.png" src="_images/growing_1d.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.1 </span><span class="caption-text">一様に成長する 1 次元の領域でのパターンの変化（ノイマン境界）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>2 つのモデルで、新しいピーク（山）のでき方が異なる。</p>
+<ul class="simple">
+<li><p><strong>Schnakenberg モデル</strong> では、領域が伸びて山の間隔が広がると、ほとんどすべての山が同時に 2 つに分裂する（図の左）。山の数が一度に約 2 倍になり、その後また間隔が広がって、再び分裂する。</p></li>
+<li><p><strong>基礎生成のある Gierer-Meinhardt モデル</strong>（<span class="math notranslate nohighlight">\(\rho_0 = 0.05\)</span>）では、既存の山はそのまま残り、山と山の間に新しい山が 1 つずつ現れる（図の右）。</p></li>
+</ul>
+<p>Gierer-Meinhardt モデルでの挿入は、次のように理解できる。抑制因子 <span class="math notranslate nohighlight">\(v\)</span> は山で作られて周囲に拡散するので、山から離れるほど少なくなる。山の間隔が広がると、中間点での抑制因子が少なくなる。そこでは基礎生成 <span class="math notranslate nohighlight">\(\rho_0\)</span> によって作られるわずかな活性因子が、抑制を受けずに自己活性化で増え、新しい山になる。一方、Schnakenberg モデルでは、山の間隔が広がって山が幅広くなると、その中心で基質 <span class="math notranslate nohighlight">\(v\)</span> が不足し、10 章の Gray-Scott モデルの斑点と同じように山が分裂する。</p>
+<p>どちらのモデルでも、山の間隔は領域の大きさによらずほぼ一定に保たれる。サザナミヤッコの縞の変化（既存の縞の間に新しい縞が現れる）は、Gierer-Meinhardt モデルのような挿入に当たる。Crampin らは、成長する領域上の反応拡散系を詳しく調べ、成長の仕方やモデルによって、分裂と挿入のどちらが起こるかが変わることを示した。</p>
+</section>
+</section>
+<section id="id5">
+<h2><span class="section-number">13.2. </span>縞の分岐点の移動<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>タテジマキンチャクダイでは、縞の分岐点がゆっくり移動する様子が観察された（12 章）。8 章で述べたように、縞の間隔には好まれる範囲があり、間隔がそこから外れた縞は不安定になって、縞の本数が調整される。分岐点の移動は、その調整の過程と考えられる。</p>
+<p>次の図と動画は、FitzHugh-Nagumo 型のモデル（縞を作る）で、分岐点を 2 つ含む縞の模様から始めた計算である。初期の縞の間隔は、このモデルが好む間隔より狭くしてある。2 つの分岐点の間には、外側より 1 本多い縞が挟まっている。時間が経つと、2 つの分岐点がファスナーを閉じるように互いに近づき、ぶつかって消える。その結果、余分な 1 本の縞がなくなり、縞の間隔が広がる。</p>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="_images/dislocation.png"><img alt="_images/dislocation.png" src="_images/dislocation.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.2 </span><span class="caption-text">縞の分岐点の移動（FitzHugh-Nagumo 型、128 × 256、周期境界）</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="video-figure"><video src="_static/videos/ch13_biology__dislocation.mp4" width="512" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">分岐点が近づいて消え、縞が 1 本減る様子</span></p></div><p>初期の分岐点は、縞の位相 <span class="math notranslate nohighlight">\(\theta\)</span> を場所によって変えることで作った。<span class="math notranslate nohighlight">\(u = 0.6\cos(k y + \theta(x, y))\)</span> とし、<span class="math notranslate nohighlight">\(\theta\)</span> を 2 つの点の周りの偏角の差 <span class="math notranslate nohighlight">\(\theta = \arg(\mathbf{x} - \mathbf{p}_1) - \arg(\mathbf{x} - \mathbf{p}_2)\)</span> とする。点 <span class="math notranslate nohighlight">\(\mathbf{p}_1\)</span> の周りを 1 周すると位相が <span class="math notranslate nohighlight">\(2\pi\)</span> 変わるので、そこで縞が 1 本増える（分岐する）。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">13.3. </span>体の形と模様<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">13.3.1. </span>細い領域では縞になる<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Murray は、動物の体の大きさや形が模様の種類を左右することを、反応拡散系のモデルで説明した。その要点は、領域の形によって成長できる波の向きが制限されることである。</p>
+<p>幅 <span class="math notranslate nohighlight">\(W\)</span> の細長い長方形の領域（ノイマン境界）を考える。この領域で許される乱れの形は <span class="math notranslate nohighlight">\(\cos(m\pi x/L)\cos(n\pi y/W)\)</span>（<span class="math notranslate nohighlight">\(m, n\)</span> は 0 以上の整数）で、その波数は</p>
+<div class="math notranslate nohighlight">
+\[k^2 = \left(\frac{m\pi}{L}\right)^2 + \left(\frac{n\pi}{W}\right)^2\]</div>
+<p>である。不安定な帯域の上限を <span class="math notranslate nohighlight">\(k_+\)</span> とすると、<span class="math notranslate nohighlight">\(\pi/W &gt; k_+\)</span>、つまり <span class="math notranslate nohighlight">\(W &lt; \pi/k_+\)</span> なら、<span class="math notranslate nohighlight">\(n \ge 1\)</span> の成分はどれも成長できない。成長できるのは <span class="math notranslate nohighlight">\(n = 0\)</span> の成分、つまり幅の方向に一様で、長さの方向にだけ変化する成分だけである。このとき模様は、領域を横切る帯（縞）になる。</p>
+<p>これを確かめるため、太い胴体と細い尾をつないだ形の領域で Schnakenberg モデル（斑点を作る）を計算した。胴体には斑点が 2 次元的に並ぶが、尾では幅が狭いので斑点は横に 1 列しか並べず、尾を横切る帯の列になる。</p>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="_images/tapered.png"><img alt="_images/tapered.png" src="_images/tapered.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.3 </span><span class="caption-text">太い胴体と細い尾の領域でのパターン（Schnakenberg モデル）</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Murray はこの考え方から、「斑点のある動物の尾が縞（輪）になることはあっても、縞の動物の尾が斑点になることはない」と予想した。チーターやジャガーの尾の先が輪の模様になることは、この予想と一致する。また、体が非常に小さいと領域が 1 波長より小さくなって模様が生じず、非常に大きいと模様が細かくなりすぎる、ということもモデルから導かれる。ただし、実際の動物の模様は胎児期のある時期に決まると考えられており、その時期の体の大きさや形と模様の関係を直接確かめることは難しい。</p>
+<p>不規則な形の領域を扱うには、領域の外への流れを 0 にするラプラシアンを使う。<a class="reference download internal" download="" href="_downloads/9ab09988eafd61e3f245feec8dca7dcd/laplacian.py"><code class="xref download docutils literal notranslate"><span class="pre">laplacian.py</span></code></a> の次の関数は、隣が領域の外ならその方向の差を 0 とする。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">masked_laplacian_2d</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">],</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;mask が True の領域だけで拡散させるラプラシアン。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    隣が領域の外（mask が False）なら、その方向の差を 0 とする。</span>
+<span class="linenos"> 5</span><span class="sd">    これは領域の縁で流れが 0 になるノイマン境界条件に相当する。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">inside</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+<span class="linenos">10</span>        <span class="n">neighbor</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="s2">&quot;neumann&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="n">neighbor_inside</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">inside</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="s2">&quot;dirichlet&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>        <span class="n">result</span> <span class="o">+=</span> <span class="n">neighbor_inside</span> <span class="o">*</span> <span class="p">(</span><span class="n">neighbor</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">result</span> <span class="o">*</span> <span class="n">inside</span> <span class="o">/</span> <span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2><span class="section-number">13.4. </span>パラメータの勾配と波長の変化<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>7 章で見たように、チューリングパターンの間隔は反応と拡散の速さで決まる。反応の速さを <span class="math notranslate nohighlight">\(\gamma\)</span> 倍にすると（<span class="math notranslate nohighlight">\(f, g\)</span> を <span class="math notranslate nohighlight">\(\gamma f, \gamma g\)</span> にすると）、間隔は <span class="math notranslate nohighlight">\(1/\sqrt{\gamma}\)</span> 倍になる。もし <span class="math notranslate nohighlight">\(\gamma\)</span> が場所によって異なれば、パターンの間隔も場所によって変わるはずである。</p>
+<p>次の図は、Schnakenberg モデルで <span class="math notranslate nohighlight">\(\gamma\)</span> を左端の 1 から右端の 0.25 まで直線的に変えた計算である。<span class="math notranslate nohighlight">\(\gamma = 0.25\)</span> では間隔が 2 倍になると予想され、実際に右へ行くほど斑点の間隔が広がり、斑点も大きくなっている。</p>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="_images/gradient.png"><img alt="_images/gradient.png" src="_images/gradient.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.4 </span><span class="caption-text">反応の速さ <span class="math notranslate nohighlight">\(\gamma\)</span> に勾配があるときのパターン（上）と <span class="math notranslate nohighlight">\(\gamma\)</span> の分布（下）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>12 章で紹介したように、指の形成では Hox 遺伝子の量によってパターンの波長が変わると考えられている。肢芽の中には、場所によって濃度の異なる分子（Hox や Fgf など）の勾配があり、それがチューリング型のネットワークのパラメータを場所ごとに調節して、扇形に広がる指の配置を作ると解釈されている。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">13.5. </span>細胞の相互作用のモデル<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="young">
+<h3><span class="section-number">13.5.1. </span>Young のセル・オートマトン<a class="headerlink" href="#young" title="Link to this heading"></a></h3>
+<p>12 章で見たように、ゼブラフィッシュの縞の担い手は拡散する分子ではなく、互いに作用し合う色素細胞である。このような系は、拡散の方程式を使わずに、細胞間の相互作用を直接表すモデルで扱える。</p>
+<p>Young は 1984 年に、次のような簡単なセル・オートマトンを提案した。各格子点は「分化した細胞（1）」か「分化していない細胞（0）」のどちらかである。分化した細胞は、半径 <span class="math notranslate nohighlight">\(R_1\)</span> 以内の細胞の分化を促し、半径 <span class="math notranslate nohighlight">\(R_1\)</span> から <span class="math notranslate nohighlight">\(R_2\)</span> の範囲の細胞の分化を抑える。各細胞は、周囲の分化した細胞からの影響の合計</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A(\mathbf{x}) = \sum_{\mathbf{y}} K(|\mathbf{x} - \mathbf{y}|)\,s(\mathbf{y}), \qquad
+K(r) = \begin{cases} 1 &amp; (r \le R_1) \\ -w &amp; (R_1 &lt; r \le R_2) \\ 0 &amp; (r &gt; R_2) \end{cases}\end{split}\]</div>
+<p>が正なら分化し（<span class="math notranslate nohighlight">\(s = 1\)</span>）、負なら分化をやめる（<span class="math notranslate nohighlight">\(s = 0\)</span>）。0 なら状態を変えない。<span class="math notranslate nohighlight">\(K(r)\)</span> は中央が正で周りが負の「メキシカンハット」の形をした核で、「近くで促し、遠くで抑える」相互作用を表す。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(R_1 = 3\)</span>、<span class="math notranslate nohighlight">\(R_2 = 6\)</span> として、抑制の強さ <span class="math notranslate nohighlight">\(w\)</span> を変えた結果である（黒が分化した細胞）。ランダムな初期状態から 30 回程度の更新で止まった状態になる。抑制が弱いと分化した細胞が多数を占めて白い穴が残り、中間では迷路状、抑制が強いと黒い斑点になる。</p>
+<figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="_images/young.png"><img alt="_images/young.png" src="_images/young.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.5 </span><span class="caption-text">Young のセル・オートマトン（<span class="math notranslate nohighlight">\(R_1 = 3\)</span>、<span class="math notranslate nohighlight">\(R_2 = 6\)</span>）</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id10">
+<h3><span class="section-number">13.5.2. </span>相互作用の核と分散関係<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>このようなモデルは、反応拡散系とどう関係するのか。連続的な量 <span class="math notranslate nohighlight">\(s(\mathbf{x}, t)\)</span> が、核 <span class="math notranslate nohighlight">\(K\)</span> との畳み込みで変化する線形のモデル</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial s}{\partial t} = \int K(|\mathbf{x} - \mathbf{y}|)\,s(\mathbf{y}, t)\,d\mathbf{y} - c\,s\]</div>
+<p>を考える。<span class="math notranslate nohighlight">\(s = e^{\lambda t}e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> を代入すると、畳み込みはフーリエ空間で掛け算になるので</p>
+<div class="math notranslate nohighlight">
+\[\lambda(k) = \hat{K}(k) - c\]</div>
+<p>を得る（<span class="math notranslate nohighlight">\(\hat{K}\)</span> は <span class="math notranslate nohighlight">\(K\)</span> のフーリエ変換）。つまり、核のフーリエ変換がそのまま分散関係になる。メキシカンハット型の核では、<span class="math notranslate nohighlight">\(\hat{K}(k)\)</span> が <span class="math notranslate nohighlight">\(k = 0\)</span> ではなく、ある <span class="math notranslate nohighlight">\(k \ne 0\)</span> で最大になる。その波数の成分が最も速く成長し、一定の間隔を持つパターンが生まれる。</p>
+<p>反応拡散系も、線形化すれば同じ形で理解できる。活性因子・抑制因子型の系では、活性因子が作る抑制因子が拡散で広がるので、ある場所の活性因子が周囲に及ぼす影響は、近くで正、遠くで負のメキシカンハット型になる。近藤は、相互作用の核の形だけでパターンを議論する「カーネル型チューリングモデル」を提案し、分子の詳細が分からない系でもパターン形成を解析できることを示した。</p>
+</section>
+</section>
+<section id="id11">
+<h2><span class="section-number">13.6. </span>位置情報モデルとの比較<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3><span class="section-number">13.6.1. </span>フランス国旗モデル<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>生物のパターン形成を説明するもう 1 つの代表的な考え方が、Wolpert が 1969 年に提唱した位置情報モデルである。組織の端にある供給源から分子（モルフォゲン）が分泌され、拡散しながら分解されると、供給源から離れるほど濃度が低くなる勾配ができる。細胞は、自分のいる場所の濃度をしきい値と比べることで、供給源からの距離（位置情報）を知り、それに応じて異なる細胞になる。濃度の高い順に青・白・赤の 3 つの領域ができる様子にたとえて、フランス国旗モデルと呼ばれる。</p>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="_images/french_flag.png"><img alt="_images/french_flag.png" src="_images/french_flag.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.6 </span><span class="caption-text">フランス国旗モデル。モルフォゲンの濃度と 2 つのしきい値で 3 つの領域が決まる。</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>勾配の形は、反応拡散方程式で求められる。1 次元で、<span class="math notranslate nohighlight">\(x = 0\)</span> から分泌されたモルフォゲンが拡散係数 <span class="math notranslate nohighlight">\(D\)</span>、分解の速さ <span class="math notranslate nohighlight">\(\mu\)</span> で拡散・分解するとき、定常状態では <span class="math notranslate nohighlight">\(0 = D c'' - \mu c\)</span> なので、<span class="math notranslate nohighlight">\(x \to \infty\)</span> で 0 になる解は</p>
+<div class="math notranslate nohighlight">
+\[c(x) = c_0\, e^{-x/\ell}, \qquad \ell = \sqrt{D/\mu}\]</div>
+<p>である。ショウジョウバエの胚の前後軸を決める Bicoid という分子は、このような指数関数に近い勾配を作ることが知られている。</p>
+</section>
+<section id="id13">
+<h3><span class="section-number">13.6.2. </span>2 つの考え方の比較<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>観点</p></th>
+<th class="head"><p>位置情報モデル</p></th>
+<th class="head"><p>反応拡散系（チューリング型）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>パターンの元</p></td>
+<td><p>組織の外から与えられる供給源と勾配</p></td>
+<td><p>一様な状態から自発的に生じる（自己組織化）</p></td>
+</tr>
+<tr class="row-odd"><td><p>得意なパターン</p></td>
+<td><p>供給源からの距離に応じた、少数の領域の区分</p></td>
+<td><p>一定の間隔で繰り返す、多数の構造（斑点、縞、指など）</p></td>
+</tr>
+<tr class="row-even"><td><p>組織の大きさとの関係</p></td>
+<td><p>勾配の長さ <span class="math notranslate nohighlight">\(\ell\)</span> で領域の幅が決まる</p></td>
+<td><p>間隔は一定で、組織が大きくなると構造の数が増える</p></td>
+</tr>
+<tr class="row-odd"><td><p>乱れへの応答</p></td>
+<td><p>供給源が残っていれば同じ位置に作り直される</p></td>
+<td><p>作り直されるが、元と同じ配置になるとは限らない</p></td>
+</tr>
+</tbody>
+</table>
+<p>実際の発生では、2 つの仕組みが組み合わさって働いていると考えられている。Green と Sharpe は、モルフォゲンの勾配がチューリング型のネットワークのパラメータを場所ごとに調節する（前節の <span class="math notranslate nohighlight">\(\gamma\)</span> の勾配のように）ことで、両者の長所を兼ね備えたパターンが作られることを論じている。指の形成はその代表例である。</p>
+</section>
+</section>
+<section id="id14">
+<h2><span class="section-number">13.7. </span>議論の現状とモデルの限界<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<p>本章のモデルは、いずれも生物の現実を大きく単純化している。</p>
+<ul class="simple">
+<li><p>生物の分子のネットワークは 2 種類の物質のモデルよりずっと複雑で、多くの分子が関わる。2 変数のモデルのパラメータを実際の分子の性質に対応させることは、一般には難しい。</p></li>
+<li><p>体の成長は一様ではなく、場所によって成長の速さが異なる。細胞の移動や分裂も、パターンに影響する。</p></li>
+<li><p>模様が決まる時期や、決まった後も変化し続けるか（ゼブラフィッシュや熱帯魚）、固定されるか（多くの哺乳類の毛の模様）は、生物によって異なる。</p></li>
+</ul>
+<p>それでも、本章で見たように、成長に伴う縞の挿入、分岐点の移動、細い尾での縞、勾配による間隔の変化といった現象は、反応拡散系の性質から自然に説明できる。モデルの役割は、生物を完全に再現することではなく、どのような仕組みがあればその現象が起こるのかを示し、確かめるべき実験を提案することにある。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="12_biology_cases.html" class="btn btn-neutral float-left" title="12. 生物のパターン形成（事例と実験）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="14_advanced.html" class="btn btn-neutral float-right" title="14. 発展的な話題" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

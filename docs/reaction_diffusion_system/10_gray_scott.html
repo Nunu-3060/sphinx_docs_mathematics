@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Gray-Scott モデルでパターンを観察する &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="11. 興奮系と螺旋波" href="11_excitable.html" />
+    <link rel="prev" title="9. 代表的なモデル" href="09_models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Gray-Scott モデルでパターンを観察する</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">10.1. モデルと計算の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">10.2. 一様な定常状態</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">10.2.1. 定常状態の導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">10.2.2. 安定性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">10.3. パラメータマップ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">10.4. パターンの種類</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">10.5. 自己複製する斑点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">10.6. 初期状態の影響</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">10.7. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>Gray-Scott モデルでパターンを観察する</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="gray-scott">
+<h1><span class="section-number">10. </span>Gray-Scott モデルでパターンを観察する<a class="headerlink" href="#gray-scott" title="Link to this heading"></a></h1>
+<p>Gray-Scott モデルは、2 つのパラメータを変えるだけで、斑点、縞、迷路、自己複製する斑点、波、カオスなど、驚くほど多様なパターンを示す。1993 年に Pearson がその多様さを数値計算で示して以来、反応拡散系のパターンを観察する題材として最もよく使われている。本章では、一様な定常状態を解析してパラメータ空間の地図を作り、そこに現れるパターンを観察する。</p>
+<section id="id1">
+<h2><span class="section-number">10.1. </span>モデルと計算の設定<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Gray-Scott モデルは、自己触媒反応 <span class="math notranslate nohighlight">\(\mathrm{U} + 2\mathrm{V} \to 3\mathrm{V}\)</span> と分解 <span class="math notranslate nohighlight">\(\mathrm{V} \to \mathrm{P}\)</span> を、原料 U を供給し続ける環境で考えたものである（9 章）。</p>
+<div class="math notranslate nohighlight" id="equation-eq-gray-scott">
+<span class="eqno">(10.1)<a class="headerlink" href="#equation-eq-gray-scott" title="Link to this equation"></a></span>\[\frac{\partial u}{\partial t} = D_u\nabla^2 u - uv^2 + F(1 - u), \qquad
+\frac{\partial v}{\partial t} = D_v\nabla^2 v + uv^2 - (F + k)v\]</div>
+<p><span class="math notranslate nohighlight">\(F\)</span> は供給率、<span class="math notranslate nohighlight">\(k\)</span> は除去率である。本章の <span class="math notranslate nohighlight">\(k\)</span> は波数ではないことに注意する。</p>
+<p>本書では <span class="math notranslate nohighlight">\(D_u = 0.2\)</span>、<span class="math notranslate nohighlight">\(D_v = 0.1\)</span>、格子の間隔 <span class="math notranslate nohighlight">\(\Delta x = 1\)</span>、時間の刻み <span class="math notranslate nohighlight">\(\Delta t = 1\)</span> とし、陽的オイラー法で計算する。2 次元の安定条件は <span class="math notranslate nohighlight">\(D\Delta t/\Delta x^2 \le 1/4\)</span> なので、<span class="math notranslate nohighlight">\(D_u = 0.2\)</span> はこれを満たす。Pearson は <span class="math notranslate nohighlight">\(D_u = 2 \times 10^{-5}\)</span>、<span class="math notranslate nohighlight">\(D_v = 10^{-5}\)</span> で、一辺 2.5 の領域を 256 分割して計算した。Pearson も時間の刻みは <span class="math notranslate nohighlight">\(\Delta t = 1\)</span> としたので、<span class="math notranslate nohighlight">\(D_u\Delta t/\Delta x^2 = 2\times10^{-5} \times 1 \times (256/2.5)^2 \approx 0.21\)</span> となり、本書の設定（0.2）とほぼ同じ比率になる。拡散係数の比は 2 で、7 章の Schnakenberg モデル（比 40）よりずっと小さい。</p>
+<p>初期状態は、どこでも <span class="math notranslate nohighlight">\((u, v) = (1, 0)\)</span> の一様な状態に、<span class="math notranslate nohighlight">\(v\)</span> の種（<span class="math notranslate nohighlight">\(u = 0.5\)</span>、<span class="math notranslate nohighlight">\(v = 0.25\)</span> の小さな正方形）と小さな乱れを加えたものとする。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">10.2. </span>一様な定常状態<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">10.2.1. </span>定常状態の導出<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>右辺の反応項を 0 とおく。</p>
+<div class="math notranslate nohighlight">
+\[-uv^2 + F(1 - u) = 0, \qquad uv^2 - (F + k)v = 0\]</div>
+<p>2 つ目の式から <span class="math notranslate nohighlight">\(v = 0\)</span> または <span class="math notranslate nohighlight">\(uv = F + k\)</span> である。</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(v = 0\)</span> のとき、1 つ目の式から <span class="math notranslate nohighlight">\(u = 1\)</span>。この <span class="math notranslate nohighlight">\((1, 0)\)</span> を自明な定常状態という。V がまったくない、反応の起こらない状態である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(uv = F + k\)</span> のとき、2 つの式を足すと <span class="math notranslate nohighlight">\(F(1 - u) = (F + k)v\)</span> なので、<span class="math notranslate nohighlight">\(v = F(1 - u)/(F + k)\)</span> である。これを <span class="math notranslate nohighlight">\(uv = F + k\)</span> に代入すると</p>
+<div class="math notranslate nohighlight">
+\[u(1 - u) = \frac{(F + k)^2}{F} \quad \Longleftrightarrow \quad u^2 - u + \frac{(F + k)^2}{F} = 0\]</div>
+<p>を得る。この 2 次方程式が実数解を持つのは</p>
+<div class="math notranslate nohighlight" id="equation-eq-gs-saddle-node">
+<span class="eqno">(10.2)<a class="headerlink" href="#equation-eq-gs-saddle-node" title="Link to this equation"></a></span>\[1 - \frac{4(F + k)^2}{F} \ge 0 \quad \Longleftrightarrow \quad 4(F + k)^2 \le F\]</div>
+<p>のときで、解は <span class="math notranslate nohighlight">\(u_\pm = \left(1 \pm \sqrt{1 - 4(F+k)^2/F}\right)/2\)</span> の 2 つである。</p>
+</li>
+</ul>
+<p>つまり、<span class="math notranslate nohighlight">\((F, k)\)</span> 平面の曲線 <span class="math notranslate nohighlight">\(4(F + k)^2 = F\)</span> の内側では、自明な状態の他に 2 つの非自明な定常状態がある。この曲線上で 2 つの非自明な状態が生まれたり消えたりすることをサドル・ノード分岐という。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">10.2.2. </span>安定性<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>ヤコビ行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} -v^2 - F &amp; -2uv \\ v^2 &amp; 2uv - (F + k) \end{pmatrix}\end{split}\]</div>
+<p>である。自明な状態 <span class="math notranslate nohighlight">\((1, 0)\)</span> では <span class="math notranslate nohighlight">\(J = \operatorname{diag}(-F, -(F + k))\)</span> で、固有値はどちらも負なので、どんな <span class="math notranslate nohighlight">\(F, k\)</span> でも安定である。だから V の種を置かない限り、何も起こらない。</p>
+<p>非自明な状態では <span class="math notranslate nohighlight">\(uv = F + k\)</span> を使って</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{pmatrix} -v^2 - F &amp; -2(F + k) \\ v^2 &amp; F + k \end{pmatrix}, \qquad
+\operatorname{tr}J = k - v^2, \qquad \det J = (F + k)(v^2 - F)\end{split}\]</div>
+<p>となる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(u\)</span> の大きい方の状態 <span class="math notranslate nohighlight">\(u_+\)</span>（<span class="math notranslate nohighlight">\(v\)</span> が小さい）は <span class="math notranslate nohighlight">\(v^2 &lt; F\)</span> となり、<span class="math notranslate nohighlight">\(\det J &lt; 0\)</span> の鞍点で、常に不安定である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(u\)</span> の小さい方の状態 <span class="math notranslate nohighlight">\(u_-\)</span>（<span class="math notranslate nohighlight">\(v\)</span> が大きい）は <span class="math notranslate nohighlight">\(\det J &gt; 0\)</span> で、<span class="math notranslate nohighlight">\(v^2 &gt; k\)</span> なら安定、<span class="math notranslate nohighlight">\(v^2 &lt; k\)</span> なら不安定である。</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(u_-\)</span> の安定性が変わる境目 <span class="math notranslate nohighlight">\(v^2 = k\)</span>（<span class="math notranslate nohighlight">\(\operatorname{tr}J = 0\)</span>）はホップ分岐である。<span class="math notranslate nohighlight">\(v = \sqrt{k}\)</span> を定常状態の式 <span class="math notranslate nohighlight">\(v(F + k) = F(1 - u)\)</span>、<span class="math notranslate nohighlight">\(u = (F + k)/v\)</span> に代入すると、<span class="math notranslate nohighlight">\(v^2(F + k) - Fv + F(F + k) = 0\)</span> から</p>
+<div class="math notranslate nohighlight">
+\[F^2 + (2k - \sqrt{k})F + k^2 = 0\]</div>
+<p>を得る。この 2 次方程式の解のうち小さい方が、<span class="math notranslate nohighlight">\(u_-\)</span> のホップ分岐の曲線になる（大きい方は鞍点 <span class="math notranslate nohighlight">\(u_+\)</span> で <span class="math notranslate nohighlight">\(v = \sqrt{k}\)</span> となる点で、安定性は変わらない）。</p>
+<p>次の図は、<span class="math notranslate nohighlight">\(k = 0.06\)</span> として <span class="math notranslate nohighlight">\(F\)</span> を変えたときの一様な定常状態である。<span class="math notranslate nohighlight">\(F\)</span> がおよそ 0.04 から 0.09 の範囲で非自明な状態が 2 つ存在し、<span class="math notranslate nohighlight">\(u_-\)</span>（赤）は <span class="math notranslate nohighlight">\(F\)</span> がおよそ 0.045 より大きいと安定になる。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/uniform_states.png"><img alt="_images/uniform_states.png" src="_images/uniform_states.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.1 </span><span class="caption-text"><span class="math notranslate nohighlight">\(k = 0.06\)</span> のときの一様な定常状態。実線が安定、点線が不安定。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id5">
+<h2><span class="section-number">10.3. </span>パラメータマップ<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\((F, k)\)</span> 平面のどこでどのパターンが現れるかを見るために、パラメータマップを作る。横方向に <span class="math notranslate nohighlight">\(k\)</span>、縦方向に <span class="math notranslate nohighlight">\(F\)</span> を少しずつ変えた 1 枚の格子を用意し、各点をその点のパラメータで計算する。パラメータの変化はゆるやかなので、各点の周りには、ほぼその点のパラメータで現れるパターンができる。多数の計算を別々に行わなくても、1 回の計算でパラメータ空間全体を見渡せる。</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/parameter_map.png"><img alt="_images/parameter_map.png" src="_images/parameter_map.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.2 </span><span class="caption-text">Gray-Scott モデルのパラメータマップ（<span class="math notranslate nohighlight">\(v\)</span> を表示、15000 ステップ）。白い曲線はサドル・ノード曲線、水色の破線はホップ曲線。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>図から次のことが読み取れる。</p>
+<ul class="simple">
+<li><p>左上の明るい領域では、<span class="math notranslate nohighlight">\(v\)</span> の大きい一様な状態 <span class="math notranslate nohighlight">\(u_-\)</span> が安定で、全体がその状態になる。</p></li>
+<li><p>右下の暗い領域では、種が消えて自明な状態 <span class="math notranslate nohighlight">\((1, 0)\)</span> に戻る。</p></li>
+<li><p>パターンが現れるのは、主にサドル・ノード曲線の近くの細い帯の中である。ここでは自明な状態が安定だが、V の種が広がったり分裂したりして、空間的な構造を保つ。</p></li>
+</ul>
+<p>Gray-Scott モデルの多くのパターンは、7 章のチューリング不安定性（一様な状態が不安定になること）によるものではない。自明な状態 <span class="math notranslate nohighlight">\((1, 0)\)</span> は安定なので、パターンは種から広がる波や、局在した構造（斑点）の成長と分裂によって作られる。このため、初期状態によって結果が変わりやすい。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">10.4. </span>パターンの種類<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>パラメータマップの中から 8 つの点を選び、128 × 128 の格子で 15000 ステップ計算した結果を次の図に示す。名前は本書での呼び方である。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/gallery1.png"><img alt="_images/gallery1.png" src="_images/gallery1.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.3 </span><span class="caption-text">Gray-Scott モデルのさまざまなパターン（<span class="math notranslate nohighlight">\(v\)</span> を表示）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\((F, k)\)</span></p></th>
+<th class="head"><p>振る舞い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>波</p></td>
+<td><p>(0.010, 0.047)</p></td>
+<td><p>弧の形をした波の断片が動き回る。止まった状態にならない。</p></td>
+</tr>
+<tr class="row-odd"><td><p>乱れた波</p></td>
+<td><p>(0.026, 0.051)</p></td>
+<td><p>同心円状の波や穴が生まれては消え、乱れた状態が続く。</p></td>
+</tr>
+<tr class="row-even"><td><p>迷路</p></td>
+<td><p>(0.030, 0.057)</p></td>
+<td><p>曲がりくねった縞が全体を埋め、止まった状態になる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>珊瑚状</p></td>
+<td><p>(0.054, 0.062)</p></td>
+<td><p>縞の先端が伸びて枝分かれしながら広がり、全体を埋める。</p></td>
+</tr>
+<tr class="row-even"><td><p>虫状</p></td>
+<td><p>(0.058, 0.065)</p></td>
+<td><p>端のある短い縞が伸びていくが、全体を埋めずに止まる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>斑点</p></td>
+<td><p>(0.030, 0.062)</p></td>
+<td><p>丸い斑点が並ぶ。</p></td>
+</tr>
+<tr class="row-even"><td><p>分裂する斑点</p></td>
+<td><p>(0.0367, 0.0649)</p></td>
+<td><p>1 つの斑点が分裂を繰り返して増え、全体を埋める。</p></td>
+</tr>
+<tr class="row-odd"><td><p>穴</p></td>
+<td><p>(0.039, 0.058)</p></td>
+<td><p><span class="math notranslate nohighlight">\(v\)</span> の高い領域の中に、<span class="math notranslate nohighlight">\(v\)</span> の低い穴が並ぶ。</p></td>
+</tr>
+</tbody>
+</table>
+<p>Pearson は、このようなパターンを 12 種類に分類し、ギリシャ文字 <span class="math notranslate nohighlight">\(\alpha\)</span>〜<span class="math notranslate nohighlight">\(\mu\)</span> の名前を付けた。分類の境界はあいまいな部分もあるので、本書では見た目による名前を使う。</p>
+<p>時間発展を動画で示す。</p>
+<div class="video-figure"><video src="_static/videos/ch10_videos__gs_mitosis.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">分裂する斑点（:math:`F = 0.0367`、:math:`k = 0.0649`、256 × 256、12000 ステップ）</span></p></div><div class="video-figure"><video src="_static/videos/ch10_videos__gs_coral.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">珊瑚状のパターン（:math:`F = 0.054`、:math:`k = 0.062`、12000 ステップ）</span></p></div><div class="video-figure"><video src="_static/videos/ch10_videos__gs_waves.mp4" width="384" autoplay loop muted playsinline controls preload="metadata"></video><p class="caption"><span class="caption-text">動き回る波（:math:`F = 0.010`、:math:`k = 0.047`、12000 ステップ）</span></p></div></section>
+<section id="id7">
+<h2><span class="section-number">10.5. </span>自己複製する斑点<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\((F, k) = (0.0367, 0.0649)\)</span> では、1 つの斑点が 2 つに分かれ、それぞれがまた分かれることを繰り返す。次の図は、中央に置いた 1 つの正方形の種から始めた計算である。</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/mitosis_steps.png"><img alt="_images/mitosis_steps.png" src="_images/mitosis_steps.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.4 </span><span class="caption-text">斑点の自己複製</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この現象は次のように理解できる。</p>
+<ol class="arabic simple">
+<li><p>斑点の中では V が多く、自己触媒反応 <span class="math notranslate nohighlight">\(uv^2\)</span> によって U が消費される。U は周囲から拡散して補給される。</p></li>
+<li><p>斑点が大きくなると、中心部には周囲からの U の補給が届きにくくなり、中心の U が不足する。すると中心では V を作る反応が弱まり、V が減る。</p></li>
+<li><p>中心がくぼんだ斑点は、U が補給されやすい 2 つ（あるいはそれ以上）の部分に分かれ、それぞれが新しい斑点として成長する。</p></li>
+<li><p>斑点どうしは U を奪い合うので、一定の距離を保とうとする。空いている場所がある限り、分裂が続く。</p></li>
+</ol>
+<p>斑点が全体を埋めると、それ以上は分裂しなくなり、斑点が並んだ状態に落ち着く。この振る舞いは、細胞分裂を連想させることから「mitosis（有糸分裂）」と呼ばれることもある。もちろん実際の細胞分裂の仕組みとは関係がない。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">10.6. </span>初期状態の影響<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>前に述べたように、Gray-Scott モデルの多くのパターンは種から成長するので、初期状態の影響を受けやすい。次の図は、同じパラメータで、中央に 1 つの種を置いた場合と、ランダムな位置に 20 個の種を置いた場合を比べたものである。縞の幅や斑点の間隔は同じだが、全体の配置は大きく異なる。</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/initial_conditions.png"><img alt="_images/initial_conditions.png" src="_images/initial_conditions.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.5 </span><span class="caption-text">初期状態による違い（10000 ステップ）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>パラメータによっては、種が小さすぎると消えてしまったり、種の置き方によって最終的なパターンの種類が変わったりすることもある。実際、ギャラリーの図の「虫状」はランダムな種では全体が消えてしまったので、中央の種から計算している。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">10.7. </span>サンプルコード<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><a class="reference download internal" download="" href="_downloads/a4dc74a116282768e917e01bf090052a/gray_scott.py"><code class="xref download docutils literal notranslate"><span class="pre">gray_scott.py</span></code></a> の計算の中心は次の関数である。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">feed</span><span class="p">:</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">kill</span><span class="p">:</span> <span class="n">Parameter</span><span class="p">,</span>
+<span class="linenos">2</span>         <span class="n">du</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">dv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽的オイラー法で 1 ステップ進める（u と v を書き換える）。</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="sd">    feed と kill には配列も渡せる。場所ごとにパラメータを変えるときに使う。</span>
+<span class="linenos">6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">7</span>    <span class="n">uvv</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">v</span> <span class="o">*</span> <span class="n">v</span>
+<span class="linenos">8</span>    <span class="n">u</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">du</span> <span class="o">*</span> <span class="n">laplacian_2d</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">uvv</span> <span class="o">+</span> <span class="n">feed</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">u</span><span class="p">))</span>
+<span class="linenos">9</span>    <span class="n">v</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">dv</span> <span class="o">*</span> <span class="n">laplacian_2d</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">uvv</span> <span class="o">-</span> <span class="p">(</span><span class="n">feed</span> <span class="o">+</span> <span class="n">kill</span><span class="p">)</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">feed</span></code> と <code class="docutils literal notranslate"><span class="pre">kill</span></code> には配列も渡せるので、場所ごとにパラメータを変えられる。パラメータマップ（<a class="reference download internal" download="" href="_downloads/073e012babca86a768ca74139fa23cf5/parameter_map.py"><code class="xref download docutils literal notranslate"><span class="pre">parameter_map.py</span></code></a>）は、この性質を使って次のように作る。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">parameter_grid</span><span class="p">(</span><span class="n">ny</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">nx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;縦方向に F、横方向に k が変わる配列を作る（上が F の大きい側）。&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">feed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">F_RANGE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">F_RANGE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ny</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="n">kill</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">K_RANGE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">K_RANGE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nx</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="k">return</span> <span class="n">feed</span><span class="p">,</span> <span class="n">kill</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">gray_scott.py</span></code> はコマンドラインから実行でき、パラメータ、格子の大きさ、ステップ数、出力先を指定できる。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">python gray_scott.py --feed 0.0367 --kill 0.0649 --steps 10000 --png out/mitosis.png</span>
+<span class="linenos">2</span><span class="go">python gray_scott.py --feed 0.054 --kill 0.062 --steps 12000 --mp4 out/coral.mp4</span>
+<span class="linenos">3</span><span class="go">python gray_scott.py --feed 0.030 --kill 0.057 --init random --png out/maze.png</span>
+</pre></div>
+</div>
+<p>計算の様子をその場で見たいときは、<a class="reference download internal" download="" href="_downloads/9513ebb5f2c6d460a0207a8b5c5887dc/live_view.py"><code class="xref download docutils literal notranslate"><span class="pre">live_view.py</span></code></a> を実行する。matplotlib のウィンドウで計算が進み、クリックした場所に種を置ける。キーボードの 1〜5 でパラメータを切り替えられる。さらに高速に動かしたい場合は、14 章の WebGL 版を使うとよい。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="09_models.html" class="btn btn-neutral float-left" title="9. 代表的なモデル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="11_excitable.html" class="btn btn-neutral float-right" title="11. 興奮系と螺旋波" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

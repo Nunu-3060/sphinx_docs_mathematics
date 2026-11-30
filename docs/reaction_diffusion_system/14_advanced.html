@@ -1,0 +1,353 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14. 発展的な話題 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 A サンプルコード一覧" href="appendix_a_examples.html" />
+    <link rel="prev" title="13. 生物のパターン形成（モデル化）" href="13_biology_models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">14. 発展的な話題</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">14.1. 非一様なパラメータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">14.2. 異方性拡散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">14.3. 3 次元のパターン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">14.4. 多重スケールのパターン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">14.5. テクスチャ生成への応用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#webgl">14.6. WebGL によるリアルタイム実行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gpu">14.6.1. GPU で計算する理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">14.6.2. 更新のシェーダー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">14.6.3. デモ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">14.7. まとめと次に学ぶこと</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">14.7.1. 本書で学んだこと</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">14.7.2. 次に学ぶこと</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">14. </span>発展的な話題</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">14. </span>発展的な話題<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本章では、これまでの章の応用として、いくつかの発展的な話題を紹介する。パラメータを場所ごとに変える方法、拡散の向きによる違い、3 次元のパターン、多重スケールのパターン、そして WebGL によるリアルタイムの計算である。最後に本書全体をまとめる。</p>
+<section id="id2">
+<h2><span class="section-number">14.1. </span>非一様なパラメータ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>10 章のパラメータマップでは、パラメータを場所によって少しずつ変えた。同じ方法で、画像を使ってパラメータの分布を指定すれば、場所によって異なるパターンを描き分けられる。次の図は、Gray-Scott モデルで <span class="math notranslate nohighlight">\(F = 0.030\)</span> に固定し、リングの部分だけ <span class="math notranslate nohighlight">\(k\)</span> を 0.062（斑点）、それ以外（リングの内側の穴と外側）を 0.057（迷路）とした計算である。境界がくっきりしすぎないよう、画像は少しぼかしてから使った。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/mask.png"><img alt="_images/mask.png" src="_images/mask.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.1 </span><span class="caption-text">画像で <span class="math notranslate nohighlight">\(k\)</span> を指定した Gray-Scott モデル（<span class="math notranslate nohighlight">\(v\)</span> を表示）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>10 章の <code class="docutils literal notranslate"><span class="pre">step</span></code> 関数は <code class="docutils literal notranslate"><span class="pre">feed</span></code> と <code class="docutils literal notranslate"><span class="pre">kill</span></code> に配列を受け取れるので、画像から作った配列をそのまま渡せばよい。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageDraw</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndimage</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">gray_scott</span><span class="w"> </span><span class="kn">import</span> <span class="n">initial_state</span><span class="p">,</span> <span class="n">step</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">&quot;L&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 8</span><span class="n">draw</span> <span class="o">=</span> <span class="n">ImageDraw</span><span class="o">.</span><span class="n">Draw</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<span class="linenos"> 9</span><span class="n">draw</span><span class="o">.</span><span class="n">ellipse</span><span class="p">((</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">216</span><span class="p">,</span> <span class="mi">216</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="mi">255</span><span class="p">)</span>
+<span class="linenos">10</span><span class="n">draw</span><span class="o">.</span><span class="n">ellipse</span><span class="p">((</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">166</span><span class="p">,</span> <span class="mi">166</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">11</span><span class="n">mask</span> <span class="o">=</span> <span class="n">ndimage</span><span class="o">.</span><span class="n">gaussian_filter</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">/</span> <span class="mf">255.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
+<span class="linenos">12</span><span class="n">kill</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.057</span> <span class="o">+</span> <span class="mf">0.005</span> <span class="o">*</span> <span class="n">mask</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="linenos">13</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">initial_state</span><span class="p">((</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span> <span class="s2">&quot;random&quot;</span><span class="p">)</span>
+<span class="linenos">14</span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15000</span><span class="p">):</span>
+<span class="linenos">15</span>    <span class="n">step</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="mf">0.030</span><span class="p">,</span> <span class="n">kill</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>7〜10 行目でリングの形の画像を描き、11 行目でぼかして 0〜1 の配列にする。12 行目で、その配列から場所ごとの <span class="math notranslate nohighlight">\(k\)</span> を作る。<code class="docutils literal notranslate"><span class="pre">initial_state</span></code> と <code class="docutils literal notranslate"><span class="pre">step</span></code> は <a class="reference download internal" download="" href="_downloads/a4dc74a116282768e917e01bf090052a/gray_scott.py"><code class="xref download docutils literal notranslate"><span class="pre">gray_scott.py</span></code></a> の関数である。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">14.2. </span>異方性拡散<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>これまでは、物質がどの方向にも同じ速さで拡散する（等方的な）場合を考えてきた。繊維の向きがそろった組織などでは、拡散の速さが方向によって異なる（異方的な）ことがある。2 次元で <span class="math notranslate nohighlight">\(x\)</span> 方向と <span class="math notranslate nohighlight">\(y\)</span> 方向の拡散係数が異なる場合、拡散項は <span class="math notranslate nohighlight">\(D^{(x)}\partial^2 u/\partial x^2 + D^{(y)}\partial^2 u/\partial y^2\)</span> となり、フーリエ空間では <span class="math notranslate nohighlight">\(-(D^{(x)}k_x^2 + D^{(y)}k_y^2)\)</span> を掛けることになる。</p>
+<p><strong>両方の物質が同じ割合で異方的な場合。</strong> <span class="math notranslate nohighlight">\(D_u^{(x)} = \alpha D_u\)</span>、<span class="math notranslate nohighlight">\(D_v^{(x)} = \alpha D_v\)</span> のように、両方の物質で <span class="math notranslate nohighlight">\(x\)</span> 方向の拡散が <span class="math notranslate nohighlight">\(\alpha\)</span> 倍になっているとする。座標を <span class="math notranslate nohighlight">\(x' = x/\sqrt{\alpha}\)</span> と取り直すと、方程式は等方的な場合と同じになる。つまり、パターンは等方的な場合のパターンを <span class="math notranslate nohighlight">\(x\)</span> 方向に <span class="math notranslate nohighlight">\(\sqrt{\alpha}\)</span> 倍に引き伸ばしたものになるだけで、縞の向きがそろうわけではない。</p>
+<p><strong>抑制因子だけが異方的な場合。</strong> 波数ベクトル <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> の向きを <span class="math notranslate nohighlight">\(\theta\)</span>（<span class="math notranslate nohighlight">\(k_x = k\cos\theta\)</span>、<span class="math notranslate nohighlight">\(k_y = k\sin\theta\)</span>）とすると、<span class="math notranslate nohighlight">\(v\)</span> の実効的な拡散係数は <span class="math notranslate nohighlight">\(D_v(\theta) = D_v(\alpha\cos^2\theta + \sin^2\theta)\)</span> となり、向きによって異なる。7 章で見たように、拡散係数の比 <span class="math notranslate nohighlight">\(D_v/D_u\)</span> が大きいほど不安定性は強くなるので、<span class="math notranslate nohighlight">\(\alpha &lt; 1\)</span> なら <span class="math notranslate nohighlight">\(D_v(\theta)\)</span> が最大になる <span class="math notranslate nohighlight">\(\theta = 90°\)</span>、つまり <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> が <span class="math notranslate nohighlight">\(y\)</span> 方向を向いた成分が最も速く成長する。その結果、<span class="math notranslate nohighlight">\(y\)</span> 方向に変化する縞、すなわち横向きにそろった縞ができる。</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/anisotropy.png"><img alt="_images/anisotropy.png" src="_images/anisotropy.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.2 </span><span class="caption-text">FitzHugh-Nagumo 型のモデル。左: 等方的な拡散、右: 抑制因子 <span class="math notranslate nohighlight">\(v\)</span> の <span class="math notranslate nohighlight">\(x\)</span> 方向の拡散だけを 0.3 倍にした場合</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Witkin と Kass は、このように拡散の向きを場所ごとに変えることで、毛並みや木目のような向きを持つテクスチャを反応拡散系で作る方法を示した。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">14.3. </span>3 次元のパターン<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>反応拡散系は 3 次元でも同じように計算できる。ラプラシアンは 6 つの隣の格子点を使う 7 点のステンシルになり、陽的オイラー法の安定条件は <span class="math notranslate nohighlight">\(D\Delta t/\Delta x^2 \le 1/6\)</span> になる。<span class="math notranslate nohighlight">\(D_u = 0.2\)</span> の Gray-Scott モデルでは <span class="math notranslate nohighlight">\(\Delta t = 1\)</span> が使えないので、<span class="math notranslate nohighlight">\(\Delta t = 0.8\)</span> とする。</p>
+<p>次の図は、迷路のパラメータ（<span class="math notranslate nohighlight">\(F = 0.030\)</span>、<span class="math notranslate nohighlight">\(k = 0.057\)</span>）で、64 × 64 × 64 の格子に 60 個の小さな立方体の種を置いて計算した結果である。2 次元の迷路に当たるのは、3 次元では曲がりくねった板（層）の構造である。立方体の表面に現れているのは、その板の断面である。</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/gray_scott_3d.png"><img alt="_images/gray_scott_3d.png" src="_images/gray_scott_3d.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.3 </span><span class="caption-text">3 次元の Gray-Scott モデル（迷路のパラメータ）。左: 立方体の表面での <span class="math notranslate nohighlight">\(v\)</span>、右: 中央の断面</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>3 次元のパターンには、板の他に、管が絡み合った構造や、球が格子状に並んだ構造などがある。3 次元の構造を見るには、断面を並べるほか、ある値の等値面を描く方法がよく使われる。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">14.4. </span>多重スケールのパターン<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>これまでのパターンは、1 つの決まった間隔を持っていた。McCabe は、大きさの異なる複数の活性・抑制の組を同時に使い、大きな模様の中に小さな模様が入れ子になったパターンを作る方法を示した。アルゴリズムは次のとおりである。</p>
+<ol class="arabic simple">
+<li><p>値 <span class="math notranslate nohighlight">\(s\)</span> を -1 から 1 の乱数で初期化する。</p></li>
+<li><p>各スケール <span class="math notranslate nohighlight">\(i\)</span> について、幅 <span class="math notranslate nohighlight">\(r_i^{\mathrm{act}}\)</span> でぼかした値（活性）と、それより大きい幅 <span class="math notranslate nohighlight">\(r_i^{\mathrm{inh}}\)</span> でぼかした値（抑制）を求める。本書ではぼかしに、標準偏差がその幅のガウス関数を使う。</p></li>
+<li><p>各点で、活性と抑制の差の絶対値が最も小さいスケールを選ぶ。</p></li>
+<li><p>選んだスケールで活性が抑制より大きければ <span class="math notranslate nohighlight">\(s\)</span> を少し増やし、小さければ少し減らす。増減の量はスケールごとに決めておく（大きいスケールほど大きくする）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(s\)</span> を -1 から 1 の範囲に正規化し、2 に戻る。</p></li>
+</ol>
+<p>各スケールは「近くの平均が遠くの平均より大きければ増える」という、チューリングパターンの近距離の活性化と遠距離の抑制を単純化したルールになっている。差が最も小さいスケールを選ぶことで、場所ごとに、まだ決着のついていないスケールのパターンが育つ。</p>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="_images/multiscale.png"><img alt="_images/multiscale.png" src="_images/multiscale.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.4 </span><span class="caption-text">多重スケールのパターン（5 つのスケール、80 回の更新）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h2><span class="section-number">14.5. </span>テクスチャ生成への応用<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>反応拡散系のパターンは、コンピュータグラフィックスのテクスチャとしても使われてきた。Turk は 1991 年に、任意の形の曲面の上で反応拡散系を計算して、動物の模様のテクスチャを曲面に直接作る方法を示した。前節の Witkin と Kass の方法も同じ年に発表された。</p>
+<p>計算結果をそのまま色に対応させるだけでなく、値を高さとみなして陰影を付けると、凹凸のある表面のような画像になる。次の図では、<span class="math notranslate nohighlight">\(v\)</span> をぼかしたものを高さとし、その勾配から各点の面の向き（法線）を求めて、斜めから光を当てたときの明るさを計算した。</p>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="_images/texture.png"><img alt="_images/texture.png" src="_images/texture.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.5 </span><span class="caption-text">Gray-Scott モデル（珊瑚状）の結果に陰影を付けた例</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="webgl">
+<h2><span class="section-number">14.6. </span>WebGL によるリアルタイム実行<a class="headerlink" href="#webgl" title="Link to this heading"></a></h2>
+<section id="gpu">
+<h3><span class="section-number">14.6.1. </span>GPU で計算する理由<a class="headerlink" href="#gpu" title="Link to this heading"></a></h3>
+<p>反応拡散系の計算では、各格子点の新しい値が、その点と隣の点の現在の値だけから決まる。すべての格子点の計算は互いに独立なので、多数の計算を同時に行う GPU に向いている。WebGL では、格子をテクスチャ（画像）として GPU に置き、フラグメントシェーダー（画素ごとに実行される GLSL のプログラム）で各画素の新しい値を計算する。256 × 256 の格子なら、ブラウザの上でも 1 秒間に 1000 ステップ以上を計算でき、パターンが育つ様子をリアルタイムで見られる。</p>
+<p>計算の流れは次のとおりである。</p>
+<ol class="arabic simple">
+<li><p>状態（<span class="math notranslate nohighlight">\(u, v\)</span>）を浮動小数点数のテクスチャに格納する。<span class="math notranslate nohighlight">\(u\)</span> を赤、<span class="math notranslate nohighlight">\(v\)</span> を緑の成分に入れる。</p></li>
+<li><p>テクスチャを 2 枚用意し、一方を読み、もう一方に新しい値を書き込む。次のステップでは読み書きを入れ替える（ピンポン）。</p></li>
+<li><p>何ステップか進めるごとに、別のシェーダーで状態を色に変換して画面に表示する。</p></li>
+</ol>
+<p>浮動小数点数のテクスチャに書き込むには、WebGL2 の拡張機能 <code class="docutils literal notranslate"><span class="pre">EXT_color_buffer_float</span></code> が必要である。Chrome をはじめ、主なブラウザの多くはこれに対応している。</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">14.6.2. </span>更新のシェーダー<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Gray-Scott モデルの 1 ステップを計算するシェーダーは次のとおりである。5 章のラプラシアンと 10 章の <code class="docutils literal notranslate"><span class="pre">step</span></code> 関数を、1 つの画素についての計算として書き直したものになっている。</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">precision</span><span class="w"> </span><span class="k">highp</span><span class="w"> </span><span class="kt">float</span><span class="p">;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">uniform</span><span class="w"> </span><span class="kt">sampler2D</span><span class="w"> </span><span class="n">uState</span><span class="p">;</span><span class="w">   </span><span class="c1">// r: u、g: v</span>
+<span class="linenos"> 4</span><span class="k">uniform</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">uFeed</span><span class="p">;</span><span class="w">        </span><span class="c1">// F</span>
+<span class="linenos"> 5</span><span class="k">uniform</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">uKill</span><span class="p">;</span><span class="w">        </span><span class="c1">// k</span>
+<span class="linenos"> 6</span><span class="k">uniform</span><span class="w"> </span><span class="kt">vec3</span><span class="w"> </span><span class="n">uBrush</span><span class="p">;</span><span class="w">        </span><span class="c1">// xy: 種を置く位置（格子の座標）、z: 半径（0 なら置かない）</span>
+<span class="linenos"> 7</span><span class="k">out</span><span class="w"> </span><span class="kt">vec4</span><span class="w"> </span><span class="n">outState</span><span class="p">;</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DU</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="p">;</span>
+<span class="linenos">10</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DV</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+<span class="linenos">11</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="c1">// 周期境界: はみ出した座標を反対側へ折り返して読む。</span>
+<span class="linenos">14</span><span class="kt">vec2</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="kt">ivec2</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">15</span><span class="w">  </span><span class="kt">ivec2</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">textureSize</span><span class="p">(</span><span class="n">uState</span><span class="p">,</span><span class="w"> </span><span class="mo">0</span><span class="p">);</span>
+<span class="linenos">16</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">texelFetch</span><span class="p">(</span><span class="n">uState</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mo">0</span><span class="p">).</span><span class="n">rg</span><span class="p">;</span>
+<span class="linenos">17</span><span class="p">}</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">20</span><span class="w">  </span><span class="kt">ivec2</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">ivec2</span><span class="p">(</span><span class="nb">gl_FragCoord</span><span class="p">.</span><span class="n">xy</span><span class="p">);</span>
+<span class="linenos">21</span><span class="w">  </span><span class="kt">vec2</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="linenos">22</span><span class="w">  </span><span class="c1">// 5 点の差分によるラプラシアン（dx = 1）</span>
+<span class="linenos">23</span><span class="w">  </span><span class="kt">vec2</span><span class="w"> </span><span class="n">lap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">ivec2</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mo">0</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="kt">ivec2</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mo">0</span><span class="p">))</span>
+<span class="linenos">24</span><span class="w">           </span><span class="o">+</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">ivec2</span><span class="p">(</span><span class="mo">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="kt">ivec2</span><span class="p">(</span><span class="mo">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">4.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="linenos">25</span><span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="p">;</span>
+<span class="linenos">26</span><span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">g</span><span class="p">;</span>
+<span class="linenos">27</span><span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">uvv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="linenos">28</span><span class="w">  </span><span class="n">u</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">DT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">DU</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lap</span><span class="p">.</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">uvv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">uFeed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">));</span>
+<span class="linenos">29</span><span class="w">  </span><span class="n">v</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">DT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">DV</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lap</span><span class="p">.</span><span class="n">g</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">uvv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">uFeed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">uKill</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="linenos">30</span><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uBrush</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">distance</span><span class="p">(</span><span class="nb">gl_FragCoord</span><span class="p">.</span><span class="n">xy</span><span class="p">,</span><span class="w"> </span><span class="n">uBrush</span><span class="p">.</span><span class="n">xy</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">uBrush</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">31</span><span class="w">    </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="linenos">33</span><span class="w">  </span><span class="p">}</span>
+<span class="linenos">34</span><span class="w">  </span><span class="n">outState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">vec4</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="linenos">35</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">texelFetch</span></code> は、テクスチャの指定した画素の値を、補間せずにそのまま読む関数である。周期境界は、座標に格子の大きさを足してから余りをとる（16 行目）ことで実現している。マウスで種を置く処理も、ブラシの円の中の画素の値を書き換えるだけで済む。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">14.6.3. </span>デモ<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>次のデモは、本文にそのまま埋め込んである。「開始」を押すと計算が始まる。パラメータの例を選んだり、<span class="math notranslate nohighlight">\(F\)</span> と <span class="math notranslate nohighlight">\(k\)</span> のスライダを動かしたり、画面をクリックして種を置いたりして、パターンの変化を観察してほしい。</p>
+<iframe class="webgl-demo" src="_static/webgl/gray_scott.html" title="Gray-Scott モデル（WebGL）" loading="lazy"></iframe><p><a class="reference download internal" download="" href="_downloads/47890676c059c6412c8b9922e5218a8d/gray_scott.html"><code class="xref download docutils literal notranslate"><span class="pre">gray_scott.html</span></code></a> をダウンロードして、ブラウザで直接開くこともできる。</p>
+<p>次のデモは、11 章の Barkley モデルである。最初は螺旋波の種が置いてある。「波を切る」を選んで波面をドラッグすると、切り口から新しい螺旋が生まれる。<span class="math notranslate nohighlight">\(\epsilon\)</span> を大きくすると波が太く遅くなり、小さくすると細く速くなる。</p>
+<iframe class="webgl-demo" src="_static/webgl/spiral_wave.html" title="螺旋波（WebGL）" loading="lazy"></iframe><p><a class="reference download internal" download="" href="_downloads/55d1bbfd015af667925c6756c57c8f2e/spiral_wave.html"><code class="xref download docutils literal notranslate"><span class="pre">spiral_wave.html</span></code></a> も同様にダウンロードして使える。デモが表示されない場合は、ブラウザが WebGL2 と <code class="docutils literal notranslate"><span class="pre">EXT_color_buffer_float</span></code> に対応しているかを確認してほしい。</p>
+</section>
+</section>
+<section id="id9">
+<h2><span class="section-number">14.7. </span>まとめと次に学ぶこと<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<h3><span class="section-number">14.7.1. </span>本書で学んだこと<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>本書では、反応拡散系によるパターン形成を、理論と数値計算の両面から調べてきた。主な内容を振り返る。</p>
+<ul class="simple">
+<li><p>拡散は濃度の差をならす働きしか持たず、反応だけの系でも、安定な平衡点では乱れは元に戻る。しかし、両者を組み合わせると、一様な状態が不安定になりうる（3〜4 章、7 章）。</p></li>
+<li><p>その条件は 4 つの不等式で表され、自己活性化する物質と、それより速く拡散する物質の組が必要である。「近くで強め、遠くで抑える」ことがパターン形成の本質である（7 章）。</p></li>
+<li><p>線形解析はパターンの間隔を予測し、数値計算はその予測とよく一致する。一方、斑点と縞のどちらが現れるかは非線形の項で決まり、2 次の項の有無が鍵になる（8 章）。</p></li>
+<li><p>同じ枠組みから、進行波（6 章）、自己複製する斑点やカオス（10 章）、螺旋波（11 章）など、多様な振る舞いが生まれる。</p></li>
+<li><p>生物のパターンでも、熱帯魚の縞、ゼブラフィッシュの色素細胞、毛包や指などで、チューリング型の仕組みが働いている証拠が得られている（12〜13 章）。</p></li>
+</ul>
+<p>数値計算の面では、差分法と陽的オイラー法、その安定条件、半陰的スペクトル法、そして GPU による計算を扱った。いずれも、反応拡散系に限らず、偏微分方程式の数値計算の基本となる方法である。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">14.7.2. </span>次に学ぶこと<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>さらに学ぶための方向として、次のようなものがある。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>方向</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>数理生物学</p></td>
+<td><p>Murray の教科書は、反応拡散系を含む生物の数理モデルを幅広く扱う定番の教科書である。動物の模様、波、成長する領域なども詳しく扱っている。</p></td>
+</tr>
+<tr class="row-odd"><td><p>パターン形成の理論</p></td>
+<td><p>振幅方程式、多重尺度法、パターンの安定性の解析は、Cross と Greenside の教科書や、Hoyle の教科書で学べる。</p></td>
+</tr>
+<tr class="row-even"><td><p>興奮系と心臓のモデル</p></td>
+<td><p>螺旋波の理論、より詳しい心筋のモデル、3 次元の渦（スクロール波）などの研究がある。</p></td>
+</tr>
+<tr class="row-odd"><td><p>発生生物学</p></td>
+<td><p>近藤と Miura の解説は、生物学の研究者に向けて反応拡散系を紹介したもので、実験との関係が分かりやすい。</p></td>
+</tr>
+<tr class="row-even"><td><p>数値計算</p></td>
+<td><p>陰的解法、多重格子法、曲面上の計算、GPU による大規模な計算など。</p></td>
+</tr>
+</tbody>
+</table>
+<p>参考文献は <a class="reference internal" href="appendix_d_references.html"><span class="doc">付録 D 参考文献</span></a> にまとめた。サンプルコードを改造して、自分でモデルやパラメータを変えてみることが、理解を深める最も確かな方法である。パラメータを少し変えるだけで、まったく違うパターンが現れることも珍しくない。本書がその出発点になれば幸いである。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="13_biology_models.html" class="btn btn-neutral float-left" title="13. 生物のパターン形成（モデル化）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_a_examples.html" class="btn btn-neutral float-right" title="付録 A サンプルコード一覧" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

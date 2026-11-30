@@ -1,0 +1,319 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. 拡散 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="4. 反応" href="04_reaction.html" />
+    <link rel="prev" title="2. 反応拡散系とは" href="02_what_is_rd.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. 拡散</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">3.1. ランダムウォークから拡散方程式へ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">3.2. フィックの法則と保存則</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3.3. ラプラシアンの意味</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">3.4. 境界条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">3.5. 解析解</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">3.5.1. ガウス関数の解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">3.5.2. フーリエモードの減衰</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">3.6. 拡散は濃度の差をならす</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">3.7. サンプルコード</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_numerics.html">5. 数値計算の基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>拡散</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">3. </span>拡散<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>反応拡散系の片方の要素である拡散を、まず単独で調べる。本章では拡散方程式を 2 通りの方法で導き、その解の性質を確かめる。最後に「拡散は濃度の差をならす働きしか持たない」ことを示す。これは 7 章で「それでも拡散が模様を作る」という逆説を理解するための出発点になる。</p>
+<section id="id2">
+<h2><span class="section-number">3.1. </span>ランダムウォークから拡散方程式へ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>1 次元の格子の上を動く粒子を考える。格子の間隔を <span class="math notranslate nohighlight">\(h\)</span> とし、粒子は時間 <span class="math notranslate nohighlight">\(\tau\)</span> ごとに、確率 1/2 で右へ、確率 1/2 で左へ 1 格子だけ動くとする。時刻 <span class="math notranslate nohighlight">\(t\)</span> に粒子が位置 <span class="math notranslate nohighlight">\(x\)</span> にいる確率を <span class="math notranslate nohighlight">\(P(x, t)\)</span> とすると、時刻 <span class="math notranslate nohighlight">\(t + \tau\)</span> に <span class="math notranslate nohighlight">\(x\)</span> にいるのは、直前に <span class="math notranslate nohighlight">\(x - h\)</span> か <span class="math notranslate nohighlight">\(x + h\)</span> にいて、そこから <span class="math notranslate nohighlight">\(x\)</span> へ動いた場合である。したがって</p>
+<div class="math notranslate nohighlight">
+\[P(x, t + \tau) = \frac{1}{2} P(x - h, t) + \frac{1}{2} P(x + h, t)\]</div>
+<p>が成り立つ。両辺をテイラー展開する。左辺は <span class="math notranslate nohighlight">\(\tau\)</span> について、右辺は <span class="math notranslate nohighlight">\(h\)</span> について展開すると</p>
+<div class="math notranslate nohighlight">
+\[P + \tau \frac{\partial P}{\partial t} + O(\tau^2)
+= \frac{1}{2}\left(P - h \frac{\partial P}{\partial x} + \frac{h^2}{2} \frac{\partial^2 P}{\partial x^2} - \cdots\right)
++ \frac{1}{2}\left(P + h \frac{\partial P}{\partial x} + \frac{h^2}{2} \frac{\partial^2 P}{\partial x^2} + \cdots\right)\]</div>
+<p>となる。右辺では 1 階微分の項が打ち消し合い（3 階微分の項も同様に打ち消し合う）、</p>
+<div class="math notranslate nohighlight">
+\[\tau \frac{\partial P}{\partial t} + O(\tau^2) = \frac{h^2}{2} \frac{\partial^2 P}{\partial x^2} + O(h^4)\]</div>
+<p>を得る。両辺を <span class="math notranslate nohighlight">\(\tau\)</span> で割り、<span class="math notranslate nohighlight">\(D = h^2 / (2\tau)\)</span> を一定に保ったまま <span class="math notranslate nohighlight">\(h \to 0\)</span>、<span class="math notranslate nohighlight">\(\tau \to 0\)</span> の極限をとると、1 次元の拡散方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-diffusion-1d">
+<span class="eqno">(3.1)<a class="headerlink" href="#equation-eq-diffusion-1d" title="Link to this equation"></a></span>\[\frac{\partial P}{\partial t} = D \frac{\partial^2 P}{\partial x^2}\]</div>
+<p>が得られる。<span class="math notranslate nohighlight">\(D\)</span> を拡散係数という。単位は「長さ² / 時間」である。</p>
+<p><span class="math notranslate nohighlight">\(d\)</span> 次元の格子で、粒子が <span class="math notranslate nohighlight">\(2d\)</span> 個の隣の格子へ等しい確率 <span class="math notranslate nohighlight">\(1/(2d)\)</span> で動く場合も、同じ計算で <span class="math notranslate nohighlight">\(D = h^2/(2d\tau)\)</span> として</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial P}{\partial t} = D \nabla^2 P, \qquad \nabla^2 = \frac{\partial^2}{\partial x_1^2} + \cdots + \frac{\partial^2}{\partial x_d^2}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(\nabla^2\)</span> をラプラシアンという。</p>
+<p>次の図は、原点から出発した 20000 個の粒子に 1 次元のランダムウォークをさせた結果である。<span class="math notranslate nohighlight">\(h = 1\)</span>、<span class="math notranslate nohighlight">\(\tau = 1\)</span> なので <span class="math notranslate nohighlight">\(D = 1/2\)</span> であり、ステップ数を <span class="math notranslate nohighlight">\(t\)</span> とすれば、粒子の分布は次節で求める解析解（ガウス関数）とよく一致する。</p>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/random_walk.png"><img alt="_images/random_walk.png" src="_images/random_walk.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.1 </span><span class="caption-text">ランダムウォークする粒子の分布（ヒストグラム）と拡散方程式の解（曲線）</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><span class="section-number">3.2. </span>フィックの法則と保存則<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>拡散方程式は、物質の量の収支からも導ける。濃度 <span class="math notranslate nohighlight">\(c(\mathbf{x}, t)\)</span> の物質が、単位時間に単位面積を通って流れる量（流束）を <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> とする。フィックの第 1 法則は、流束が濃度の勾配に比例し、濃度の低い方へ向かうことを表す。</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{J} = -D \nabla c\]</div>
+<p>一方、物質が作られも消されもしなければ、ある領域 <span class="math notranslate nohighlight">\(V\)</span> の中の物質の量の変化は、境界 <span class="math notranslate nohighlight">\(\partial V\)</span> を通って出入りする量に等しい。</p>
+<div class="math notranslate nohighlight">
+\[\frac{d}{dt} \int_V c \, dV = -\oint_{\partial V} \mathbf{J} \cdot \mathbf{n} \, dS = -\int_V \nabla \cdot \mathbf{J} \, dV\]</div>
+<p>2 つ目の等号はガウスの発散定理である。これが任意の領域 <span class="math notranslate nohighlight">\(V\)</span> で成り立つので、被積分関数どうしが等しく、保存則 <span class="math notranslate nohighlight">\(\partial c / \partial t + \nabla \cdot \mathbf{J} = 0\)</span> を得る。これにフィックの法則を代入すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-diffusion">
+<span class="eqno">(3.2)<a class="headerlink" href="#equation-eq-diffusion" title="Link to this equation"></a></span>\[\frac{\partial c}{\partial t} = \nabla \cdot (D \nabla c) = D \nabla^2 c\]</div>
+<p>となる（最後の等号では <span class="math notranslate nohighlight">\(D\)</span> が場所によらないとした）。反応がある場合は、単位時間・単位体積あたりの生成量 <span class="math notranslate nohighlight">\(f\)</span> を保存則の右辺に加えればよい。こうして得られるのが反応拡散方程式 <a class="reference internal" href="02_what_is_rd.html#equation-eq-rd">(2.1)</a> である。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">3.3. </span>ラプラシアンの意味<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ラプラシアンは「周囲の平均と自分との差」を表す。1 次元で、点 <span class="math notranslate nohighlight">\(x\)</span> の両隣 <span class="math notranslate nohighlight">\(x \pm h\)</span> の平均をテイラー展開すると</p>
+<div class="math notranslate nohighlight">
+\[\frac{c(x - h) + c(x + h)}{2} - c(x) = \frac{h^2}{2} \frac{\partial^2 c}{\partial x^2} + O(h^4)\]</div>
+<p>となる。つまり <span class="math notranslate nohighlight">\(\partial^2 c / \partial x^2 &gt; 0\)</span> の点は周囲より濃度が低く、拡散方程式によって濃度が増える。逆に周囲より濃度が高い点では濃度が減る。2 次元でも同様に、上下左右の 4 点の平均と自分との差がラプラシアンに比例する。</p>
+<div class="math notranslate nohighlight">
+\[\frac{c(x+h, y) + c(x-h, y) + c(x, y+h) + c(x, y-h)}{4} - c(x, y) = \frac{h^2}{4} \nabla^2 c + O(h^4)\]</div>
+<p>この式は、そのまま 5 章の差分法の式になる。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">3.4. </span>境界条件<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>有限の領域で拡散方程式を解くには、境界での条件が必要である。本書では次の 3 種類を使う。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 35.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>条件</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>周期境界</p></td>
+<td><p>領域の両端がつながっている</p></td>
+<td><p>無限に広い領域の一部を切り出したものとみなす。端の影響がない。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ノイマン境界</p></td>
+<td><p>境界で <span class="math notranslate nohighlight">\(\partial c / \partial n = 0\)</span></p></td>
+<td><p>境界を横切る流れがない（壁に囲まれた容器）。物質の総量は保存される。</p></td>
+</tr>
+<tr class="row-even"><td><p>ディリクレ境界</p></td>
+<td><p>境界で <span class="math notranslate nohighlight">\(c = 0\)</span></p></td>
+<td><p>境界の外に物質を吸い取る場所がある。物質は境界から失われる。</p></td>
+</tr>
+</tbody>
+</table>
+<p>次の図は、領域 <span class="math notranslate nohighlight">\(0 \le x \le 20\)</span> の左寄りに置いた濃度の山が拡散する様子を、3 種類の境界条件で比べたものである。周期境界では左端から出た物質が右端から入ってくる。ノイマン境界では物質が左端で跳ね返され、全体の総量が保たれる。ディリクレ境界では物質が左端から失われ、総量が減り続ける。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/boundary.png"><img alt="_images/boundary.png" src="_images/boundary.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.2 </span><span class="caption-text">3 種類の境界条件による違い（左: t = 20 の分布、右: 総量の時間変化）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h2><span class="section-number">3.5. </span>解析解<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">3.5.1. </span>ガウス関数の解<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>1 次元の拡散方程式 <a class="reference internal" href="#equation-eq-diffusion-1d">(3.1)</a> で、時刻 0 に原点に量 <span class="math notranslate nohighlight">\(M\)</span> の物質を集中して置いた場合の解は</p>
+<div class="math notranslate nohighlight" id="equation-eq-gaussian">
+<span class="eqno">(3.3)<a class="headerlink" href="#equation-eq-gaussian" title="Link to this equation"></a></span>\[c(x, t) = \frac{M}{\sqrt{4\pi D t}} \exp\left(-\frac{x^2}{4Dt}\right)\]</div>
+<p>である。これが拡散方程式を満たすことは、微分して確かめられる。<span class="math notranslate nohighlight">\(c = M (4\pi D t)^{-1/2} e^{-x^2/(4Dt)}\)</span> を <span class="math notranslate nohighlight">\(t\)</span> で微分すると</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial c}{\partial t} = c \left(-\frac{1}{2t} + \frac{x^2}{4Dt^2}\right)\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(x\)</span> で 2 回微分すると</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial c}{\partial x} = -\frac{x}{2Dt} c, \qquad
+\frac{\partial^2 c}{\partial x^2} = -\frac{1}{2Dt} c + \frac{x^2}{4D^2t^2} c\]</div>
+<p>なので、<span class="math notranslate nohighlight">\(D \, \partial^2 c / \partial x^2 = c\,(-1/(2t) + x^2/(4Dt^2))\)</span> となり、両者は一致する。また <span class="math notranslate nohighlight">\(\int_{-\infty}^{\infty} c \, dx = M\)</span> がどの時刻でも成り立つ（ガウス積分 <span class="math notranslate nohighlight">\(\int e^{-a x^2} dx = \sqrt{\pi/a}\)</span> で <span class="math notranslate nohighlight">\(a = 1/(4Dt)\)</span> とおく）。</p>
+<p>式 <a class="reference internal" href="#equation-eq-gaussian">(3.3)</a> は平均 0、分散 <span class="math notranslate nohighlight">\(\sigma^2 = 2Dt\)</span> の正規分布の形をしている。つまり、拡散で広がる幅（標準偏差）は <span class="math notranslate nohighlight">\(\sqrt{2Dt}\)</span> で、時間の平方根に比例して広がる。距離を 2 倍広げるには 4 倍の時間がかかる。これは拡散の重要な性質で、7 章で「拡散の速い物質は遠くまで届く」という議論の基礎になる。</p>
+<p>次の図は、5 章で説明する差分法で拡散方程式を解いた結果（太い線）と、解析解 <a class="reference internal" href="#equation-eq-gaussian">(3.3)</a>（破線）を比べたものである。両者はよく一致している。</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/diffusion_1d.png"><img alt="_images/diffusion_1d.png" src="_images/diffusion_1d.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.3 </span><span class="caption-text">差分法による数値解と解析解の比較</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id8">
+<h3><span class="section-number">3.5.2. </span>フーリエモードの減衰<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>正弦波の形をした濃度分布 <span class="math notranslate nohighlight">\(c(x, t) = a(t) \sin(kx)\)</span> を拡散方程式に代入すると、<span class="math notranslate nohighlight">\(\partial^2 c/\partial x^2 = -k^2 c\)</span> なので</p>
+<div class="math notranslate nohighlight">
+\[\frac{da}{dt} \sin(kx) = -Dk^2 a \sin(kx) \quad \Longrightarrow \quad a(t) = a(0)\, e^{-Dk^2 t}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(k\)</span> を波数という。波長は <span class="math notranslate nohighlight">\(2\pi/k\)</span> である。正弦波は形を変えずに振幅だけが指数関数的に減衰し、その減衰率 <span class="math notranslate nohighlight">\(Dk^2\)</span> は波数の 2 乗に比例する。</p>
+<p>任意の濃度分布はフーリエ級数で正弦波の重ね合わせとして表せる。拡散方程式は線形なので、各成分は独立に <span class="math notranslate nohighlight">\(e^{-Dk^2t}\)</span> で減衰する。つまり、細かい凸凹（波数の大きい成分）ほど速く消え、なだらかな成分ほど長く残る。次の図は、波数 1、4、12 の正弦波を重ねた分布が拡散する様子である。<span class="math notranslate nohighlight">\(t = 0.03\)</span> では波数 12 の細かい成分がほぼ消え、<span class="math notranslate nohighlight">\(t = 0.3\)</span> では波数 4 の成分も小さくなっている。</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/fourier_decay.png"><img alt="_images/fourier_decay.png" src="_images/fourier_decay.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.4 </span><span class="caption-text">細かい成分ほど速く減衰する（左: 濃度の分布、右: 各成分の振幅）</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>2 次元でも同じことが言える。次の図は、市松模様に横長の帯を重ねた初期値が拡散する様子である。細かい模様の角から順にならされていく。</p>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="_images/diffusion_2d.png"><img alt="_images/diffusion_2d.png" src="_images/diffusion_2d.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.5 </span><span class="caption-text">2 次元の拡散（ノイマン境界、<span class="math notranslate nohighlight">\(D = 1\)</span>）</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id9">
+<h2><span class="section-number">3.6. </span>拡散は濃度の差をならす<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>拡散方程式の解が「ならされていく」ことは、次のように示せる。周期境界またはノイマン境界の領域 <span class="math notranslate nohighlight">\(V\)</span> で、濃度の 2 乗の積分</p>
+<div class="math notranslate nohighlight">
+\[E(t) = \int_V c^2 \, dV\]</div>
+<p>を考える。<span class="math notranslate nohighlight">\(E\)</span> は平均からのずれが大きいほど大きい量である。これを時間で微分して拡散方程式を代入し、部分積分（グリーンの第 1 恒等式）を使うと</p>
+<div class="math notranslate nohighlight">
+\[\frac{dE}{dt} = \int_V 2c \frac{\partial c}{\partial t} dV = 2D \int_V c \nabla^2 c \, dV
+= 2D \oint_{\partial V} c \frac{\partial c}{\partial n} dS - 2D \int_V |\nabla c|^2 dV\]</div>
+<p>となる。周期境界では境界の積分が打ち消し合い、ノイマン境界では <span class="math notranslate nohighlight">\(\partial c/\partial n = 0\)</span> なので、境界の積分は 0 になる。したがって</p>
+<div class="math notranslate nohighlight">
+\[\frac{dE}{dt} = -2D \int_V |\nabla c|^2 \, dV \le 0\]</div>
+<p>であり、<span class="math notranslate nohighlight">\(E\)</span> は時間とともに減り続け、<span class="math notranslate nohighlight">\(\nabla c = 0\)</span>（一様な状態）のときだけ減少が止まる。一方、総量 <span class="math notranslate nohighlight">\(\int_V c \, dV\)</span> は保存されるので、拡散は総量を変えずに濃度の差を減らし、最後には一様な状態に行き着く。</p>
+<p>このように、拡散だけの系は必ず一様な状態に向かう。7 章では、拡散と反応を組み合わせると、この「ならす」働きがかえって一様な状態を不安定にし、模様を生み出すことを示す。</p>
+</section>
+<section id="id10">
+<h2><span class="section-number">3.7. </span>サンプルコード<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>数値解と解析解の比較は <a class="reference download internal" download="" href="_downloads/b25d68a7a3106ad7540ab933fd233c45/diffusion.py"><code class="xref download docutils literal notranslate"><span class="pre">diffusion.py</span></code></a> で行える。拡散方程式を解く関数は次のとおりである。ラプラシアンを計算する <code class="docutils literal notranslate"><span class="pre">laplacian_1d</span></code> と、時間を進める陽的オイラー法は 5 章で詳しく説明する。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">c0</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">diffusivity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="linenos">2</span>             <span class="n">boundary</span><span class="p">:</span> <span class="n">Boundary</span> <span class="o">=</span> <span class="s2">&quot;neumann&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽的オイラー法で steps ステップ進めた濃度を返す。&quot;&quot;&quot;</span>
+<span class="linenos">4</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">c0</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">5</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+<span class="linenos">6</span>        <span class="n">c</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">diffusivity</span> <span class="o">*</span> <span class="n">laplacian_1d</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">7</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">diffusion.py</span></code> を実行すると、格子を細かくしたときに誤差が小さくなる様子と、安定条件を破ったときに数値解が発散する様子が表示される。どちらも 5 章で扱う。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="02_what_is_rd.html" class="btn btn-neutral float-left" title="2. 反応拡散系とは" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="04_reaction.html" class="btn btn-neutral float-right" title="4. 反応" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

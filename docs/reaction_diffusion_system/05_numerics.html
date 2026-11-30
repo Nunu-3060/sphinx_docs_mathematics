@@ -1,0 +1,490 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. 数値計算の基礎 &mdash; 反応拡散系とパターン形成</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a1f98b9a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="6. 進行波" href="06_traveling_waves.html" />
+    <link rel="prev" title="4. 反応" href="04_reaction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            反応拡散系とパターン形成
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_what_is_rd.html">2. 反応拡散系とは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_diffusion.html">3. 拡散</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_reaction.html">4. 反応</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. 数値計算の基礎</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">5.1. 空間の離散化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">5.1.1. 1 次元の差分近似</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">5.1.2. 2 次元のステンシル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numpy">5.1.3. NumPy による実装</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">5.2. 時間の離散化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">5.2.1. 陽的オイラー法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">5.2.2. フォン・ノイマンの安定性解析</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">5.2.3. ルンゲ・クッタ法</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">5.3. 半陰的スペクトル法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">5.3.1. フーリエ変換による微分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">5.3.2. 拡散を陰的に解く</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">5.4. 計算の検証</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">5.5. 方法の選び方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06_traveling_waves.html">6. 進行波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_turing.html">7. チューリング不安定性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_pattern_selection.html">8. パターンの選択</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_models.html">9. 代表的なモデル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_gray_scott.html">10. Gray-Scott モデルでパターンを観察する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_excitable.html">11. 興奮系と螺旋波</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_biology_cases.html">12. 生物のパターン形成（事例と実験）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_biology_models.html">13. 生物のパターン形成（モデル化）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_advanced.html">14. 発展的な話題</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_examples.html">付録 A サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_parameters.html">付録 B パラメータ集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">反応拡散系とパターン形成</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>数値計算の基礎</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">5. </span>数値計算の基礎<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>反応拡散系は、ごく簡単な場合を除いて解析的に解けない。本章では、反応拡散系を計算機で解くための基本的な方法を説明する。空間を格子で区切る差分法、時間を進める陽的オイラー法とその安定条件、そして大きな時間の刻みを使える半陰的スペクトル法である。7 章以降の計算はすべて本章の方法で行う。</p>
+<section id="id2">
+<h2><span class="section-number">5.1. </span>空間の離散化<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">5.1.1. </span>1 次元の差分近似<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>区間を間隔 <span class="math notranslate nohighlight">\(\Delta x\)</span> の格子点 <span class="math notranslate nohighlight">\(x_i = i\Delta x\)</span> で区切り、格子点での濃度 <span class="math notranslate nohighlight">\(c_i = c(x_i)\)</span> だけを扱う。2 階微分は、両隣の値を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-fd-1d">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-eq-fd-1d" title="Link to this equation"></a></span>\[\frac{\partial^2 c}{\partial x^2}\bigg|_{x_i} \approx \frac{c_{i+1} - 2c_i + c_{i-1}}{\Delta x^2}\]</div>
+<p>と近似する。この近似の誤差は、<span class="math notranslate nohighlight">\(c_{i \pm 1}\)</span> を <span class="math notranslate nohighlight">\(x_i\)</span> の周りでテイラー展開すると分かる。</p>
+<div class="math notranslate nohighlight">
+\[c_{i \pm 1} = c_i \pm \Delta x\, c' + \frac{\Delta x^2}{2} c'' \pm \frac{\Delta x^3}{6} c''' + \frac{\Delta x^4}{24} c'''' \pm \cdots\]</div>
+<p>2 つを足すと奇数階の項が消え、</p>
+<div class="math notranslate nohighlight">
+\[\frac{c_{i+1} - 2c_i + c_{i-1}}{\Delta x^2} = c'' + \frac{\Delta x^2}{12} c'''' + O(\Delta x^4)\]</div>
+<p>となる。真の値との差（打ち切り誤差）が <span class="math notranslate nohighlight">\(\Delta x^2\)</span> に比例するので、この近似を 2 次精度という。格子の間隔を半分にすると、誤差はおよそ 1/4 になる。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">5.1.2. </span>2 次元のステンシル<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>2 次元では、<span class="math notranslate nohighlight">\(x\)</span> 方向と <span class="math notranslate nohighlight">\(y\)</span> 方向の近似 <a class="reference internal" href="#equation-eq-fd-1d">(5.1)</a> を足し合わせる。</p>
+<div class="math notranslate nohighlight">
+\[\nabla^2 c \approx \frac{c_{i+1,j} + c_{i-1,j} + c_{i,j+1} + c_{i,j-1} - 4c_{i,j}}{\Delta x^2}\]</div>
+<p>使う格子点の配置と重みを図にしたものをステンシルという。上の式は 5 点のステンシルである。斜めの 4 点も使う 9 点のステンシル</p>
+<div class="math notranslate nohighlight">
+\[\nabla^2 c \approx \frac{4(c_{i\pm1,j} + c_{i,j\pm1}) + (c_{i\pm1,j\pm1}) - 20c_{i,j}}{6\Delta x^2}\]</div>
+<p>もよく使われる。ここで <span class="math notranslate nohighlight">\(c_{i\pm1,j}\)</span> は <span class="math notranslate nohighlight">\(c_{i+1,j} + c_{i-1,j}\)</span> のように、複号のすべての組み合わせについての和を表す（<span class="math notranslate nohighlight">\(c_{i\pm1,j\pm1}\)</span> は斜めの 4 点の和）。</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/stencils.png"><img alt="_images/stencils.png" src="_images/stencils.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.1 </span><span class="caption-text">5 点と 9 点のステンシルの重み</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>2 つのステンシルはどちらも 2 次精度だが、誤差の性質が異なる。テイラー展開を 4 階まで進めると、打ち切り誤差の主要な項は</p>
+<div class="math notranslate nohighlight">
+\[\text{5 点}: \frac{\Delta x^2}{12}\left(\frac{\partial^4 c}{\partial x^4} + \frac{\partial^4 c}{\partial y^4}\right), \qquad
+\text{9 点}: \frac{\Delta x^2}{12}\nabla^2\nabla^2 c\]</div>
+<p>となる（9 点の方は、上下左右の 4 点の和と斜めの 4 点の和をそれぞれ展開して組み合わせると得られる）。9 点の誤差は <span class="math notranslate nohighlight">\(\nabla^2\nabla^2\)</span> という回転しても変わらない演算子で書けるので、どの方向にも同じように現れる。5 点の誤差は <span class="math notranslate nohighlight">\(x, y\)</span> 軸の向きに依存する。</p>
+<p>次の図は、回転対称な関数（ガウス関数）にそれぞれのステンシルを適用したときの誤差を、<span class="math notranslate nohighlight">\(x\)</span> 軸に沿った方向と 45° 方向で比べたものである。5 点では 2 つの方向で誤差が異なるが、9 点ではほぼ重なる。誤差の大きさそのものは 9 点の方が小さいとは限らない。9 点のステンシルの利点は精度ではなく、格子の向きによる偏りが小さいことにある。格子の軸にそろったパターンが不自然に現れるのを防ぎたいときに使う。</p>
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="_images/isotropy.png"><img alt="_images/isotropy.png" src="_images/isotropy.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.2 </span><span class="caption-text">回転対称な関数に対する誤差。5 点のステンシルは方向によって誤差が異なる。</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="numpy">
+<h3><span class="section-number">5.1.3. </span>NumPy による実装<a class="headerlink" href="#numpy" title="Link to this heading"></a></h3>
+<p>NumPy では、格子点ごとのループを書かずに、配列全体をずらして足し合わせることでラプラシアンを計算できる。<a class="reference download internal" download="" href="_downloads/9ab09988eafd61e3f245feec8dca7dcd/laplacian.py"><code class="xref download docutils literal notranslate"><span class="pre">laplacian.py</span></code></a> では、隣の格子点の値を並べた配列を次の関数で作る。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">boundary</span><span class="p">:</span> <span class="n">Boundary</span> <span class="o">=</span> <span class="s2">&quot;periodic&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;隣の格子点の値を並べた配列を返す。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    offset = 1 なら result[i] = a[i - 1]、offset = -1 なら result[i] = a[i + 1] となる。</span>
+<span class="linenos"> 5</span><span class="sd">    領域の外側の値は境界条件で決める。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    * periodic: 反対側の端の値（周期境界）</span>
+<span class="linenos"> 8</span><span class="sd">    * neumann: 端の値そのもの（境界を横切る流れが 0）</span>
+<span class="linenos"> 9</span><span class="sd">    * dirichlet: 0（境界の外の濃度が 0）</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="k">if</span> <span class="n">boundary</span> <span class="o">==</span> <span class="s2">&quot;periodic&quot;</span><span class="p">:</span>
+<span class="linenos">12</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">mode</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;edge&quot;</span><span class="p">,</span> <span class="s2">&quot;constant&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;edge&quot;</span> <span class="k">if</span> <span class="n">boundary</span> <span class="o">==</span> <span class="s2">&quot;neumann&quot;</span> <span class="k">else</span> <span class="s2">&quot;constant&quot;</span>
+<span class="linenos">14</span>    <span class="n">pad_width</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span>
+<span class="linenos">15</span>    <span class="n">pad_width</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">padded</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">pad_width</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">index</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">slice</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">)]</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span>
+<span class="linenos">18</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span>
+<span class="linenos">19</span>    <span class="n">index</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">offset</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">offset</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="k">return</span> <span class="n">padded</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">index</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>周期境界では <code class="docutils literal notranslate"><span class="pre">np.roll</span></code> で配列を巡回的にずらす。ノイマン境界とディリクレ境界では、配列の両端に 1 点ずつ値を付け足して（<code class="docutils literal notranslate"><span class="pre">np.pad</span></code>）からずらす。ノイマン境界では端の値をそのまま付け足すので、境界をはさんだ 2 点の差が 0、つまり境界を横切る流れが 0 になる。ディリクレ境界では 0 を付け足す。これを使うと、2 次元のラプラシアンは次のように書ける。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">laplacian_2d</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">boundary</span><span class="p">:</span> <span class="n">Boundary</span> <span class="o">=</span> <span class="s2">&quot;periodic&quot;</span><span class="p">,</span> <span class="n">stencil</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;2 次元のラプラシアン。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    stencil = 5 は上下左右の 4 点を使う標準的な近似、</span>
+<span class="linenos"> 5</span><span class="sd">    stencil = 9 は斜めの 4 点も使い、方向による誤差の偏りを小さくした近似である。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">up</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">down</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">left</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">10</span>    <span class="n">right</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="n">sides</span> <span class="o">=</span> <span class="n">up</span> <span class="o">+</span> <span class="n">down</span> <span class="o">+</span> <span class="n">left</span> <span class="o">+</span> <span class="n">right</span>
+<span class="linenos">12</span>    <span class="k">if</span> <span class="n">stencil</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="k">return</span> <span class="p">(</span><span class="n">sides</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">dx</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">14</span>    <span class="n">corners</span> <span class="o">=</span> <span class="p">(</span>
+<span class="linenos">15</span>        <span class="n">shift</span><span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">16</span>        <span class="o">+</span> <span class="n">shift</span><span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="o">+</span> <span class="n">shift</span><span class="p">(</span><span class="n">down</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="o">+</span> <span class="n">shift</span><span class="p">(</span><span class="n">down</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="p">)</span>
+<span class="linenos">20</span>    <span class="k">return</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">sides</span> <span class="o">+</span> <span class="n">corners</span> <span class="o">-</span> <span class="mf">20.0</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>配列の最後の 2 軸を空間の軸とし、それより前の軸はそのまま残すので、複数の計算を 1 つの配列にまとめて同時に進めることもできる（10 章で使う）。同じ計算は <code class="docutils literal notranslate"><span class="pre">scipy.ndimage.convolve</span></code> で、ステンシルの重みを畳み込みの核として行うこともできる。筆者の環境で 256 × 256 の格子の Gray-Scott モデルを計算した範囲では、<code class="docutils literal notranslate"><span class="pre">np.roll</span></code> を使う方法が最も速かった。また、配列の型を <code class="docutils literal notranslate"><span class="pre">float64</span></code> から <code class="docutils literal notranslate"><span class="pre">float32</span></code> にすると 3 倍程度速くなった。速さは環境によって異なるので、大きな計算をする前に試してみるとよい。</p>
+</section>
+</section>
+<section id="id5">
+<h2><span class="section-number">5.2. </span>時間の離散化<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3><span class="section-number">5.2.1. </span>陽的オイラー法<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>空間を離散化すると、反応拡散系は格子点の数だけの連立常微分方程式 <span class="math notranslate nohighlight">\(d\mathbf{c}/dt = \mathbf{F}(\mathbf{c})\)</span> になる。最も簡単な解き方は、時間の刻み <span class="math notranslate nohighlight">\(\Delta t\)</span> ごとに</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{c}^{n+1} = \mathbf{c}^n + \Delta t\, \mathbf{F}(\mathbf{c}^n)\]</div>
+<p>と進める陽的オイラー法である（上付きの <span class="math notranslate nohighlight">\(n\)</span> は時刻 <span class="math notranslate nohighlight">\(n\Delta t\)</span> の値を表す）。1 ステップの誤差は <span class="math notranslate nohighlight">\(O(\Delta t^2)\)</span> で、一定の時間まで進めたときの誤差は <span class="math notranslate nohighlight">\(O(\Delta t)\)</span> になる（1 次精度）。<a class="reference download internal" download="" href="_downloads/274a7d42f1de59d03e3be087de16d79b/solver.py"><code class="xref download docutils literal notranslate"><span class="pre">solver.py</span></code></a> では次のように実装している。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">euler_step</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">model</span><span class="p">:</span> <span class="n">ReactionDiffusionModel</span><span class="p">,</span>
+<span class="linenos"> 3</span>    <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">dims</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">boundary</span><span class="p">:</span> <span class="n">Boundary</span> <span class="o">=</span> <span class="s2">&quot;periodic&quot;</span><span class="p">,</span>
+<span class="linenos"> 9</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">10</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽的オイラー法で 1 ステップ進める（u と v を書き換える）。&quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">fu</span><span class="p">,</span> <span class="n">fv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">reaction</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">lu</span> <span class="o">=</span> <span class="n">laplacian</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dims</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">lv</span> <span class="o">=</span> <span class="n">laplacian</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dims</span><span class="p">,</span> <span class="n">boundary</span><span class="p">)</span> <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">dv</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.0</span>
+<span class="linenos">14</span>    <span class="n">u</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">du</span> <span class="o">*</span> <span class="n">lu</span> <span class="o">+</span> <span class="n">fu</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">v</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">dv</span> <span class="o">*</span> <span class="n">lv</span> <span class="o">+</span> <span class="n">fv</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3><span class="section-number">5.2.2. </span>フォン・ノイマンの安定性解析<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>陽的オイラー法には、<span class="math notranslate nohighlight">\(\Delta t\)</span> を大きくしすぎると数値解が発散するという問題がある。1 次元の拡散方程式で調べよう。差分の式は</p>
+<div class="math notranslate nohighlight">
+\[c_i^{n+1} = c_i^n + r\,(c_{i+1}^n - 2c_i^n + c_{i-1}^n), \qquad r = \frac{D\Delta t}{\Delta x^2}\]</div>
+<p>である。3 章で見たように、拡散方程式の解はフーリエモードに分けて考えられる。そこで <span class="math notranslate nohighlight">\(c_i^n = G^n e^{\mathrm{i} k i \Delta x}\)</span> という形の解を代入する（<span class="math notranslate nohighlight">\(\mathrm{i}\)</span> は虚数単位、<span class="math notranslate nohighlight">\(G\)</span> は 1 ステップあたりの増幅率）。<span class="math notranslate nohighlight">\(G^n e^{\mathrm{i} k i \Delta x}\)</span> で両辺を割ると</p>
+<div class="math notranslate nohighlight">
+\[G = 1 + r\left(e^{\mathrm{i}k\Delta x} - 2 + e^{-\mathrm{i}k\Delta x}\right) = 1 - 2r\left(1 - \cos k\Delta x\right) = 1 - 4r\sin^2\frac{k\Delta x}{2}\]</div>
+<p>を得る。数値解が発散しないためには、すべての波数で <span class="math notranslate nohighlight">\(|G| \le 1\)</span> でなければならない。<span class="math notranslate nohighlight">\(\sin^2\)</span> は 0 から 1 の値をとるので <span class="math notranslate nohighlight">\(G\)</span> は <span class="math notranslate nohighlight">\(1 - 4r\)</span> から 1 の範囲にあり、条件は <span class="math notranslate nohighlight">\(1 - 4r \ge -1\)</span>、すなわち</p>
+<div class="math notranslate nohighlight" id="equation-eq-cfl">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-eq-cfl" title="Link to this equation"></a></span>\[r = \frac{D\Delta t}{\Delta x^2} \le \frac{1}{2}\]</div>
+<p>となる。最も危険なのは <span class="math notranslate nohighlight">\(k\Delta x = \pi\)</span>、つまり格子点ごとに符号が反転する最も細かい成分である。<span class="math notranslate nohighlight">\(d\)</span> 次元では各方向の寄与が足し合わされるので <span class="math notranslate nohighlight">\(G = 1 - 4r\sum_j \sin^2(k_j\Delta x/2)\)</span> となり、条件は <span class="math notranslate nohighlight">\(r \le 1/(2d)\)</span> になる。2 次元なら <span class="math notranslate nohighlight">\(r \le 1/4\)</span> である。</p>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="_images/amplification.png"><img alt="_images/amplification.png" src="_images/amplification.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.3 </span><span class="caption-text">陽的オイラー法の増幅率。<span class="math notranslate nohighlight">\(r = 0.6\)</span> では細かい成分で <span class="math notranslate nohighlight">\(|G| &gt; 1\)</span> になる。</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の図は、<span class="math notranslate nohighlight">\(r = 0.4\)</span> と <span class="math notranslate nohighlight">\(r = 0.6\)</span> で同じ初期値（矩形）から計算した結果である。<span class="math notranslate nohighlight">\(r = 0.4\)</span> では解析解と同じように矩形がなめらかに広がる。<span class="math notranslate nohighlight">\(r = 0.6\)</span> では、角の部分から格子点ごとに符号が反転するギザギザが現れ、ステップごとに約 1.4 倍に増幅されて発散する。</p>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="_images/stability.png"><img alt="_images/stability.png" src="_images/stability.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.4 </span><span class="caption-text">安定条件を満たす場合（左）と満たさない場合（右）</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>反応拡散系では、<span class="math notranslate nohighlight">\(D\)</span> として 2 つの拡散係数の大きい方を使う。7 章で扱う Schnakenberg モデルでは <span class="math notranslate nohighlight">\(D_v = 40\)</span> なので、<span class="math notranslate nohighlight">\(\Delta x = 1\)</span> の 2 次元の格子では <span class="math notranslate nohighlight">\(\Delta t \le 1/160\)</span> が必要になる。チューリングパターンには拡散係数の比が大きいことが不可欠なので（7 章）、陽的オイラー法ではこの制限が厳しくなりやすい。</p>
+<p>反応項も <span class="math notranslate nohighlight">\(\Delta t\)</span> を制限する。反応だけの系のヤコビ行列の固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> に対して、陽的オイラー法は <span class="math notranslate nohighlight">\(|1 + \lambda\Delta t| \le 1\)</span> でなければ安定にならない。反応が速い（<span class="math notranslate nohighlight">\(|\lambda|\)</span> が大きい）系では、拡散とは無関係に <span class="math notranslate nohighlight">\(\Delta t\)</span> を小さくする必要がある。11 章の興奮系はその例である。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">5.2.3. </span>ルンゲ・クッタ法<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>時間方向の精度を上げるには、1 ステップの中で右辺を何度か評価するルンゲ・クッタ法を使う。古典的な 4 次のルンゲ・クッタ法は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{k}_1 &amp;= \mathbf{F}(\mathbf{c}^n), &amp;
+\mathbf{k}_2 &amp;= \mathbf{F}\left(\mathbf{c}^n + \tfrac{\Delta t}{2}\mathbf{k}_1\right), \\
+\mathbf{k}_3 &amp;= \mathbf{F}\left(\mathbf{c}^n + \tfrac{\Delta t}{2}\mathbf{k}_2\right), &amp;
+\mathbf{k}_4 &amp;= \mathbf{F}\left(\mathbf{c}^n + \Delta t\,\mathbf{k}_3\right), \\
+\mathbf{c}^{n+1} &amp;= \mathbf{c}^n + \tfrac{\Delta t}{6}(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4)
+\end{aligned}\end{split}\]</div>
+<p>で、一定の時間まで進めたときの誤差は <span class="math notranslate nohighlight">\(O(\Delta t^4)\)</span> である（4 次精度）。4 章の常微分方程式は、これを発展させて刻み幅を自動調整する方法（SciPy の <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>）で解いた。</p>
+<p>ただし、ルンゲ・クッタ法でも拡散による安定条件はほとんど緩くならない。4 次のルンゲ・クッタ法が安定なのは <span class="math notranslate nohighlight">\(\lambda\Delta t\)</span> が実軸上でおよそ <span class="math notranslate nohighlight">\([-2.79, 0]\)</span> にある場合で、陽的オイラー法の <span class="math notranslate nohighlight">\([-2, 0]\)</span> と大差ない。拡散の固有値は、絶対値が最大のもので <span class="math notranslate nohighlight">\(-4D/\Delta x^2\)</span>（1 次元）なので、条件は <span class="math notranslate nohighlight">\(r \le 0.70\)</span> 程度になるだけである。1 ステップの計算量が 4 倍になることを考えると、反応拡散系のパターンの計算では、陽的オイラー法で <span class="math notranslate nohighlight">\(\Delta t\)</span> を小さくとる方が手軽なことが多い。</p>
+</section>
+</section>
+<section id="id9">
+<h2><span class="section-number">5.3. </span>半陰的スペクトル法<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<h3><span class="section-number">5.3.1. </span>フーリエ変換による微分<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>拡散による <span class="math notranslate nohighlight">\(\Delta t\)</span> の制限を取り除く方法として、スペクトル法を使った半陰的（IMEX）解法を紹介する。周期境界の格子では、濃度の分布を離散フーリエ変換で波数ごとの成分 <span class="math notranslate nohighlight">\(\hat{c}_\mathbf{k}\)</span> に分解できる。</p>
+<div class="math notranslate nohighlight">
+\[c(\mathbf{x}) = \sum_{\mathbf{k}} \hat{c}_\mathbf{k}\, e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\]</div>
+<p>一辺の長さ <span class="math notranslate nohighlight">\(L\)</span> の領域では、各方向の波数は <span class="math notranslate nohighlight">\(k = 2\pi m / L\)</span>（<span class="math notranslate nohighlight">\(m\)</span> は整数）に限られる。NumPy では <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">np.pi</span> <span class="pre">*</span> <span class="pre">np.fft.fftfreq(n,</span> <span class="pre">d=dx)</span></code> で求められる。<span class="math notranslate nohighlight">\(e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> にラプラシアンを作用させると <span class="math notranslate nohighlight">\(-|\mathbf{k}|^2 e^{\mathrm{i}\mathbf{k}\cdot\mathbf{x}}\)</span> になるので、フーリエ空間ではラプラシアンは <span class="math notranslate nohighlight">\(-|\mathbf{k}|^2\)</span> を掛けるだけの演算になる。</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\nabla^2 c}_\mathbf{k} = -|\mathbf{k}|^2 \hat{c}_\mathbf{k}\]</div>
+<p>この方法で計算した微分は、なめらかな周期関数に対して非常に精度が高い。次の図は、<span class="math notranslate nohighlight">\(f(x) = e^{\sin x}\)</span> の 2 階微分を差分法とスペクトル法で計算した誤差である。差分法の誤差は <span class="math notranslate nohighlight">\(\Delta x^2\)</span> に比例して減るが、スペクトル法の誤差は格子点が 30 点程度で計算機の丸め誤差の水準まで下がる。</p>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="_images/convergence.png"><img alt="_images/convergence.png" src="_images/convergence.png" style="width: 65%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.5 </span><span class="caption-text">ラプラシアンの誤差（差分法とスペクトル法）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id11">
+<h3><span class="section-number">5.3.2. </span>拡散を陰的に解く<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>反応拡散系 <span class="math notranslate nohighlight">\(\partial u/\partial t = D\nabla^2 u + f\)</span> の時間の離散化で、拡散項だけを新しい時刻の値で評価する（陰的）。</p>
+<div class="math notranslate nohighlight">
+\[\frac{u^{n+1} - u^n}{\Delta t} = D\nabla^2 u^{n+1} + f(u^n, v^n)\]</div>
+<p>ふつう陰的な方法では連立一次方程式を解く必要があるが、フーリエ空間ではラプラシアンが掛け算なので、各波数について</p>
+<div class="math notranslate nohighlight">
+\[\frac{\hat{u}^{n+1}_\mathbf{k} - \hat{u}^n_\mathbf{k}}{\Delta t} = -D|\mathbf{k}|^2\hat{u}^{n+1}_\mathbf{k} + \hat{f}^n_\mathbf{k}
+\quad \Longrightarrow \quad
+\hat{u}^{n+1}_\mathbf{k} = \frac{\hat{u}^n_\mathbf{k} + \Delta t\,\hat{f}^n_\mathbf{k}}{1 + \Delta t\,D|\mathbf{k}|^2}\]</div>
+<p>と割り算だけで解ける。反応項がないときの増幅率は <span class="math notranslate nohighlight">\(G = 1/(1 + \Delta t D|\mathbf{k}|^2)\)</span> で、どんな <span class="math notranslate nohighlight">\(\Delta t\)</span> に対しても <span class="math notranslate nohighlight">\(0 &lt; G \le 1\)</span> となる。つまり拡散項は無条件に安定であり、<span class="math notranslate nohighlight">\(\Delta t\)</span> の制限は反応項から来るものだけになる。</p>
+<p>1 ステップの計算は次のようになる。</p>
+<ol class="arabic simple">
+<li><p>反応項 <span class="math notranslate nohighlight">\(f(u^n, v^n)\)</span> を実空間で計算する（非線形の項は実空間の方が簡単）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(u^n + \Delta t f\)</span> をフーリエ変換する。</p></li>
+<li><p>各波数の成分を <span class="math notranslate nohighlight">\(1 + \Delta t D|\mathbf{k}|^2\)</span> で割る。</p></li>
+<li><p>逆フーリエ変換して <span class="math notranslate nohighlight">\(u^{n+1}\)</span> を得る。</p></li>
+</ol>
+<p><a class="reference download internal" download="" href="_downloads/274a7d42f1de59d03e3be087de16d79b/solver.py"><code class="xref download docutils literal notranslate"><span class="pre">solver.py</span></code></a> の <code class="docutils literal notranslate"><span class="pre">SpectralSolver</span></code> はこれを実装したものである。実数の配列のフーリエ変換には、計算量が半分で済む <code class="docutils literal notranslate"><span class="pre">np.fft.rfftn</span></code> を使う。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span><span class="w"> </span><span class="nc">SpectralSolver</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;拡散項を陰的に、反応項を陽的に扱う半陰的オイラー法。</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    フーリエ空間では ∇² が -|k|² 倍になるので、拡散項を陰的に解いても</span>
+<span class="linenos"> 5</span><span class="sd">    割り算をするだけで済む。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">        û(n+1) = (û(n) + dt f̂(u(n), v(n))) / (1 + dt du |k|²)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    拡散による制限がないため、陽的オイラー法より大きな dt を使える。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">ReactionDiffusionModel</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+<span class="linenos">14</span>        <span class="bp">self</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="n">shape</span>
+<span class="linenos">15</span>        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span>
+<span class="linenos">16</span>        <span class="c1"># 最後の軸は rfft（実数の入力に対する FFT）なので、波数の数が半分程度になる。</span>
+<span class="linenos">17</span>        <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">wavenumbers</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dx</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="linenos">18</span>        <span class="n">axes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">d</span><span class="o">=</span><span class="n">dx</span><span class="p">))</span>
+<span class="linenos">19</span>        <span class="n">grids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="o">*</span><span class="n">axes</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="n">k2</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">g</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">grids</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">grids</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="linenos">21</span>        <span class="bp">self</span><span class="o">.</span><span class="n">denominator_u</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">du</span> <span class="o">*</span> <span class="n">k2</span>
+<span class="linenos">22</span>        <span class="bp">self</span><span class="o">.</span><span class="n">denominator_v</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">dv</span> <span class="o">*</span> <span class="n">k2</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="k">def</span><span class="w"> </span><span class="nf">_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="linenos">25</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftn</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="k">def</span><span class="w"> </span><span class="nf">_inverse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">28</span>        <span class="n">result</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">irfftn</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">29</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos">32</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;1 ステップ進めた (u, v) を返す。&quot;&quot;&quot;</span>
+<span class="linenos">33</span>        <span class="n">fu</span><span class="p">,</span> <span class="n">fv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">reaction</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="n">u_hat</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_transform</span><span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">*</span> <span class="n">fu</span><span class="p">))</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">denominator_u</span>
+<span class="linenos">35</span>        <span class="n">v_hat</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_transform</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">*</span> <span class="n">fv</span><span class="p">))</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">denominator_v</span>
+<span class="linenos">36</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inverse</span><span class="p">(</span><span class="n">u_hat</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inverse</span><span class="p">(</span><span class="n">v_hat</span><span class="p">)</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+<span class="linenos">39</span>        <span class="bp">self</span><span class="p">,</span>
+<span class="linenos">40</span>        <span class="n">u</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+<span class="linenos">41</span>        <span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+<span class="linenos">42</span>        <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="linenos">43</span>        <span class="n">every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">44</span>        <span class="n">callback</span><span class="p">:</span> <span class="n">Callback</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos">45</span>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos">46</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;steps ステップ計算する。every と callback の意味は simulate_euler と同じ。&quot;&quot;&quot;</span>
+<span class="linenos">47</span>        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">48</span>            <span class="k">if</span> <span class="n">callback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">every</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">step</span> <span class="o">%</span> <span class="n">every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">49</span>                <span class="n">callback</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">50</span>            <span class="k">if</span> <span class="n">step</span> <span class="o">&lt;</span> <span class="n">steps</span><span class="p">:</span>
+<span class="linenos">51</span>                <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">52</span>        <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span>
+</pre></div>
+</div>
+<p>Schnakenberg モデル（<span class="math notranslate nohighlight">\(D_v = 40\)</span>、<span class="math notranslate nohighlight">\(\Delta x = 1\)</span>）では、陽的オイラー法の <span class="math notranslate nohighlight">\(\Delta t \le 1/160\)</span> に対して、この方法では <span class="math notranslate nohighlight">\(\Delta t = 0.05\)</span> で安定に計算できる。1 ステップの計算量は FFT の分だけ増えるが、ステップ数が 8 分の 1 になるので全体では速くなる。</p>
+<p>この方法の制約は、周期境界に限られることである。ノイマン境界が必要な場合は、離散コサイン変換を使う方法もあるが、本書ではノイマン境界や複雑な形の領域では陽的オイラー法を使う。</p>
+</section>
+</section>
+<section id="id12">
+<h2><span class="section-number">5.4. </span>計算の検証<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>数値計算の結果を信頼するには、次のような確認をするとよい。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>確認の方法</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>解析解との比較</p></td>
+<td><p>拡散方程式のガウス関数の解（3 章）、進行波の速さ（6 章）、線形の成長率（7 章）など、答えが分かっている問題で確かめる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>収束の確認</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta x\)</span> や <span class="math notranslate nohighlight">\(\Delta t\)</span> を半分にして、結果が変わらない（あるいは理論どおりの割合で誤差が減る）ことを確かめる。</p></td>
+</tr>
+<tr class="row-even"><td><p>保存量の確認</p></td>
+<td><p>拡散だけの系で、ノイマン境界や周期境界なら総量が変わらないことを確かめる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>統計量の比較</p></td>
+<td><p>パターンの位置は初期値の乱れに敏感で、格子を変えると一致しない。斑点の間隔や縞の幅のような統計的な量で比べる。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">diffusion.py</span></code> は、<span class="math notranslate nohighlight">\(r = 0.4\)</span> を保ったまま格子点を 100、200、400、800 と増やしたときの、解析解との最大誤差を表示する。誤差は格子点を 2 倍にするごとに約 1/4 になり、2 次精度であることが確かめられる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>安定条件を満たす場合（r = 0.4）: 格子を細かくしたときの誤差
+<span class="linenos"> 2</span>  格子点  100: 最大誤差 2.827e-04
+<span class="linenos"> 3</span>  格子点  200: 最大誤差 7.052e-05
+<span class="linenos"> 4</span>  格子点  400: 最大誤差 1.765e-05
+<span class="linenos"> 5</span>  格子点  800: 最大誤差 4.415e-06
+<span class="linenos"> 6</span>安定条件を破る場合（r = 0.6）
+<span class="linenos"> 7</span>    0 ステップ後の最大値: 2.814e-01
+<span class="linenos"> 8</span>  100 ステップ後の最大値: 1.544e-01
+<span class="linenos"> 9</span>  200 ステップ後の最大値: 7.353e+11
+<span class="linenos">10</span>  300 ステップ後の最大値: 2.454e+26
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(r = 0.6\)</span> では、なめらかな初期値から始めても、計算機の丸め誤差に含まれる細かい成分がステップごとに増幅され、200 ステップ後には桁外れに大きな値になる。</p>
+</section>
+<section id="id13">
+<h2><span class="section-number">5.5. </span>方法の選び方<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p>本書で使う方法をまとめる。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>境界条件</p></th>
+<th class="head"><p>使う場面</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>差分法 + 陽的オイラー法</p></td>
+<td><p>周期・ノイマン・ディリクレ、任意の形の領域</p></td>
+<td><p>拡散係数の比が小さい系（Gray-Scott）、興奮系、ノイマン境界や複雑な形の領域</p></td>
+</tr>
+<tr class="row-odd"><td><p>半陰的スペクトル法</p></td>
+<td><p>周期境界</p></td>
+<td><p>拡散係数の比が大きい系（Schnakenberg、Gierer-Meinhardt など）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="04_reaction.html" class="btn btn-neutral float-left" title="4. 反応" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="06_traveling_waves.html" class="btn btn-neutral float-right" title="6. 進行波" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
