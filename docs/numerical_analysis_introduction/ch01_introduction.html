@@ -1,0 +1,623 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. はじめに &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="2. 浮動小数点数と誤差" href="ch02_floating_point.html" />
+    <link rel="prev" title="数値解析入門" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-what">1.1. 数値解析とは</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">1.1.1. 解析解と数値解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">1.1.2. 計算機で数学を扱う難しさ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">1.1.3. 最初の例: 減衰の方程式をオイラー法で解く</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-flow">1.2. シミュレーションの流れ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-structure">1.3. 本書の構成と読み方</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">1.3.1. 各章の構成</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-setup">1.4. 環境構築</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">1.4.1. インストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">1.4.2. サンプルの実行方法</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-notation">1.5. 本書の表記</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-summary">1.6. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-exercises">1.7. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>はじめに</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch01">
+<span id="id1"></span><h1><span class="section-number">1. </span>はじめに<a class="headerlink" href="#ch01" title="Link to this heading"></a></h1>
+<p>本章では、数値解析がどのような学問で、なぜ計算機で数学の問題を解くことが難しいのかを概観する。最初に小さな例（減衰の方程式をオイラー法で解く）を通して、本書全体で繰り返し使う 3 つの観点、すなわち<strong>誤差・安定性・計算量</strong>を導入する。続いて、シミュレーションの流れと各段階で生じる誤差、本書の構成と読み方、サンプルを実行するための環境構築、本書の表記の約束をまとめる。</p>
+<section id="ch01-what">
+<span id="id2"></span><h2><span class="section-number">1.1. </span>数値解析とは<a class="headerlink" href="#ch01-what" title="Link to this heading"></a></h2>
+<p>数値解析（numerical analysis）は、数学の問題の答えを、有限回の四則演算（と平方根などの基本的な演算）で近似的に求める方法を設計し、その近似の良さを解析する学問である。ここで「近似の良さ」には、答えにどれだけ近いか（誤差）だけでなく、計算の途中で生じる小さな誤差が答えをどれだけ乱すか（安定性）、答えを得るまでにどれだけの計算が必要か（計算量）も含まれる。</p>
+<section id="id3">
+<h3><span class="section-number">1.1.1. </span>解析解と数値解<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>微分方程式や方程式の答えを、既知の関数の有限個の組み合わせで書いたものを<strong>解析解</strong>（analytical solution）という。たとえば、減衰の方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch01-decay">
+<span class="eqno">(1.1)<a class="headerlink" href="#equation-eq-ch01-decay" title="Link to this equation"></a></span>\[\frac{dy}{dt} = -k y, \qquad y(0) = y_0\]</div>
+<p>（<span class="math notranslate nohighlight">\(k &gt; 0\)</span> は定数）の解は <span class="math notranslate nohighlight">\(y(t) = y_0 e^{-kt}\)</span> であり、これは解析解である。しかし、実際に解きたい問題の多くは解析解を持たないか、持っていても実用的でない。次はその例である。</p>
+<ul class="simple">
+<li><p>方程式 <span class="math notranslate nohighlight">\(x = \cos x\)</span> の解は、初等関数の有限個の組み合わせで書けない。</p></li>
+<li><p>5 次以上の代数方程式には、係数の四則演算と累乗根だけで書ける一般の解の公式が無い（アーベル・ルフィニの定理）。</p></li>
+<li><p>積分 <span class="math notranslate nohighlight">\(\int_0^1 e^{-x^2}\,dx\)</span> の被積分関数の原始関数は初等関数で書けない。</p></li>
+<li><p>振り子の運動方程式 <span class="math notranslate nohighlight">\(\theta'' = -(g/L)\sin\theta\)</span> の周期は、振幅が小さい近似（<span class="math notranslate nohighlight">\(\sin\theta \approx \theta\)</span>）をやめると楕円積分になり、その値は結局、数値的に計算するしかない。</p></li>
+<li><p>流体や熱の流れを表す偏微分方程式は、形状が少し複雑になるだけで解析解が得られなくなる。</p></li>
+</ul>
+<p>このような問題では、答えを数の列（数値）として近似的に求める。これを<strong>数値解</strong>（numerical solution）という。また、解析解があっても、<span class="math notranslate nohighlight">\(e^{-kt}\)</span> の値そのものは計算機の中で多項式などによって近似的に計算されている。その意味で、計算機で得られる数はすべて何らかの近似である。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">1.1.2. </span>計算機で数学を扱う難しさ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>数学で使う実数や極限の操作を、そのまま計算機で実行することはできない。数値解析が扱う難しさは、おおむね次の 3 つに分けられる。</p>
+<p>1 つ目は、<strong>数を有限の桁でしか表せない</strong>ことである。計算機は実数を浮動小数点数という有限桁の数で近似し、演算のたびに結果を丸める。このとき生じる誤差を丸め誤差という。1 回の丸め誤差は倍精度で約 <span class="math notranslate nohighlight">\(10^{-16}\)</span> と小さいが、引き算で有効な桁が失われたり（桁落ち）、多数回の演算で積み重なったりすると、答えを大きく損なうことがある。これは <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で扱う。</p>
+<p>2 つ目は、<strong>無限の操作を有限で打ち切る</strong>ことである。微分は極限、積分は無限個の和の極限、級数は無限和であり、計算機ではこれらを有限の刻み幅や有限の項数で近似するしかない。このとき生じる誤差を打ち切り誤差という。打ち切り誤差は刻み幅を小さくすれば減るが、計算量は増え、丸め誤差の影響はかえって大きくなることがある。この兼ね合いは本書の全体を通じて現れる。</p>
+<p>3 つ目は、<strong>計算に使える時間と記憶容量が有限</strong>であることである。たとえば <span class="math notranslate nohighlight">\(n\)</span> 元の連立一次方程式をガウスの消去法で解くと、約 <span class="math notranslate nohighlight">\(\frac{2}{3} n^3\)</span> 回の演算が必要になる。<span class="math notranslate nohighlight">\(n = 10^4\)</span> なら約 <span class="math notranslate nohighlight">\(7 \times 10^{11}\)</span> 回であり、<span class="math notranslate nohighlight">\(n\)</span> が 10 倍になれば 1000 倍の時間がかかる。大規模な問題では、問題の構造（疎であること、対称であることなど）を利用して計算量を減らす工夫が欠かせない。</p>
+<p>本書では、各手法を次の 3 つの観点で評価する。</p>
+<table class="docutils align-default" id="tab-ch01-viewpoints">
+<caption><span class="caption-number">表 1.1 </span><span class="caption-text">本書で手法を評価する 3 つの観点</span><a class="headerlink" href="#tab-ch01-viewpoints" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 45.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>観点</p></th>
+<th class="head"><p>問うこと</p></th>
+<th class="head"><p>主に扱う章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>誤差</p></td>
+<td><p>得られた答えは真の答えにどれだけ近いか。刻み幅や反復回数を変えると誤差はどのように減るか。</p></td>
+<td><p><a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>、<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>、および各手法の章</p></td>
+</tr>
+<tr class="row-odd"><td><p>安定性</p></td>
+<td><p>計算の途中で生じた小さな誤差が増幅されないか。問題そのものが入力の誤差に敏感ではないか。</p></td>
+<td><p><a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>、<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>計算量</p></td>
+<td><p>答えを得るのに何回の演算と、どれだけの記憶容量が必要か。問題が大きくなるとどう増えるか。</p></td>
+<td><p><a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>、<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>、<a class="reference internal" href="ch16_practice.html#ch16"><span class="std std-ref">16 章</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3><span class="section-number">1.1.3. </span>最初の例: 減衰の方程式をオイラー法で解く<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>3 つの観点を、式 <a class="reference internal" href="#equation-eq-ch01-decay">(1.1)</a> を例に確かめてみる。導関数の定義 <span class="math notranslate nohighlight">\(y'(t) = \lim_{h \to 0} \{y(t + h) - y(t)\}/h\)</span> で極限をとらずに、小さな正の数 <span class="math notranslate nohighlight">\(h\)</span> で止めると、<span class="math notranslate nohighlight">\(y(t + h) \approx y(t) + h\,y'(t)\)</span> となる。これを繰り返して時刻を <span class="math notranslate nohighlight">\(h\)</span> ずつ進める方法が<strong>オイラー法</strong>（Euler method）である。時刻 <span class="math notranslate nohighlight">\(t_i = i h\)</span> での近似値を <span class="math notranslate nohighlight">\(y_i\)</span> と書くと、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch01-euler">
+<span class="eqno">(1.2)<a class="headerlink" href="#equation-eq-ch01-euler" title="Link to this equation"></a></span>\[y_{i+1} = y_i + h\,(-k\,y_i), \qquad i = 0, 1, 2, \ldots\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(h\)</span> を<strong>刻み幅</strong>という。オイラー法の詳しい性質は <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>で扱うので、ここでは結果だけを観察する。実装は次のとおりである。</p>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 1.1 </span><span class="caption-text">first_simulation.py（オイラー法による減衰の方程式の数値解）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">euler_decay</span><span class="p">(</span><span class="n">y0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;減衰の方程式をオイラー法で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    区間 [0, t_end] を n 等分し、刻み幅 h = t_end / n で</span>
+<span class="linenos"> 5</span><span class="sd">    y_{i+1} = y_i + h * (-k y_i) を繰り返す。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        y0: 初期値 y(0)。</span>
+<span class="linenos"> 9</span><span class="sd">        k: 減衰の速さを表す正の定数。</span>
+<span class="linenos">10</span><span class="sd">        t_end: 終了時刻。</span>
+<span class="linenos">11</span><span class="sd">        n: 分割数（ステップ数）。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        (時刻の配列, 数値解の配列)。どちらも長さ n + 1。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">t_end</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">17</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">y0</span>
+<span class="linenos">20</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="n">y</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>  <span class="c1"># 傾き -k y_i で h だけ進む</span>
+<span class="linenos">22</span>    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">y</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/deec470d9d7bbc416f747180484477eb/first_simulation.py"><code class="xref download docutils literal notranslate"><span class="pre">first_simulation.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(k = 1\)</span>、<span class="math notranslate nohighlight">\(y_0 = 1\)</span> とし、区間 <span class="math notranslate nohighlight">\([0, 2]\)</span> を <span class="math notranslate nohighlight">\(n\)</span> 等分して解いたときの、時刻 <span class="math notranslate nohighlight">\(t = 2\)</span> での誤差は次のとおりである（ratio は、1 行上の誤差をその行の誤差で割った値）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>y_n: オイラー法の数値解、y(2): 厳密解、error = |y_n - y(2)|
+     n          h            y_n           y(2)       error   ratio
+    10    0.20000     0.10737418     0.13533528   2.796e-02       -
+    20    0.10000     0.12157665     0.13533528   1.376e-02   2.032
+    40    0.05000     0.12851216     0.13533528   6.823e-03   2.016
+    80    0.02500     0.13193781     0.13533528   3.397e-03   2.008
+   160    0.01250     0.13364007     0.13533528   1.695e-03   2.004
+</pre></div>
+</div>
+<p>刻み幅 <span class="math notranslate nohighlight">\(h\)</span> を半分にするたびに誤差もほぼ半分になっている。つまり誤差は <span class="math notranslate nohighlight">\(h\)</span> にほぼ比例する。このことを「誤差は <span class="math notranslate nohighlight">\(O(h)\)</span> である」と書き、オイラー法は <strong>1 次の方法</strong>であるという（<span class="math notranslate nohighlight">\(O\)</span> 記法は <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で、誤差の次数の測り方は <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で詳しく説明する）。<a class="reference internal" href="#fig-ch01-euler-decay"><span class="std std-numref">図 1.1</span></a> の左は数値解と厳密解を比べたもので、刻み幅を小さくするほど数値解が厳密解に近づく。右は刻み幅と誤差を両対数グラフに描いたもので、点がほぼ傾き 1 の直線に乗っている。両対数グラフの傾きから誤差の次数を読み取る方法は、本書で何度も使う。</p>
+<figure class="align-default" id="fig-ch01-euler-decay">
+<a class="reference internal image-reference" href="_images/fig_ch01_euler_decay.svg"><img alt="_images/fig_ch01_euler_decay.svg" src="_images/fig_ch01_euler_decay.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 1.1 </span><span class="caption-text">減衰の方程式のオイラー法による数値解と厳密解（左）、刻み幅と <span class="math notranslate nohighlight">\(t = 2\)</span> での誤差（右）</span><a class="headerlink" href="#fig-ch01-euler-decay" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この小さな例にも 3 つの観点が現れている。誤差の観点では、誤差は <span class="math notranslate nohighlight">\(h\)</span> に比例して減る。計算量の観点では、ステップ数は <span class="math notranslate nohighlight">\(2/h\)</span> なので、誤差を 10 分の 1 にするには 10 倍の計算が必要になる。誤差を速く減らしたければ、より高い次数の方法（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>のルンゲ・クッタ法など）を使う。安定性の観点では、式 <a class="reference internal" href="#equation-eq-ch01-euler">(1.2)</a> は <span class="math notranslate nohighlight">\(y_{i+1} = (1 - kh)\,y_i\)</span> と書けるので、<span class="math notranslate nohighlight">\(|1 - kh| &gt; 1\)</span>、すなわち <span class="math notranslate nohighlight">\(h &gt; 2/k\)</span> だと数値解は振動しながら発散する。真の解は単調に 0 に減衰するのに、刻み幅が大きいと計算が破綻するのである。この現象は <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の安定性の議論（試験方程式と安定領域）につながる。</p>
+</section>
+</section>
+<section id="ch01-flow">
+<span id="id6"></span><h2><span class="section-number">1.2. </span>シミュレーションの流れ<a class="headerlink" href="#ch01-flow" title="Link to this heading"></a></h2>
+<p>数値解析の手法は、多くの場合、物理現象などのシミュレーションの一部として使われる。シミュレーションは、<a class="reference internal" href="#fig-ch01-flow"><span class="std std-numref">図 1.2</span></a> のように、モデル化・離散化・求解・検証・可視化の段階を経て行う。</p>
+<figure class="align-default" id="fig-ch01-flow">
+<div class="graphviz"><object data="_images/graphviz-a6d61b1282225fcfa1381f10a883d9c5f95f9c5a.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph flow {
+  rankdir=LR;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#e8f0fa&quot;, fontsize=11];
+  edge [fontsize=9];
+  phenomenon [label=&quot;現象\n（振り子・熱の流れ）&quot;, fillcolor=&quot;#f4f4f4&quot;];
+  model [label=&quot;モデル化\n（微分方程式など）&quot;];
+  discrete [label=&quot;離散化\n（差分・格子）&quot;];
+  solve [label=&quot;求解\n（アルゴリズム）&quot;];
+  verify [label=&quot;検証\n（収束・保存量）&quot;];
+  visual [label=&quot;可視化・解釈&quot;];
+  phenomenon -&gt; model -&gt; discrete -&gt; solve -&gt; verify -&gt; visual;
+  verify -&gt; discrete [label=&quot;刻み幅を変える&quot;, style=dashed, constraint=false];
+  verify -&gt; model [label=&quot;モデルを見直す&quot;, style=dashed, constraint=false];
+  node [shape=note, style=filled, fillcolor=&quot;#fff4e0&quot;, fontsize=9];
+  e1 [label=&quot;モデル誤差\nデータの誤差&quot;];
+  e2 [label=&quot;打ち切り誤差&quot;];
+  e3 [label=&quot;丸め誤差\n反復の打ち切り&quot;];
+  e1 -&gt; model [style=dotted, arrowhead=none];
+  e2 -&gt; discrete [style=dotted, arrowhead=none];
+  e3 -&gt; solve [style=dotted, arrowhead=none];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 1.2 </span><span class="caption-text">シミュレーションの流れと、各段階で入り込む誤差</span><a class="headerlink" href="#fig-ch01-flow" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>モデル化</strong>では、現象を数式で表す。振り子なら、ひもの質量や空気抵抗を無視して運動方程式 <span class="math notranslate nohighlight">\(\theta'' = -(g/L)\sin\theta\)</span> を立てる。このとき無視したものによる差をモデル誤差という。また、ひもの長さ <span class="math notranslate nohighlight">\(L\)</span> や初期角度などのデータは測定値であり、測定の誤差を含む。モデル誤差とデータの誤差は数値解析の手法では減らせないが、その大きさを意識しておかないと、数値計算の誤差だけを過剰に小さくする無駄が生じる。</p>
+<p><strong>離散化</strong>では、連続な量（時刻・空間）を有限個の点で代表させ、微分方程式を有限個の未知数の方程式（差分方程式）に置き換える。前節のオイラー法は、時間方向の離散化の最も簡単な例である。離散化で生じる誤差が打ち切り誤差であり、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> を小さくすれば減る。</p>
+<p><strong>求解</strong>では、離散化で得られた方程式を計算機で解く。差分方程式が連立一次方程式になれば <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>や <a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>の方法で、非線形方程式になれば <a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>の方法で解く。この段階では、丸め誤差と、反復法を有限回で止めることによる誤差が入る。</p>
+<p><strong>検証</strong>では、得られた数値解が信頼できるかを確かめる。代表的な方法は、刻み幅を半分にしたときに誤差（あるいは解の変化）が理論どおりの割合で減るかを調べる収束試験と、エネルギーなどの保存量が保たれているかの確認である。検証で問題が見つかれば、離散化やモデルに戻ってやり直す。検証の考え方は <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>と <a class="reference internal" href="ch16_practice.html#ch16"><span class="std std-ref">16 章</span></a>で扱う。</p>
+<p><strong>可視化・解釈</strong>では、数値解をグラフや動画にして、現象として意味のある結論を引き出す。本書の図はすべて matplotlib で描いている。</p>
+<p>各段階で入る誤差を表にまとめておく。誤差の種類の定義は <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で改めて述べる。</p>
+<table class="docutils align-default" id="tab-ch01-errors">
+<caption><span class="caption-number">表 1.2 </span><span class="caption-text">シミュレーションの各段階で入る誤差</span><a class="headerlink" href="#tab-ch01-errors" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 32.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>段階</p></th>
+<th class="head"><p>誤差の種類</p></th>
+<th class="head"><p>減らす方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>モデル化</p></td>
+<td><p>モデル誤差、データの誤差</p></td>
+<td><p>モデルを精密にする、測定を改善する（数値解析の範囲外）</p></td>
+</tr>
+<tr class="row-odd"><td><p>離散化</p></td>
+<td><p>打ち切り誤差</p></td>
+<td><p>刻み幅を小さくする、高次の方法を使う</p></td>
+</tr>
+<tr class="row-even"><td><p>求解</p></td>
+<td><p>丸め誤差、反復の打ち切りによる誤差</p></td>
+<td><p>安定なアルゴリズムを選ぶ、停止条件を適切に決める</p></td>
+</tr>
+<tr class="row-odd"><td><p>検証</p></td>
+<td><p>（誤差を見積もる段階）</p></td>
+<td><p>収束試験、保存量の確認、厳密解との比較</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ch01-structure">
+<span id="id7"></span><h2><span class="section-number">1.3. </span>本書の構成と読み方<a class="headerlink" href="#ch01-structure" title="Link to this heading"></a></h2>
+<p>本書は 16 章と付録 6 本からなる。<a class="reference internal" href="#fig-ch01-dependency"><span class="std std-numref">図 1.3</span></a> は章の依存関係を示したもので、矢印の元の章を先に読んでおくと、矢印の先の章が読みやすい。</p>
+<figure class="align-default" id="fig-ch01-dependency">
+<div class="graphviz"><object data="_images/graphviz-c48743964ee0adc9f3147516ee4dd7d348563eac.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph chapters {
+  rankdir=TB;
+  node [shape=box, style=&quot;rounded,filled&quot;, fontsize=10];
+  edge [color=&quot;#555555&quot;];
+  subgraph cluster_base {
+    label=&quot;基礎&quot;; fontsize=10; style=dashed; color=&quot;#999999&quot;;
+    c1 [label=&quot;1 はじめに&quot;, fillcolor=&quot;#e8f0fa&quot;];
+    c2 [label=&quot;2 浮動小数点数と誤差&quot;, fillcolor=&quot;#e8f0fa&quot;];
+    c3 [label=&quot;3 条件数・安定性・収束&quot;, fillcolor=&quot;#e8f0fa&quot;];
+  }
+  subgraph cluster_eq {
+    label=&quot;方程式と線形代数&quot;; fontsize=10; style=dashed; color=&quot;#999999&quot;;
+    c4 [label=&quot;4 非線形方程式&quot;, fillcolor=&quot;#eaf6ea&quot;];
+    c5 [label=&quot;5 連立一次方程式（直接法）&quot;, fillcolor=&quot;#eaf6ea&quot;];
+    c6 [label=&quot;6 連立一次方程式（反復法）&quot;, fillcolor=&quot;#eaf6ea&quot;];
+    c7 [label=&quot;7 固有値問題&quot;, fillcolor=&quot;#eaf6ea&quot;];
+  }
+  subgraph cluster_approx {
+    label=&quot;近似と微分・積分&quot;; fontsize=10; style=dashed; color=&quot;#999999&quot;;
+    c8 [label=&quot;8 補間&quot;, fillcolor=&quot;#fff4e0&quot;];
+    c9 [label=&quot;9 最小二乗法と関数近似&quot;, fillcolor=&quot;#fff4e0&quot;];
+    c10 [label=&quot;10 数値微分&quot;, fillcolor=&quot;#fff4e0&quot;];
+    c11 [label=&quot;11 数値積分&quot;, fillcolor=&quot;#fff4e0&quot;];
+  }
+  subgraph cluster_de {
+    label=&quot;微分方程式&quot;; fontsize=10; style=dashed; color=&quot;#999999&quot;;
+    c12 [label=&quot;12 常微分方程式（初期値問題）&quot;, fillcolor=&quot;#fbe9e9&quot;];
+    c13 [label=&quot;13 常微分方程式（境界値問題）&quot;, fillcolor=&quot;#fbe9e9&quot;];
+    c14 [label=&quot;14 偏微分方程式と差分法&quot;, fillcolor=&quot;#fbe9e9&quot;];
+  }
+  c15 [label=&quot;15 モンテカルロ法と最適化&quot;, fillcolor=&quot;#f0eaf6&quot;];
+  c16 [label=&quot;16 シミュレーションの実践とまとめ&quot;, fillcolor=&quot;#f0eaf6&quot;];
+  c1 -&gt; c2 -&gt; c3;
+  c3 -&gt; c4; c3 -&gt; c5; c3 -&gt; c8; c3 -&gt; c10;
+  c5 -&gt; c6; c5 -&gt; c7; c5 -&gt; c9; c7 -&gt; c9; c8 -&gt; c9;
+  c8 -&gt; c11; c10 -&gt; c11;
+  c4 -&gt; c12; c10 -&gt; c12;
+  c4 -&gt; c13; c5 -&gt; c13; c12 -&gt; c13;
+  c6 -&gt; c14; c12 -&gt; c14; c13 -&gt; c14;
+  c4 -&gt; c15; c11 -&gt; c15;
+  c12 -&gt; c16; c14 -&gt; c16;
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 1.3 </span><span class="caption-text">章の依存関係（矢印の元を先に読むとよい）</span><a class="headerlink" href="#fig-ch01-dependency" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>と <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>は本書全体の土台である。計算機イプシロン、桁落ち、丸め誤差と打ち切り誤差、条件数、後退安定、収束次数、両対数グラフによる誤差の次数の測り方は、以降のすべての章で前提とする。数学の前提知識（テイラー展開、ノルム、固有値、正定値行列、常微分方程式の解の存在と一意性）は<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a> にまとめたので、必要に応じて参照してほしい。</p>
+<p>各章の内容を表にまとめる。</p>
+<table class="docutils align-default" id="tab-ch01-chapters">
+<caption><span class="caption-number">表 1.3 </span><span class="caption-text">各章の内容</span><a class="headerlink" href="#tab-ch01-chapters" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>章</p></th>
+<th class="head"><p>主な内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a></p></td>
+<td><p>IEEE 754、計算機イプシロン、誤差の種類、桁落ち、総和の誤差、オーダー記法</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a></p></td>
+<td><p>条件数、前進誤差と後退誤差、後退安定、収束次数、誤差の次数の実験的な測り方、停止条件</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a></p></td>
+<td><p>二分法、不動点反復、ニュートン法、割線法とブレント法、多変数のニュートン法</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a></p></td>
+<td><p>ガウスの消去法、ピボット選択、LU 分解、コレスキー分解、トーマス法、行列の条件数</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a></p></td>
+<td><p>疎行列、ヤコビ法、ガウス・ザイデル法、SOR 法、共役勾配法、前処理</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a></p></td>
+<td><p>べき乗法、逆反復法、QR 法、対称行列の固有値、大規模疎行列の固有値</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a></p></td>
+<td><p>ラグランジュ補間、ルンゲ現象とチェビシェフ点、スプライン、多次元の補間</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a></p></td>
+<td><p>正規方程式、QR 分解と特異値分解による最小二乗法、正則化、非線形最小二乗法</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a></p></td>
+<td><p>差分公式と誤差、刻み幅の最適化、リチャードソン補外、複素ステップ微分、自動微分</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch11_integration.html#ch11"><span class="std std-ref">11 章</span></a></p></td>
+<td><p>台形則とシンプソン則、ロンバーグ積分、ガウス求積、適応型積分、多重積分</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a></p></td>
+<td><p>オイラー法、ルンゲ・クッタ法、刻み幅の自動制御、線形多段法、安定性、硬い問題、シンプレクティック積分</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a></p></td>
+<td><p>シューティング法、差分法、境界条件の扱い、非線形の境界値問題</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a></p></td>
+<td><p>熱方程式・移流方程式・波動方程式・ポアソン方程式の差分法、安定性解析、CFL 条件</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a></p></td>
+<td><p>疑似乱数、モンテカルロ積分、分散減少法、準モンテカルロ法、最適化の手法</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ch16_practice.html#ch16"><span class="std std-ref">16 章</span></a></p></td>
+<td><p>無次元化、検証と妥当性確認、性能、総合演習（振り子と惑星軌道、2 次元熱伝導）、手法の選び方</p></td>
+</tr>
+</tbody>
+</table>
+<p>読み方の例を挙げる。全体を順に読むのが基本だが、目的がはっきりしている場合は、<a class="reference internal" href="#ch01"><span class="std std-ref">1 章</span></a> 〜 <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>を読んだ後に<a class="reference internal" href="#fig-ch01-dependency"><span class="std std-numref">図 1.3</span></a> の矢印をたどって必要な章へ進んでよい。たとえば常微分方程式のシミュレーションが目的なら <a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a> → <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a> → <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>、偏微分方程式が目的ならさらに <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a> → <a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a> → <a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a> → <a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>と進むのがよい。</p>
+<section id="id8">
+<h3><span class="section-number">1.3.1. </span>各章の構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>以降の各章では、1 つの手法を原則として次の順に説明する。</p>
+<ol class="arabic simple">
+<li><p><strong>考え方</strong>: その手法が必要になる理由と、基本的なアイデアを図や簡単な例で示す。</p></li>
+<li><p><strong>導出</strong>: テイラー展開などを使って手法の式を導き、誤差の次数・安定条件・収束条件の要点を示す。厳密な証明は省き、参考文献（<a class="reference internal" href="appendix_e_references.html#app-e"><span class="std std-ref">付録 E</span></a>）に譲る。</p></li>
+<li><p><strong>NumPy による最小実装</strong>: 手法をそのまま NumPy で実装する。理解のためのコードであり、効率や例外処理よりも式との対応の分かりやすさを優先する。</p></li>
+<li><p><strong>誤差・収束の実験</strong>: 刻み幅や反復回数を変えて誤差を測り、両対数グラフなどで理論の次数と比べる。理論と食い違う場合（丸め誤差が支配的になる領域など）も示す。</p></li>
+<li><p><strong>実用ライブラリでの書き方</strong>: SciPy などの関数で同じ問題を解く方法と、そのときに指定すべき引数（許容誤差など）を説明する。</p></li>
+</ol>
+<p>自作の実装は仕組みを理解するためのものであり、実務では十分に検証された SciPy などのライブラリを使うべきである。ただし、ライブラリを正しく使うには、その中の手法がどのような場合に失敗するかを知っている必要がある。本書が自作の実装と実験を重視するのはそのためである。</p>
+<p>各章の最後には「まとめ」と「確認問題」を置いた。確認問題には（計算・導出）（考察）（実装）の 3 種類があり、解答と解説は<a class="reference internal" href="appendix_f_answers.html#app-f"><span class="std std-ref">付録 F</span></a> にまとめてある。</p>
+</section>
+</section>
+<section id="ch01-setup">
+<span id="id9"></span><h2><span class="section-number">1.4. </span>環境構築<a class="headerlink" href="#ch01-setup" title="Link to this heading"></a></h2>
+<p>本書のサンプルは Python 3.12 以降と、次のライブラリで動作する。本書の図とサンプルの実行結果は、Python 3.14、NumPy 2.5、SciPy 1.18、matplotlib 3.11 の環境で作成した。</p>
+<table class="docutils align-default" id="tab-ch01-libraries">
+<caption><span class="caption-number">表 1.4 </span><span class="caption-text">本書で使うライブラリ</span><a class="headerlink" href="#tab-ch01-libraries" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ライブラリ</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NumPy</p></td>
+<td><p>配列と線形代数の基本的な計算。本書の自作の実装はすべて NumPy で書く。</p></td>
+</tr>
+<tr class="row-odd"><td><p>SciPy</p></td>
+<td><p>実用的な数値計算の関数群（方程式の求解、積分、常微分方程式、疎行列、最適化など）。</p></td>
+</tr>
+<tr class="row-even"><td><p>matplotlib</p></td>
+<td><p>グラフの描画。サンプルの一部はグラフを PNG ファイルとして保存する。</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id10">
+<h3><span class="section-number">1.4.1. </span>インストール<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Python をインストールした後、仮想環境を作ってライブラリをインストールするとよい。Windows のコマンドプロンプトでは次のようにする（macOS や Linux では 2 行目を <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code> に読み替える）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>python -m venv .venv
+<span class="linenos">2</span>.venv\Scripts\activate
+<span class="linenos">3</span>python -m pip install numpy scipy matplotlib
+</pre></div>
+</div>
+<p>インストールできたかどうかは、次のサンプルで確かめられる。ライブラリの版を表示し、小さな連立一次方程式と積分を計算する。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 1.2 </span><span class="caption-text">check_environment.py（動作確認の計算）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">small_computation</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;NumPy と SciPy が動くことを小さな計算で確かめる.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    連立一次方程式 A x = b を解いたときの残差のノルムと、</span>
+<span class="linenos"> 5</span><span class="sd">    積分 int_0^1 x^2 dx（厳密値 1/3）の数値積分の誤差を返す。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        (連立一次方程式の残差のノルム, 数値積分の誤差)</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]])</span>
+<span class="linenos">11</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="linenos">12</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">residual</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span> <span class="o">-</span> <span class="n">b</span><span class="p">))</span>
+<span class="linenos">14</span>    <span class="n">value</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">quad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">residual</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/8e71d5b5fd3ad4e7d2403f2f8a1129a6/check_environment.py"><code class="xref download docutils literal notranslate"><span class="pre">check_environment.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>本書の作成に使った環境での実行結果は次のとおりである。表示される版は環境によって異なる。また、残差や誤差の値も、使われる線形代数ライブラリや CPU によってわずかに異なることがある（いずれも <span class="math notranslate nohighlight">\(10^{-15}\)</span> 程度以下なら正常である）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ライブラリの版（実行環境によって異なる）
+  Python     3.14.6
+  NumPy      2.5.1
+  SciPy      1.18.1
+  matplotlib 3.11.2
+動作確認
+  連立一次方程式の残差 = 0.000e+00
+  数値積分の誤差       = 5.551e-17
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3><span class="section-number">1.4.2. </span>サンプルの実行方法<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>サンプルは章ごとのフォルダ（<code class="docutils literal notranslate"><span class="pre">examples/ch02_floating_point/</span></code> など）に置いてある。本文中の各サンプルの直後にあるリンクから個別にダウンロードできるほか、<a class="reference internal" href="appendix_d_samples.html#app-d"><span class="std std-ref">付録 D</span></a> からすべてのサンプルを ZIP ファイル（examples.zip）でまとめてダウンロードできる。確認問題の実装の解答は <code class="docutils literal notranslate"><span class="pre">examples/exercises/</span></code> にある。</p>
+<p>サンプルは、そのサンプルがある章のフォルダに移動してから実行する。同じ章のフォルダの別のファイルを読み込む（import する）サンプルがあるためである。他の章のフォルダのファイルは読み込まないので、章のフォルダだけをダウンロードしても動く。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>cd examples\ch02_floating_point
+<span class="linenos">2</span>python machine_epsilon.py
+</pre></div>
+</div>
+<p>各サンプルは単体で実行でき、結果を標準出力に表示する。本文に載せた実行結果は、このようにして実行したときの出力そのものである。グラフを描くサンプルは、PNG ファイルを実行したフォルダに保存する（画面には表示しない）。</p>
+<p>サンプルには型ヒントを付け、flake8（行長 120 文字）と mypy（<code class="docutils literal notranslate"><span class="pre">strict</span> <span class="pre">=</span> <span class="pre">True</span></code>）の検査を通している。型ヒントは読み飛ばしても内容の理解には差し支えない。配列の型は <code class="docutils literal notranslate"><span class="pre">npt.NDArray[np.float64]</span></code>（<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">numpy.typing</span> <span class="pre">as</span> <span class="pre">npt</span></code>）と書いている。</p>
+</section>
+</section>
+<section id="ch01-notation">
+<span id="id12"></span><h2><span class="section-number">1.5. </span>本書の表記<a class="headerlink" href="#ch01-notation" title="Link to this heading"></a></h2>
+<p>本書で使う主な記号を表にまとめる。記号の一覧は<a class="reference internal" href="appendix_b_symbols.html#app-b"><span class="std std-ref">付録 B</span></a> にもある。</p>
+<table class="docutils align-default" id="tab-ch01-notation">
+<caption><span class="caption-number">表 1.5 </span><span class="caption-text">本書の主な表記</span><a class="headerlink" href="#tab-ch01-notation" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>表記</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bm{x}, \bm{b}\)</span></p></td>
+<td><p>ベクトル（太字の小文字）。成分は <span class="math notranslate nohighlight">\(x_i\)</span> と書く。ベクトルは列ベクトルとする。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A, L, U\)</span></p></td>
+<td><p>行列（大文字）。成分は <span class="math notranslate nohighlight">\(a_{ij}\)</span>、転置は <span class="math notranslate nohighlight">\(A^\top\)</span> と書く。</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\|\bm{x}\|, \|A\|\)</span></p></td>
+<td><p>ベクトルと行列のノルム。添字の無いものは 2 ノルム（<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>刻み幅（空間や独立変数の刻み）。</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<td><p>時間刻み（偏微分方程式などで空間の刻みと区別する場合）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\eps\)</span></p></td>
+<td><p>計算機イプシロン。倍精度では <span class="math notranslate nohighlight">\(2^{-52} \approx 2.22 \times 10^{-16}\)</span>（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）。</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(u\)</span></p></td>
+<td><p>単位丸め誤差 <span class="math notranslate nohighlight">\(u = \eps / 2\)</span>。丸めの相対誤差の上限（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathrm{fl}(x)\)</span></p></td>
+<td><p>実数 <span class="math notranslate nohighlight">\(x\)</span> を浮動小数点数に丸めた値、または式 <span class="math notranslate nohighlight">\(x\)</span> を浮動小数点数の演算で計算した値。</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\cond(A)\)</span></p></td>
+<td><p>行列 <span class="math notranslate nohighlight">\(A\)</span> の条件数（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(O(h^p)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(h \to 0\)</span> のとき、<span class="math notranslate nohighlight">\(h^p\)</span> の定数倍以下で抑えられる量（誤差の次数）。</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(O(n^3)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n \to \infty\)</span> のとき、<span class="math notranslate nohighlight">\(n^3\)</span> の定数倍以下で抑えられる量（計算量）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{x}^*,\ x^*\)</span></p></td>
+<td><p>方程式の真の解（反復法の極限）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>オーダー記法 <span class="math notranslate nohighlight">\(O(\cdot)\)</span> は、<span class="math notranslate nohighlight">\(h \to 0\)</span> の極限（誤差）と <span class="math notranslate nohighlight">\(n \to \infty\)</span> の極限（計算量）の 2 つの意味で使う。どちらの意味かは文脈から分かるが、<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で改めて整理する。</p>
+<p>文中に示すコードには行番号を付けた。サンプルファイルから引用したコードの直後にはダウンロードのリンクを置き、実行結果は「実行結果」として行番号を付けずに示す。人名の付いた手法は、初出で英語の表記を括弧で併記する（例: ニュートン法（Newton's method））。用語の英語表記は<a class="reference internal" href="appendix_c_glossary.html#app-c"><span class="std std-ref">付録 C</span></a> にまとめてある。</p>
+</section>
+<section id="ch01-summary">
+<span id="id13"></span><h2><span class="section-number">1.6. </span>まとめ<a class="headerlink" href="#ch01-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>数値解析は、数学の問題の答えを有限回の演算で近似的に求める方法を設計し、その近似の良さを解析する学問である。</p></li>
+<li><p>計算機で数学を扱う難しさは、有限桁の数（丸め誤差）、無限の操作の打ち切り（打ち切り誤差）、有限の計算資源（計算量）の 3 つに由来する。本書では各手法を誤差・安定性・計算量の 3 つの観点で評価する。</p></li>
+<li><p>オイラー法の例では、誤差が刻み幅 <span class="math notranslate nohighlight">\(h\)</span> に比例して減ること（1 次の方法）、誤差を減らすには計算量が増えること、刻み幅が大きすぎると計算が破綻すること（安定性）を観察した。</p></li>
+<li><p>シミュレーションはモデル化・離散化・求解・検証・可視化の段階からなり、それぞれの段階で異なる種類の誤差が入る。</p></li>
+<li><p><a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>と <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>は本書全体の土台であり、以降の章はその概念を前提とする。</p></li>
+</ul>
+</section>
+<section id="ch01-exercises">
+<span id="id14"></span><h2><span class="section-number">1.7. </span>確認問題<a class="headerlink" href="#ch01-exercises" title="Link to this heading"></a></h2>
+<p id="ex-ch01-1"><strong>問 1.1</strong>（考察）振り子の運動をシミュレーションして周期を求めたい。<a class="reference internal" href="#fig-ch01-flow"><span class="std std-numref">図 1.2</span></a> の各段階（モデル化・離散化・求解・検証）で、どのような誤差が入り得るかを具体的に挙げよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch01-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch01-2"><strong>問 1.2</strong>（計算・導出）減衰の方程式 <a class="reference internal" href="#equation-eq-ch01-decay">(1.1)</a> にオイラー法 <a class="reference internal" href="#equation-eq-ch01-euler">(1.2)</a> を適用する。(1) <span class="math notranslate nohighlight">\(y_n = (1 - kh)^n y_0\)</span> を示せ。(2) 時刻 <span class="math notranslate nohighlight">\(t = nh\)</span> を固定して <span class="math notranslate nohighlight">\(h \to 0\)</span> とすると <span class="math notranslate nohighlight">\(y_n \to y_0 e^{-kt}\)</span> となること、および誤差が近似的に <span class="math notranslate nohighlight">\(y_0 e^{-kt} k^2 t h / 2\)</span> となることを示し、本文の実行結果と比べよ。(3) 刻み幅がどの範囲にあるとき、数値解は振動するか。また、どの範囲で発散するか。<a class="reference internal" href="appendix_f_answers.html#ans-ch01-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch01-3"><strong>問 1.3</strong>（実装）オイラー法の代わりに、次の式で進めるホイン法（Heun's method）</p>
+<div class="math notranslate nohighlight">
+\[s_1 = f(y_i), \quad s_2 = f(y_i + h s_1), \quad y_{i+1} = y_i + \frac{h}{2}(s_1 + s_2)\]</div>
+<p>（ここでは <span class="math notranslate nohighlight">\(f(y) = -ky\)</span>）で減衰の方程式を解き、刻み幅を半分にしたときに誤差が何分の 1 になるかを調べよ。ホイン法の誤差の次数は何次と考えられるか。<a class="reference internal" href="appendix_f_answers.html#ans-ch01-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch01-4"><strong>問 1.4</strong>（考察）オイラー法で精度の良い答えを得ようとして、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> をどこまでも小さくしていくことには、誤差・安定性・計算量の観点からどのような利点と問題点があるか。<a class="reference internal" href="appendix_f_answers.html#ans-ch01-4"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="数値解析入門" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch02_floating_point.html" class="btn btn-neutral float-right" title="2. 浮動小数点数と誤差" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

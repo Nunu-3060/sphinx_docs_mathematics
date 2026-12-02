@@ -1,0 +1,861 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. 条件数・安定性・収束 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="4. 非線形方程式" href="ch04_nonlinear_equations.html" />
+    <link rel="prev" title="2. 浮動小数点数と誤差" href="ch02_floating_point.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. 条件数・安定性・収束</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-condition">3.1. 問題の条件数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3.1.1. 条件数の定義</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">3.1.2. いくつかの関数の条件数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">3.1.3. 複数の入力を持つ問題と行列の条件数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-stability">3.2. アルゴリズムの安定性</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">3.2.1. 前進誤差と後退誤差</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">3.2.2. 後退安定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">3.2.3. 不安定なアルゴリズムの例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-problem-or-algorithm">3.3. 「悪い問題」と「悪い解き方」の区別</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">3.3.1. 例 1: 悪い問題（展開した多項式の評価）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cos-x">3.3.2. 例 2: 悪い解き方（<span class="math notranslate nohighlight">\(1 - \cos x\)</span>）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-convergence">3.4. 収束と収束次数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">3.4.1. 反復法と収束</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">3.4.2. 収束次数の定義</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">3.4.3. 3 つの反復の比較</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-order-experiment">3.5. 誤差の次数を実験で確かめる</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id17">3.5.1. 両対数グラフの傾き</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">3.5.2. 丸め誤差による下限</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-stopping">3.6. 停止条件の決め方</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id20">3.6.1. 残差と誤差の違い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">3.6.2. 許容誤差の決め方</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-summary">3.7. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch03-exercises">3.8. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>条件数・安定性・収束</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch03">
+<span id="id1"></span><h1><span class="section-number">3. </span>条件数・安定性・収束<a class="headerlink" href="#ch03" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>では、浮動小数点数の 1 回の演算の誤差が単位丸め誤差 <span class="math notranslate nohighlight">\(u\)</span> 以下であることを見た。それでも計算結果が大きく狂うことがあるのはなぜか。本章では、その原因を<strong>問題</strong>の側と<strong>解き方（アルゴリズム）</strong>の側に分けて考える。問題の側の性質を表すのが<strong>条件数</strong>であり、解き方の側の性質を表すのが<strong>安定性</strong>（特に<strong>後退安定</strong>）である。両者を区別すると、「誤差が大きいとき、何を直せばよいか」が判断できるようになる。後半では、反復法の速さを表す<strong>収束次数</strong>と、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> に対する誤差の次数を両対数グラフで実験的に測る方法、反復法の停止条件の決め方を扱う。本章の概念と技法は、以降のすべての章で使う。</p>
+<section id="ch03-condition">
+<span id="id2"></span><h2><span class="section-number">3.1. </span>問題の条件数<a class="headerlink" href="#ch03-condition" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">3.1.1. </span>条件数の定義<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>入力 <span class="math notranslate nohighlight">\(x\)</span> から答え <span class="math notranslate nohighlight">\(y = f(x)\)</span> を求める問題を考える。入力には、測定の誤差や浮動小数点数に丸めた誤差が必ず含まれている。入力が <span class="math notranslate nohighlight">\(x\)</span> から <span class="math notranslate nohighlight">\(x + \Delta x\)</span> にわずかにずれたとき、答えがどれだけずれるかは、どのように計算するか（アルゴリズム）とは無関係に、問題 <span class="math notranslate nohighlight">\(f\)</span> そのものによって決まる。この感度を表すのが条件数である。</p>
+<p><span class="math notranslate nohighlight">\(f\)</span> が微分可能なら、<span class="math notranslate nohighlight">\(f(x + \Delta x) - f(x) \approx f'(x)\,\Delta x\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-rel-cond">
+<span class="eqno">(3.1)<a class="headerlink" href="#equation-eq-ch03-rel-cond" title="Link to this equation"></a></span>\[\frac{|f(x + \Delta x) - f(x)|}{|f(x)|} \approx \kappa_f(x)\,\frac{|\Delta x|}{|x|}, \qquad \kappa_f(x) = \left|\frac{x f'(x)}{f(x)}\right|\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(\kappa_f(x)\)</span> を、点 <span class="math notranslate nohighlight">\(x\)</span> での <span class="math notranslate nohighlight">\(f\)</span> の<strong>相対条件数</strong>（relative condition number）という。入力の相対誤差が <span class="math notranslate nohighlight">\(\kappa_f(x)\)</span> 倍に拡大されて答えの相対誤差になる、という意味である。また、絶対誤差どうしの比 <span class="math notranslate nohighlight">\(|f'(x)|\)</span> を<strong>絶対条件数</strong>という。本書で単に条件数というときは相対条件数を指す。<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の式 <a class="reference internal" href="ch02_floating_point.html#equation-eq-ch02-propagation">(2.12)</a> で現れた係数は、この相対条件数である。</p>
+<p>条件数が大きい問題を<strong>悪条件</strong>（ill-conditioned）、小さい問題を<strong>良条件</strong>（well-conditioned）という。どこからが「大きい」かは目的によるが、次の目安が役に立つ。入力を倍精度に丸めるだけで相対誤差 <span class="math notranslate nohighlight">\(u \approx 10^{-16}\)</span> が入るので、どんなに正確に計算しても、答えの相対誤差は <span class="math notranslate nohighlight">\(\kappa_f(x)\,u\)</span> 程度は避けられない。すなわち</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-digits">
+<span class="eqno">(3.2)<a class="headerlink" href="#equation-eq-ch03-digits" title="Link to this equation"></a></span>\[(\text{digits lost}) \approx \log_{10} \kappa_f(x)\]</div>
+<p>桁が失われる。<span class="math notranslate nohighlight">\(\kappa = 10^4\)</span> なら約 16 桁のうち 4 桁を失い、残りは 12 桁程度になる。<span class="math notranslate nohighlight">\(\kappa \gtrsim 1/u \approx 10^{16}\)</span> なら、答えには 1 桁の意味も無いかもしれない。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">3.1.2. </span>いくつかの関数の条件数<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>式 <a class="reference internal" href="#equation-eq-ch03-rel-cond">(3.1)</a> から、代表的な関数の相対条件数は次のようになる。</p>
+<table class="docutils align-default" id="tab-ch03-cond">
+<caption><span class="caption-number">表 3.1 </span><span class="caption-text">代表的な関数の相対条件数</span><a class="headerlink" href="#tab-ch03-cond" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>関数 <span class="math notranslate nohighlight">\(f(x)\)</span></p></th>
+<th class="head"><p>相対条件数 <span class="math notranslate nohighlight">\(\kappa_f(x)\)</span></p></th>
+<th class="head"><p>悪条件になる場所</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sqrt{x}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/2\)</span></p></td>
+<td><p>無し（常に良条件）</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x^n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|n|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|n|\)</span> が大きいとき</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e^x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|x|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|x|\)</span> が大きいとき</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\log x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/|\log x|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \approx 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x - a\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|x|/|x - a|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \approx a\)</span>（桁落ち）</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sin x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|x \cot x|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \approx k\pi\)</span>（<span class="math notranslate nohighlight">\(k \ne 0\)</span>）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\tan x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(|x| / |\sin x \cos x|\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \approx \pi/2 + k\pi\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>関数の値が 0 になる点の近くでは、相対条件数は大きくなりやすい。答えが小さいので、わずかな絶対的なずれでも相対的には大きなずれになるからである。たとえば <span class="math notranslate nohighlight">\(\log x\)</span> は <span class="math notranslate nohighlight">\(x = 1\)</span> で 0 になるので、<span class="math notranslate nohighlight">\(x = 1.0001\)</span> では条件数が <span class="math notranslate nohighlight">\(10^4\)</span> になる。これは <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の桁落ちと同じ現象を、問題の性質として表したものである。</p>
+<p>条件数を式で求め、さらに入力を実際に相対的に <span class="math notranslate nohighlight">\(10^{-9}\)</span> だけ変えて出力の変化の比を測ってみる。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 3.1 </span><span class="caption-text">condition_number.py（相対条件数）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">relative_condition_number</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">df</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;関数 f の点 x での相対条件数 |x f&#39;(x) / f(x)| を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 関数。</span>
+<span class="linenos"> 6</span><span class="sd">        df: f の導関数。</span>
+<span class="linenos"> 7</span><span class="sd">        x: 条件数を求める点（f(x) != 0）。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        相対条件数。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">df</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/f79b8cbb4fe06c4bcfd875f04815f681/condition_number.py"><code class="xref download docutils literal notranslate"><span class="pre">condition_number.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。kappa (formula) が式 <a class="reference internal" href="#equation-eq-ch03-rel-cond">(3.1)</a> の値、measured が実際に入力を変えて測った拡大率である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>    f(x)         x  kappa (formula)     measured
+ sqrt(x)   2.00000       5.0000e-01   5.0000e-01
+  exp(x)  10.00000       1.0000e+01   1.0000e+01
+  log(x)   1.00010       1.0000e+04   1.0000e+04
+   x - 1   1.00010       1.0001e+04   1.0001e+04
+  sin(x)   3.14159       1.1839e+06   1.1839e+06
+  tan(x)   1.57070       1.6306e+04   1.6306e+04
+
+cond(A) = 4.0002e+04
+x               = [1. 1.]
+x（右辺を摂動） = [-4.4408921e-12  2.0000000e+00]
+右辺の相対変化 = 3.535e-05, 解の相対変化 = 1.000e+00, 比 = 2.828e+04
+</pre></div>
+</div>
+<p>両者はよく一致している。<span class="math notranslate nohighlight">\(\sin x\)</span> は <span class="math notranslate nohighlight">\(x = 3.14159\)</span>（<span class="math notranslate nohighlight">\(\pi\)</span> の近く）で条件数が約 <span class="math notranslate nohighlight">\(10^6\)</span> になり、<span class="math notranslate nohighlight">\(\tan x\)</span> も <span class="math notranslate nohighlight">\(\pi/2\)</span> の近くで悪条件になる。<a class="reference internal" href="#fig-ch03-condition"><span class="std std-numref">図 3.1</span></a> は、いくつかの関数の相対条件数を <span class="math notranslate nohighlight">\(x\)</span> の関数として描いたものである。<span class="math notranslate nohighlight">\(\log x\)</span> は <span class="math notranslate nohighlight">\(x = 1\)</span> で、<span class="math notranslate nohighlight">\(\sin x\)</span> は <span class="math notranslate nohighlight">\(x = \pi\)</span> で条件数が発散し、<span class="math notranslate nohighlight">\(\sqrt{x}\)</span> は常に <span class="math notranslate nohighlight">\(1/2\)</span> である。</p>
+<figure class="align-default" id="fig-ch03-condition">
+<a class="reference internal image-reference" href="_images/fig_ch03_condition.svg"><img alt="_images/fig_ch03_condition.svg" src="_images/fig_ch03_condition.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.1 </span><span class="caption-text">関数の値を求める問題の相対条件数（点線は <span class="math notranslate nohighlight">\(x = 1\)</span> と <span class="math notranslate nohighlight">\(x = \pi\)</span>）</span><a class="headerlink" href="#fig-ch03-condition" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id5">
+<h3><span class="section-number">3.1.3. </span>複数の入力を持つ問題と行列の条件数<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>入力が複数ある場合も考え方は同じである。たとえば引き算 <span class="math notranslate nohighlight">\(f(x, y) = x - y\)</span> で、<span class="math notranslate nohighlight">\(x, y\)</span> に相対誤差が <span class="math notranslate nohighlight">\(\delta\)</span> 以下の誤差があるとき、答えの相対誤差は <span class="math notranslate nohighlight">\(\frac{|x| + |y|}{|x - y|}\delta\)</span> 以下になる（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の式 <a class="reference internal" href="ch02_floating_point.html#equation-eq-ch02-cancel">(2.9)</a>）。係数 <span class="math notranslate nohighlight">\((|x| + |y|)/|x - y|\)</span> が引き算の条件数であり、桁落ちとは「条件数の大きな引き算」のことである。</p>
+<p>連立一次方程式 <span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> を解く問題では、行列 <span class="math notranslate nohighlight">\(A\)</span> の条件数</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-matrix-cond">
+<span class="eqno">(3.3)<a class="headerlink" href="#equation-eq-ch03-matrix-cond" title="Link to this equation"></a></span>\[\cond(A) = \|A\|\,\|A^{-1}\|\]</div>
+<p>が同じ役割を果たす（ノルムは<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a>）。右辺 <span class="math notranslate nohighlight">\(\bm{b}\)</span> を <span class="math notranslate nohighlight">\(\Delta\bm{b}\)</span> だけ変えたとき、解の相対変化は最大で <span class="math notranslate nohighlight">\(\cond(A)\)</span> 倍の <span class="math notranslate nohighlight">\(\|\Delta\bm{b}\|/\|\bm{b}\|\)</span> になる。上の実行結果の後半は、ほぼ平行な 2 直線 <span class="math notranslate nohighlight">\(x_1 + x_2 = 2\)</span>、<span class="math notranslate nohighlight">\(x_1 + 1.0001 x_2 = 2.0001\)</span> の交点を求める例である。<span class="math notranslate nohighlight">\(\cond(A) \approx 4 \times 10^4\)</span> であり、右辺の 2 番目の成分を <span class="math notranslate nohighlight">\(10^{-4}\)</span> だけ変えると、解は <span class="math notranslate nohighlight">\((1, 1)\)</span> から <span class="math notranslate nohighlight">\((0, 2)\)</span> へと大きく動く。相対変化の比は約 <span class="math notranslate nohighlight">\(2.8 \times 10^4\)</span> で、条件数以下に収まっている。行列の条件数と、連立一次方程式の解の誤差の評価式は <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>で詳しく扱う。</p>
+</section>
+</section>
+<section id="ch03-stability">
+<span id="id6"></span><h2><span class="section-number">3.2. </span>アルゴリズムの安定性<a class="headerlink" href="#ch03-stability" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">3.2.1. </span>前進誤差と後退誤差<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>条件数は問題の性質であった。次に、アルゴリズムの性質を考える。問題 <span class="math notranslate nohighlight">\(y = f(x)\)</span> を浮動小数点数で計算するアルゴリズムを <span class="math notranslate nohighlight">\(\hat{f}\)</span> とし、その計算結果を <span class="math notranslate nohighlight">\(\hat{y} = \hat{f}(x)\)</span> とする。<span class="math notranslate nohighlight">\(\hat{y}\)</span> の誤差の測り方には 2 つある（<a class="reference internal" href="#fig-ch03-forward-backward"><span class="std std-numref">図 3.2</span></a>）。</p>
+<p><strong>前進誤差</strong>（forward error）は、答えの空間での誤差 <span class="math notranslate nohighlight">\(|\hat{y} - y|\)</span>（または相対誤差 <span class="math notranslate nohighlight">\(|\hat{y} - y|/|y|\)</span>）である。これは私たちが本当に知りたい誤差である。</p>
+<p><strong>後退誤差</strong>（backward error）は、入力の空間で測った誤差である。計算結果 <span class="math notranslate nohighlight">\(\hat{y}\)</span> が、少しずれた入力に対する正確な答え <span class="math notranslate nohighlight">\(\hat{y} = f(x + \Delta x)\)</span> になっているとき、そのような <span class="math notranslate nohighlight">\(\Delta x\)</span> のうち最小のもの <span class="math notranslate nohighlight">\(|\Delta x|\)</span>（または <span class="math notranslate nohighlight">\(|\Delta x|/|x|\)</span>）を後退誤差という。「計算結果は、どれだけずれた問題の正確な答えか」を問うものである。</p>
+<figure class="align-default" id="fig-ch03-forward-backward">
+<a class="reference internal image-reference" href="_images/fig_ch03_forward_backward.svg"><img alt="_images/fig_ch03_forward_backward.svg" src="_images/fig_ch03_forward_backward.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.2 </span><span class="caption-text">前進誤差と後退誤差。実際の計算結果 <span class="math notranslate nohighlight">\(\hat{y}\)</span> を、ずれた入力 <span class="math notranslate nohighlight">\(x + \Delta x\)</span> に対する正確な答えとみなす。</span><a class="headerlink" href="#fig-ch03-forward-backward" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>後退誤差の考え方が便利なのは、計算の途中で入った丸め誤差を「入力のずれ」に押し付けて評価できるからである。入力にはもともと <span class="math notranslate nohighlight">\(u\)</span> 程度の誤差（丸め・測定）があるので、後退誤差が <span class="math notranslate nohighlight">\(u\)</span> 程度なら、計算はそれ以上の害を与えていないといえる。</p>
+<p>前進誤差と後退誤差は、条件数で結び付けられる。<span class="math notranslate nohighlight">\(\hat{y} = f(x + \Delta x)\)</span> に式 <a class="reference internal" href="#equation-eq-ch03-rel-cond">(3.1)</a> を当てはめると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-fwd-bwd">
+<span class="eqno">(3.4)<a class="headerlink" href="#equation-eq-ch03-fwd-bwd" title="Link to this equation"></a></span>\[\frac{|\hat{y} - y|}{|y|} \lesssim \kappa_f(x) \times \frac{|\Delta x|}{|x|}, \qquad \text{i.e.} \quad (\text{forward error}) \lesssim (\text{condition number}) \times (\text{backward error})\]</div>
+<p>が成り立つ。これは本章で最も重要な関係式である。前進誤差の大きさを、問題の性質（条件数）とアルゴリズムの性質（後退誤差）の積に分解している。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">3.2.2. </span>後退安定<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>どんな入力 <span class="math notranslate nohighlight">\(x\)</span> に対しても、計算結果 <span class="math notranslate nohighlight">\(\hat{y}\)</span> の相対後退誤差が <span class="math notranslate nohighlight">\(u\)</span> の小さな定数倍で抑えられるアルゴリズムを<strong>後退安定</strong>（backward stable）という。後退安定なアルゴリズムの前進誤差は、式 <a class="reference internal" href="#equation-eq-ch03-fwd-bwd">(3.4)</a> より <span class="math notranslate nohighlight">\(\kappa_f(x)\,u\)</span> 程度であり、これは入力を丸めただけで避けられない誤差と同じ大きさである。つまり、後退安定なアルゴリズムは「その問題に対して望み得る最善の精度」を与える。</p>
+<p>最も簡単な例は、浮動小数点数の 1 回の演算である。<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の式 <a class="reference internal" href="ch02_floating_point.html#equation-eq-ch02-model">(2.4)</a> より</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{fl}(x + y) = (x + y)(1 + \delta) = x(1 + \delta) + y(1 + \delta), \qquad |\delta| \le u\]</div>
+<p>なので、計算結果は入力を相対的に <span class="math notranslate nohighlight">\(u\)</span> 以下だけずらした <span class="math notranslate nohighlight">\(x(1 + \delta)\)</span> と <span class="math notranslate nohighlight">\(y(1 + \delta)\)</span> の正確な和である。したがって足し算は後退安定である。それでも桁落ちで前進誤差が大きくなり得るのは、引き算の条件数 <span class="math notranslate nohighlight">\((|x| + |y|)/|x - y|\)</span> が大きいためである。</p>
+<p>実用的に重要な例は、連立一次方程式の解法である。部分ピボット選択付きのガウスの消去法（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）は、実用上ほぼ後退安定であることが知られている。NumPy の <code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> もこの方法（LAPACK）を使う。近似解 <span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> の後退誤差は、残差 <span class="math notranslate nohighlight">\(\bm{r} = \bm{b} - A\hat{\bm{x}}\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-backward-linear">
+<span class="eqno">(3.5)<a class="headerlink" href="#equation-eq-ch03-backward-linear" title="Link to this equation"></a></span>\[\eta = \frac{\|\bm{b} - A\hat{\bm{x}}\|}{\|A\|\,\|\hat{\bm{x}}\|}\]</div>
+<p>で測れる（<span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> が、行列を相対的に <span class="math notranslate nohighlight">\(\eta\)</span> だけずらした方程式の正確な解になっている）。また、<span class="math notranslate nohighlight">\(\hat{\bm{x}} - \bm{x} = -A^{-1}\bm{r}\)</span> より <span class="math notranslate nohighlight">\(\|\hat{\bm{x}} - \bm{x}\| \le \|A^{-1}\|\,\|\bm{r}\|\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-linear-bound">
+<span class="eqno">(3.6)<a class="headerlink" href="#equation-eq-ch03-linear-bound" title="Link to this equation"></a></span>\[\frac{\|\hat{\bm{x}} - \bm{x}\|}{\|\bm{x}\|} \le \cond(A)\,\frac{\|\bm{r}\|}{\|A\|\,\|\bm{x}\|} \approx \cond(A)\,\eta\]</div>
+<p>が成り立つ。これは式 <a class="reference internal" href="#equation-eq-ch03-fwd-bwd">(3.4)</a> の行列版である。</p>
+<p>悪条件の代表であるヒルベルト行列 <span class="math notranslate nohighlight">\(H_{ij} = 1/(i + j - 1)\)</span> で確かめる。<span class="math notranslate nohighlight">\(\bm{b} = H(1, \ldots, 1)^\top\)</span> を計算してから <code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> で解き、計算機に格納された <span class="math notranslate nohighlight">\(H\)</span> と <span class="math notranslate nohighlight">\(\bm{b}\)</span> に対する厳密解（有理数の演算で求める）と比べる。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 3.2 </span><span class="caption-text">backward_error.py（前進誤差と後退誤差）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">errors_for_hilbert</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;n 次のヒルベルト行列 A について A x = b を解き、誤差を調べる.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    b = A (1, ..., 1)^T を計算してから np.linalg.solve で解き、</span>
+<span class="linenos"> 5</span><span class="sd">    格納された A, b に対する厳密解と比べる。残差も厳密に計算する。ノルムはすべて 2 ノルム。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        n: 行列の次数。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        (条件数 cond(A), 前進誤差 ||x_hat - x|| / ||x||, 後退誤差 ||b - A x_hat|| / (||A|| ||x_hat||))。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">A</span> <span class="o">=</span> <span class="n">hilbert</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">solve_exact</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">x_hat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">forward</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x_hat</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="linenos">18</span>    <span class="n">backward</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">residual_exact</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x_hat</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x_hat</span><span class="p">)))</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cond</span><span class="p">(</span><span class="n">A</span><span class="p">)),</span> <span class="n">forward</span><span class="p">,</span> <span class="n">backward</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/979368ff9aa1cd5ba5260ac352d0a864/backward_error.py"><code class="xref download docutils literal notranslate"><span class="pre">backward_error.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである（forward が前進誤差、backward が式 <a class="reference internal" href="#equation-eq-ch03-backward-linear">(3.5)</a> の後退誤差）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  n     cond(A)     forward    backward  cond*backward
+  2   1.928e+01   0.000e+00   6.924e-17      1.335e-15
+  4   1.551e+04   7.344e-14   1.657e-17      2.571e-13
+  6   1.495e+07   6.188e-11   1.043e-16      1.560e-09
+  8   1.526e+10   2.118e-09   1.355e-16      2.067e-06
+ 10   1.603e+13   5.760e-05   1.269e-16      2.034e-03
+ 12   1.620e+16   7.761e-03   9.162e-17      1.484e+00
+</pre></div>
+</div>
+<p>後退誤差は次数によらず <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度、すなわち <span class="math notranslate nohighlight">\(u\)</span> 程度であり、<code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> は後退安定に振る舞っている。一方、前進誤差は条件数とともに増え、<span class="math notranslate nohighlight">\(n = 12\)</span> では <span class="math notranslate nohighlight">\(8 \times 10^{-3}\)</span> に達する。いずれの次数でも前進誤差は <span class="math notranslate nohighlight">\(\cond(A) \times\)</span> 後退誤差（右端の列）以下であり、式 <a class="reference internal" href="#equation-eq-ch03-linear-bound">(3.6)</a> が成り立っている（<a class="reference internal" href="#fig-ch03-hilbert"><span class="std std-numref">図 3.3</span></a>）。前進誤差が大きいのはアルゴリズムが悪いからではなく、問題が悪条件だからである。</p>
+<figure class="align-default" id="fig-ch03-hilbert">
+<a class="reference internal image-reference" href="_images/fig_ch03_hilbert.svg"><img alt="_images/fig_ch03_hilbert.svg" src="_images/fig_ch03_hilbert.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.3 </span><span class="caption-text">ヒルベルト行列の連立一次方程式を <code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> で解いたときの前進誤差・後退誤差・条件数</span><a class="headerlink" href="#fig-ch03-hilbert" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id9">
+<h3><span class="section-number">3.2.3. </span>不安定なアルゴリズムの例<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>後退安定でない（不安定な）アルゴリズムは、良条件の問題に対しても大きな誤差を生む。典型的なのは、途中の誤差を拡大し続ける漸化式である。積分</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-integral">
+<span class="eqno">(3.7)<a class="headerlink" href="#equation-eq-ch03-integral" title="Link to this equation"></a></span>\[I_n = \int_0^1 x^n e^{x - 1}\,dx \qquad (n = 0, 1, 2, \ldots)\]</div>
+<p>は、部分積分により漸化式 <span class="math notranslate nohighlight">\(I_n = 1 - n I_{n-1}\)</span>、<span class="math notranslate nohighlight">\(I_0 = 1 - e^{-1}\)</span> を満たす。被積分関数は正で <span class="math notranslate nohighlight">\(e^{x-1} \le 1\)</span> なので <span class="math notranslate nohighlight">\(0 &lt; I_n &lt; 1/(n + 1)\)</span> であり、<span class="math notranslate nohighlight">\(I_n\)</span> は <span class="math notranslate nohighlight">\(n\)</span> とともに 0 に近づく。この漸化式で <span class="math notranslate nohighlight">\(I_1, I_2, \ldots\)</span> を順に計算してみる。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 3.3 </span><span class="caption-text">recurrence_stability.py（前向きの漸化式）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">forward_recurrence</span><span class="p">(</span><span class="n">n_max</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;I_n = int_0^1 x^n e^(x-1) dx を漸化式 I_n = 1 - n I_{n-1} で前向きに計算する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        n_max: 計算する最大の n。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        I_0, I_1, ..., I_{n_max} の計算値の配列。</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># I_0 = 1 - 1/e（ここに丸め誤差が入る）</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">13</span>        <span class="n">values</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">n</span> <span class="o">*</span> <span class="n">values</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># 前の誤差が n 倍される</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">values</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/d8424e1b789415acb8ea5e2c5b7da766/recurrence_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">recurrence_stability.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>数値積分（<code class="docutils literal notranslate"><span class="pre">scipy.integrate.quad</span></code>）による基準値と比べた結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  n        forward      reference       error      n! * u
+  0   6.321206e-01   6.321206e-01   1.110e-16   1.110e-16
+  2   2.642411e-01   2.642411e-01   5.551e-17   2.220e-16
+  4   1.708934e-01   1.708934e-01   3.331e-16   2.665e-15
+  6   1.268024e-01   1.268024e-01   8.965e-15   7.994e-14
+  8   1.009320e-01   1.009320e-01   5.011e-13   4.476e-12
+ 10   8.387707e-02   8.387707e-02   4.510e-11   4.029e-10
+ 12   7.177325e-02   7.177325e-02   5.953e-09   5.318e-08
+ 14   6.273108e-02   6.273216e-02   1.084e-06   9.679e-06
+ 16   5.545930e-02   5.571935e-02   2.600e-04   2.323e-03
+ 18  -2.945367e-02   5.011985e-02   7.957e-02   7.108e-01
+ 20  -3.019239e+01   4.554488e-02   3.024e+01   2.701e+02
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(n = 18\)</span> で値が負になり、<span class="math notranslate nohighlight">\(n = 20\)</span> では <span class="math notranslate nohighlight">\(-30\)</span> という、<span class="math notranslate nohighlight">\(0 &lt; I_n &lt; 1/21\)</span> に反する値になる。原因は次のとおりである。<span class="math notranslate nohighlight">\(I_0\)</span> を丸めたときの誤差を <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> とすると、計算値 <span class="math notranslate nohighlight">\(\hat{I}_n\)</span> の誤差 <span class="math notranslate nohighlight">\(\varepsilon_n = \hat{I}_n - I_n\)</span> は <span class="math notranslate nohighlight">\(\varepsilon_n = -n\,\varepsilon_{n-1}\)</span> を満たし、<span class="math notranslate nohighlight">\(|\varepsilon_n| = n!\,|\varepsilon_0|\)</span> と階乗で増える。<span class="math notranslate nohighlight">\(20! \approx 2.4 \times 10^{18}\)</span> なので、<span class="math notranslate nohighlight">\(10^{-17}\)</span> 程度の最初の誤差が 30 程度に拡大される（<a class="reference internal" href="#fig-ch03-recurrence"><span class="std std-numref">図 3.4</span></a>）。積分 <span class="math notranslate nohighlight">\(I_n\)</span> を求める問題そのものは良条件であり、悪いのは解き方である。同じ漸化式を逆向きに <span class="math notranslate nohighlight">\(I_{n-1} = (1 - I_n)/n\)</span> と使えば、誤差は 1 ステップごとに <span class="math notranslate nohighlight">\(1/n\)</span> 倍に縮むので安定になる（問 3.5）。</p>
+<figure class="align-default" id="fig-ch03-recurrence">
+<a class="reference internal image-reference" href="_images/fig_ch03_recurrence.svg"><img alt="_images/fig_ch03_recurrence.svg" src="_images/fig_ch03_recurrence.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.4 </span><span class="caption-text">漸化式 <span class="math notranslate nohighlight">\(I_n = 1 - n I_{n-1}\)</span> を前向きに計算したときの誤差と <span class="math notranslate nohighlight">\(n!\,u\)</span></span><a class="headerlink" href="#fig-ch03-recurrence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>このように誤差が段階ごとに増幅される現象は、常微分方程式や偏微分方程式の時間発展の計算でも現れる。<a class="reference internal" href="ch01_introduction.html#ch01"><span class="std std-ref">1 章</span></a>のオイラー法で刻み幅が大きすぎると数値解が発散したのも、1 ステップごとに誤差が <span class="math notranslate nohighlight">\(|1 - kh|\)</span> 倍されるからである。常微分方程式の解法の安定性は <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>で、偏微分方程式の差分法の安定性は <a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>で扱う。そこでの「安定性」は、本節の考え方を時間発展に当てはめたものである。</p>
+</section>
+</section>
+<section id="ch03-problem-or-algorithm">
+<span id="id10"></span><h2><span class="section-number">3.3. </span>「悪い問題」と「悪い解き方」の区別<a class="headerlink" href="#ch03-problem-or-algorithm" title="Link to this heading"></a></h2>
+<p>計算結果の誤差が大きいとき、その原因は「問題が悪条件である」か「アルゴリズムが不安定である」かのどちらか（または両方）である。式 <a class="reference internal" href="#equation-eq-ch03-fwd-bwd">(3.4)</a> に従って整理すると、<a class="reference internal" href="#tab-ch03-diagnosis"><span class="std std-numref">表 3.2</span></a> のようになる。</p>
+<table class="docutils align-default" id="tab-ch03-diagnosis">
+<caption><span class="caption-number">表 3.2 </span><span class="caption-text">誤差の原因と対策</span><a class="headerlink" href="#tab-ch03-diagnosis" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>安定なアルゴリズム</p></th>
+<th class="head"><p>不安定なアルゴリズム</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>良条件の問題</p></td>
+<td><p>正確な答えが得られる</p></td>
+<td><p>誤差が大きい。アルゴリズム（式の形）を変えれば直る</p></td>
+</tr>
+<tr class="row-odd"><td><p>悪条件の問題</p></td>
+<td><p>誤差は <span class="math notranslate nohighlight">\(\kappa u\)</span> 程度。アルゴリズムを変えても直らない。問題の立て方を変えるか、精度を上げる</p></td>
+<td><p>誤差が大きい。まずアルゴリズムを安定なものにする</p></td>
+</tr>
+</tbody>
+</table>
+<p>2 つの対策はまったく異なるので、どちらの原因かを見分けることが重要である。次の 2 つの例で考える。</p>
+<section id="id11">
+<h3><span class="section-number">3.3.1. </span>例 1: 悪い問題（展開した多項式の評価）<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>多項式 <span class="math notranslate nohighlight">\(p(x) = (x - 1)^7\)</span> を展開した形</p>
+<div class="math notranslate nohighlight">
+\[p(x) = x^7 - 7x^6 + 21x^5 - 35x^4 + 35x^3 - 21x^2 + 7x - 1\]</div>
+<p>の係数から、ホーナー法で値を計算する。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 3.4 </span><span class="caption-text">ill_vs_unstable.py（ホーナー法）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">horner</span><span class="p">(</span><span class="n">coeffs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ホーナー法で多項式を評価する（係数は高次から並べる）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        coeffs: 多項式の係数 [a_n, a_{n-1}, ..., a_0]。</span>
+<span class="linenos"> 6</span><span class="sd">        x: 評価する点の配列。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        各点での多項式の値。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">coeffs</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">a</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">p</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/c61b736839f02d71088b1f9c6ea7b286/ill_vs_unstable.py"><code class="xref download docutils literal notranslate"><span class="pre">ill_vs_unstable.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(x = 1\)</span> の近くで、展開形（expanded）と因数分解形 <span class="math notranslate nohighlight">\((x - 1)^7\)</span>（factored）を比べた結果は次のとおりである。cond は後述の条件数である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: (x - 1)^7 を展開形（ホーナー法）と因数分解形で評価する
+       x     expanded     factored       cond
+   1.100   1.0000e-07   1.0000e-07   1.80e+09
+   1.010   7.9936e-15   1.0000e-14   1.33e+16
+   1.001  -1.9984e-15   1.0000e-21   1.28e+23
+   0.999   3.1086e-15  -1.0000e-21   1.28e+23
+
+例 2: 1 - cos x（問題の条件数は x -&gt; 0 で 2 に近づく）
+       x                    naive                   stable  rel.err(naive)
+   1e-01   4.9958347219741794e-03   4.9958347219742341e-03       1.094e-14
+   1e-03   4.9999995832550326e-07   4.9999995833333471e-07       1.566e-11
+   1e-05   5.0000004137018550e-11   4.9999999999583335e-11       8.275e-08
+   1e-07   4.9960036108132044e-15   4.9999999999999953e-15       7.993e-04
+   1e-09   0.0000000000000000e+00   5.0000000000000004e-19       1.000e+00
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(x = 1.001\)</span> では、真の値 <span class="math notranslate nohighlight">\(10^{-21}\)</span> に対して展開形は <span class="math notranslate nohighlight">\(-2 \times 10^{-15}\)</span> と、符号すら合わない。<a class="reference internal" href="#fig-ch03-poly7"><span class="std std-numref">図 3.5</span></a> のように、<span class="math notranslate nohighlight">\(x = 1\)</span> の近くでは展開形の値は <span class="math notranslate nohighlight">\(10^{-15}\)</span> 程度の幅でばらつく。</p>
+<figure class="align-default" id="fig-ch03-poly7">
+<a class="reference internal image-reference" href="_images/fig_ch03_poly7.svg"><img alt="_images/fig_ch03_poly7.svg" src="_images/fig_ch03_poly7.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.5 </span><span class="caption-text"><span class="math notranslate nohighlight">\((x - 1)^7\)</span> を展開形（ホーナー法）と因数分解形で評価した値</span><a class="headerlink" href="#fig-ch03-poly7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ホーナー法は後退安定であることが知られている。計算値は、各係数 <span class="math notranslate nohighlight">\(a_i\)</span> を相対的に <span class="math notranslate nohighlight">\(2nu\)</span> 程度ずらした多項式の正確な値になっている。したがって誤差の原因は問題の側にある。係数 <span class="math notranslate nohighlight">\(a_i\)</span> の相対的な摂動に対する多項式の値の条件数は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-poly-cond">
+<span class="eqno">(3.8)<a class="headerlink" href="#equation-eq-ch03-poly-cond" title="Link to this equation"></a></span>\[\kappa(x) = \frac{\sum_i |a_i|\,|x|^i}{|p(x)|} = \left(\frac{1 + |x|}{|x - 1|}\right)^7 \qquad (\text{for } p(x) = (x - 1)^7,\ x &gt; 0)\]</div>
+<p>であり、<span class="math notranslate nohighlight">\(x = 1.001\)</span> では約 <span class="math notranslate nohighlight">\(10^{23}\)</span> にもなる（実行結果の cond の列）。大きさ 35 程度の項を足し引きして <span class="math notranslate nohighlight">\(10^{-21}\)</span> を作ろうとしているので、各項の <span class="math notranslate nohighlight">\(u\)</span> 程度の誤差 <span class="math notranslate nohighlight">\(35u \approx 4 \times 10^{-15}\)</span> がそのまま残る。どれほど丁寧に足しても、「係数から値を求める」という問題の立て方のままでは精度は得られない。対策は問題の立て方を変えること、すなわち根の情報を保った因数分解形 <span class="math notranslate nohighlight">\((x - 1)^7\)</span> で計算することである（因数分解形では <span class="math notranslate nohighlight">\(x - 1\)</span> が正確に計算される）。</p>
+</section>
+<section id="cos-x">
+<h3><span class="section-number">3.3.2. </span>例 2: 悪い解き方（<span class="math notranslate nohighlight">\(1 - \cos x\)</span>）<a class="headerlink" href="#cos-x" title="Link to this heading"></a></h3>
+<p>関数 <span class="math notranslate nohighlight">\(f(x) = 1 - \cos x\)</span> の相対条件数は</p>
+<div class="math notranslate nohighlight">
+\[\kappa_f(x) = \left|\frac{x \sin x}{1 - \cos x}\right| \to 2 \qquad (x \to 0)\]</div>
+<p>であり、<span class="math notranslate nohighlight">\(x\)</span> が小さいとき問題は良条件である。ところが実行結果の例 2 のように、そのまま計算すると（naive）、<span class="math notranslate nohighlight">\(x = 10^{-7}\)</span> で 3 桁、<span class="math notranslate nohighlight">\(x = 10^{-9}\)</span> では 1 桁も正しくない。<span class="math notranslate nohighlight">\(\cos x \approx 1 - x^2/2\)</span> の計算値に入る <span class="math notranslate nohighlight">\(u\)</span> 程度の絶対誤差が、<span class="math notranslate nohighlight">\(1\)</span> との引き算で答え <span class="math notranslate nohighlight">\(x^2/2\)</span> に対する相対誤差 <span class="math notranslate nohighlight">\(2u/x^2\)</span> に拡大されるからである。問題が良条件なのに誤差が大きいので、原因はアルゴリズムにある。三角関数の公式で <span class="math notranslate nohighlight">\(1 - \cos x = 2\sin^2(x/2)\)</span> と変形すれば、引き算が無くなり、どの <span class="math notranslate nohighlight">\(x\)</span> でも正確な値が得られる（stable の列）。</p>
+<p>まとめると、誤差が大きいときは、まず問題の条件数を見積もる。<span class="math notranslate nohighlight">\(\kappa u\)</span> が許容誤差より大きければ問題の立て方を見直し（あるいは高精度の演算を使い）、<span class="math notranslate nohighlight">\(\kappa u\)</span> が十分小さいのに誤差が大きければアルゴリズムを見直す。</p>
+</section>
+</section>
+<section id="ch03-convergence">
+<span id="id12"></span><h2><span class="section-number">3.4. </span>収束と収束次数<a class="headerlink" href="#ch03-convergence" title="Link to this heading"></a></h2>
+<section id="id13">
+<h3><span class="section-number">3.4.1. </span>反復法と収束<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>非線形方程式（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）や大規模な連立一次方程式（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）、固有値問題（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）の多くは、近似解の列 <span class="math notranslate nohighlight">\(x_0, x_1, x_2, \ldots\)</span> を作って真の解 <span class="math notranslate nohighlight">\(x^*\)</span> に近づける<strong>反復法</strong>で解く。反復法の誤差を <span class="math notranslate nohighlight">\(e_k = |x_k - x^*|\)</span> とし、<span class="math notranslate nohighlight">\(e_k \to 0\)</span> となるとき反復は<strong>収束</strong>するという。反復法を比べるには、収束する速さを表す尺度が必要である。</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">3.4.2. </span>収束次数の定義<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>ある <span class="math notranslate nohighlight">\(p \ge 1\)</span> と定数 <span class="math notranslate nohighlight">\(C &gt; 0\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-order">
+<span class="eqno">(3.9)<a class="headerlink" href="#equation-eq-ch03-order" title="Link to this equation"></a></span>\[\lim_{k \to \infty} \frac{e_{k+1}}{e_k^{\,p}} = C\]</div>
+<p>が成り立つとき、反復は<strong>収束次数</strong> <span class="math notranslate nohighlight">\(p\)</span> で収束するという（<span class="math notranslate nohighlight">\(p = 1\)</span> の場合は <span class="math notranslate nohighlight">\(0 &lt; C &lt; 1\)</span> とする）。代表的な場合は次のとおりである。</p>
+<ul class="simple">
+<li><p><strong>1 次収束</strong>（linear convergence）: <span class="math notranslate nohighlight">\(p = 1\)</span>。誤差は毎回ほぼ <span class="math notranslate nohighlight">\(C\)</span> 倍になる。<span class="math notranslate nohighlight">\(C\)</span> を収束率という。1 回の反復で正しい桁が約 <span class="math notranslate nohighlight">\(-\log_{10} C\)</span> 桁ずつ増える。<span class="math notranslate nohighlight">\(C = 0.1\)</span> なら 1 桁ずつ、<span class="math notranslate nohighlight">\(C = 0.9\)</span> なら約 0.05 桁ずつである。</p></li>
+<li><p><strong>超 1 次収束</strong>（superlinear convergence）: <span class="math notranslate nohighlight">\(e_{k+1}/e_k \to 0\)</span>。1 次収束より速い。<span class="math notranslate nohighlight">\(1 &lt; p &lt; 2\)</span> の収束はこれに含まれる。</p></li>
+<li><p><strong>2 次収束</strong>（quadratic convergence）: <span class="math notranslate nohighlight">\(p = 2\)</span>。<span class="math notranslate nohighlight">\(e_{k+1} \approx C e_k^2\)</span> なので、<span class="math notranslate nohighlight">\(e_k\)</span> が十分小さくなると、正しい桁数が反復ごとに約 2 倍になる。</p></li>
+</ul>
+<p>1 次収束と 2 次収束の違いは劇的である。誤差 <span class="math notranslate nohighlight">\(10^{-1}\)</span> から <span class="math notranslate nohighlight">\(10^{-16}\)</span> まで減らすのに、<span class="math notranslate nohighlight">\(C = 0.5\)</span> の 1 次収束では約 50 回の反復が必要だが、2 次収束（<span class="math notranslate nohighlight">\(C \approx 1\)</span>）では <span class="math notranslate nohighlight">\(10^{-1} \to 10^{-2} \to 10^{-4} \to 10^{-8} \to 10^{-16}\)</span> と 4 回で済む。</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">3.4.3. </span>3 つの反復の比較<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>次の 3 つの反復で誤差の減り方を比べる（各手法の導出と収束の理由は <a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>で扱う）。</p>
+<ul class="simple">
+<li><p>不動点反復 <span class="math notranslate nohighlight">\(x_{k+1} = \cos x_k\)</span>。方程式 <span class="math notranslate nohighlight">\(x = \cos x\)</span> の解 <span class="math notranslate nohighlight">\(x^* \approx 0.739\)</span> に 1 次収束し、収束率は <span class="math notranslate nohighlight">\(|\sin x^*| \approx 0.674\)</span> である。</p></li>
+<li><p>割線法で <span class="math notranslate nohighlight">\(x^2 - 2 = 0\)</span> を解く。収束次数は黄金比 <span class="math notranslate nohighlight">\((1 + \sqrt{5})/2 \approx 1.618\)</span> である（超 1 次収束）。</p></li>
+<li><p>ニュートン法 <span class="math notranslate nohighlight">\(x_{k+1} = x_k - (x_k^2 - 2)/(2x_k)\)</span>。<span class="math notranslate nohighlight">\(\sqrt{2}\)</span> に 2 次収束し、<span class="math notranslate nohighlight">\(C = 1/(2\sqrt{2}) \approx 0.354\)</span> である。</p></li>
+</ul>
+<p>収束次数は、式 <a class="reference internal" href="#equation-eq-ch03-order">(3.9)</a> から <span class="math notranslate nohighlight">\(e_{k+1} \approx C e_k^p\)</span>、<span class="math notranslate nohighlight">\(e_k \approx C e_{k-1}^p\)</span> の比の対数をとって</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-order-estimate">
+<span class="eqno">(3.10)<a class="headerlink" href="#equation-eq-ch03-order-estimate" title="Link to this equation"></a></span>\[p \approx \frac{\log(e_{k+1}/e_k)}{\log(e_k/e_{k-1})}\]</div>
+<p>と推定できる。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 3.5 </span><span class="caption-text">convergence_order.py（収束次数の推定）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">estimate_orders</span><span class="p">(</span><span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">floor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-14</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;連続する 3 つの誤差から収束次数を推定する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    p_k = log(e_{k+1} / e_k) / log(e_k / e_{k-1}) を計算する。</span>
+<span class="linenos"> 5</span><span class="sd">    丸め誤差の影響を受けた誤差（floor 以下）は使わない。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        errors: 誤差の列 e_0, e_1, ...。</span>
+<span class="linenos"> 9</span><span class="sd">        floor: これ以下の誤差は丸め誤差の水準とみなして除く。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        推定した収束次数の配列（p_1, p_2, ...）。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">e</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">errors</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">floor</span><span class="p">]</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">e</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/507d7ec9175f16f48c0e7cdb405d986f/convergence_order.py"><code class="xref download docutils literal notranslate"><span class="pre">convergence_order.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>誤差が丸め誤差の水準（<span class="math notranslate nohighlight">\(10^{-14}\)</span> 以下）に達した点は、推定に使わない（14 行目）。実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fixed point (x = cos x)
+  k  error      e_k / e_(k-1)
+  0  2.609e-01  -
+  1  1.988e-01  7.619e-01
+  2  1.185e-01  5.960e-01
+  3  8.480e-02  7.158e-01
+  4  5.440e-02  6.415e-01
+  5  3.772e-02  6.934e-01
+  6  2.487e-02  6.595e-01
+  7  1.698e-02  6.827e-01
+  8  1.133e-02  6.673e-01
+  9  7.681e-03  6.778e-01
+  10 5.152e-03  6.708e-01
+  11 3.480e-03  6.755e-01
+  12 2.340e-03  6.723e-01
+  推定した収束次数 p_k: 1.903, 0.646, 1.328, 0.825, 1.137, 0.917, 1.060, 0.961, 1.027, 0.982, 1.012
+
+secant (x^2 = 2)
+  k  error      e_k / e_(k-1)
+  0  4.142e-01  -
+  1  8.579e-02  2.071e-01
+  2  1.421e-02  1.657e-01
+  3  4.205e-04  2.958e-02
+  4  2.124e-06  5.051e-03
+  5  3.158e-10  1.487e-04
+  6  4.441e-16  1.406e-06
+  7  2.220e-16  5.000e-01
+  推定した収束次数 p_k: 1.142, 1.958, 1.502, 1.667
+
+Newton (x^2 = 2)
+  k  error      e_k / e_(k-1)
+  0  4.142e-01  -
+  1  8.579e-02  2.071e-01
+  2  2.453e-03  2.860e-02
+  3  2.124e-06  8.658e-04
+  4  1.595e-12  7.508e-07
+  5  0.000e+00  0.000e+00
+  推定した収束次数 p_k: 2.258, 1.984, 2.000
+
+x = cos x の解 = 0.739085133215161, |sin(x*)| = 0.673612
+黄金比 (1 + sqrt(5)) / 2 = 1.618034
+</pre></div>
+</div>
+<p>不動点反復では誤差の比 <span class="math notranslate nohighlight">\(e_k/e_{k-1}\)</span> が <span class="math notranslate nohighlight">\(0.674\)</span> に近づき、推定した次数は 1 の前後で振動しながら 1 に近づく（<span class="math notranslate nohighlight">\(\cos\)</span> の導関数が負なので、誤差の符号が交互に変わり、比が振動する）。割線法の推定値は 1.5〜1.7 程度で <span class="math notranslate nohighlight">\(1.618\)</span> に近く、ニュートン法は 2.258、1.984、2.000 と 2 に収束している。ニュートン法では 5 回の反復で丸め誤差の水準に達し、それ以上の推定はできない。収束が速い方法ほど、次数を推定できる点の数は少ない。</p>
+<p><a class="reference internal" href="#fig-ch03-convergence"><span class="std std-numref">図 3.6</span></a> の左は、反復回数 <span class="math notranslate nohighlight">\(k\)</span> と誤差 <span class="math notranslate nohighlight">\(e_k\)</span> を片対数グラフに描いたものである。1 次収束は直線になり、その傾きが <span class="math notranslate nohighlight">\(\log_{10} C\)</span> である。超 1 次収束と 2 次収束は、下に曲がって急激に落ちる。右は <span class="math notranslate nohighlight">\(e_k\)</span> と <span class="math notranslate nohighlight">\(e_{k+1}\)</span> を両対数グラフに描いたもので、<span class="math notranslate nohighlight">\(\log e_{k+1} \approx p \log e_k + \log C\)</span> なので、点列の傾きが収束次数 <span class="math notranslate nohighlight">\(p\)</span> を表す。</p>
+<figure class="align-default" id="fig-ch03-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch03_convergence.svg"><img alt="_images/fig_ch03_convergence.svg" src="_images/fig_ch03_convergence.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.6 </span><span class="caption-text">1 次収束・超 1 次収束・2 次収束の誤差の推移（左: 片対数、右: <span class="math notranslate nohighlight">\(e_k\)</span> と <span class="math notranslate nohighlight">\(e_{k+1}\)</span> の両対数）</span><a class="headerlink" href="#fig-ch03-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>収束次数は速さの目安であって、計算時間そのものではない。ニュートン法は 1 回の反復で導関数（多変数ならヤコビ行列と連立一次方程式）が必要であり、1 回あたりの計算量が大きい。また、収束次数は解の十分近くでの性質であり、初期値が解から遠いと収束しないこともある。これらの兼ね合いは <a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>で扱う。</p>
+<p>なお、「収束次数」（反復回数に対する誤差の減り方）と、次節の「誤差の次数」（刻み幅 <span class="math notranslate nohighlight">\(h\)</span> に対する誤差の減り方）は別の概念である。どちらも対数をとって傾きとして測る点が共通している。</p>
+</section>
+</section>
+<section id="ch03-order-experiment">
+<span id="id16"></span><h2><span class="section-number">3.5. </span>誤差の次数を実験で確かめる<a class="headerlink" href="#ch03-order-experiment" title="Link to this heading"></a></h2>
+<section id="id17">
+<h3><span class="section-number">3.5.1. </span>両対数グラフの傾き<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>離散化を使う方法（数値微分・数値積分・微分方程式の解法）の誤差は、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> に対して <span class="math notranslate nohighlight">\(E(h) \approx C h^p\)</span> と振る舞うことが多い（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>のオーダー記法）。両辺の対数をとると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-loglog">
+<span class="eqno">(3.11)<a class="headerlink" href="#equation-eq-ch03-loglog" title="Link to this equation"></a></span>\[\log E(h) \approx p \log h + \log C\]</div>
+<p>となるので、<span class="math notranslate nohighlight">\(h\)</span> と <span class="math notranslate nohighlight">\(E(h)\)</span> を両対数グラフに描くと、傾き <span class="math notranslate nohighlight">\(p\)</span> の直線になる。理論で導いた次数 <span class="math notranslate nohighlight">\(p\)</span> と、実験で測った傾きが一致すれば、理論と実装の両方が正しいことの強い裏付けになる。逆に一致しなければ、実装の誤り（係数の間違い、境界の扱いの誤りなど）を疑う手がかりになる。本書では、誤差の次数を導いた手法について、必ずこの方法で確かめる。</p>
+<p>ここでは、<span class="math notranslate nohighlight">\(f(x) = e^x\)</span> の <span class="math notranslate nohighlight">\(x = 1\)</span> での微分を、前進差分 <span class="math notranslate nohighlight">\((f(x + h) - f(x))/h\)</span> と中心差分 <span class="math notranslate nohighlight">\((f(x + h) - f(x - h))/(2h)\)</span> で近似する例を使う。テイラー展開（<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a>）から、前進差分の誤差は <span class="math notranslate nohighlight">\(\frac{h}{2}f''(x) + O(h^2)\)</span> で 1 次、中心差分の誤差は <span class="math notranslate nohighlight">\(\frac{h^2}{6}f'''(x) + O(h^4)\)</span> で 2 次である（詳しくは <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>）。</p>
+<p>次数の求め方は 3 つある。</p>
+<p><strong>(1) 最小二乗法で傾きを当てはめる</strong>。複数の <span class="math notranslate nohighlight">\(h\)</span> での誤差 <span class="math notranslate nohighlight">\(E(h)\)</span> から、式 <a class="reference internal" href="#equation-eq-ch03-loglog">(3.11)</a> の直線を最小二乗法で当てはめる。NumPy では <code class="docutils literal notranslate"><span class="pre">np.polyfit(np.log(h),</span> <span class="pre">np.log(err),</span> <span class="pre">1)</span></code> の 1 次の係数が <span class="math notranslate nohighlight">\(p\)</span> である。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 3.6 </span><span class="caption-text">order_estimation.py（傾きの当てはめ）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">fit_order</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">err</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;log(err) = p log(h) + log(C) を最小二乗法で当てはめ、次数 p と定数 C を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        h: 刻み幅の配列。</span>
+<span class="linenos"> 6</span><span class="sd">        err: 各刻み幅での誤差の配列（正）。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        (次数 p, 定数 C)。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">p</span><span class="p">,</span> <span class="n">log_c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">err</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_c</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/e159863d35dbdf00de47d2b4b2569df5/order_estimation.py"><code class="xref download docutils literal notranslate"><span class="pre">order_estimation.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><strong>(2) 刻み幅を半分にしたときの比を見る</strong>。<span class="math notranslate nohighlight">\(h\)</span> を半分にすると誤差は <span class="math notranslate nohighlight">\(2^{-p}\)</span> 倍になるので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-observed-order">
+<span class="eqno">(3.12)<a class="headerlink" href="#equation-eq-ch03-observed-order" title="Link to this equation"></a></span>\[p \approx \log_2 \frac{E(h)}{E(h/2)}\]</div>
+<p>で隣り合う 2 点から次数が求まる。<span class="math notranslate nohighlight">\(h\)</span> を変えるにつれて <span class="math notranslate nohighlight">\(p\)</span> の値が理論値に近づいていくかを見れば、漸近的な範囲（<span class="math notranslate nohighlight">\(C h^p\)</span> の項が支配的な範囲）に入っているかも分かる。</p>
+<p><strong>(3) 厳密な値を使わずに求める</strong>。実際の問題では厳密な値が分からないことが多い。近似値を <span class="math notranslate nohighlight">\(Q(h) \approx Q + C h^p\)</span> とすると、</p>
+<div class="math notranslate nohighlight">
+\[Q(h) - Q(h/2) \approx C h^p (1 - 2^{-p}), \qquad Q(h/2) - Q(h/4) \approx C h^p 2^{-p} (1 - 2^{-p})\]</div>
+<p>なので、その比から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-order-no-exact">
+<span class="eqno">(3.13)<a class="headerlink" href="#equation-eq-ch03-order-no-exact" title="Link to this equation"></a></span>\[p \approx \log_2 \frac{|Q(h) - Q(h/2)|}{|Q(h/2) - Q(h/4)|}\]</div>
+<p>が得られる。3 つの刻み幅での近似値だけで次数が分かるので、厳密解の無いシミュレーションの検証（収束試験、<a class="reference internal" href="ch16_practice.html#ch16"><span class="std std-ref">16 章</span></a>）に使える。</p>
+<p>実行結果は次のとおりである。log2 ratio が (2) の方法、no exact が (3) の方法で求めた次数である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forward: 当てはめた傾き p = 1.0058（C = 1.4087）
+          h       error  log2 ratio  no exact
+ 1.0000e-01   1.406e-01           -         -
+ 5.0000e-02   6.910e-02      1.0243         -
+ 2.5000e-02   3.426e-02      1.0121    1.0363
+ 1.2500e-02   1.706e-02      1.0060    1.0181
+ 6.2500e-03   8.512e-03      1.0030    1.0090
+ 3.1250e-03   4.252e-03      1.0015    1.0045
+ 1.5625e-03   2.125e-03      1.0008    1.0023
+ 7.8125e-04   1.062e-03      1.0004    1.0011
+
+central: 当てはめた傾き p = 2.0001（C = 0.4532）
+          h       error  log2 ratio  no exact
+ 1.0000e-01   4.533e-03           -         -
+ 5.0000e-02   1.133e-03      2.0005         -
+ 2.5000e-02   2.832e-04      2.0001    2.0007
+ 1.2500e-02   7.079e-05      2.0000    2.0002
+ 6.2500e-03   1.770e-05      2.0000    2.0000
+ 3.1250e-03   4.424e-06      2.0000    2.0000
+ 1.5625e-03   1.106e-06      2.0000    2.0000
+ 7.8125e-04   2.765e-07      2.0000    2.0000
+
+刻み幅を極端に小さくした場合（中心差分）
+        h       error
+    1e-03   4.530e-07
+    1e-04   4.531e-09
+    1e-05   5.859e-11
+    1e-06   1.635e-10
+    1e-07   5.859e-11
+    1e-08   6.603e-09
+    1e-09   6.603e-09
+    1e-10   6.727e-07
+    1e-11   1.043e-05
+    1e-12   2.103e-04
+</pre></div>
+</div>
+<p>前進差分の当てはめた傾きは 1.0058、中心差分は 2.0001 で、理論の次数 1 と 2 によく一致する。(2) と (3) の推定値も、<span class="math notranslate nohighlight">\(h\)</span> が小さくなるにつれて 1 と 2 に近づいている。当てはめた定数 <span class="math notranslate nohighlight">\(C\)</span> は、前進差分で 1.41、中心差分で 0.453 であり、理論値 <span class="math notranslate nohighlight">\(e/2 \approx 1.36\)</span>、<span class="math notranslate nohighlight">\(e/6 \approx 0.453\)</span> に近い（前進差分では <span class="math notranslate nohighlight">\(h\)</span> の大きい点で <span class="math notranslate nohighlight">\(O(h^2)\)</span> の項が効くので少しずれる）。</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">3.5.2. </span>丸め誤差による下限<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>実行結果の最後は、中心差分で <span class="math notranslate nohighlight">\(h\)</span> を極端に小さくした場合である。<span class="math notranslate nohighlight">\(h = 10^{-5}\)</span> 付近で誤差は最小（約 <span class="math notranslate nohighlight">\(6 \times 10^{-11}\)</span>）になり、それより小さい <span class="math notranslate nohighlight">\(h\)</span> では誤差が増える。<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で見た打ち切り誤差と丸め誤差の兼ね合いである。<a class="reference internal" href="#fig-ch03-order-loglog"><span class="std std-numref">図 3.7</span></a> のように、両対数グラフの右側（打ち切り誤差が支配的な範囲）では点が傾き 1 と 2 の直線に乗るが、左側（丸め誤差が支配的な範囲）では傾きがおよそ <span class="math notranslate nohighlight">\(-1\)</span> で、点がばらつく。</p>
+<figure class="align-default" id="fig-ch03-order-loglog">
+<a class="reference internal image-reference" href="_images/fig_ch03_order_loglog.svg"><img alt="_images/fig_ch03_order_loglog.svg" src="_images/fig_ch03_order_loglog.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3.7 </span><span class="caption-text">前進差分と中心差分の誤差（両対数）。右側の直線部分の傾きが誤差の次数を表す。</span><a class="headerlink" href="#fig-ch03-order-loglog" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>したがって、次数を測るときは次の点に注意する。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(h\)</span> は等比数列（<span class="math notranslate nohighlight">\(h, h/2, h/4, \ldots\)</span> や <span class="math notranslate nohighlight">\(10^{-1}, 10^{-2}, \ldots\)</span>）にとる。両対数グラフで点が等間隔に並ぶ。</p></li>
+<li><p><strong>漸近的な範囲で測る</strong>。<span class="math notranslate nohighlight">\(h\)</span> が大きすぎると高次の項が効いて傾きがずれ、小さすぎると丸め誤差が支配的になる。グラフを描いて、直線に乗っている範囲だけを当てはめに使う。</p></li>
+<li><p>解が滑らかでない（導関数が不連続など）と、理論より低い次数しか出ないことがある。これは実装の誤りではなく、理論の前提が成り立たないためである。</p></li>
+<li><p>誤差の測り方（最大値ノルム、2 ノルム、ある 1 点での誤差など）を決めておく。</p></li>
+</ul>
+<p>計算量との関係も見ておく。1 次元の問題で、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> の計算量 <span class="math notranslate nohighlight">\(W\)</span> が <span class="math notranslate nohighlight">\(1/h\)</span> に比例するなら、誤差は <span class="math notranslate nohighlight">\(W^{-p}\)</span> に比例する。横軸を計算量（関数の評価回数など）にした両対数グラフでは傾きが <span class="math notranslate nohighlight">\(-p\)</span> になり、同じ計算量でどちらの方法が精度が良いかを直接比べられる。<a class="reference internal" href="#tab-ch03-plots"><span class="std std-numref">表 3.3</span></a> に、本書で使うグラフの種類をまとめる。</p>
+<table class="docutils align-default" id="tab-ch03-plots">
+<caption><span class="caption-number">表 3.3 </span><span class="caption-text">誤差の振る舞いを調べるグラフ</span><a class="headerlink" href="#tab-ch03-plots" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>横軸と縦軸</p></th>
+<th class="head"><p>目盛り</p></th>
+<th class="head"><p>読み取れること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>刻み幅 <span class="math notranslate nohighlight">\(h\)</span> と誤差 <span class="math notranslate nohighlight">\(E(h)\)</span></p></td>
+<td><p>両対数</p></td>
+<td><p>傾きが誤差の次数 <span class="math notranslate nohighlight">\(p\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>計算量 <span class="math notranslate nohighlight">\(W\)</span> と誤差</p></td>
+<td><p>両対数</p></td>
+<td><p>傾きが <span class="math notranslate nohighlight">\(-p\)</span>（1 次元の場合）。手法の効率の比較</p></td>
+</tr>
+<tr class="row-even"><td><p>反復回数 <span class="math notranslate nohighlight">\(k\)</span> と誤差 <span class="math notranslate nohighlight">\(e_k\)</span></p></td>
+<td><p>片対数</p></td>
+<td><p>直線なら 1 次収束で、傾きが <span class="math notranslate nohighlight">\(\log_{10} C\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(e_k\)</span> と <span class="math notranslate nohighlight">\(e_{k+1}\)</span></p></td>
+<td><p>両対数</p></td>
+<td><p>傾きが収束次数 <span class="math notranslate nohighlight">\(p\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ch03-stopping">
+<span id="id19"></span><h2><span class="section-number">3.6. </span>停止条件の決め方<a class="headerlink" href="#ch03-stopping" title="Link to this heading"></a></h2>
+<p>反復法は無限に続けることができないので、どこかで止める必要がある。止めるのが早すぎれば精度が足りず、遅すぎれば計算が無駄になる。さらに、許容誤差を厳しくしすぎると、丸め誤差のために永遠に条件が満たされないこともある。よく使う停止条件は次の 3 つである。</p>
+<ol class="arabic simple">
+<li><p><strong>更新量による条件</strong>: <span class="math notranslate nohighlight">\(|x_{k+1} - x_k| \le \mathrm{atol} + \mathrm{rtol}\,|x_{k+1}|\)</span>。近似解がほとんど変わらなくなったら止める。<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の式 <a class="reference internal" href="ch02_floating_point.html#equation-eq-ch02-mixed">(2.8)</a> と同じく、相対許容誤差 <span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span> と絶対許容誤差 <span class="math notranslate nohighlight">\(\mathrm{atol}\)</span> を組み合わせる（解が 0 の近くにある場合に備えて <span class="math notranslate nohighlight">\(\mathrm{atol}\)</span> を入れる）。</p></li>
+<li><p><strong>残差による条件</strong>: <span class="math notranslate nohighlight">\(|f(x_k)| \le \mathrm{ftol}\)</span>（方程式 <span class="math notranslate nohighlight">\(f(x) = 0\)</span> の場合）、または相対残差 <span class="math notranslate nohighlight">\(\|\bm{b} - A\bm{x}_k\| / \|\bm{b}\| \le \mathrm{tol}\)</span>（連立一次方程式の場合）。方程式がどれだけ満たされているかで判定する。</p></li>
+<li><p><strong>最大反復回数</strong>: <span class="math notranslate nohighlight">\(k\)</span> が上限に達したら止め、<strong>収束しなかったことを利用者に知らせる</strong>。どんな反復法にも必ず付ける安全装置である。</p></li>
+</ol>
+<p>3 つを組み合わせたニュートン法の例を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 3.7 </span><span class="caption-text">stopping_criteria.py（停止条件付きのニュートン法）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_with_stopping</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">df</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">x0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 2</span>                         <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span> <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-15</span><span class="p">,</span> <span class="n">ftol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos"> 3</span>                         <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;停止条件を明示したニュートン法.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    次のいずれかで停止する。</span>
+<span class="linenos"> 7</span><span class="sd">    (1) 更新量 |x_{k+1} - x_k| &lt;= atol + rtol |x_{k+1}|</span>
+<span class="linenos"> 8</span><span class="sd">    (2) 残差 |f(x_{k+1})| &lt;= ftol</span>
+<span class="linenos"> 9</span><span class="sd">    (3) 反復回数が max_iter に達した（収束しなかったと報告する）</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Args:</span>
+<span class="linenos">12</span><span class="sd">        f: 根を求める関数。</span>
+<span class="linenos">13</span><span class="sd">        df: f の導関数。</span>
+<span class="linenos">14</span><span class="sd">        x0: 初期値。</span>
+<span class="linenos">15</span><span class="sd">        rtol: 更新量に対する相対許容誤差。</span>
+<span class="linenos">16</span><span class="sd">        atol: 更新量に対する絶対許容誤差（根が 0 に近い場合のため）。</span>
+<span class="linenos">17</span><span class="sd">        ftol: 残差に対する許容値（0 なら残差では止めない）。</span>
+<span class="linenos">18</span><span class="sd">        max_iter: 最大反復回数。</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="sd">    Returns:</span>
+<span class="linenos">21</span><span class="sd">        (近似解, 反復回数, 停止した理由)。</span>
+<span class="linenos">22</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">23</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span>
+<span class="linenos">24</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">25</span>        <span class="n">x_new</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">df</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">atol</span> <span class="o">+</span> <span class="n">rtol</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="p">):</span>
+<span class="linenos">27</span>            <span class="k">return</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">&quot;更新量が許容誤差以下&quot;</span>
+<span class="linenos">28</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x_new</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="n">ftol</span><span class="p">:</span>
+<span class="linenos">29</span>            <span class="k">return</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">&quot;残差が許容値以下&quot;</span>
+<span class="linenos">30</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">x_new</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">,</span> <span class="s2">&quot;最大反復回数に到達（未収束）&quot;</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/31f086baa73b48efa0fdd13343610722/stopping_criteria.py"><code class="xref download docutils literal notranslate"><span class="pre">stopping_criteria.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: f(x) = x^2 - 2 に停止条件付きのニュートン法を使う
+  x0 =  1.0e+00, max_iter = 50: x = 1.4142135623730949, 反復  6 回, 更新量が許容誤差以下
+  x0 =  1.0e+06, max_iter = 50: x = 1.4142135623730951, 反復 25 回, 更新量が許容誤差以下
+  x0 =  1.0e+06, max_iter = 10: x = 976.5631826659202943, 反復 10 回, 最大反復回数に到達（未収束）
+
+例 2: (x - 1)^3 を展開した形で計算した残差と、根 x* = 1 からの誤差
+             x  error |x - 1|  residual |f(x)|
+    1.01000000      1.000e-02        1.000e-06
+    1.00100000      1.000e-03        1.000e-09
+    1.00010000      1.000e-04        1.000e-12
+    1.00001000      1.000e-05        1.110e-15
+    1.00000100      1.000e-06        1.110e-16
+
+例 3: 同じ根を持つ f(x) と 1e-10 f(x) では、残差の大きさが 1e-10 倍違う
+  x = 1.5: |x^2 - 2| = 2.500e-01, |1e-10 (x^2 - 2)| = 2.500e-11
+  誤差 |x - sqrt(2)| = 8.579e-02
+</pre></div>
+</div>
+<p>例 1 では、初期値 1 から 6 回、初期値 <span class="math notranslate nohighlight">\(10^6\)</span> から 25 回の反復で更新量の条件により止まっている。初期値が遠いと、解の近くに来るまでの間（この場合は誤差がほぼ半分ずつしか減らない）に反復回数を要する。最大反復回数を 10 回にすると、まだ <span class="math notranslate nohighlight">\(x \approx 977\)</span> の段階で打ち切られ、「未収束」と報告される。戻り値に停止の理由を含めておけば、利用者は結果を信用してよいかを判断できる。SciPy の関数も同様で、<code class="docutils literal notranslate"><span class="pre">scipy.optimize.root_scalar</span></code> の結果の <code class="docutils literal notranslate"><span class="pre">converged</span></code>、<code class="docutils literal notranslate"><span class="pre">scipy.integrate.solve_ivp</span></code> の <code class="docutils literal notranslate"><span class="pre">success</span></code>、<code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.cg</span></code> の戻り値 <code class="docutils literal notranslate"><span class="pre">info</span></code> などで収束したかを確かめられる。</p>
+<section id="id20">
+<h3><span class="section-number">3.6.1. </span>残差と誤差の違い<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>残差が小さいことは、誤差が小さいことを意味しない。方程式 <span class="math notranslate nohighlight">\(f(x) = 0\)</span> の単根 <span class="math notranslate nohighlight">\(x^*\)</span> の近くでは <span class="math notranslate nohighlight">\(f(x) \approx f'(x^*)(x - x^*)\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch03-residual-error">
+<span class="eqno">(3.14)<a class="headerlink" href="#equation-eq-ch03-residual-error" title="Link to this equation"></a></span>\[|x - x^*| \approx \frac{|f(x)|}{|f'(x^*)|}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(|f'(x^*)|\)</span> が小さい（グラフが根の近くで平ら）と、残差が小さくても誤差は大きい。<span class="math notranslate nohighlight">\(1/|f'(x^*)|\)</span> は、根を求める問題の絶対条件数にあたる。重根ではさらに極端で、実行結果の例 2 の <span class="math notranslate nohighlight">\(f(x) = (x - 1)^3\)</span> では、<span class="math notranslate nohighlight">\(x = 1.0001\)</span>（誤差 <span class="math notranslate nohighlight">\(10^{-4}\)</span>）で残差が <span class="math notranslate nohighlight">\(10^{-12}\)</span> になってしまう。残差が <span class="math notranslate nohighlight">\(10^{-12}\)</span> 以下という条件では、4 桁しか正しくない近似解でも受け入れてしまう。さらに、展開した形 <span class="math notranslate nohighlight">\(x^3 - 3x^2 + 3x - 1\)</span> で計算すると、<span class="math notranslate nohighlight">\(x = 1.000001\)</span> では真の残差 <span class="math notranslate nohighlight">\(10^{-18}\)</span> に対して計算値は <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度で、残差の値自体が丸め誤差で決まっている。</p>
+<p>連立一次方程式でも同じで、式 <a class="reference internal" href="#equation-eq-ch03-linear-bound">(3.6)</a> のとおり、相対誤差は最大で <span class="math notranslate nohighlight">\(\cond(A)\)</span> 倍の相対残差になる（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>、<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）。</p>
+<p>また、残差の大きさは方程式の書き方（スケール）に依存する。例 3 のように、<span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span> を <span class="math notranslate nohighlight">\(10^{-10}\)</span> 倍した方程式は同じ根を持つが、残差は <span class="math notranslate nohighlight">\(10^{-10}\)</span> 倍になる。残差に対する絶対的な許容値 <span class="math notranslate nohighlight">\(\mathrm{ftol}\)</span> は、問題の大きさに合わせて決めなければ意味を持たない。</p>
+</section>
+<section id="id21">
+<h3><span class="section-number">3.6.2. </span>許容誤差の決め方<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>停止条件の許容誤差を決めるときは、次の点に注意する。</p>
+<ul class="simple">
+<li><p><strong>更新量は誤差の目安にすぎない</strong>。1 次収束で収束率が <span class="math notranslate nohighlight">\(C\)</span> のとき、<span class="math notranslate nohighlight">\(e_k \approx |x_{k+1} - x_k| \cdot \frac{1}{1 - C}\)</span> なので、<span class="math notranslate nohighlight">\(C\)</span> が 1 に近い（収束が遅い）と、更新量が小さくても誤差は大きい。たとえば <span class="math notranslate nohighlight">\(C = 0.99\)</span> なら誤差は更新量の約 100 倍である。2 次収束なら、更新量は誤差のよい推定値になる。</p></li>
+<li><p><strong>達成できない許容誤差を指定しない</strong>。<span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span> を <span class="math notranslate nohighlight">\(u\)</span> より小さくすると、丸め誤差のために条件が永遠に満たされない。問題の条件数が <span class="math notranslate nohighlight">\(\kappa\)</span> なら、達成できる精度は <span class="math notranslate nohighlight">\(\kappa u\)</span> 程度である。実際、<a class="reference internal" href="#ch03-convergence"><span class="std std-numref">3.4 節</span></a>の実験のニュートン法では、収束後に隣り合う 2 つの浮動小数点数の間を行き来する様子が見られる（<span class="math notranslate nohighlight">\(x_{k+1} = x_k\)</span> にはならない）。<span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span> は <span class="math notranslate nohighlight">\(u\)</span> の数倍〜数十倍以上にし、最大反復回数を必ず設定する。</p></li>
+<li><p><strong>必要以上に厳しくしない</strong>。<a class="reference internal" href="ch01_introduction.html#ch01"><span class="std std-ref">1 章</span></a>で述べたように、モデル誤差・データの誤差・離散化の打ち切り誤差より桁違いに小さい許容誤差は無駄である。たとえば陰解法の各ステップで解く非線形方程式（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）の許容誤差は、時間方向の打ち切り誤差より少し小さければ十分である。</p></li>
+</ul>
+</section>
+</section>
+<section id="ch03-summary">
+<span id="id22"></span><h2><span class="section-number">3.7. </span>まとめ<a class="headerlink" href="#ch03-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>問題の<strong>条件数</strong>は、入力の相対誤差が答えの相対誤差に何倍に拡大されるかを表す。関数の相対条件数は <span class="math notranslate nohighlight">\(\kappa_f(x) = |x f'(x)/f(x)|\)</span>、行列の条件数は <span class="math notranslate nohighlight">\(\cond(A) = \|A\|\,\|A^{-1}\|\)</span>（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）である。<span class="math notranslate nohighlight">\(\log_{10}\kappa\)</span> 桁程度の精度は、どう計算しても失われる。</p></li>
+<li><p>前進誤差は答えの空間での誤差、後退誤差は「計算結果がどれだけずれた入力に対する正確な答えか」である。<strong>前進誤差 ≲ 条件数 × 後退誤差</strong>が成り立つ。</p></li>
+<li><p>後退誤差が常に <span class="math notranslate nohighlight">\(u\)</span> 程度のアルゴリズムを<strong>後退安定</strong>という。後退安定なアルゴリズムの誤差は <span class="math notranslate nohighlight">\(\kappa u\)</span> 程度で、これが望み得る最善である。部分ピボット選択付きのガウスの消去法（<code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code>）やホーナー法は後退安定である。</p></li>
+<li><p>誤差が大きいときは、条件数を見積もって「悪い問題」か「悪い解き方」かを区別する。前者には問題の立て方を変え、後者にはアルゴリズムを変える。</p></li>
+<li><p>反復法の<strong>収束次数</strong> <span class="math notranslate nohighlight">\(p\)</span> は <span class="math notranslate nohighlight">\(e_{k+1} \approx C e_k^p\)</span> で定義される。1 次収束では誤差が毎回ほぼ <span class="math notranslate nohighlight">\(C\)</span> 倍に、2 次収束では正しい桁数が毎回ほぼ 2 倍になる。</p></li>
+<li><p>刻み幅に対する誤差の次数は、<strong>両対数グラフの傾き</strong>として実験で確かめる。最小二乗法による当てはめ、<span class="math notranslate nohighlight">\(\log_2(E(h)/E(h/2))\)</span>、厳密な値を使わない <span class="math notranslate nohighlight">\(\log_2\)</span> の比の 3 つの方法がある。丸め誤差が支配的な範囲を除いて測る。</p></li>
+<li><p>反復法の停止条件には、更新量・残差・最大反復回数を組み合わせる。残差が小さくても誤差が小さいとは限らず、達成できない許容誤差を指定してはならない。</p></li>
+</ul>
+</section>
+<section id="ch03-exercises">
+<span id="id23"></span><h2><span class="section-number">3.8. </span>確認問題<a class="headerlink" href="#ch03-exercises" title="Link to this heading"></a></h2>
+<p id="ex-ch03-1"><strong>問 3.1</strong>（計算・導出）次の関数の相対条件数 <span class="math notranslate nohighlight">\(\kappa_f(x)\)</span> を求め、どのような <span class="math notranslate nohighlight">\(x\)</span> で悪条件になるかを答えよ。(1) <span class="math notranslate nohighlight">\(f(x) = x^n\)</span>、(2) <span class="math notranslate nohighlight">\(f(x) = e^x\)</span>、(3) <span class="math notranslate nohighlight">\(f(x) = \log x\)</span>、(4) <span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、(5) <span class="math notranslate nohighlight">\(f(x) = \arcsin x\)</span>（<span class="math notranslate nohighlight">\(|x| &lt; 1\)</span>）。<a class="reference internal" href="appendix_f_answers.html#ans-ch03-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch03-2"><strong>問 3.2</strong>（計算・導出）浮動小数点数の足し算 <span class="math notranslate nohighlight">\(\mathrm{fl}(x + y)\)</span> が後退安定であることを示せ。さらに、<span class="math notranslate nohighlight">\(x, y\)</span> が正確な浮動小数点数のとき、前進誤差（相対誤差）が <span class="math notranslate nohighlight">\(\frac{|x| + |y|}{|x + y|}\,u\)</span> 以下であることを式 <a class="reference internal" href="#equation-eq-ch03-fwd-bwd">(3.4)</a> の考え方で導き、桁落ちとの関係を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch03-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch03-3"><strong>問 3.3</strong>（実装）<span class="math notranslate nohighlight">\(a_n = (1 + 1/n)^n\)</span> は <span class="math notranslate nohighlight">\(n \to \infty\)</span> で <span class="math notranslate nohighlight">\(e\)</span> に収束する。<span class="math notranslate nohighlight">\(n = 10, 10^2, \ldots, 10^{15}\)</span> について誤差 <span class="math notranslate nohighlight">\(|a_n - e|\)</span> を計算し、<span class="math notranslate nohighlight">\(h = 1/n\)</span> に対する誤差の次数を両対数グラフの傾き（最小二乗法）で求めよ。また、<span class="math notranslate nohighlight">\(n\)</span> が大きいところで誤差が減らなくなる理由を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch03-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch03-4"><strong>問 3.4</strong>（考察）ある人が、方程式 <span class="math notranslate nohighlight">\(f(x) = 0\)</span> をニュートン法で解くプログラムで「<span class="math notranslate nohighlight">\(|f(x_k)| &lt; 10^{-10}\)</span> になったら止める」という停止条件だけを使っている。この停止条件にはどのような問題があるか。<span class="math notranslate nohighlight">\(f(x) = 10^{-12}(x^2 - 2)\)</span> の場合と <span class="math notranslate nohighlight">\(f(x) = (x - 1)^3\)</span> の場合を例に挙げて説明し、改善案を述べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch03-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch03-5"><strong>問 3.5</strong>（実装）式 <a class="reference internal" href="#equation-eq-ch03-integral">(3.7)</a> の <span class="math notranslate nohighlight">\(I_{20}\)</span> を、漸化式を後ろ向きに使った <span class="math notranslate nohighlight">\(I_{n-1} = (1 - I_n)/n\)</span> で求めよ。出発値は <span class="math notranslate nohighlight">\(I_N = 0\)</span>（<span class="math notranslate nohighlight">\(N &gt; 20\)</span>）とし、<span class="math notranslate nohighlight">\(N = 25, 30, 40\)</span> で結果を比べよ。なぜこの方法は安定なのか、誤差の伝わり方から説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch03-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch02_floating_point.html" class="btn btn-neutral float-left" title="2. 浮動小数点数と誤差" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch04_nonlinear_equations.html" class="btn btn-neutral float-right" title="4. 非線形方程式" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

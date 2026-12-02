@@ -1,0 +1,1032 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. 数値積分 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="12. 常微分方程式（初期値問題）" href="ch12_ode_ivp.html" />
+    <link rel="prev" title="10. 数値微分" href="ch10_differentiation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. 数値積分</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-interp">11.1. 補間に基づく積分公式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-trap-simpson">11.2. 台形則とシンプソン則</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">11.2.1. 誤差の導出</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-composite">11.3. 複合公式と誤差の評価</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">11.3.1. 周期関数に対する台形則</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-newton-cotes">11.4. ニュートン・コーツ公式とその限界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-romberg">11.5. ロンバーグ積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-gauss">11.6. ガウス求積</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">11.6.1. 節点はルジャンドル多項式の根</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">11.6.2. 節点と重みの計算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">11.6.3. 各手法の効率の比較</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-adaptive">11.7. 適応型積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-singular">11.8. 特異点・無限区間・振動する被積分関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">11.8.1. 変数変換で特異性を取り除く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">11.8.2. 二重指数関数型積分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">11.8.3. 振動する被積分関数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch11-multiple">11.9. 多重積分と次元の呪い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scipy">11.10. SciPy による積分</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quad">11.10.1. quad の戻り値と警告</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">11.11. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">11.12. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>数値積分</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch11">
+<span id="id1"></span><h1><span class="section-number">11. </span>数値積分<a class="headerlink" href="#ch11" title="Link to this heading"></a></h1>
+<p>定積分 <span class="math notranslate nohighlight">\(I = \int_a^b f(x)\,dx\)</span> を、有限個の点での関数値の重み付きの和</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-quadrature">
+<span class="eqno">(11.1)<a class="headerlink" href="#equation-eq-ch11-quadrature" title="Link to this equation"></a></span>\[I \approx Q_n = \sum_{i=1}^{n} w_i f(x_i)\]</div>
+<p>で近似することを数値積分（numerical integration）または求積（quadrature）という。<span class="math notranslate nohighlight">\(x_i\)</span> を<strong>節点</strong>（node）、<span class="math notranslate nohighlight">\(w_i\)</span> を<strong>重み</strong>（weight）と呼ぶ。原始関数が初等関数で書けない積分（<span class="math notranslate nohighlight">\(e^{-x^2}\)</span> など）や、関数が数値計算の結果としてしか得られない場合、データとしてしか与えられない場合に必要になる。</p>
+<p>数値微分（<a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>）と違い、数値積分は丸め誤差に強い。重みが正で和が区間の長さに等しければ、関数値の誤差は増幅されないからである。そのため数値積分の主な関心は、少ない関数の評価回数でどれだけ打ち切り誤差を小さくできるか、そして被積分関数が滑らかでない場合や区間が無限の場合にどう対処するか、にある。本章では、補間に基づく台形則・シンプソン則から始めて、その誤差の次数を導いて実験で確かめ、ロンバーグ積分、ガウス求積、適応型積分、特異点と無限区間の扱い（二重指数関数型積分）、多重積分と次元の呪いを順に扱い、最後に SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.integrate</span></code> の使い方と注意点をまとめる。</p>
+<section id="ch11-interp">
+<span id="id2"></span><h2><span class="section-number">11.1. </span>補間に基づく積分公式<a class="headerlink" href="#ch11-interp" title="Link to this heading"></a></h2>
+<p>式 <a class="reference internal" href="#equation-eq-ch11-quadrature">(11.1)</a> の重みを決める自然な方法は、被積分関数 <span class="math notranslate nohighlight">\(f\)</span> を節点で補間する多項式 <span class="math notranslate nohighlight">\(p\)</span> を作り、<span class="math notranslate nohighlight">\(p\)</span> を厳密に積分することである。<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>のラグランジュ補間 <span class="math notranslate nohighlight">\(p(x) = \sum_i f(x_i) L_i(x)\)</span> を積分すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-interp-weights">
+<span class="eqno">(11.2)<a class="headerlink" href="#equation-eq-ch11-interp-weights" title="Link to this equation"></a></span>\[\int_a^b p(x)\,dx = \sum_{i=1}^{n} f(x_i) \int_a^b L_i(x)\,dx, \qquad w_i = \int_a^b L_i(x)\,dx\]</div>
+<p>となり、重みは基底多項式 <span class="math notranslate nohighlight">\(L_i\)</span> の積分として決まる。このように作った公式を<strong>補間型の求積公式</strong>という。節点が <span class="math notranslate nohighlight">\(n\)</span> 個なら補間多項式は <span class="math notranslate nohighlight">\(n-1\)</span> 次以下なので、<span class="math notranslate nohighlight">\(n-1\)</span> 次以下の多項式を厳密に積分できる。公式が厳密に積分できる多項式の最大の次数を、その公式の<strong>精度の次数</strong>（degree of exactness）という。</p>
+<p>誤差は補間誤差の積分である。8 章の補間誤差の式</p>
+<div class="math notranslate nohighlight">
+\[f(x) - p(x) = \frac{f^{(n)}(\xi(x))}{n!} \prod_{i=1}^{n} (x - x_i)\]</div>
+<p>を積分すれば、積分公式の誤差が得られる。区間の長さを <span class="math notranslate nohighlight">\(H = b - a\)</span> とすると、右辺の積は <span class="math notranslate nohighlight">\(H^n\)</span> 程度、積分するとさらに <span class="math notranslate nohighlight">\(H\)</span> が掛かるので、誤差は <span class="math notranslate nohighlight">\(H^{n+1} f^{(n)}\)</span> 程度になる。ただし、節点を対称に配置した場合は打ち消し合いによって次数が 1 つ上がることがある。次の節のシンプソン則がその例である。</p>
+<p>この結果から、精度を上げる方法が 2 つあることが分かる。1 つは区間を小区間に分けて <span class="math notranslate nohighlight">\(H\)</span> を小さくし、各小区間に低次の公式を使う方法（複合公式、<a class="reference internal" href="#ch11-composite"><span class="std std-numref">11.3 節</span></a>）。もう 1 つは節点を増やして多項式の次数を上げる方法である。後者は、節点を等間隔に置くと 8 章のルンゲ現象と同じ理由で失敗するが（<a class="reference internal" href="#ch11-newton-cotes"><span class="std std-numref">11.4 節</span></a>）、節点を上手に選べば非常に効率がよい（<a class="reference internal" href="#ch11-gauss"><span class="std std-numref">11.6 節</span></a>）。</p>
+</section>
+<section id="ch11-trap-simpson">
+<span id="id3"></span><h2><span class="section-number">11.2. </span>台形則とシンプソン則<a class="headerlink" href="#ch11-trap-simpson" title="Link to this heading"></a></h2>
+<p>区間の両端 <span class="math notranslate nohighlight">\(a, b\)</span> の 2 点で 1 次式の補間をして積分したものが<strong>台形則</strong>（trapezoidal rule）、両端と中点 <span class="math notranslate nohighlight">\(m = (a+b)/2\)</span> の 3 点で 2 次式の補間をして積分したものが<strong>シンプソン則</strong>（Simpson's rule）である。中点 1 点で 0 次式（定数）を積分した<strong>中点則</strong>（midpoint rule）もよく使われる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-basic-rules">
+<span class="eqno">(11.3)<a class="headerlink" href="#equation-eq-ch11-basic-rules" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+T &amp;= \frac{b-a}{2} \bigl( f(a) + f(b) \bigr) \\
+S &amp;= \frac{b-a}{6} \bigl( f(a) + 4 f(m) + f(b) \bigr) \\
+M &amp;= (b-a) f(m)
+\end{aligned}\end{split}\]</div>
+<p><a class="reference internal" href="#fig-ch11-rules"><span class="std std-numref">図 11.1</span></a> は、台形則とシンプソン則がどの面積で積分を近似しているかを示している。</p>
+<figure class="align-default" id="fig-ch11-rules">
+<a class="reference internal image-reference" href="_images/fig_ch11_rules.svg"><img alt="_images/fig_ch11_rules.svg" src="_images/fig_ch11_rules.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.1 </span><span class="caption-text">台形則・シンプソン則・複合台形則が積分する面積（色を付けた部分）</span><a class="headerlink" href="#fig-ch11-rules" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="id4">
+<h3><span class="section-number">11.2.1. </span>誤差の導出<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>誤差は、中点 <span class="math notranslate nohighlight">\(m\)</span> のまわりのテイラー展開で求めるのが簡単である。半幅を <span class="math notranslate nohighlight">\(\eta = (b-a)/2\)</span> とし、<span class="math notranslate nohighlight">\(f(m + t) = f(m) + t f'(m) + \tfrac{t^2}{2} f''(m) + \tfrac{t^3}{6} f'''(m) + \tfrac{t^4}{24} f^{(4)}(m) + \cdots\)</span> を <span class="math notranslate nohighlight">\(t \in [-\eta, \eta]\)</span> で積分すると、奇数次の項は対称性で消えて</p>
+<div class="math notranslate nohighlight">
+\[I = 2\eta f(m) + \frac{\eta^3}{3} f''(m) + \frac{\eta^5}{60} f^{(4)}(m) + \cdots\]</div>
+<p>となる。一方、<span class="math notranslate nohighlight">\(f(a) + f(b) = 2 f(m) + \eta^2 f''(m) + \tfrac{\eta^4}{12} f^{(4)}(m) + \cdots\)</span> である。これらを式 <a class="reference internal" href="#equation-eq-ch11-basic-rules">(11.3)</a> と比べると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-basic-errors">
+<span class="eqno">(11.4)<a class="headerlink" href="#equation-eq-ch11-basic-errors" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+M - I &amp;= -\frac{\eta^3}{3} f''(m) + O(\eta^5) = -\frac{(b-a)^3}{24} f''(m) + \cdots \\
+T - I &amp;= \frac{2\eta^3}{3} f''(m) + O(\eta^5) = \frac{(b-a)^3}{12} f''(m) + \cdots \\
+S - I &amp;= \frac{\eta^5}{90} f^{(4)}(m) + O(\eta^7) = \frac{(b-a)^5}{2880} f^{(4)}(m) + \cdots
+\end{aligned}\end{split}\]</div>
+<p>を得る。台形則と中点則の誤差は <span class="math notranslate nohighlight">\((b-a)^3 f''\)</span> に比例し、1 次式まで厳密である（精度の次数 1）。中点則の誤差は台形則の約半分で符号が逆であることも分かる。シンプソン則は 3 点の 2 次式の補間から作ったにもかかわらず、誤差は <span class="math notranslate nohighlight">\(f^{(4)}\)</span> に比例し、3 次式まで厳密である（精度の次数 3）。これは、3 次の項 <span class="math notranslate nohighlight">\(t^3\)</span> が対称な区間での積分でも、対称な節点での和でも 0 になるためである。なお、<span class="math notranslate nohighlight">\(S = (2M + T)/3\)</span> が成り立つ。誤差の先頭の項が <span class="math notranslate nohighlight">\(-1 : 2\)</span> の比なので、この組み合わせで <span class="math notranslate nohighlight">\(f''\)</span> の項が消えるのである。</p>
+</section>
+</section>
+<section id="ch11-composite">
+<span id="id5"></span><h2><span class="section-number">11.3. </span>複合公式と誤差の評価<a class="headerlink" href="#ch11-composite" title="Link to this heading"></a></h2>
+<p>区間 <span class="math notranslate nohighlight">\([a, b]\)</span> を幅 <span class="math notranslate nohighlight">\(h = (b-a)/n\)</span> の <span class="math notranslate nohighlight">\(n\)</span> 個の小区間に分け、各小区間に台形則を適用して足し合わせたものが<strong>複合台形則</strong>（composite trapezoidal rule）である。隣り合う小区間で端点の値を共有するので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-composite-trap">
+<span class="eqno">(11.5)<a class="headerlink" href="#equation-eq-ch11-composite-trap" title="Link to this equation"></a></span>\[T_n = h \left( \frac{f(x_0)}{2} + f(x_1) + \cdots + f(x_{n-1}) + \frac{f(x_n)}{2} \right), \qquad x_i = a + ih\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(n\)</span> を偶数として、隣り合う 2 つの小区間ごとにシンプソン則を適用したものが<strong>複合シンプソン則</strong>である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-composite-simpson">
+<span class="eqno">(11.6)<a class="headerlink" href="#equation-eq-ch11-composite-simpson" title="Link to this equation"></a></span>\[S_n = \frac{h}{3} \bigl( f(x_0) + 4 f(x_1) + 2 f(x_2) + 4 f(x_3) + \cdots + 2 f(x_{n-2}) + 4 f(x_{n-1}) + f(x_n) \bigr)\]</div>
+<p>各小区間の誤差は式 <a class="reference internal" href="#equation-eq-ch11-basic-errors">(11.4)</a> で <span class="math notranslate nohighlight">\(b - a\)</span> を <span class="math notranslate nohighlight">\(h\)</span>（シンプソン則では <span class="math notranslate nohighlight">\(2h\)</span>）に置き換えたものであり、小区間の数は <span class="math notranslate nohighlight">\(n = (b-a)/h\)</span> に比例する。誤差を足し合わせると、<span class="math notranslate nohighlight">\(h\)</span> の次数が 1 つ下がる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-composite-errors">
+<span class="eqno">(11.7)<a class="headerlink" href="#equation-eq-ch11-composite-errors" title="Link to this equation"></a></span>\[T_n - I \approx \frac{(b-a) h^2}{12} \overline{f''}, \qquad S_n - I \approx \frac{(b-a) h^4}{180} \overline{f^{(4)}}\]</div>
+<p><span class="math notranslate nohighlight">\(\overline{f''}\)</span> などは区間での平均的な値である（平均値の定理により、区間内のある点 <span class="math notranslate nohighlight">\(\xi\)</span> での値 <span class="math notranslate nohighlight">\(f''(\xi)\)</span> と書ける）。複合台形則は <span class="math notranslate nohighlight">\(O(h^2)\)</span>、複合シンプソン則は <span class="math notranslate nohighlight">\(O(h^4)\)</span> の公式である。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 11.1 </span><span class="caption-text">newton_cotes.py（複合台形則）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">trapezoid</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;複合台形則で f の [a, b] での積分を近似する（誤差 O(h^2)）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 被積分関数（配列を受け取る）。</span>
+<span class="linenos"> 6</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos"> 7</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos"> 8</span><span class="sd">        n: 小区間の数（刻み幅 h = (b - a) / n）。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        積分の近似値。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])))</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 11.2 </span><span class="caption-text">newton_cotes.py（複合シンプソン則）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">simpson</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;複合シンプソン則で積分を近似する（誤差 O(h^4)）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 被積分関数（配列を受け取る）。</span>
+<span class="linenos"> 6</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos"> 7</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos"> 8</span><span class="sd">        n: 小区間の数（偶数。2 つの小区間ごとに放物線で近似する）。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        積分の近似値。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">14</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;シンプソン則の小区間の数 n は偶数でなければならない&quot;</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">h</span> <span class="o">/</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/d84ca8e3fc813a21cbc98440ffe691e8/newton_cotes.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_cotes.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>被積分関数 <code class="docutils literal notranslate"><span class="pre">f</span></code> は配列を受け取って配列を返す関数とし、NumPy で全節点の値をまとめて計算している。<span class="math notranslate nohighlight">\(\int_0^1 e^x\,dx = e - 1\)</span> で誤差を調べた結果を示す。「次数」の列は、<span class="math notranslate nohighlight">\(n\)</span> を 2 倍にしたときの誤差の比の <span class="math notranslate nohighlight">\(\log_2\)</span> である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>∫_0^1 e^x dx の誤差
+    n        台形則    次数        中点則       シンプソン則    次数
+    2  3.565e-02        1.777e-02    5.793e-04
+    4  8.940e-03  2.00  4.467e-03    3.701e-05  3.97
+    8  2.237e-03  2.00  1.118e-03    2.326e-06  3.99
+   16  5.593e-04  2.00  2.796e-04    1.456e-07  4.00
+   32  1.398e-04  2.00  6.992e-05    9.103e-09  4.00
+   64  3.496e-05  2.00  1.748e-05    5.690e-10  4.00
+  128  8.740e-06  2.00  4.370e-06    3.556e-11  4.00
+</pre></div>
+</div>
+<p>台形則・中点則の次数は 2、シンプソン則の次数は 4 であり、中点則の誤差は台形則のほぼ半分である。いずれも式 <a class="reference internal" href="#equation-eq-ch11-composite-errors">(11.7)</a> のとおりである。<a class="reference internal" href="#fig-ch11-composite-error"><span class="std std-numref">図 11.2</span></a> に両対数グラフを示す。シンプソン則は <span class="math notranslate nohighlight">\(n \approx 2000\)</span> で誤差が <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度に達し、それ以上 <span class="math notranslate nohighlight">\(n\)</span> を増やしても誤差はほぼ減らない。これは丸め誤差の限界であり、数値微分と違って <span class="math notranslate nohighlight">\(n\)</span> を増やしても丸め誤差が急に増えることはない（関数値の誤差は重みの和 <span class="math notranslate nohighlight">\(b-a\)</span> 倍以上には増幅されない）。</p>
+<figure class="align-default" id="fig-ch11-composite-error">
+<a class="reference internal image-reference" href="_images/fig_ch11_composite_error.svg"><img alt="_images/fig_ch11_composite_error.svg" src="_images/fig_ch11_composite_error.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.2 </span><span class="caption-text">複合台形則・中点則・シンプソン則の誤差（<span class="math notranslate nohighlight">\(\int_0^1 e^x\,dx\)</span>）</span><a class="headerlink" href="#fig-ch11-composite-error" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ここで導いた次数は、<span class="math notranslate nohighlight">\(f\)</span> が十分に滑らか（台形則なら <span class="math notranslate nohighlight">\(f''\)</span>、シンプソン則なら <span class="math notranslate nohighlight">\(f^{(4)}\)</span> が有界）な場合の結果である。<span class="math notranslate nohighlight">\(\sqrt{x}\)</span> のように端点で導関数が発散する関数では、どちらの公式も次数が下がる（問 11.4）。逆に、次の項で見るように、次数が理論より大幅に高くなる場合もある。</p>
+<section id="id6">
+<h3><span class="section-number">11.3.1. </span>周期関数に対する台形則<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>台形則の誤差を、<span class="math notranslate nohighlight">\(h^2\)</span> の項だけでなくすべての項まで書いたものが<strong>オイラー・マクローリンの公式</strong>（Euler–Maclaurin formula）である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-euler-maclaurin">
+<span class="eqno">(11.8)<a class="headerlink" href="#equation-eq-ch11-euler-maclaurin" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+T_n - I &amp;= \frac{h^2}{12} \bigl( f'(b) - f'(a) \bigr) - \frac{h^4}{720} \bigl( f'''(b) - f'''(a) \bigr) \\
+&amp;\quad + \cdots + c_{k} h^{2k} \bigl( f^{(2k-1)}(b) - f^{(2k-1)}(a) \bigr) + \cdots
+\end{aligned}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(c_k = B_{2k}/(2k)!\)</span>（<span class="math notranslate nohighlight">\(B_{2k}\)</span> はベルヌーイ数）であり、この級数は一般には収束しない漸近展開である。重要なのは、誤差が <span class="math notranslate nohighlight">\(h\)</span> の偶数乗だけで書け、各項の係数が<strong>端点での奇数階の導関数の差</strong>だけで決まることである。</p>
+<p><span class="math notranslate nohighlight">\(f\)</span> が周期 <span class="math notranslate nohighlight">\(b - a\)</span> の滑らかな周期関数で、1 周期にわたって積分する場合は、<span class="math notranslate nohighlight">\(f^{(2k-1)}(b) = f^{(2k-1)}(a)\)</span> がすべての <span class="math notranslate nohighlight">\(k\)</span> で成り立つので、式 <a class="reference internal" href="#equation-eq-ch11-euler-maclaurin">(11.8)</a> の右辺の項はすべて 0 になる。これは誤差が <span class="math notranslate nohighlight">\(h\)</span> のどんなべきよりも速く減ることを意味する。実際、<span class="math notranslate nohighlight">\(f\)</span> が実軸を含む帯状の領域 <span class="math notranslate nohighlight">\(|\operatorname{Im} z| &lt; \alpha\)</span> で解析的なら、誤差は <span class="math notranslate nohighlight">\(O(e^{-\alpha n})\)</span> と<strong>指数関数的</strong>に減る。</p>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 11.3 </span><span class="caption-text">periodic_trapezoid.py（周期関数の台形則）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">periodic_trapezoid</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;周期 period の関数の 1 周期の積分を n 点の台形則で近似する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    周期関数では両端の値が等しいので、台形則は等間隔の n 点の値の和に刻み幅を掛けたものになる。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        f: 周期関数（配列を受け取る）。</span>
+<span class="linenos"> 8</span><span class="sd">        period: 周期。</span>
+<span class="linenos"> 9</span><span class="sd">        n: 点の数（刻み幅 h = period / n）。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        積分の近似値。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">period</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">period</span> <span class="o">/</span> <span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/9ba6a13a61069cc860f304100c0799b3/periodic_trapezoid.py"><code class="xref download docutils literal notranslate"><span class="pre">periodic_trapezoid.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(e^{\cos x}\)</span>（積分値 <span class="math notranslate nohighlight">\(2\pi I_0(1)\)</span>、<span class="math notranslate nohighlight">\(I_0\)</span> は変形ベッセル関数）と <span class="math notranslate nohighlight">\(1/(a + \cos x)\)</span>（積分値 <span class="math notranslate nohighlight">\(2\pi/\sqrt{a^2 - 1}\)</span>）を <span class="math notranslate nohighlight">\([0, 2\pi]\)</span> で積分した結果を、周期的でない <span class="math notranslate nohighlight">\(\int_0^1 e^x\,dx\)</span> と比べる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1 周期 [0, 2π] の積分に対する台形則の誤差
+   n        e^cos x    1/(2+cos x)  1/(1.1+cos x)   e^x on [0,1]
+   4        3.4e-02        3.8e-02        5.6e+00        8.9e-03
+   8        1.3e-06        1.9e-04        8.1e-01        2.2e-03
+  12        6.5e-12        9.9e-07        1.3e-01        9.9e-04
+  16        0.0e+00        5.1e-09        2.3e-02        5.6e-04
+  24        8.9e-16        1.4e-13        6.5e-04        2.5e-04
+  32        0.0e+00        4.4e-16        1.9e-05        1.4e-04
+  48        8.9e-16        0.0e+00        1.6e-08        6.2e-05
+  64        0.0e+00        4.4e-16        1.3e-11        3.5e-05
+
+1/(a+cos x) の n = 16 での誤差の理論値 2 I r^n / (1 - r^n)、r = exp(-arccosh(a))
+  a = 2.0: arccosh(a) = 1.3170, 理論値 = 5.1e-09
+  a = 1.1: arccosh(a) = 0.4436, 理論値 = 2.3e-02
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(e^{\cos x}\)</span> は 16 点で誤差が丸め誤差の水準に達しており、周期的でない場合の <span class="math notranslate nohighlight">\(O(h^2)\)</span> とは比べものにならない（<a class="reference internal" href="#fig-ch11-periodic"><span class="std std-numref">図 11.3</span></a>）。<span class="math notranslate nohighlight">\(1/(a + \cos x)\)</span> は複素平面の <span class="math notranslate nohighlight">\(\operatorname{Im} z = \pm \operatorname{arccosh} a\)</span> に特異点を持つので、収束の速さは <span class="math notranslate nohighlight">\(e^{-n \operatorname{arccosh} a}\)</span> で決まる。<span class="math notranslate nohighlight">\(a = 1.1\)</span> では特異点が実軸に近く（<span class="math notranslate nohighlight">\(\operatorname{arccosh} 1.1 \approx 0.44\)</span>）、収束は指数関数的ではあるが遅い。この関数では誤差を厳密に計算でき、<span class="math notranslate nohighlight">\(2 I r^n/(1 - r^n)\)</span>（<span class="math notranslate nohighlight">\(r = e^{-\operatorname{arccosh} a}\)</span>、<span class="math notranslate nohighlight">\(I\)</span> は積分値）が実験値と一致する。</p>
+<figure class="align-default" id="fig-ch11-periodic">
+<a class="reference internal image-reference" href="_images/fig_ch11_periodic.svg"><img alt="_images/fig_ch11_periodic.svg" src="_images/fig_ch11_periodic.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.3 </span><span class="caption-text">周期関数の 1 周期の積分に対する台形則の誤差（片対数グラフ）。周期的でない場合（灰色）は <span class="math notranslate nohighlight">\(O(h^2)\)</span> でしか減らない</span><a class="headerlink" href="#fig-ch11-periodic" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この性質は、フーリエ係数の計算（離散フーリエ変換は周期関数の台形則そのものである）や、円周上の積分、無限区間で急速に減衰する関数の積分で活用される。「高次の公式ほど精度がよい」とは限らず、問題の構造に合った公式がもっともよいという例である。</p>
+</section>
+</section>
+<section id="ch11-newton-cotes">
+<span id="id7"></span><h2><span class="section-number">11.4. </span>ニュートン・コーツ公式とその限界<a class="headerlink" href="#ch11-newton-cotes" title="Link to this heading"></a></h2>
+<p>等間隔の節点 <span class="math notranslate nohighlight">\(x_j = a + j(b-a)/m\)</span>（<span class="math notranslate nohighlight">\(j = 0, \ldots, m\)</span>）での補間型の公式を、<strong>ニュートン・コーツ公式</strong>（Newton–Cotes formula）という。両端を含むものを閉じた公式、含まないものを開いた公式という。台形則（<span class="math notranslate nohighlight">\(m = 1\)</span>）とシンプソン則（<span class="math notranslate nohighlight">\(m = 2\)</span>）は閉じたニュートン・コーツ公式であり、中点則は開いた公式の最も簡単なものである。</p>
+<p>重みは式 <a class="reference internal" href="#equation-eq-ch11-interp-weights">(11.2)</a> から求めてもよいが、「<span class="math notranslate nohighlight">\(x^k\)</span>（<span class="math notranslate nohighlight">\(k = 0, \ldots, m\)</span>）を厳密に積分する」という条件 <span class="math notranslate nohighlight">\(\sum_j w_j x_j^k = \int_0^1 x^k\,dx = 1/(k+1)\)</span> を連立一次方程式として解くほうが簡単である。10 章の未定係数法と同じ考え方である。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 11.4 </span><span class="caption-text">newton_cotes.py（ニュートン・コーツ公式の重み）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_cotes_weights</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;[0, 1] を m 等分した m + 1 点の閉じたニュートン・コーツ公式の重みを求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    x^k（k = 0, ..., m）を厳密に積分するという条件 sum_j w_j x_j^k = 1 / (k + 1) を解く。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        m: 公式の次数（点の数は m + 1）。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        重みの配列（和は 1）。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">vandermonde</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vander</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">increasing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>  <span class="c1"># (k, j) 成分が x_j^k</span>
+<span class="linenos">14</span>    <span class="n">moments</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">vandermonde</span><span class="p">,</span> <span class="n">moments</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>求めた重みと、重みの絶対値の和を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>閉じたニュートン・コーツ公式の重み（[0, 1] 上）
+m = 1: +0.5000 +0.5000
+m = 2: +0.1667 +0.6667 +0.1667
+m = 4: +0.0778 +0.3556 +0.1333 +0.3556 +0.0778
+m = 8: +0.0349 +0.2077 -0.0327 +0.3702 -0.1601 +0.3702 -0.0327 +0.2077 +0.0349
+scipy.integrate.newton_cotes(8) との差: 5.5e-13
+
+  m      最小の重み         重みの絶対値の和
+  1     0.5000           1.0000
+  2     0.1667           1.0000
+  3     0.1250           1.0000
+  4     0.0778           1.0000
+  5     0.0660           1.0000
+  6     0.0321           1.0000
+  7     0.0435           1.0000
+  8    -0.1601           1.4512
+  9     0.0121           1.0000
+ 10    -0.4352           3.0648
+ 11    -0.1102           1.5894
+ 12    -1.3922           7.5317
+ 13    -0.3769           3.2471
+ 14    -3.3579          20.3436
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(m = 8\)</span> で初めて負の重みが現れ、<span class="math notranslate nohighlight">\(m \ge 10\)</span> ではすべての次数で負の重みが現れる（<a class="reference internal" href="#fig-ch11-nc-weights"><span class="std std-numref">図 11.4</span></a>）。重みの和は常に 1（区間の長さ）なので、負の重みがあると絶対値の和 <span class="math notranslate nohighlight">\(\sum_j |w_j|\)</span> が 1 を超え、<span class="math notranslate nohighlight">\(m\)</span> とともに急速に大きくなる。</p>
+<figure class="align-default" id="fig-ch11-nc-weights">
+<a class="reference internal image-reference" href="_images/fig_ch11_nc_weights.svg"><img alt="_images/fig_ch11_nc_weights.svg" src="_images/fig_ch11_nc_weights.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.4 </span><span class="caption-text">閉じたニュートン・コーツ公式の重み（左）と重みの絶対値の和（右）</span><a class="headerlink" href="#fig-ch11-nc-weights" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>負の重みが問題になる理由は 2 つある。第 1 に、関数値の誤差（丸め誤差や測定誤差）が <span class="math notranslate nohighlight">\(\sum_j |w_j|\)</span> 倍まで増幅されうる。正の重みなら関数値の誤差がどれほどあっても積分値の誤差は区間の長さ倍に収まるが、負の重みがあると、大きな正負の項の打ち消し合いによる桁落ちが起きる。第 2 に、より本質的な問題として、等間隔の補間多項式は次数を上げても関数に収束するとは限らない（8 章のルンゲ現象）。補間が収束しなければ、その積分である公式も収束しない。<span class="math notranslate nohighlight">\(1/(1 + 25x^2)\)</span> を <span class="math notranslate nohighlight">\([-1, 1]\)</span> で積分した結果を見ると、</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  m          ニュートン・コーツ        複合台形則
+  2          8.096e-01    4.891e-01
+  4          7.456e-02    1.078e-01
+  6          2.247e-01    2.831e-02
+  8          2.493e-01    7.538e-03
+ 10          3.853e-01    1.861e-03
+ 12          6.119e-01    3.275e-04
+ 14          1.031e+00    6.056e-05
+</pre></div>
+</div>
+<p>同じ <span class="math notranslate nohighlight">\(m + 1\)</span> 個の点を使うのに、1 つの高次のニュートン・コーツ公式は <span class="math notranslate nohighlight">\(m\)</span> を増やすと誤差がかえって増え、複合台形則は着実に誤差が減っている。この結果から、等間隔の点で精度を上げたいときは公式の次数を上げずに複合公式を使う、というのが原則になる。次数の高い公式を使いたいなら、節点の位置を変える必要がある。それがガウス求積である。SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.integrate.newton_cotes</span></code> も重みを返すが（上の出力で差 <span class="math notranslate nohighlight">\(5.5 \times 10^{-13}\)</span> は、バンデルモンド行列を解く際の丸め誤差である）、実用で高次のものを使うことはほとんどない。</p>
+</section>
+<section id="ch11-romberg">
+<span id="id8"></span><h2><span class="section-number">11.5. </span>ロンバーグ積分<a class="headerlink" href="#ch11-romberg" title="Link to this heading"></a></h2>
+<p>オイラー・マクローリンの公式（式 <a class="reference internal" href="#equation-eq-ch11-euler-maclaurin">(11.8)</a>）は、滑らかな関数に対する複合台形則の誤差が</p>
+<div class="math notranslate nohighlight">
+\[T(h) = I + c_1 h^2 + c_2 h^4 + c_3 h^6 + \cdots\]</div>
+<p>という <span class="math notranslate nohighlight">\(h\)</span> の偶数乗の級数になることを示している。係数 <span class="math notranslate nohighlight">\(c_k\)</span> は <span class="math notranslate nohighlight">\(h\)</span> によらない。これは 10 章の中心差分とまったく同じ形であり、リチャードソン補外（<a class="reference internal" href="ch10_differentiation.html#ch10-richardson"><span class="std std-numref">10.5 節</span></a>）で <span class="math notranslate nohighlight">\(h^2, h^4, \ldots\)</span> の項を順に消すことができる。台形則に補外を繰り返し適用する方法を<strong>ロンバーグ積分</strong>（Romberg integration）という。<span class="math notranslate nohighlight">\(R_{i,0} = T(h_0/2^i)\)</span> とし、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-romberg">
+<span class="eqno">(11.9)<a class="headerlink" href="#equation-eq-ch11-romberg" title="Link to this equation"></a></span>\[R_{i,j} = \frac{4^j R_{i,j-1} - R_{i-1,j-1}}{4^j - 1} \qquad (j = 1, \ldots, i)\]</div>
+<p>で表を作ると、<span class="math notranslate nohighlight">\(R_{i,j}\)</span> の誤差は <span class="math notranslate nohighlight">\(O(h^{2j+2})\)</span> になる。<span class="math notranslate nohighlight">\(R_{i,1}\)</span> は複合シンプソン則と一致する（<span class="math notranslate nohighlight">\((4T(h/2) - T(h))/3\)</span> を展開すると式 <a class="reference internal" href="#equation-eq-ch11-composite-simpson">(11.6)</a> になる）。刻み幅を半分にするときは、前の段の関数値をそのまま使い、新しく加わる中点だけで関数を評価すればよい（<span class="math notranslate nohighlight">\(T(h/2) = T(h)/2 + (h/2) \sum f(\text{midpoints})\)</span>）。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 11.5 </span><span class="caption-text">romberg.py（ロンバーグ積分）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">romberg</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">levels</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ロンバーグ積分の表を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    R[i, 0] は小区間の数 2^i の複合台形則、R[i, j] は h^2, ..., h^(2j) の誤差の項を</span>
+<span class="linenos"> 5</span><span class="sd">    リチャードソン補外で消した値（誤差 O(h^(2j+2))）である。刻み幅を半分にするとき、</span>
+<span class="linenos"> 6</span><span class="sd">    前の段の関数値を再利用し、新しい中点だけで関数を評価する。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Args:</span>
+<span class="linenos"> 9</span><span class="sd">        f: 被積分関数（配列を受け取る）。</span>
+<span class="linenos">10</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos">11</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos">12</span><span class="sd">        levels: 表の行数。</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="sd">    Returns:</span>
+<span class="linenos">15</span><span class="sd">        (形状 (levels, levels) の表（上三角は NaN）, 関数の評価回数) の組。</span>
+<span class="linenos">16</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">17</span>    <span class="n">table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">levels</span><span class="p">,</span> <span class="n">levels</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span>
+<span class="linenos">19</span>    <span class="n">ends</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]))</span>
+<span class="linenos">20</span>    <span class="n">table</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">ends</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">21</span>    <span class="n">evaluations</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="linenos">22</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">levels</span><span class="p">):</span>
+<span class="linenos">23</span>        <span class="n">h</span> <span class="o">*=</span> <span class="mf">0.5</span>
+<span class="linenos">24</span>        <span class="c1"># 新しく加わる点は前の段の小区間の中点だけ</span>
+<span class="linenos">25</span>        <span class="n">new_x</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">table</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">new_x</span><span class="p">)))</span>
+<span class="linenos">27</span>        <span class="n">evaluations</span> <span class="o">+=</span> <span class="n">new_x</span><span class="o">.</span><span class="n">size</span>
+<span class="linenos">28</span>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">29</span>            <span class="n">r</span> <span class="o">=</span> <span class="mf">4.0</span><span class="o">**</span><span class="n">j</span>
+<span class="linenos">30</span>            <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">table</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="n">table</span><span class="p">,</span> <span class="n">evaluations</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/81e27fc5f1e5eb91eb602e2d5c27d45f/romberg.py"><code class="xref download docutils literal notranslate"><span class="pre">romberg.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>∫_0^1 e^x dx のロンバーグの表の誤差
+n =   1:   1.4e-01
+n =   2:   3.6e-02   5.8e-04
+n =   4:   8.9e-03   3.7e-05   8.6e-07
+n =   8:   2.2e-03   2.3e-06   1.4e-08   3.4e-10
+n =  16:   5.6e-04   1.5e-07   2.2e-10   1.3e-12   3.3e-14
+n =  32:   1.4e-04   9.1e-09   3.4e-12   5.3e-15   2.2e-16   2.2e-16
+関数の評価回数: 33
+
+∫_0^1 sqrt(x) dx（端点で導関数が発散する）の対角要素の誤差
+n =   1: 台形則   1.7e-01  補外   1.7e-01
+n =   2: 台形則   6.3e-02  補外   2.9e-02
+n =   4: 台形則   2.3e-02  補外   8.9e-03
+n =   8: 台形則   8.5e-03  補外   3.1e-03
+n =  16: 台形則   3.1e-03  補外   1.1e-03
+n =  32: 台形則   1.1e-03  補外   3.8e-04
+n =  64: 台形則   4.0e-04  補外   1.3e-04
+n = 128: 台形則   1.4e-04  補外   4.7e-05
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(\int_0^1 e^x\,dx\)</span> では、33 回の関数の評価で誤差が <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度になった。複合シンプソン則（表の 2 列目）で同じ精度を得るには数千回の評価が必要である。一方、<span class="math notranslate nohighlight">\(\int_0^1 \sqrt{x}\,dx\)</span> では補外がほとんど効いていない。<span class="math notranslate nohighlight">\(\sqrt{x}\)</span> は <span class="math notranslate nohighlight">\(x = 0\)</span> で導関数が発散するので、式 <a class="reference internal" href="#equation-eq-ch11-euler-maclaurin">(11.8)</a> の前提が成り立たず、誤差は <span class="math notranslate nohighlight">\(h^{1.5}\)</span> などの非整数のべきを含む形になる。補外が仮定する誤差の形と実際の誤差の形が違えば、補外は効かない。ロンバーグ積分は、滑らかな関数に対しては簡単で強力だが、被積分関数の滑らかさに強く依存する方法である。なお、SciPy にあった <code class="docutils literal notranslate"><span class="pre">scipy.integrate.romberg</span></code> は SciPy 1.15 で削除されたので、必要なら上のように自分で書くか、<code class="docutils literal notranslate"><span class="pre">quad</span></code> を使う。</p>
+</section>
+<section id="ch11-gauss">
+<span id="id9"></span><h2><span class="section-number">11.6. </span>ガウス求積<a class="headerlink" href="#ch11-gauss" title="Link to this heading"></a></h2>
+<p>ニュートン・コーツ公式では節点を等間隔に固定し、重みだけを選んだ。<span class="math notranslate nohighlight">\(n\)</span> 個の重みを自由に選べるので、<span class="math notranslate nohighlight">\(n-1\)</span> 次まで厳密にできる。節点の位置も自由に選べば、自由度は <span class="math notranslate nohighlight">\(2n\)</span> 個になり、<span class="math notranslate nohighlight">\(2n - 1\)</span> 次までの多項式を厳密に積分できるはずである。この考えで作った公式が<strong>ガウス求積</strong>（Gaussian quadrature）である。区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span> で重み関数が 1 の場合を<strong>ガウス・ルジャンドル公式</strong>（Gauss–Legendre quadrature）という。</p>
+<section id="id10">
+<h3><span class="section-number">11.6.1. </span>節点はルジャンドル多項式の根<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>で見たように、ルジャンドル多項式 <span class="math notranslate nohighlight">\(P_n\)</span> は <span class="math notranslate nohighlight">\([-1, 1]\)</span> で互いに直交する多項式であり、<span class="math notranslate nohighlight">\(P_n\)</span> は <span class="math notranslate nohighlight">\(n-1\)</span> 次以下のすべての多項式と直交する。<span class="math notranslate nohighlight">\(P_n\)</span> は <span class="math notranslate nohighlight">\((-1, 1)\)</span> に <span class="math notranslate nohighlight">\(n\)</span> 個の相異なる実根を持つ。この根を節点 <span class="math notranslate nohighlight">\(x_1, \ldots, x_n\)</span> とし、重みを補間型（式 <a class="reference internal" href="#equation-eq-ch11-interp-weights">(11.2)</a>）で決めた公式が、<span class="math notranslate nohighlight">\(2n - 1\)</span> 次まで厳密であることを示そう。</p>
+<p><span class="math notranslate nohighlight">\(2n - 1\)</span> 次以下の多項式 <span class="math notranslate nohighlight">\(p\)</span> を <span class="math notranslate nohighlight">\(P_n\)</span> で割り、<span class="math notranslate nohighlight">\(p = q P_n + r\)</span>（<span class="math notranslate nohighlight">\(q\)</span> と <span class="math notranslate nohighlight">\(r\)</span> は <span class="math notranslate nohighlight">\(n - 1\)</span> 次以下）と書く。積分は</p>
+<div class="math notranslate nohighlight">
+\[\int_{-1}^{1} p(x)\,dx = \int_{-1}^{1} q(x) P_n(x)\,dx + \int_{-1}^{1} r(x)\,dx = \int_{-1}^{1} r(x)\,dx\]</div>
+<p>である（第 1 項は直交性により 0）。一方、節点では <span class="math notranslate nohighlight">\(P_n(x_i) = 0\)</span> なので <span class="math notranslate nohighlight">\(p(x_i) = r(x_i)\)</span> であり、</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^{n} w_i p(x_i) = \sum_{i=1}^{n} w_i r(x_i) = \int_{-1}^{1} r(x)\,dx\]</div>
+<p>となる（<span class="math notranslate nohighlight">\(n\)</span> 点の補間型の公式は <span class="math notranslate nohighlight">\(n - 1\)</span> 次以下の <span class="math notranslate nohighlight">\(r\)</span> を厳密に積分する）。したがって両者は等しい。<span class="math notranslate nohighlight">\(p = P_n^2\)</span>（<span class="math notranslate nohighlight">\(2n\)</span> 次）では左辺が正、右辺が 0 になるので、<span class="math notranslate nohighlight">\(2n - 1\)</span> 次が最大である。また、<span class="math notranslate nohighlight">\(p = L_i^2\)</span>（<span class="math notranslate nohighlight">\(2n - 2\)</span> 次）に適用すると <span class="math notranslate nohighlight">\(w_i = \int L_i^2\,dx &gt; 0\)</span> が得られ、<strong>重みはすべて正</strong>である。ニュートン・コーツ公式の弱点だった負の重みは現れない。滑らかな <span class="math notranslate nohighlight">\(f\)</span> に対する <span class="math notranslate nohighlight">\(n\)</span> 点の公式の誤差は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-gauss-error">
+<span class="eqno">(11.10)<a class="headerlink" href="#equation-eq-ch11-gauss-error" title="Link to this equation"></a></span>\[I - Q_n = \frac{2^{2n+1} (n!)^4}{(2n+1) \bigl( (2n)! \bigr)^3} f^{(2n)}(\xi)\]</div>
+<p>であり、係数は <span class="math notranslate nohighlight">\(n\)</span> とともに非常に速く小さくなる。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">11.6.2. </span>節点と重みの計算<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.polynomial.legendre.leggauss(n)</span></code> は、<span class="math notranslate nohighlight">\([-1, 1]\)</span> での <span class="math notranslate nohighlight">\(n\)</span> 点の節点と重みを返す。一般の区間 <span class="math notranslate nohighlight">\([a, b]\)</span> には、1 次変換 <span class="math notranslate nohighlight">\(x = \tfrac{b-a}{2} t + \tfrac{a+b}{2}\)</span> で写し、重みに <span class="math notranslate nohighlight">\((b-a)/2\)</span> を掛けて使う。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 11.6 </span><span class="caption-text">gauss_legendre.py（ガウス・ルジャンドル公式）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">gauss_legendre</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;n 点のガウス・ルジャンドル公式で f の [a, b] での積分を近似する（2n - 1 次まで厳密）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 被積分関数（配列を受け取る）。</span>
+<span class="linenos"> 6</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos"> 7</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos"> 8</span><span class="sd">        n: 節点の数。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        積分の近似値。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">t</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">legendre</span><span class="o">.</span><span class="n">leggauss</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>  <span class="c1"># [-1, 1] での節点と重み</span>
+<span class="linenos">14</span>    <span class="n">x</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>  <span class="c1"># [a, b] へ 1 次変換する</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<p>節点と重みは、直交多項式の 3 項漸化式から作る対称三重対角行列（ヤコビ行列）の固有値問題としても求められる。ルジャンドル多項式では非対角成分が <span class="math notranslate nohighlight">\(\beta_k = k / \sqrt{4k^2 - 1}\)</span>（<span class="math notranslate nohighlight">\(k = 1, \ldots, n-1\)</span>）、対角成分が 0 であり、固有値が節点、正規化した固有ベクトルの第 1 成分の 2 乗の 2 倍が重みになる。これを<strong>ゴラブ・ウェルシュ法</strong>（Golub–Welsch algorithm）という。<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>の対称行列の固有値計算（<code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigh</span></code>）がそのまま使える。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 11.7 </span><span class="caption-text">gauss_legendre.py（ゴラブ・ウェルシュ法）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">golub_welsch</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ゴラブ・ウェルシュ法で n 点のガウス・ルジャンドル公式の節点と重みを求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    ルジャンドル多項式の 3 項漸化式の係数から作った対称三重対角行列（ヤコビ行列）の</span>
+<span class="linenos"> 5</span><span class="sd">    固有値が節点、固有ベクトルの第 1 成分の 2 乗の 2 倍が重みになる。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        n: 節点の数。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        (節点, 重み) の組（区間 [-1, 1]、節点は昇順）。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">beta</span> <span class="o">=</span> <span class="n">k</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">k</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># 非対角成分</span>
+<span class="linenos">15</span>    <span class="n">jacobi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">nodes</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">jacobi</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">weights</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">vectors</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/9373fc9463e59bc944ff88fef3cadbc3/gauss_legendre.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_legendre.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n 点のガウス・ルジャンドル公式の節点と重み（[-1, 1]）
+n = 1: 節点 +0.000000
+       重み +2.000000
+n = 2: 節点 -0.577350 +0.577350
+       重み +1.000000 +1.000000
+n = 3: 節点 -0.774597 +0.000000 +0.774597
+       重み +0.555556 +0.888889 +0.555556
+n = 4: 節点 -0.861136 -0.339981 +0.339981 +0.861136
+       重み +0.347855 +0.652145 +0.652145 +0.347855
+n =  5: leggauss とゴラブ・ウェルシュ法の差  節点 1.1e-16  重み 5.6e-16
+        max |P_n(節点)| = 1.1e-16
+n = 20: leggauss とゴラブ・ウェルシュ法の差  節点 5.8e-16  重み 1.5e-15
+        max |P_n(節点)| = 4.7e-15
+n = 80: leggauss とゴラブ・ウェルシュ法の差  節点 3.3e-16  重み 1.9e-15
+        max |P_n(節点)| = 1.3e-14
+
+3 点の公式で ∫_{-1}^{1} x^k dx を計算したときの誤差
+k = 0: 4.4e-16
+k = 1: 1.8e-17
+k = 2: 3.3e-16
+k = 3: 4.8e-18
+k = 4: 1.1e-16
+k = 5: 2.3e-18
+k = 6: 4.6e-02
+k = 7: 2.7e-18
+
+  n   e^x on [0,1]  1/(1+25x^2) on [-1,1]
+  2        3.9e-04                3.4e-01
+  4        9.3e-10                1.8e-01
+  6        0.0e+00                8.8e-02
+  8        2.2e-16                4.1e-02
+ 10        0.0e+00                1.9e-02
+ 20        2.2e-16                3.6e-04
+ 40        6.7e-16                1.3e-07
+</pre></div>
+</div>
+<p>2 点の公式の節点は <span class="math notranslate nohighlight">\(\pm 1/\sqrt{3} \approx \pm 0.577350\)</span>、3 点の公式の重みは <span class="math notranslate nohighlight">\(5/9, 8/9, 5/9\)</span> である。<code class="docutils literal notranslate"><span class="pre">leggauss</span></code> とゴラブ・ウェルシュ法の結果は丸め誤差の範囲で一致し、節点で <span class="math notranslate nohighlight">\(P_n\)</span> がほぼ 0 になっている。3 点の公式は <span class="math notranslate nohighlight">\(x^k\)</span> を <span class="math notranslate nohighlight">\(k = 5\)</span> まで厳密に積分し、<span class="math notranslate nohighlight">\(k = 6\)</span> で初めて誤差が出る（<span class="math notranslate nohighlight">\(k = 7\)</span> で誤差が出ないのは、奇関数の積分が対称性で 0 になるためである）。<span class="math notranslate nohighlight">\(e^x\)</span> は 6 点で誤差が丸め誤差の水準に達する。</p>
+<p><a class="reference internal" href="#fig-ch11-gauss-nodes"><span class="std std-numref">図 11.5</span></a> に節点の配置を示す。節点は区間の両端に向かって密になり、チェビシェフ点（8 章）に似た分布をしている。等間隔の点の補間で問題になった区間の端での振動が、この分布によって抑えられる。</p>
+<figure class="align-default" id="fig-ch11-gauss-nodes">
+<a class="reference internal image-reference" href="_images/fig_ch11_gauss_nodes.svg"><img alt="_images/fig_ch11_gauss_nodes.svg" src="_images/fig_ch11_gauss_nodes.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.5 </span><span class="caption-text">ガウス・ルジャンドル公式の節点（点の面積は重みに比例）</span><a class="headerlink" href="#fig-ch11-gauss-nodes" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id12">
+<h3><span class="section-number">11.6.3. </span>各手法の効率の比較<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="#fig-ch11-method-compare"><span class="std std-numref">図 11.6</span></a> は、関数の評価回数と誤差の関係で各手法を比べたものである。<span class="math notranslate nohighlight">\(e^x\)</span> のように複素平面全体で解析的な関数では、ガウス・ルジャンドル公式とロンバーグ積分が圧倒的に速く収束する。<span class="math notranslate nohighlight">\(1/(1 + 25x^2)\)</span> は <span class="math notranslate nohighlight">\(x = \pm i/5\)</span> に極を持つので、ガウス・ルジャンドル公式の収束は指数関数的だが遅くなり、40 点で誤差 <span class="math notranslate nohighlight">\(10^{-7}\)</span> 程度である。それでも複合公式よりはるかに効率がよい。</p>
+<figure class="align-default" id="fig-ch11-method-compare">
+<a class="reference internal image-reference" href="_images/fig_ch11_method_compare.svg"><img alt="_images/fig_ch11_method_compare.svg" src="_images/fig_ch11_method_compare.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.6 </span><span class="caption-text">関数の評価回数と誤差（左: <span class="math notranslate nohighlight">\(e^x\)</span>、右: <span class="math notranslate nohighlight">\(1/(1+25x^2)\)</span>）</span><a class="headerlink" href="#fig-ch11-method-compare" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ガウス求積の欠点は、<span class="math notranslate nohighlight">\(n\)</span> を変えると節点がすべて変わり、前の計算の関数値を再利用できないことである。そこで、<span class="math notranslate nohighlight">\(n\)</span> 点のガウス公式の節点に <span class="math notranslate nohighlight">\(n + 1\)</span> 点を追加して精度を上げた<strong>ガウス・クロンロッド公式</strong>（Gauss–Kronrod quadrature）が考案された。2 つの公式の結果の差が誤差の推定値になる。SciPy の <code class="docutils literal notranslate"><span class="pre">quad</span></code> が内部で使う QUADPACK は、有限区間では 10 点のガウス公式と 21 点のクロンロッド公式の組を、無限区間では変数変換をしたうえで 7 点と 15 点の組を用いている。また、<span class="math notranslate nohighlight">\(\int_0^\infty e^{-x} f(x)\,dx\)</span> にはガウス・ラゲール公式、<span class="math notranslate nohighlight">\(\int_{-\infty}^{\infty} e^{-x^2} f(x)\,dx\)</span> にはガウス・エルミート公式のように、重み関数に合わせた直交多項式から作るガウス公式もある（<code class="docutils literal notranslate"><span class="pre">numpy.polynomial.laguerre.laggauss</span></code>、<code class="docutils literal notranslate"><span class="pre">numpy.polynomial.hermite.hermgauss</span></code>）。</p>
+</section>
+</section>
+<section id="ch11-adaptive">
+<span id="id13"></span><h2><span class="section-number">11.7. </span>適応型積分<a class="headerlink" href="#ch11-adaptive" title="Link to this heading"></a></h2>
+<p>被積分関数が区間の一部だけで急に変化する（ピーク、尖点、端点の特異性など）場合、一様な刻み幅の複合公式では、変化の激しい部分に合わせて全体を細かく分割することになり無駄が多い。必要な所だけを細かく分けるのが<strong>適応型積分</strong>（adaptive quadrature）である。</p>
+<p>適応型積分の要素は、各小区間での誤差の推定と、推定が許容誤差を超える小区間の分割である。誤差の推定には、リチャードソン補外の式 <a class="reference internal" href="ch10_differentiation.html#equation-eq-ch10-richardson-est">(10.14)</a> が使える。区間 <span class="math notranslate nohighlight">\([a, b]\)</span> のシンプソン則を <span class="math notranslate nohighlight">\(S\)</span>、2 等分した 2 つの小区間のシンプソン則の和を <span class="math notranslate nohighlight">\(S_2\)</span> とすると、シンプソン則の誤差は <span class="math notranslate nohighlight">\(h^4\)</span> に比例するので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-adaptive-est">
+<span class="eqno">(11.11)<a class="headerlink" href="#equation-eq-ch11-adaptive-est" title="Link to this equation"></a></span>\[S_2 - I \approx \frac{S_2 - S}{2^4 - 1} = \frac{S_2 - S}{15}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(|S_2 - S| \le 15\,\tau\)</span>（<span class="math notranslate nohighlight">\(\tau\)</span> はその小区間の許容誤差）なら小区間を受け入れ、そうでなければさらに 2 等分して、それぞれに許容誤差 <span class="math notranslate nohighlight">\(\tau/2\)</span> を配って同じことを繰り返す。受け入れるときは <span class="math notranslate nohighlight">\(S_2 + (S_2 - S)/15\)</span> を返す。これはリチャードソン補外であり、精度が 1 段上がる。この手順は再帰で素直に書ける。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 11.8 </span><span class="caption-text">adaptive_simpson.py（適応型シンプソン積分）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">adaptive_simpson</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Func</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AdaptiveResult</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;適応型シンプソン則で f の [a, b] での積分を近似する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    区間 [a, b] のシンプソン則 S と、2 等分した 2 つの小区間のシンプソン則の和 S2 の差から</span>
+<span class="linenos"> 5</span><span class="sd">    誤差を見積もる（S2 の誤差 ≈ (S2 - S) / 15）。見積もりが許容誤差を超える小区間だけを</span>
+<span class="linenos"> 6</span><span class="sd">    再帰的に 2 等分する。許容誤差は分割のたびに半分にして左右に配る。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Args:</span>
+<span class="linenos"> 9</span><span class="sd">        f: 被積分関数（実数を受け取る）。</span>
+<span class="linenos">10</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos">11</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos">12</span><span class="sd">        tol: 全体の許容誤差（絶対誤差）。</span>
+<span class="linenos">13</span><span class="sd">        max_depth: 再帰の深さの上限。</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="sd">    Returns:</span>
+<span class="linenos">16</span><span class="sd">        積分の近似値、関数の評価回数、採用した小区間を持つ AdaptiveResult。</span>
+<span class="linenos">17</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">18</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">AdaptiveResult</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="k">def</span><span class="w"> </span><span class="nf">feval</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="n">result</span><span class="o">.</span><span class="n">evaluations</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">22</span>        <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="k">def</span><span class="w"> </span><span class="nf">simpson</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fa</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fb</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">25</span>        <span class="k">return</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">fa</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">fm</span> <span class="o">+</span> <span class="n">fb</span><span class="p">)</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="k">def</span><span class="w"> </span><span class="nf">recurse</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fa</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">fb</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos">28</span>                <span class="n">whole</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">29</span>        <span class="n">lm</span><span class="p">,</span> <span class="n">rm</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">m</span><span class="p">),</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">30</span>        <span class="n">flm</span><span class="p">,</span> <span class="n">frm</span> <span class="o">=</span> <span class="n">feval</span><span class="p">(</span><span class="n">lm</span><span class="p">),</span> <span class="n">feval</span><span class="p">(</span><span class="n">rm</span><span class="p">)</span>
+<span class="linenos">31</span>        <span class="n">left</span> <span class="o">=</span> <span class="n">simpson</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">flm</span><span class="p">,</span> <span class="n">fm</span><span class="p">)</span>
+<span class="linenos">32</span>        <span class="n">right</span> <span class="o">=</span> <span class="n">simpson</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">frm</span><span class="p">,</span> <span class="n">fb</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="n">diff</span> <span class="o">=</span> <span class="n">left</span> <span class="o">+</span> <span class="n">right</span> <span class="o">-</span> <span class="n">whole</span>
+<span class="linenos">34</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">15.0</span> <span class="o">*</span> <span class="n">tol</span> <span class="ow">or</span> <span class="n">depth</span> <span class="o">&gt;=</span> <span class="n">max_depth</span><span class="p">:</span>
+<span class="linenos">35</span>            <span class="k">if</span> <span class="n">depth</span> <span class="o">&gt;=</span> <span class="n">max_depth</span><span class="p">:</span>
+<span class="linenos">36</span>                <span class="n">result</span><span class="o">.</span><span class="n">depth_limited</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">37</span>            <span class="n">result</span><span class="o">.</span><span class="n">intervals</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+<span class="linenos">38</span>            <span class="c1"># 誤差の見積もりを足して精度を 1 段上げる（リチャードソン補外）</span>
+<span class="linenos">39</span>            <span class="k">return</span> <span class="n">left</span> <span class="o">+</span> <span class="n">right</span> <span class="o">+</span> <span class="n">diff</span> <span class="o">/</span> <span class="mf">15.0</span>
+<span class="linenos">40</span>        <span class="k">return</span> <span class="p">(</span><span class="n">recurse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">lm</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">flm</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">tol</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">41</span>                <span class="o">+</span> <span class="n">recurse</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">rm</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">frm</span><span class="p">,</span> <span class="n">fb</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">tol</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span>    <span class="n">fa</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">fb</span> <span class="o">=</span> <span class="n">feval</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">feval</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)),</span> <span class="n">feval</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">44</span>    <span class="n">whole</span> <span class="o">=</span> <span class="n">simpson</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">fb</span><span class="p">)</span>
+<span class="linenos">45</span>    <span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">recurse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">),</span> <span class="n">b</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">fb</span><span class="p">,</span> <span class="n">whole</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">46</span>    <span class="n">result</span><span class="o">.</span><span class="n">intervals</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="linenos">47</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/deba30682f16445b29c30ad1c45dcfc6/adaptive_simpson.py"><code class="xref download docutils literal notranslate"><span class="pre">adaptive_simpson.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>関数値は端点と中点で共有されるので、再帰の各段では新しい 2 点（左右の小区間の中点）だけを評価している。<span class="math notranslate nohighlight">\(x = 0.3\)</span> で導関数が発散する <span class="math notranslate nohighlight">\(\sqrt{|x - 0.3|}\)</span> で試した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>∫_0^1 sqrt(|x - 0.3|) dx = 0.499985857216935
+許容誤差 実際の誤差 評価回数 小区間の数 | 一様分割で誤差が許容誤差以下になる評価回数
+   1e-04    2.5e-05       49         12 |      129
+   1e-06    4.2e-08      173         43 |     4097
+   1e-08    2.5e-11      561        140 |    65537
+   1e-10    3.0e-14     1785        446 |  1048577
+
+tol = 1e-6 での小区間の幅: 最小 2.98e-08、最大 2.50e-01
+
+細いピーク exp(-((x-0.37)/0.001)^2): 結果 0.000e+00（正しい値 1.772e-03）、評価回数 5
+</pre></div>
+</div>
+<p>許容誤差 <span class="math notranslate nohighlight">\(10^{-10}\)</span> を満たすのに、適応型は 1785 回の評価で済むが、一様な複合シンプソン則は 100 万回以上の評価を要する。尖点の近くでは複合シンプソン則の次数が下がるため、一様な分割は極めて非効率になる。<a class="reference internal" href="#fig-ch11-adaptive"><span class="std std-numref">図 11.7</span></a> に、許容誤差 <span class="math notranslate nohighlight">\(10^{-6}\)</span> で採用された小区間を示す。尖点の近くでは小区間の幅が <span class="math notranslate nohighlight">\(10^{-8}\)</span> 程度まで小さくなり、関数が滑らかな部分では <span class="math notranslate nohighlight">\(0.25\)</span> 程度の幅で済んでいる。</p>
+<figure class="align-default" id="fig-ch11-adaptive">
+<a class="reference internal image-reference" href="_images/fig_ch11_adaptive.svg"><img alt="_images/fig_ch11_adaptive.svg" src="_images/fig_ch11_adaptive.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.7 </span><span class="caption-text">適応型シンプソン積分で採用された小区間（上: 端点の位置、下: 小区間の中心と幅）</span><a class="headerlink" href="#fig-ch11-adaptive" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>適応型積分にも弱点がある。誤差の推定は関数を評価した点の情報だけに基づくので、最初の数点がすべて細いピークを外すと、誤差の推定が 0 になり、すぐに停止して誤った値を返す。上の出力の最後の行がその例で、幅 0.001 のガウス型のピークを 5 回の評価で「積分値 0」と判定している。また、許容誤差を小さくしすぎると、丸め誤差のために <span class="math notranslate nohighlight">\(|S_2 - S|\)</span> がいつまでも小さくならず、分割が際限なく続くことがある。そのため実装には再帰の深さの上限（上の <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>）が必要であり、上限に達したら利用者に知らせるべきである。SciPy の <code class="docutils literal notranslate"><span class="pre">quad</span></code> が出す警告は、まさにこの状況を知らせるものである（<a class="reference internal" href="#ch11-scipy"><span class="std std-numref">11.10 節</span></a>）。</p>
+</section>
+<section id="ch11-singular">
+<span id="id14"></span><h2><span class="section-number">11.8. </span>特異点・無限区間・振動する被積分関数<a class="headerlink" href="#ch11-singular" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3><span class="section-number">11.8.1. </span>変数変換で特異性を取り除く<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>端点で被積分関数が発散する積分（<span class="math notranslate nohighlight">\(\int_0^1 x^{-1/2}\,dx\)</span> など）や、導関数が発散する積分では、これまでの公式の誤差評価の前提が崩れる。端点で関数を評価しないガウス公式や中点則なら計算はできるが、収束は遅い。有効な対処は、変数変換で特異性を弱めることである。例えば <span class="math notranslate nohighlight">\(x = t^2\)</span> とおくと</p>
+<div class="math notranslate nohighlight">
+\[\int_0^1 \frac{g(x)}{\sqrt{x}}\,dx = \int_0^1 \frac{g(t^2)}{t} \, 2t\,dt = 2 \int_0^1 g(t^2)\,dt\]</div>
+<p>となり、<span class="math notranslate nohighlight">\(g\)</span> が滑らかなら特異性は完全に消える。ただし、この方法は特異性の形（<span class="math notranslate nohighlight">\(x^{-1/2}\)</span>）を知っている必要がある。</p>
+<p>無限区間 <span class="math notranslate nohighlight">\([0, \infty)\)</span> は、<span class="math notranslate nohighlight">\(x = t/(1-t)\)</span> などの変換で有限区間 <span class="math notranslate nohighlight">\([0, 1)\)</span> に写せる（<span class="math notranslate nohighlight">\(dx = dt/(1-t)^2\)</span>）。変換後の被積分関数が <span class="math notranslate nohighlight">\(t \to 1\)</span> でどう振る舞うかは元の関数の減衰の速さで決まるので、変換後の関数が端点で特異になる場合もある。区間を有限の値で打ち切る方法もあるが、打ち切りの誤差を見積もる必要がある。</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">11.8.2. </span>二重指数関数型積分<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>端点の特異性の形を知らなくても使える強力な方法が、高橋秀俊と森正武が提案した<strong>二重指数関数型積分</strong>（double exponential formula、DE 公式）である。<span class="math notranslate nohighlight">\([-1, 1]\)</span> の積分に対して、変数変換</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-tanh-sinh">
+<span class="eqno">(11.12)<a class="headerlink" href="#equation-eq-ch11-tanh-sinh" title="Link to this equation"></a></span>\[x = \tanh\left( \frac{\pi}{2} \sinh t \right), \qquad \frac{dx}{dt} = \frac{\frac{\pi}{2} \cosh t}{\cosh^2\left( \frac{\pi}{2} \sinh t \right)}\]</div>
+<p>を施し、<span class="math notranslate nohighlight">\(t \in (-\infty, \infty)\)</span> の積分を刻み幅 <span class="math notranslate nohighlight">\(h\)</span> の台形則で計算する。この変換は <strong>tanh-sinh 変換</strong>とも呼ばれる。<span class="math notranslate nohighlight">\(t \to \pm \infty\)</span> で <span class="math notranslate nohighlight">\(dx/dt\)</span> は <span class="math notranslate nohighlight">\(\exp(-\tfrac{\pi}{2} e^{|t|})\)</span> のように<strong>二重指数関数的</strong>に減衰する。端点の特異性が <span class="math notranslate nohighlight">\((1 - x)^{-1/2}\)</span> のように代数的であれば、それに掛かる <span class="math notranslate nohighlight">\(dx/dt\)</span> の減衰がはるかに速いので、変換後の被積分関数は両端で二重指数関数的に 0 に近づく（<a class="reference internal" href="#fig-ch11-tanh-sinh"><span class="std std-numref">図 11.8</span></a> の左）。無限区間で急速に減衰する滑らかな関数には、台形則が非常に高い精度を持つ（周期関数の場合と同じく、オイラー・マクローリンの公式の端点の項が実質的に消える）。その結果、誤差は評価点数 <span class="math notranslate nohighlight">\(N\)</span> に対して <span class="math notranslate nohighlight">\(O(\exp(-cN/\log N))\)</span> 程度で減る。</p>
+<p>実装では、<span class="math notranslate nohighlight">\(t\)</span> を有限の範囲 <span class="math notranslate nohighlight">\([-t_{\max}, t_{\max}]\)</span> で打ち切る。区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> に写した形 <span class="math notranslate nohighlight">\(x = 1/(1 + e^{-\pi \sinh t})\)</span> で計算すると、<span class="math notranslate nohighlight">\(x\)</span> が 0 に近い節点も相対精度よく表現できる。一方、1 に近い節点は丸めで 1 と一致してしまうので除く（その重みは無視できるほど小さい）。この丸めのため、特異点は左端 <span class="math notranslate nohighlight">\(x = 0\)</span> に来るように変数を選ぶのが安全である。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 11.9 </span><span class="caption-text">improper_integrals.py（tanh-sinh 公式の節点と重み）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">tanh_sinh_points</span><span class="p">(</span><span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;[0, 1] 上の tanh-sinh 公式の節点と重みを作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    変数変換 x = (1 + tanh(pi/2 sinh t)) / 2 を施し、t について刻み幅 h の台形則を使う。</span>
+<span class="linenos"> 5</span><span class="sd">    重みは端点に向かって二重指数関数的に小さくなる。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        h: t についての刻み幅。</span>
+<span class="linenos"> 9</span><span class="sd">        t_max: t を打ち切る範囲 [-t_max, t_max]。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        (節点, 重み) の組。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">t_max</span> <span class="o">/</span> <span class="n">h</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">t_max</span> <span class="o">/</span> <span class="n">h</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">u</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sinh</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="c1"># x = 1 / (1 + e^(-2u)) と書くと、左端 0 の近くの小さな x も相対精度よく計算できる</span>
+<span class="linenos">17</span>    <span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span><span class="p">))</span>
+<span class="linenos">18</span>    <span class="n">w</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># dx/dt に台形則の h を掛けたもの</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">w</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 11.10 </span><span class="caption-text">improper_integrals.py（tanh-sinh 公式）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">tanh_sinh</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">VecFunc</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;tanh-sinh 公式（二重指数関数型積分）で f の [a, b] での積分を近似する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    端点では関数を評価しないので、端点で発散する（積分可能な）特異性を持つ関数にも使える。</span>
+<span class="linenos"> 5</span><span class="sd">    丸めで端点と一致してしまう節点は除く（その重みは無視できるほど小さい）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        f: 被積分関数（配列を受け取る）。</span>
+<span class="linenos"> 9</span><span class="sd">        a: 積分区間の左端。</span>
+<span class="linenos">10</span><span class="sd">        b: 積分区間の右端。</span>
+<span class="linenos">11</span><span class="sd">        h: t についての刻み幅（半分にすると正しい桁数がおよそ 2 倍になる）。</span>
+<span class="linenos">12</span><span class="sd">        t_max: t を打ち切る範囲。</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="sd">    Returns:</span>
+<span class="linenos">15</span><span class="sd">        (積分の近似値, 関数の評価回数) の組。</span>
+<span class="linenos">16</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">17</span>    <span class="n">s</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">tanh_sinh_points</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">t_max</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span>
+<span class="linenos">19</span>    <span class="n">inside</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">inside</span><span class="p">],</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">inside</span><span class="p">]))),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">inside</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/158d44fb661a9d16478ca4c30007c761/improper_integrals.py"><code class="xref download docutils literal notranslate"><span class="pre">improper_integrals.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(\int_0^1 x^{-1/2}\,dx = 2\)</span> と <span class="math notranslate nohighlight">\(\int_0^1 \log x\,dx = -1\)</span> を、同じ点数のガウス・ルジャンドル公式と比べた結果と、無限区間の積分を <span class="math notranslate nohighlight">\(x = t/(1-t)\)</span> で変換して計算した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0, 1] で端点 x = 0 に特異性がある積分
+∫_0^1 1/sqrt(x) dx = 2.0
+       h   評価回数    tanh-sinh の誤差          同じ点数のガウスの誤差
+  1.0000        8          4.5e-03              1.0e-01
+  0.5000       15          4.6e-07              5.6e-02
+  0.2500       29          2.7e-15              3.0e-02
+  0.1250       58          0.0e+00              1.5e-02
+  0.0625      115          0.0e+00              7.5e-03
+  0.0312      229          0.0e+00              3.8e-03
+
+∫_0^1 log x dx = -1.0
+       h   評価回数    tanh-sinh の誤差          同じ点数のガウスの誤差
+  1.0000        8          2.4e-02              8.8e-03
+  0.5000       15          1.0e-05              2.6e-03
+  0.2500       29          1.5e-13              7.3e-04
+  0.1250       58          0.0e+00              1.8e-04
+  0.0625      115          0.0e+00              4.7e-05
+  0.0312      229          0.0e+00              1.2e-05
+
+無限区間 [0, ∞) の積分（x = t / (1 - t) で [0, 1) に変換して tanh-sinh 公式を使う）
+∫_0^∞ 1/(1+x^2) dx = 1.570796326794897
+  h = 0.500: 評価回数  15  誤差 8.7e-03
+  h = 0.250: 評価回数  29  誤差 1.2e-05
+  h = 0.125: 評価回数  58  誤差 2.3e-11
+∫_0^∞ e^(-x)/sqrt(x) dx = 1.772453850905516
+  h = 0.500: 評価回数  15  誤差 4.0e-03
+  h = 0.250: 評価回数  29  誤差 8.1e-05
+  h = 0.125: 評価回数  58  誤差 1.6e-09
+</pre></div>
+</div>
+<p>tanh-sinh 公式は、刻み幅 <span class="math notranslate nohighlight">\(h\)</span> を半分にするたびに正しい桁数がほぼ倍になり、29 点で <span class="math notranslate nohighlight">\(10^{-13}\)</span> 以下の誤差に達する。ガウス・ルジャンドル公式は、点数を 2 倍にしても誤差が <span class="math notranslate nohighlight">\(1/2\)</span>（<span class="math notranslate nohighlight">\(x^{-1/2}\)</span>）や <span class="math notranslate nohighlight">\(1/4\)</span>（<span class="math notranslate nohighlight">\(\log x\)</span>）にしかならない。ガウス公式の高い精度は被積分関数が滑らかなことを前提にしており、端点の特異性には弱い。<a class="reference internal" href="#fig-ch11-tanh-sinh"><span class="std std-numref">図 11.8</span></a> にこの比較を示す。無限区間の例では、変換後の関数の特異点が複素平面で実軸の近くにあるため、有限区間の例より収束が遅い。無限区間用には <span class="math notranslate nohighlight">\(x = \exp(\tfrac{\pi}{2} \sinh t)\)</span> などの別の二重指数関数型の変換が用意されている。SciPy 1.15 以降には <code class="docutils literal notranslate"><span class="pre">scipy.integrate.tanhsinh</span></code> がある（<a class="reference internal" href="#ch11-scipy"><span class="std std-numref">11.10 節</span></a>）。</p>
+<figure class="align-default" id="fig-ch11-tanh-sinh">
+<a class="reference internal image-reference" href="_images/fig_ch11_tanh_sinh.svg"><img alt="_images/fig_ch11_tanh_sinh.svg" src="_images/fig_ch11_tanh_sinh.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.8 </span><span class="caption-text">tanh-sinh 変換後の被積分関数（左）と、端点に特異性を持つ積分の誤差（右）</span><a class="headerlink" href="#fig-ch11-tanh-sinh" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id17">
+<h3><span class="section-number">11.8.3. </span>振動する被積分関数<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(\int_0^\infty \cos(\omega x) g(x)\,dx\)</span> のように激しく振動する被積分関数では、正と負の部分が大きく打ち消し合うため、1 周期あたり数点以上の節点が必要になり、通常の公式は効率が悪い。振動の因子 <span class="math notranslate nohighlight">\(\cos \omega x\)</span> や <span class="math notranslate nohighlight">\(\sin \omega x\)</span> を重み関数として扱い、残りの滑らかな部分 <span class="math notranslate nohighlight">\(g\)</span> だけを近似する公式（フィロン型の公式、QUADPACK の QAWO・QAWF）が有効である。SciPy の <code class="docutils literal notranslate"><span class="pre">quad</span></code> では <code class="docutils literal notranslate"><span class="pre">weight=&quot;cos&quot;</span></code> または <code class="docutils literal notranslate"><span class="pre">&quot;sin&quot;</span></code> と <code class="docutils literal notranslate"><span class="pre">wvar=ω</span></code> で指定する。また、<span class="math notranslate nohighlight">\(\int_0^1 \sin(1/x)\,dx\)</span> のように端点の近くで無限に振動する積分は、<span class="math notranslate nohighlight">\(u = 1/x\)</span> の変換で無限区間の振動積分 <span class="math notranslate nohighlight">\(\int_1^\infty \sin(u)/u^2\,du\)</span> に直すとよい（次の節の例 [4]）。</p>
+</section>
+</section>
+<section id="ch11-multiple">
+<span id="id18"></span><h2><span class="section-number">11.9. </span>多重積分と次元の呪い<a class="headerlink" href="#ch11-multiple" title="Link to this heading"></a></h2>
+<p>2 重積分 <span class="math notranslate nohighlight">\(\int_0^1 \int_0^1 f(x, y)\,dx\,dy\)</span> は、1 次元の公式を各軸に適用すれば計算できる。各軸に <span class="math notranslate nohighlight">\(n\)</span> 点の公式（節点 <span class="math notranslate nohighlight">\(x_i\)</span>、重み <span class="math notranslate nohighlight">\(w_i\)</span>）を使うと、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-tensor">
+<span class="eqno">(11.13)<a class="headerlink" href="#equation-eq-ch11-tensor" title="Link to this equation"></a></span>\[\int_{[0,1]^d} f(\bm{x})\,d\bm{x} \approx \sum_{i_1=1}^{n} \cdots \sum_{i_d=1}^{n} w_{i_1} \cdots w_{i_d}\, f(x_{i_1}, \ldots, x_{i_d})\]</div>
+<p>となる。これを<strong>テンソル積</strong>の公式という。評価点の数は <span class="math notranslate nohighlight">\(N = n^d\)</span> であり、次元 <span class="math notranslate nohighlight">\(d\)</span> について指数関数的に増える。</p>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">リスト 11.11 </span><span class="caption-text">multiple_integrals.py（テンソル積の公式）</span><a class="headerlink" href="#id31" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">tensor_rule</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">w1</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;1 次元の公式のテンソル積で、[0, 1]^d 上の公式（節点 n^d 個）を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        x1: 1 次元の節点。</span>
+<span class="linenos"> 6</span><span class="sd">        w1: 1 次元の重み。</span>
+<span class="linenos"> 7</span><span class="sd">        d: 次元。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        (形状 (n^d, d) の節点, 形状 (n^d,) の重み) の組。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">grids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="o">*</span><span class="p">([</span><span class="n">x1</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="o">*</span><span class="p">([</span><span class="n">w1</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">g</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">grids</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">points</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">w</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">weights</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7def592945407ae6affa6052c795572b/multiple_integrals.py"><code class="xref download docutils literal notranslate"><span class="pre">multiple_integrals.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>1 次元で誤差 <span class="math notranslate nohighlight">\(O(h^p)\)</span> の公式を使うと、<span class="math notranslate nohighlight">\(h = 1/n = N^{-1/d}\)</span> なので、誤差は評価回数 <span class="math notranslate nohighlight">\(N\)</span> に対して <span class="math notranslate nohighlight">\(O(N^{-p/d})\)</span> で減る。次元が上がるほど、同じ評価回数で得られる精度が急速に悪くなる。これを<strong>次元の呪い</strong>（curse of dimensionality）という。<span class="math notranslate nohighlight">\(\int_{[0,1]^d} e^{-|\bm{x}|^2}\,d\bm{x}\)</span> で試した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>∫_[0,1]^d exp(-|x|^2) dx を各軸 n 点のテンソル積の公式で計算する
+ d 公式           n       評価回数       相対誤差
+ 1 台形則         11         11    8.2e-04
+ 1 ガウス          4          4    4.5e-07
+ 2 台形則         11        121    1.6e-03
+ 2 ガウス          4         16    9.0e-07
+ 3 台形則         11       1331    2.5e-03
+ 3 ガウス          4         64    1.3e-06
+ 4 台形則         11      14641    3.3e-03
+ 4 ガウス          4        256    1.8e-06
+ 5 台形則         11     161051    4.1e-03
+ 5 ガウス          4       1024    2.2e-06
+
+台形則で 1 次元の相対誤差が 1e-6 を下回る点数: n = 288
+  d =  1 で同程度の精度に必要な評価回数の目安: n^d = 2.9e+02
+  d =  2 で同程度の精度に必要な評価回数の目安: n^d = 8.3e+04
+  d =  3 で同程度の精度に必要な評価回数の目安: n^d = 2.4e+07
+  d =  6 で同程度の精度に必要な評価回数の目安: n^d = 5.7e+14
+  d = 10 で同程度の精度に必要な評価回数の目安: n^d = 3.9e+24
+</pre></div>
+</div>
+<p>台形則で 1 次元の相対誤差 <span class="math notranslate nohighlight">\(10^{-6}\)</span> を得るには 288 点が必要であり、同程度の精度を 6 次元で得るには <span class="math notranslate nohighlight">\(5.7 \times 10^{14}\)</span> 回、10 次元では <span class="math notranslate nohighlight">\(3.9 \times 10^{24}\)</span> 回の評価が必要になる。これは現実的ではない。各軸 4 点のガウス公式なら 5 次元でも 1024 回の評価で相対誤差 <span class="math notranslate nohighlight">\(10^{-6}\)</span> 程度に達するが、10 次元では <span class="math notranslate nohighlight">\(4^{10} \approx 10^6\)</span>、20 次元では <span class="math notranslate nohighlight">\(4^{20} \approx 10^{12}\)</span> となり、やはり限界がある。<a class="reference internal" href="#fig-ch11-curse"><span class="std std-numref">図 11.9</span></a> に、評価回数と誤差の関係を次元ごとに示す。傾きが <span class="math notranslate nohighlight">\(-2/d\)</span> と緩やかになっていくことが分かる。</p>
+<figure class="align-default" id="fig-ch11-curse">
+<a class="reference internal image-reference" href="_images/fig_ch11_curse.svg"><img alt="_images/fig_ch11_curse.svg" src="_images/fig_ch11_curse.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.9 </span><span class="caption-text">テンソル積の台形則の評価回数と相対誤差（次元 <span class="math notranslate nohighlight">\(d = 1, 2, 3, 4\)</span>）</span><a class="headerlink" href="#fig-ch11-curse" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>高次元の積分では、誤差が <span class="math notranslate nohighlight">\(O(N^{-1/2})\)</span> で次元によらないモンテカルロ法や、それを改良した準モンテカルロ法が使われる。これらは <a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>で扱う。数次元までの滑らかな積分なら、テンソル積のガウス公式や、<code class="docutils literal notranslate"><span class="pre">scipy.integrate.dblquad</span></code>・<code class="docutils literal notranslate"><span class="pre">tplquad</span></code>・<code class="docutils literal notranslate"><span class="pre">nquad</span></code>（1 次元の <code class="docutils literal notranslate"><span class="pre">quad</span></code> を入れ子にしたもの）、<code class="docutils literal notranslate"><span class="pre">scipy.integrate.cubature</span></code>（多次元の適応型積分）が使える。積分領域が長方形でない場合は、<code class="docutils literal notranslate"><span class="pre">dblquad</span></code> のように内側の積分の範囲を外側の変数の関数として与えるか、変数変換で長方形に写す。</p>
+</section>
+<section id="scipy">
+<span id="ch11-scipy"></span><h2><span class="section-number">11.10. </span>SciPy による積分<a class="headerlink" href="#scipy" title="Link to this heading"></a></h2>
+<p>実務では <code class="docutils literal notranslate"><span class="pre">scipy.integrate</span></code> を使う。主な関数を<a class="reference internal" href="#tab-ch11-scipy"><span class="std std-numref">表 11.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch11-scipy">
+<caption><span class="caption-number">表 11.1 </span><span class="caption-text">scipy.integrate の主な積分関数</span><a class="headerlink" href="#tab-ch11-scipy" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>関数</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad</span></code></p></td>
+<td><p>関数の 1 次元の積分。QUADPACK による適応型のガウス・クロンロッド公式。無限区間、端点の特異性、振動の重み、既知の特異点の指定（<code class="docutils literal notranslate"><span class="pre">points</span></code>）に対応する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dblquad</span></code>・<code class="docutils literal notranslate"><span class="pre">tplquad</span></code>・<code class="docutils literal notranslate"><span class="pre">nquad</span></code></p></td>
+<td><p>2 重・3 重・多重積分（<code class="docutils literal notranslate"><span class="pre">quad</span></code> を入れ子にしたもの）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tanhsinh</span></code></p></td>
+<td><p>二重指数関数型（tanh-sinh）積分。配列を受け取る関数を渡し、多数の積分をまとめて計算できる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fixed_quad</span></code></p></td>
+<td><p>固定の <span class="math notranslate nohighlight">\(n\)</span> 点のガウス・ルジャンドル公式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cubature</span></code></p></td>
+<td><p>多次元の長方形領域での適応型積分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>・<code class="docutils literal notranslate"><span class="pre">simpson</span></code></p></td>
+<td><p>標本値（データ）の積分。それぞれ複合台形則と複合シンプソン則</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cumulative_trapezoid</span></code>・<code class="docutils literal notranslate"><span class="pre">cumulative_simpson</span></code></p></td>
+<td><p>標本値の不定積分（累積の積分）</p></td>
+</tr>
+</tbody>
+</table>
+<p>以前の版にあった <code class="docutils literal notranslate"><span class="pre">trapz</span></code>・<code class="docutils literal notranslate"><span class="pre">simps</span></code>・<code class="docutils literal notranslate"><span class="pre">cumtrapz</span></code> は <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>・<code class="docutils literal notranslate"><span class="pre">simpson</span></code>・<code class="docutils literal notranslate"><span class="pre">cumulative_trapezoid</span></code> に名前が変わり、古い名前と <code class="docutils literal notranslate"><span class="pre">romberg</span></code>・<code class="docutils literal notranslate"><span class="pre">quadrature</span></code> は SciPy 1.14〜1.15 で削除された。古い資料のコードを使うときは注意する。</p>
+<section id="quad">
+<h3><span class="section-number">11.10.1. </span>quad の戻り値と警告<a class="headerlink" href="#quad" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">quad(f,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> は <code class="docutils literal notranslate"><span class="pre">(積分値,</span> <span class="pre">誤差の推定値)</span></code> の組を返す。誤差の推定値は、ガウス公式とクロンロッド公式の差などから求めた<strong>推定</strong>であり、保証ではない。<code class="docutils literal notranslate"><span class="pre">full_output=1</span></code> を指定すると 3 番目の戻り値として評価回数（<code class="docutils literal notranslate"><span class="pre">neval</span></code>）、小区間の数（<code class="docutils literal notranslate"><span class="pre">last</span></code>）などを含む辞書が返る。区間の分割回数の上限（<code class="docutils literal notranslate"><span class="pre">limit</span></code>、既定は 50）に達するなど、要求精度を満たせなかった場合は <code class="docutils literal notranslate"><span class="pre">IntegrationWarning</span></code> を出す。この警告は無視してはならない。以下の例でいくつかの場面を確かめる。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 11.12 </span><span class="caption-text">scipy_quad.py（細いピークの見落としと points 引数）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">narrow_peak</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;細いピークを見落とす例と、points 引数による対処.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 4</span>        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(((</span><span class="n">x</span> <span class="o">-</span> <span class="mf">3000.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>    <span class="n">exact</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="n">v1</span><span class="p">,</span> <span class="n">e1</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">quad</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10000.0</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">v2</span><span class="p">,</span> <span class="n">e2</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">quad</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10000.0</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="p">[</span><span class="mf">2990.0</span><span class="p">,</span> <span class="mf">3010.0</span><span class="p">])</span>
+<span class="linenos"> 9</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[3] 区間 [0, 10000] の x = 3000 にある幅 1 程度のピーク（正しい値 sqrt(pi)）&quot;</span><span class="p">)</span>
+<span class="linenos">10</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  そのまま     : 積分値 </span><span class="si">{</span><span class="n">v1</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2">  誤差の推定値 </span><span class="si">{</span><span class="n">e1</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  points を指定: 積分値 </span><span class="si">{</span><span class="n">v2</span><span class="si">:</span><span class="s2">.6e</span><span class="si">}</span><span class="s2">  誤差の推定値 </span><span class="si">{</span><span class="n">e2</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  実際の誤差 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">v2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">リスト 11.13 </span><span class="caption-text">scipy_quad.py（警告の確認と振動の重み）</span><a class="headerlink" href="#id33" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">oscillatory</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;激しく振動する被積分関数では IntegrationWarning が出る. 警告は必ず確認する.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">exact</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">sici</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># ∫_0^1 sin(1/x) dx = sin 1 - Ci(1)</span>
+<span class="linenos"> 4</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[4] ∫_0^1 sin(1/x) dx（x = 0 の近くで無限に振動する）&quot;</span><span class="p">)</span>
+<span class="linenos"> 5</span>    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<span class="linenos"> 6</span>        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">&quot;always&quot;</span><span class="p">)</span>
+<span class="linenos"> 7</span>        <span class="n">value</span><span class="p">,</span> <span class="n">err_est</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">quad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">x</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span><span class="p">:</span>
+<span class="linenos"> 9</span>        <span class="n">first_line</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  警告: </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">first_line</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  積分値 </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">  誤差の推定値 </span><span class="si">{</span><span class="n">err_est</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  実際の誤差 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="c1"># 置換 u = 1/x で ∫_1^∞ sin(u)/u^2 du に直し、振動用の重み（weight=&quot;sin&quot;）を使う</span>
+<span class="linenos">13</span>    <span class="n">value2</span><span class="p">,</span> <span class="n">err2</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">quad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;sin&quot;</span><span class="p">,</span> <span class="n">wvar</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  u = 1/x と weight=&#39;sin&#39; を使うと: 積分値 </span><span class="si">{</span><span class="n">value2</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">  実際の誤差 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">value2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">リスト 11.14 </span><span class="caption-text">scipy_quad.py（dblquad による 2 重積分）</span><a class="headerlink" href="#id34" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">double_integral</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;dblquad で単位円板上の積分 ∫∫ exp(-(x^2+y^2)) dA = π (1 - e^(-1)) を計算する.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="c1"># dblquad(func, a, b, gfun, hfun) は ∫_a^b ∫_{g(x)}^{h(x)} func(y, x) dy dx（引数の順は y, x）</span>
+<span class="linenos"> 4</span>    <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="n">y</span><span class="p">))</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>    <span class="k">def</span><span class="w"> </span><span class="nf">lower</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 8</span>        <span class="k">return</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="k">def</span><span class="w"> </span><span class="nf">upper</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="n">value</span><span class="p">,</span> <span class="n">err_est</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">dblquad</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[6] 単位円板上の ∫∫ exp(-(x^2+y^2)) dx dy&quot;</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  積分値 </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">  誤差の推定値 </span><span class="si">{</span><span class="n">err_est</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  実際の誤差 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)))</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/037dd1e69322023d6c085bc4a0874b51/scipy_quad.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_quad.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1] ∫_0^1 e^x dx
+  積分値 1.7182818284590453  誤差の推定値 1.9e-14  実際の誤差 2.2e-16  評価回数 21
+[2] 無限区間・端点の特異性
+  ∫_0^∞ e^(-x)/sqrt(x) dx: 誤差 4.1e-13（推定値 9.6e-11）
+  ∫_0^1 log x dx         : 誤差 1.1e-16（推定値 1.1e-15）
+[3] 区間 [0, 10000] の x = 3000 にある幅 1 程度のピーク（正しい値 sqrt(pi)）
+  そのまま     : 積分値 0.000000e+00  誤差の推定値 0.0e+00
+  points を指定: 積分値 1.772454e+00  誤差の推定値 3.7e-13  実際の誤差 7.6e-14
+[4] ∫_0^1 sin(1/x) dx（x = 0 の近くで無限に振動する）
+  警告: IntegrationWarning: The maximum number of subdivisions (50) has been achieved.
+  積分値 0.5024347471  誤差の推定値 6.2e-04  実際の誤差 1.6e-03
+  u = 1/x と weight=&#39;sin&#39; を使うと: 積分値 0.5040670619  実際の誤差 2.4e-11
+[5] ∫_0^∞ cos(5x)/(1+x^2) dx
+  積分値 0.010583942384  実際の誤差 1.2e-11
+[6] 単位円板上の ∫∫ exp(-(x^2+y^2)) dx dy
+  積分値 1.985865303799  誤差の推定値 3.2e-09  実際の誤差 3.6e-15
+[7] tanhsinh で ∫_0^1 1/sqrt(x) dx
+  積分値 1.9999999999999998  誤差の推定値 1.2e-13  評価回数 67
+[8] 標本値 sin x（21 点）から ∫_0^π sin x dx = 2 を求める
+  trapezoid: 誤差 4.1e-03
+  simpson  : 誤差 6.8e-06
+</pre></div>
+</div>
+<p>結果から次のことが読み取れる。</p>
+<ul class="simple">
+<li><p>[1] 滑らかな関数では、21 回の評価で丸め誤差の水準の精度が得られる。誤差の推定値（<span class="math notranslate nohighlight">\(1.9 \times 10^{-14}\)</span>）は実際の誤差より大きめであり、通常は安全側の推定になっている。</p></li>
+<li><p>[2] 無限区間と、端点で発散する積分も計算できる。<code class="docutils literal notranslate"><span class="pre">quad</span></code> は無限区間を変数変換で有限区間に写し、端点の特異性には補外（イプシロン・アルゴリズム）を併用している。</p></li>
+<li><p>[3] 長い区間の一部にだけ細いピークがある関数では、最初の評価点がすべてピークを外し、積分値 0、誤差の推定値 0 という<strong>誤った結果を警告なしに</strong>返す。適応型積分の弱点（<a class="reference internal" href="#ch11-adaptive"><span class="std std-numref">11.7 節</span></a>）がそのまま現れている。ピークの位置が分かっているなら、<code class="docutils literal notranslate"><span class="pre">points</span></code> に指定してその近くで区間を分けると正しく計算できる。</p></li>
+<li><p>[4] <span class="math notranslate nohighlight">\(\sin(1/x)\)</span> では分割の上限に達して <code class="docutils literal notranslate"><span class="pre">IntegrationWarning</span></code> が出て、結果の誤差は <span class="math notranslate nohighlight">\(10^{-3}\)</span> 程度にとどまる。<span class="math notranslate nohighlight">\(u = 1/x\)</span> の変換と <code class="docutils literal notranslate"><span class="pre">weight=&quot;sin&quot;</span></code> を使うと <span class="math notranslate nohighlight">\(10^{-11}\)</span> 程度まで改善する。</p></li>
+<li><p>[5] フーリエ型の積分も <code class="docutils literal notranslate"><span class="pre">weight=&quot;cos&quot;</span></code> で精度よく計算できる。</p></li>
+<li><p>[6] <code class="docutils literal notranslate"><span class="pre">dblquad(func,</span> <span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">gfun,</span> <span class="pre">hfun)</span></code> は <span class="math notranslate nohighlight">\(\int_a^b \int_{g(x)}^{h(x)} \mathrm{func}(y, x)\,dy\,dx\)</span> を計算する。<code class="docutils literal notranslate"><span class="pre">func</span></code> の引数の順序が <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> である点に注意する。</p></li>
+<li><p>[7] <code class="docutils literal notranslate"><span class="pre">tanhsinh</span></code> は結果をオブジェクトで返し、積分値は <code class="docutils literal notranslate"><span class="pre">integral</span></code>、誤差の推定値は <code class="docutils literal notranslate"><span class="pre">error</span></code>、評価回数は <code class="docutils literal notranslate"><span class="pre">nfev</span></code> で得られる。</p></li>
+<li><p>[8] データしか無い場合は <code class="docutils literal notranslate"><span class="pre">trapezoid</span></code> と <code class="docutils literal notranslate"><span class="pre">simpson</span></code> を使う。21 点の <span class="math notranslate nohighlight">\(\sin x\)</span> で、シンプソン則は台形則より 3 桁精度がよい。</p></li>
+</ul>
+<p>まとめると、<code class="docutils literal notranslate"><span class="pre">quad</span></code> を使うときは、(1) 誤差の推定値と警告を必ず確認する、(2) 被積分関数の不連続点・ピーク・特異点の位置が分かっているなら <code class="docutils literal notranslate"><span class="pre">points</span></code> で教える、(3) 振動する関数には <code class="docutils literal notranslate"><span class="pre">weight</span></code> を使う、(4) 結果が疑わしいときは区間を分けたり変数変換をしたりして、別の方法で計算した値と比べる、ことが大切である。</p>
+</section>
+</section>
+<section id="id19">
+<h2><span class="section-number">11.11. </span>まとめ<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>補間型の求積公式は、補間多項式を厳密に積分して重みを決める。台形則・中点則は 1 次式まで、シンプソン則は 3 次式まで厳密であり、複合公式の誤差はそれぞれ <span class="math notranslate nohighlight">\(O(h^2)\)</span>、<span class="math notranslate nohighlight">\(O(h^4)\)</span> である。</p></li>
+<li><p>オイラー・マクローリンの公式により、台形則の誤差は <span class="math notranslate nohighlight">\(h\)</span> の偶数乗の級数で、係数は端点での奇数階の導関数で決まる。滑らかな周期関数の 1 周期の積分では、台形則は指数関数的に収束する。</p></li>
+<li><p>等間隔の節点で次数を上げたニュートン・コーツ公式は、負の重みが現れて不安定になり、ルンゲ現象のために収束しない。精度を上げるには複合公式を使う。</p></li>
+<li><p>ロンバーグ積分は、台形則にリチャードソン補外を繰り返して高い次数を得る。被積分関数が滑らかでなければ効かない。</p></li>
+<li><p><span class="math notranslate nohighlight">\(n\)</span> 点のガウス・ルジャンドル公式は、ルジャンドル多項式の根を節点とし、<span class="math notranslate nohighlight">\(2n - 1\)</span> 次まで厳密で、重みはすべて正である。滑らかな関数に対して非常に効率がよい。</p></li>
+<li><p>適応型積分は、誤差の推定に基づいて必要な所だけを分割する。最初の評価点が関数の特徴を外すと誤った結果を返すことがある。</p></li>
+<li><p>端点の特異性と無限区間には変数変換が有効であり、二重指数関数型（tanh-sinh）積分は特異性の形を知らなくても高い精度を与える。</p></li>
+<li><p>テンソル積の公式の評価回数は次元について指数関数的に増える（次元の呪い）。高次元の積分には 15 章のモンテカルロ法を使う。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scipy.integrate.quad</span></code> は誤差の推定値と警告を必ず確認し、特異点などの情報は <code class="docutils literal notranslate"><span class="pre">points</span></code> や <code class="docutils literal notranslate"><span class="pre">weight</span></code> で与える。</p></li>
+</ul>
+</section>
+<section id="id20">
+<h2><span class="section-number">11.12. </span>確認問題<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
+<p id="ex-ch11-1"><strong>問 11.1</strong>（計算・導出）シンプソン則 <span class="math notranslate nohighlight">\(S = \tfrac{b-a}{6}(f(a) + 4f(m) + f(b))\)</span> が 3 次以下の多項式を厳密に積分することを、<span class="math notranslate nohighlight">\(f(x) = 1, x, x^2, x^3\)</span> で確かめよ（区間を <span class="math notranslate nohighlight">\([-1, 1]\)</span> として計算してよい）。また <span class="math notranslate nohighlight">\(f(x) = x^4\)</span> に対する誤差を求め、式 <a class="reference internal" href="#equation-eq-ch11-basic-errors">(11.4)</a> の係数 <span class="math notranslate nohighlight">\(1/2880\)</span> と一致することを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch11-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch11-2"><strong>問 11.2</strong>（計算・導出）2 点の公式 <span class="math notranslate nohighlight">\(\int_{-1}^{1} f(x)\,dx \approx w_1 f(x_1) + w_2 f(x_2)\)</span> が <span class="math notranslate nohighlight">\(f = 1, x, x^2, x^3\)</span> を厳密に積分するように <span class="math notranslate nohighlight">\(x_1, x_2, w_1, w_2\)</span> を決め、それが 2 点のガウス・ルジャンドル公式（節点は <span class="math notranslate nohighlight">\(P_2(x) = (3x^2 - 1)/2\)</span> の根）と一致することを示せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch11-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch11-3"><strong>問 11.3</strong>（考察）ロンバーグ積分は <span class="math notranslate nohighlight">\(\int_0^1 e^x\,dx\)</span> では 33 回の評価で丸め誤差の水準に達したが、<span class="math notranslate nohighlight">\(\int_0^1 \sqrt{x}\,dx\)</span> では補外の効果がほとんど無かった。また、<span class="math notranslate nohighlight">\(\int_0^{2\pi} e^{\cos x}\,dx\)</span> にロンバーグ積分を使うことには意味が無い。それぞれの理由を、オイラー・マクローリンの公式（式 <a class="reference internal" href="#equation-eq-ch11-euler-maclaurin">(11.8)</a>）を使って説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch11-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch11-4"><strong>問 11.4</strong>（実装）<span class="math notranslate nohighlight">\(\int_0^1 \sqrt{x}\,dx = 2/3\)</span> を複合台形則と複合シンプソン則で計算し、<span class="math notranslate nohighlight">\(n\)</span> を増やしたときの誤差の次数を実験で求めよ。次数が理論値（2 と 4）より下がる理由を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch11-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch11-5"><strong>問 11.5</strong>（実装）2 重積分 <span class="math notranslate nohighlight">\(\int_0^1 \int_0^1 e^{xy}\,dx\,dy\)</span> を、各軸 <span class="math notranslate nohighlight">\(n\)</span> 点のガウス・ルジャンドル公式のテンソル積で計算し、<span class="math notranslate nohighlight">\(n = 1, \ldots, 8\)</span> での誤差を調べよ。厳密値は <span class="math notranslate nohighlight">\(\mathrm{Ei}(1) - \gamma\)</span>（<span class="math notranslate nohighlight">\(\mathrm{Ei}\)</span> は指数積分、<span class="math notranslate nohighlight">\(\gamma\)</span> はオイラーの定数）である。<code class="docutils literal notranslate"><span class="pre">scipy.integrate.dblquad</span></code> の結果とも比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch11-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch10_differentiation.html" class="btn btn-neutral float-left" title="10. 数値微分" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch12_ode_ivp.html" class="btn btn-neutral float-right" title="12. 常微分方程式（初期値問題）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

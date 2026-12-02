@@ -1,0 +1,1191 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. 常微分方程式（初期値問題） &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="13. 常微分方程式（境界値問題）" href="ch13_ode_bvp.html" />
+    <link rel="prev" title="11. 数値積分" href="ch11_integration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. 常微分方程式（初期値問題）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-ivp">12.1. 初期値問題と高階方程式の 1 階化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-euler">12.2. オイラー法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">12.2.1. 考え方と導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">12.2.2. 局所打ち切り誤差と大域誤差</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-rk">12.3. ルンゲ・クッタ法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">12.3.1. 2 次の手法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">12.3.2. 一般のルンゲ・クッタ法とブッチャー表</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-adaptive">12.4. 誤差推定と刻み幅の自動制御</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">12.4.1. 埋め込み型ルンゲ・クッタ法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">12.4.2. 刻み幅の制御</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-multistep">12.5. 線形多段法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">12.5.1. アダムス・バッシュフォース法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">12.5.2. アダムス・ムルトン法と予測子・修正子法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">12.5.3. 出発値</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-stability">12.6. 安定性</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id17">12.6.1. 試験方程式と安定領域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">12.6.2. ルンゲ・クッタ法と多段法の安定領域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a">12.6.3. 陰解法と A 安定</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-stiff">12.7. 硬い問題と陰解法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id20">12.7.1. 硬い問題とは</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">12.7.2. 陰解法とニュートン法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">12.7.3. 硬い化学反応系</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-symplectic">12.8. 保存量とシンプレクティック積分</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id24">12.8.1. ハミルトン系とエネルギーの保存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verlet">12.8.2. シンプレクティック・オイラー法と Verlet 法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">12.8.3. 長時間のエネルギー誤差</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scipy">12.9. SciPy による求解</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id26">12.9.1. 基本的な使い方と手法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">12.9.2. 許容誤差の選び方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id28">12.9.3. 密出力</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id29">12.9.4. イベント検出</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id30">12.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id31">12.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>常微分方程式（初期値問題）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch12">
+<span id="id1"></span><h1><span class="section-number">12. </span>常微分方程式（初期値問題）<a class="headerlink" href="#ch12" title="Link to this heading"></a></h1>
+<p>物体の運動、電気回路、化学反応、個体数の変化など、時間とともに変わる量の多くは常微分方程式で表される。解析的に解ける方程式はごく一部であり、実務では数値的に解くことになる。本章では、初期値を与えて時間方向に解を進める<strong>初期値問題</strong>の数値解法を扱う。最も簡単なオイラー法から始め、局所打ち切り誤差と大域誤差の関係、ルンゲ・クッタ法と線形多段法、誤差を推定して刻み幅を自動で調整する方法を学ぶ。続いて、刻み幅を小さくしても精度ではなく安定性の理由で計算が破綻する現象を<strong>安定領域</strong>の考え方で説明し、それに対処する陰解法と、エネルギーなどの保存量を長時間にわたって保つシンプレクティック積分法を紹介する。最後に、実務で使う <code class="docutils literal notranslate"><span class="pre">scipy.integrate.solve_ivp</span></code> の手法・許容誤差・イベント検出の使い方をまとめる。本章の安定領域と陰解法の考え方は、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>の偏微分方程式の時間発展でも中心的な役割を果たす。</p>
+<section id="ch12-ivp">
+<span id="id2"></span><h2><span class="section-number">12.1. </span>初期値問題と高階方程式の 1 階化<a class="headerlink" href="#ch12-ivp" title="Link to this heading"></a></h2>
+<p>初期値問題とは、未知関数 <span class="math notranslate nohighlight">\(\bm{y}(t) \in \mathbb{R}^m\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-ivp">
+<span class="eqno">(12.1)<a class="headerlink" href="#equation-eq-ch12-ivp" title="Link to this equation"></a></span>\[\bm{y}'(t) = \bm{f}(t, \bm{y}(t)), \qquad \bm{y}(t_0) = \bm{y}_0\]</div>
+<p>を満たす解を <span class="math notranslate nohighlight">\(t \ge t_0\)</span> で求める問題である。右辺 <span class="math notranslate nohighlight">\(\bm{f}\)</span> が <span class="math notranslate nohighlight">\(\bm{y}\)</span> についてリプシッツ連続（ある定数 <span class="math notranslate nohighlight">\(L\)</span> があって <span class="math notranslate nohighlight">\(\|\bm{f}(t, \bm{y}) - \bm{f}(t, \bm{z})\| \le L \|\bm{y} - \bm{z}\|\)</span>）なら、解はただ 1 つ存在する（<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a>）。この定数 <span class="math notranslate nohighlight">\(L\)</span> は後で誤差の評価にも現れる。</p>
+<p>数値解法は、時刻 <span class="math notranslate nohighlight">\(t_n = t_0 + nh\)</span> での近似値 <span class="math notranslate nohighlight">\(\bm{y}_n \approx \bm{y}(t_n)\)</span> を順に計算する。<span class="math notranslate nohighlight">\(h\)</span> を刻み幅と呼ぶ。本章の手法はすべて 1 階の連立方程式 <a class="reference internal" href="#equation-eq-ch12-ivp">(12.1)</a> を対象とするので、高階の方程式は 1 階の連立方程式に書き直してから解く。例えば減衰振動の方程式 <span class="math notranslate nohighlight">\(x'' + 2\zeta x' + x = 0\)</span> は、速度 <span class="math notranslate nohighlight">\(v = x'\)</span> を新しい未知数として <span class="math notranslate nohighlight">\(\bm{y} = (x, v)^{\mathsf{T}}\)</span> とおけば</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-first-order">
+<span class="eqno">(12.2)<a class="headerlink" href="#equation-eq-ch12-first-order" title="Link to this equation"></a></span>\[\begin{split}\begin{pmatrix} x \\ v \end{pmatrix}' = \begin{pmatrix} v \\ -x - 2\zeta v \end{pmatrix}\end{split}\]</div>
+<p>となる。一般に <span class="math notranslate nohighlight">\(m\)</span> 階の方程式 <span class="math notranslate nohighlight">\(u^{(m)} = g(t, u, u', \dots, u^{(m-1)})\)</span> は、<span class="math notranslate nohighlight">\(\bm{y} = (u, u', \dots, u^{(m-1)})^{\mathsf{T}}\)</span> とおけば <span class="math notranslate nohighlight">\(m\)</span> 元の 1 階の連立方程式になる。初期条件も <span class="math notranslate nohighlight">\(u(t_0), u'(t_0), \dots\)</span> の値がそのまま <span class="math notranslate nohighlight">\(\bm{y}_0\)</span> になる。</p>
+<p>本章のサンプルでは、右辺を「時刻 <span class="math notranslate nohighlight">\(t\)</span> と 1 次元配列 <span class="math notranslate nohighlight">\(\bm{y}\)</span> を受け取り、<span class="math notranslate nohighlight">\(\bm{f}\)</span> の値の 1 次元配列を返す関数」として書く。これは SciPy の <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> と同じ約束である。次のリストは、<span class="math notranslate nohighlight">\(\zeta = 0.1\)</span> の減衰振動を 1 階化した右辺と、比較に使う厳密解である。以降の収束次数の実験では主にこの問題を使う。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 12.1 </span><span class="caption-text">ode_runge_kutta.py（減衰振動の右辺）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">f_oscillator</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;減衰振動 x&#39;&#39; + 0.2 x&#39; + x = 0 を 1 階化した右辺（y = [x, v]）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">y</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">,</span> <span class="o">-</span><span class="n">x</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">v</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="ch12-euler">
+<span id="id3"></span><h2><span class="section-number">12.2. </span>オイラー法<a class="headerlink" href="#ch12-euler" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">12.2.1. </span>考え方と導出<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>最も簡単な方法は、現在の点での傾き <span class="math notranslate nohighlight">\(\bm{f}(t_n, \bm{y}_n)\)</span> が 1 ステップの間変わらないと考えて、接線に沿って進むことである。これは解のテイラー展開 <span class="math notranslate nohighlight">\(\bm{y}(t_n + h) = \bm{y}(t_n) + h\bm{y}'(t_n) + O(h^2)\)</span> の 1 次の項までを使うことに当たる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-euler">
+<span class="eqno">(12.3)<a class="headerlink" href="#equation-eq-ch12-euler" title="Link to this equation"></a></span>\[\bm{y}_{n+1} = \bm{y}_n + h\,\bm{f}(t_n, \bm{y}_n)\]</div>
+<p>これを（前進）オイラー法（Euler method）と呼ぶ。右辺が既知の値だけで計算できるので陽解法である。<a class="reference internal" href="#fig-ch12-euler-steps"><span class="std std-numref">図 12.1</span></a> は <span class="math notranslate nohighlight">\(y' = -2ty\)</span>、<span class="math notranslate nohighlight">\(y(0) = 1\)</span>（厳密解 <span class="math notranslate nohighlight">\(e^{-t^2}\)</span>）を <span class="math notranslate nohighlight">\(h = 0.4\)</span> で解いた様子である。各ステップで少しずつ厳密解からずれ、ずれた点からは「その点を通る別の解曲線」の接線に沿って進む。誤差はこのように各ステップで生じる誤差と、それまでの誤差が運ばれていく効果の両方からなる。</p>
+<figure class="align-default" id="fig-ch12-euler-steps">
+<a class="reference internal image-reference" href="_images/fig_ch12_euler_steps.svg"><img alt="_images/fig_ch12_euler_steps.svg" src="_images/fig_ch12_euler_steps.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.1 </span><span class="caption-text">オイラー法の折れ線（<span class="math notranslate nohighlight">\(h = 0.4\)</span>）。点線は各点を通る別の解曲線である。</span><a class="headerlink" href="#fig-ch12-euler-steps" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>実装は数行で済む。解の配列 <code class="docutils literal notranslate"><span class="pre">Y</span></code> は行が時刻、列が成分である。</p>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">リスト 12.2 </span><span class="caption-text">ode_euler.py（オイラー法）</span><a class="headerlink" href="#id33" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">euler</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">RHS</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;前進オイラー法で y&#39; = f(t, y), y(t0) = y0 を解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 右辺の関数 f(t, y)。y は 1 次元配列。</span>
+<span class="linenos"> 6</span><span class="sd">        t0: 初期時刻。</span>
+<span class="linenos"> 7</span><span class="sd">        t_end: 終了時刻。</span>
+<span class="linenos"> 8</span><span class="sd">        y0: 初期値（1 次元配列）。</span>
+<span class="linenos"> 9</span><span class="sd">        n: ステップ数（刻み幅は h = (t_end - t0) / n）。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        時刻の配列 t（長さ n + 1）と、解の配列 Y（形状 (n + 1, len(y0))）。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_end</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">15</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y0</span><span class="p">)))</span>
+<span class="linenos">17</span>    <span class="n">Y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">y0</span>
+<span class="linenos">18</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">19</span>        <span class="c1"># 現在の点での傾き f(t_k, y_k) の方向へ h だけ進む</span>
+<span class="linenos">20</span>        <span class="n">Y</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+<span class="linenos">21</span>    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">Y</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/c0ab573437a8006b9a363c36f42d4853/ode_euler.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_euler.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id5">
+<h3><span class="section-number">12.2.2. </span>局所打ち切り誤差と大域誤差<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>誤差を 2 種類に分けて考える。<strong>局所打ち切り誤差</strong>は、厳密解の上から 1 ステップだけ進めたときに生じる誤差である。オイラー法では、テイラー展開から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-euler-local">
+<span class="eqno">(12.4)<a class="headerlink" href="#equation-eq-ch12-euler-local" title="Link to this equation"></a></span>\[\bm{\tau}_{n+1} = \bm{y}(t_{n+1}) - \bigl[\bm{y}(t_n) + h\,\bm{f}(t_n, \bm{y}(t_n))\bigr] = \frac{h^2}{2}\bm{y}''(t_n) + O(h^3)\]</div>
+<p>となり、<span class="math notranslate nohighlight">\(O(h^2)\)</span> である。一方、<strong>大域誤差</strong> <span class="math notranslate nohighlight">\(\bm{e}_n = \bm{y}_n - \bm{y}(t_n)\)</span> は、<span class="math notranslate nohighlight">\(t_0\)</span> から <span class="math notranslate nohighlight">\(t_n\)</span> まで計算したときの実際の誤差である。オイラー法の式から厳密解の式を引くと</p>
+<div class="math notranslate nohighlight">
+\[\bm{e}_{n+1} = \bm{e}_n + h\bigl[\bm{f}(t_n, \bm{y}_n) - \bm{f}(t_n, \bm{y}(t_n))\bigr] - \bm{\tau}_{n+1}\]</div>
+<p>であり、リプシッツ条件から <span class="math notranslate nohighlight">\(\|\bm{e}_{n+1}\| \le (1 + hL)\|\bm{e}_n\| + Ch^2\)</span>（<span class="math notranslate nohighlight">\(C = \max\|\bm{y}''\|/2\)</span>）が成り立つ。これを <span class="math notranslate nohighlight">\(\bm{e}_0 = \bm{0}\)</span> から繰り返し使い、<span class="math notranslate nohighlight">\((1 + hL)^n \le e^{nhL}\)</span> を用いると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-global-bound">
+<span class="eqno">(12.5)<a class="headerlink" href="#equation-eq-ch12-global-bound" title="Link to this equation"></a></span>\[\|\bm{e}_n\| \le \frac{Ch}{L}\left(e^{L(t_n - t_0)} - 1\right)\]</div>
+<p>を得る。区間 <span class="math notranslate nohighlight">\([t_0, T]\)</span> を進むには <span class="math notranslate nohighlight">\((T - t_0)/h\)</span> 回のステップが要るので、<span class="math notranslate nohighlight">\(O(h^2)\)</span> の局所誤差が <span class="math notranslate nohighlight">\(O(1/h)\)</span> 回たまって大域誤差は <span class="math notranslate nohighlight">\(O(h)\)</span> になる。一般に、局所打ち切り誤差が <span class="math notranslate nohighlight">\(O(h^{p+1})\)</span> の 1 段法は大域誤差が <span class="math notranslate nohighlight">\(O(h^p)\)</span> であり、これを <strong>p 次の手法</strong>と呼ぶ。オイラー法は 1 次である。式 <a class="reference internal" href="#equation-eq-ch12-global-bound">(12.5)</a> の因子 <span class="math notranslate nohighlight">\(e^{L(t_n - t_0)}\)</span> は、誤差が解の不安定性によって増幅されうることを表している。この評価は最悪の場合であり、減衰する問題では実際の誤差はずっと小さい。</p>
+<p>次の実行結果は、<span class="math notranslate nohighlight">\(t = 1\)</span> から 1 ステップ進めたときの局所誤差と、<span class="math notranslate nohighlight">\(t = 2\)</span> での大域誤差を、刻み幅を半分にしながら調べたものである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>試験問題 y&#39; = -2ty, y(0) = 1（厳密解 exp(-t^2)）、終端 t = 2
+     n          h         局所誤差      比         大域誤差      比
+    10  2.000e-01   1.6200e-02      -   1.2789e-02      -
+    20  1.000e-01   3.8937e-03   4.16   6.2926e-03   2.03
+    40  5.000e-02   9.4845e-04   4.11   3.1020e-03   2.03
+    80  2.500e-02   2.3364e-04   4.06   1.5389e-03   2.02
+   160  1.250e-02   5.7953e-05   4.03   7.6631e-04   2.01
+   320  6.250e-03   1.4430e-05   4.02   3.8237e-04   2.00
+   640  3.125e-03   3.6000e-06   4.01   1.9099e-04   2.00
+比: 1 つ上の行（刻み幅が 2 倍）の誤差との比。局所誤差は約 4（2 次）、大域誤差は約 2（1 次）。
+</pre></div>
+</div>
+<p>刻み幅が半分になると局所誤差は約 1/4、大域誤差は約 1/2 になり、それぞれ 2 次・1 次であることが確かめられる。<a class="reference internal" href="#fig-ch12-local-global"><span class="std std-numref">図 12.2</span></a> は同じ結果を両対数グラフに描いたもので、傾きから次数が読み取れる（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。</p>
+<figure class="align-default" id="fig-ch12-local-global">
+<a class="reference internal image-reference" href="_images/fig_ch12_local_global.svg"><img alt="_images/fig_ch12_local_global.svg" src="_images/fig_ch12_local_global.svg" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.2 </span><span class="caption-text">オイラー法の局所打ち切り誤差（傾き 2）と大域誤差（傾き 1）</span><a class="headerlink" href="#fig-ch12-local-global" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>なお、刻み幅を極端に小さくすると、ステップ数に比例して丸め誤差がたまり、大域誤差はある所から減らなくなる（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）。倍精度で 1 次の手法を使う場合、この下限に届く前に計算時間が問題になることが多い。精度を上げるには刻み幅を小さくするより、次数の高い手法を使うほうが効率がよい。</p>
+</section>
+</section>
+<section id="ch12-rk">
+<span id="id6"></span><h2><span class="section-number">12.3. </span>ルンゲ・クッタ法<a class="headerlink" href="#ch12-rk" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">12.3.1. </span>2 次の手法<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>オイラー法の精度が低いのは、ステップの始点の傾きだけを使うからである。区間 <span class="math notranslate nohighlight">\([t_n, t_{n+1}]\)</span> の中の複数の点で傾きを評価し、それらを平均すればもっと良い近似が得られる。例えば、厳密な関係 <span class="math notranslate nohighlight">\(\bm{y}(t_{n+1}) = \bm{y}(t_n) + \int_{t_n}^{t_{n+1}} \bm{f}(t, \bm{y}(t))\,dt\)</span> の積分を台形則で近似し、終点の未知の値をオイラー法で予測すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-heun">
+<span class="eqno">(12.6)<a class="headerlink" href="#equation-eq-ch12-heun" title="Link to this equation"></a></span>\[\bm{k}_1 = \bm{f}(t_n, \bm{y}_n), \quad \bm{k}_2 = \bm{f}(t_n + h, \bm{y}_n + h\bm{k}_1), \quad \bm{y}_{n+1} = \bm{y}_n + \frac{h}{2}(\bm{k}_1 + \bm{k}_2)\]</div>
+<p>となる。これをホイン法（Heun's method）と呼ぶ。積分を中点則で近似すれば、中点法 <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + h\bm{f}(t_n + h/2, \bm{y}_n + (h/2)\bm{k}_1)\)</span> が得られる。</p>
+<p>これらが 2 次であることは次のように確かめられる。一般形 <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + h(b_1\bm{k}_1 + b_2\bm{k}_2)\)</span>、<span class="math notranslate nohighlight">\(\bm{k}_2 = \bm{f}(t_n + c_2h, \bm{y}_n + a_{21}h\bm{k}_1)\)</span> を <span class="math notranslate nohighlight">\(h\)</span> についてテイラー展開し、厳密解の展開 <span class="math notranslate nohighlight">\(\bm{y} + h\bm{f} + (h^2/2)(\bm{f}_t + \bm{f}_{\bm{y}}\bm{f}) + O(h^3)\)</span> と比べると、<span class="math notranslate nohighlight">\(h^2\)</span> の項まで一致する条件は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-rk2-conditions">
+<span class="eqno">(12.7)<a class="headerlink" href="#equation-eq-ch12-rk2-conditions" title="Link to this equation"></a></span>\[b_1 + b_2 = 1, \qquad b_2 c_2 = \frac{1}{2}, \qquad b_2 a_{21} = \frac{1}{2}\]</div>
+<p>である。ホイン法（<span class="math notranslate nohighlight">\(b_1 = b_2 = 1/2\)</span>、<span class="math notranslate nohighlight">\(c_2 = a_{21} = 1\)</span>）と中点法（<span class="math notranslate nohighlight">\(b_1 = 0\)</span>、<span class="math notranslate nohighlight">\(b_2 = 1\)</span>、<span class="math notranslate nohighlight">\(c_2 = a_{21} = 1/2\)</span>）はどちらもこれを満たすので、局所誤差が <span class="math notranslate nohighlight">\(O(h^3)\)</span>、大域誤差が <span class="math notranslate nohighlight">\(O(h^2)\)</span> になる。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">12.3.2. </span>一般のルンゲ・クッタ法とブッチャー表<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>この考え方を一般化したものがルンゲ・クッタ法（Runge–Kutta method）である。<span class="math notranslate nohighlight">\(s\)</span> 段の陽的ルンゲ・クッタ法は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-rk-general">
+<span class="eqno">(12.8)<a class="headerlink" href="#equation-eq-ch12-rk-general" title="Link to this equation"></a></span>\[\bm{k}_i = \bm{f}\Bigl(t_n + c_i h,\ \bm{y}_n + h\sum_{j=1}^{i-1} a_{ij}\bm{k}_j\Bigr) \quad (i = 1, \dots, s), \qquad \bm{y}_{n+1} = \bm{y}_n + h\sum_{i=1}^{s} b_i\bm{k}_i\]</div>
+<p>と書ける。係数 <span class="math notranslate nohighlight">\(a_{ij}\)</span>、<span class="math notranslate nohighlight">\(b_i\)</span>、<span class="math notranslate nohighlight">\(c_i\)</span> を次の形に並べたものを<strong>ブッチャー表</strong>（Butcher tableau）と呼ぶ。陽解法では <span class="math notranslate nohighlight">\(a_{ij}\)</span> は対角を含めて上側が 0（狭義下三角）であり、<span class="math notranslate nohighlight">\(\bm{k}_i\)</span> を順に計算できる。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|c} \bm{c} &amp; A \\ \hline &amp; \bm{b}^{\mathsf{T}} \end{array}
+\qquad
+\text{Heun: }
+\begin{array}{c|cc} 0 &amp; &amp; \\ 1 &amp; 1 &amp; \\ \hline &amp; 1/2 &amp; 1/2 \end{array}
+\qquad
+\text{RK4: }
+\begin{array}{c|cccc} 0 &amp; &amp; &amp; &amp; \\ 1/2 &amp; 1/2 &amp; &amp; &amp; \\ 1/2 &amp; 0 &amp; 1/2 &amp; &amp; \\ 1 &amp; 0 &amp; 0 &amp; 1 &amp; \\ \hline &amp; 1/6 &amp; 1/3 &amp; 1/3 &amp; 1/6 \end{array}\end{split}\]</div>
+<p>右の表は最もよく使われる<strong>古典的な 4 次のルンゲ・クッタ法</strong>（RK4）であり、式で書くと次のようになる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-rk4">
+<span class="eqno">(12.9)<a class="headerlink" href="#equation-eq-ch12-rk4" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+\bm{k}_1 &amp;= \bm{f}(t_n, \bm{y}_n), &amp; \bm{k}_2 &amp;= \bm{f}\bigl(t_n + \tfrac{h}{2}, \bm{y}_n + \tfrac{h}{2}\bm{k}_1\bigr), \\
+\bm{k}_3 &amp;= \bm{f}\bigl(t_n + \tfrac{h}{2}, \bm{y}_n + \tfrac{h}{2}\bm{k}_2\bigr), &amp; \bm{k}_4 &amp;= \bm{f}(t_n + h, \bm{y}_n + h\bm{k}_3), \\
+\bm{y}_{n+1} &amp;= \bm{y}_n + \tfrac{h}{6}(\bm{k}_1 + 2\bm{k}_2 + 2\bm{k}_3 + \bm{k}_4)
+\end{aligned}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(f\)</span> が <span class="math notranslate nohighlight">\(t\)</span> だけの関数なら、RK4 は区間の積分にシンプソン則（<a class="reference internal" href="ch11_integration.html#ch11"><span class="std std-ref">11 章</span></a>）を使うことに当たる。<span class="math notranslate nohighlight">\(p\)</span> 次の条件（次数条件）の数は <span class="math notranslate nohighlight">\(p\)</span> とともに急に増え、4 次までは段数 <span class="math notranslate nohighlight">\(s = p\)</span> で達成できるが、5 次には 6 段、6 次には 7 段が必要になる。RK4 が「評価回数あたりの精度」の点で好まれるのはこのためである。</p>
+<p>ブッチャー表を与えれば、どのルンゲ・クッタ法も同じ関数で計算できる。次の <code class="docutils literal notranslate"><span class="pre">rk_step</span></code> は式 <a class="reference internal" href="#equation-eq-ch12-rk-general">(12.8)</a> をそのまま実装したものである。</p>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">リスト 12.3 </span><span class="caption-text">ode_runge_kutta.py（ブッチャー表による 1 ステップ）</span><a class="headerlink" href="#id34" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">rk_step</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">RHS</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tab</span><span class="p">:</span> <span class="n">ButcherTableau</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽的ルンゲ・クッタ法で 1 ステップ進める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 右辺の関数 f(t, y)。</span>
+<span class="linenos"> 6</span><span class="sd">        t: 現在の時刻。</span>
+<span class="linenos"> 7</span><span class="sd">        y: 現在の値。</span>
+<span class="linenos"> 8</span><span class="sd">        h: 刻み幅。</span>
+<span class="linenos"> 9</span><span class="sd">        tab: ブッチャー表。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        時刻 t + h での近似値。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">s</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)))</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="c1"># 段 i の値 Y_i = y + h * sum_j a_ij k_j（j &lt; i だけを使うので陽的に計算できる）</span>
+<span class="linenos">18</span>        <span class="n">Yi</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="n">i</span><span class="p">]</span> <span class="o">@</span> <span class="n">k</span><span class="p">[:</span><span class="n">i</span><span class="p">])</span>
+<span class="linenos">19</span>        <span class="n">k</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">tab</span><span class="o">.</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">Yi</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">result</span><span class="p">:</span> <span class="n">Vector</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">b</span> <span class="o">@</span> <span class="n">k</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/5860c8fc06910b203821684ac3f0c2dc/ode_runge_kutta.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_runge_kutta.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>ブッチャー表は <code class="docutils literal notranslate"><span class="pre">ButcherTableau</span></code> というデータクラスにまとめてある（例えば RK4 は <code class="docutils literal notranslate"><span class="pre">A</span></code>・<code class="docutils literal notranslate"><span class="pre">b</span></code>・<code class="docutils literal notranslate"><span class="pre">c</span></code> に上の表の値を入れる）。減衰振動を <span class="math notranslate nohighlight">\(t = 10\)</span> まで解き、刻み幅を半分にしたときの誤差の比の対数 <span class="math notranslate nohighlight">\(\log_2(e_{2h}/e_h)\)</span> を観測された次数として表示した結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>減衰振動 x&#39;&#39; + 0.2x&#39; + x = 0, x(0) = 1, x&#39;(0) = 0 を t = 10 まで解いたときの誤差
+
+オイラー法（理論上の次数 1、1 ステップあたり f の評価 1 回）
+     n          h           誤差     観測次数
+    25  4.000e-01   2.3321e+00        -
+    50  2.000e-01   6.6517e-01    1.810
+   100  1.000e-01   2.5170e-01    1.402
+   200  5.000e-02   1.1011e-01    1.193
+   400  2.500e-02   5.1596e-02    1.094
+   800  1.250e-02   2.4987e-02    1.046
+
+ホイン法（理論上の次数 2、1 ステップあたり f の評価 2 回）
+     n          h           誤差     観測次数
+    25  4.000e-01   9.6187e-02        -
+    50  2.000e-01   2.3640e-02    2.025
+   100  1.000e-01   5.8817e-03    2.007
+   200  5.000e-02   1.4665e-03    2.004
+   400  2.500e-02   3.6603e-04    2.002
+   800  1.250e-02   9.1429e-05    2.001
+
+中点法（理論上の次数 2、1 ステップあたり f の評価 2 回）
+     n          h           誤差     観測次数
+    25  4.000e-01   9.6187e-02        -
+    50  2.000e-01   2.3640e-02    2.025
+   100  1.000e-01   5.8817e-03    2.007
+   200  5.000e-02   1.4665e-03    2.004
+   400  2.500e-02   3.6603e-04    2.002
+   800  1.250e-02   9.1429e-05    2.001
+
+古典的 RK4（理論上の次数 4、1 ステップあたり f の評価 4 回）
+     n          h           誤差     観測次数
+    25  4.000e-01   7.7432e-04        -
+    50  2.000e-01   4.7540e-05    4.026
+   100  1.000e-01   2.9509e-06    4.010
+   200  5.000e-02   1.8389e-07    4.004
+   400  2.500e-02   1.1478e-08    4.002
+   800  1.250e-02   7.1691e-10    4.001
+</pre></div>
+</div>
+<p>いずれも理論どおりの次数が観測される。オイラー法は刻み幅が大きいと誤差が大きすぎて、次数が漸近値（1）に近づくまでに時間がかかる。ホイン法と中点法の結果が完全に一致しているのは偶然ではない。右辺が定数係数の線形関数 <span class="math notranslate nohighlight">\(\bm{f} = A\bm{y}\)</span> なら、どちらも <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = (I + hA + h^2A^2/2)\bm{y}_n\)</span> になるからである（次数条件 <a class="reference internal" href="#equation-eq-ch12-rk2-conditions">(12.7)</a> を満たす 2 段の手法はすべてこうなる）。非線形の問題では両者の結果は異なる。</p>
+<p><a class="reference internal" href="#fig-ch12-order"><span class="std std-numref">図 12.3</span></a> の左は刻み幅に対する誤差、右は右辺 <span class="math notranslate nohighlight">\(f\)</span> の評価回数（計算量の目安）に対する誤差である。右の図では、同じ計算量なら RK4 の誤差が桁違いに小さいことが分かる。後述の線形多段法の結果もここに含めている。</p>
+<figure class="align-default" id="fig-ch12-order">
+<a class="reference internal image-reference" href="_images/fig_ch12_order.svg"><img alt="_images/fig_ch12_order.svg" src="_images/fig_ch12_order.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.3 </span><span class="caption-text">各手法の大域誤差（減衰振動、<span class="math notranslate nohighlight">\(t = 10\)</span>）。左: 刻み幅に対する誤差、右: <span class="math notranslate nohighlight">\(f\)</span> の評価回数に対する誤差</span><a class="headerlink" href="#fig-ch12-order" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch12-adaptive">
+<span id="id9"></span><h2><span class="section-number">12.4. </span>誤差推定と刻み幅の自動制御<a class="headerlink" href="#ch12-adaptive" title="Link to this heading"></a></h2>
+<section id="id10">
+<h3><span class="section-number">12.4.1. </span>埋め込み型ルンゲ・クッタ法<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>実際の問題では、解が急に変わる区間と穏やかな区間が混在することが多い。全区間で同じ刻み幅を使うと、急な区間に合わせて刻み幅を小さくしなければならず、穏やかな区間で無駄な計算をすることになる。そこで、各ステップの局所誤差を推定し、それが許容誤差に収まるように刻み幅を自動で変える。</p>
+<p>局所誤差を推定する代表的な方法が<strong>埋め込み型ルンゲ・クッタ法</strong>（embedded Runge–Kutta method）である。同じ段 <span class="math notranslate nohighlight">\(\bm{k}_i\)</span> を使い、重みだけが異なる 2 つの公式 <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + h\sum b_i\bm{k}_i\)</span>（<span class="math notranslate nohighlight">\(p\)</span> 次）と <span class="math notranslate nohighlight">\(\hat{\bm{y}}_{n+1} = \bm{y}_n + h\sum \hat{b}_i\bm{k}_i\)</span>（<span class="math notranslate nohighlight">\(p - 1\)</span> 次）を同時に計算する。両者の差</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-embedded-error">
+<span class="eqno">(12.10)<a class="headerlink" href="#equation-eq-ch12-embedded-error" title="Link to this equation"></a></span>\[\bm{E}_{n+1} = \bm{y}_{n+1} - \hat{\bm{y}}_{n+1} = h\sum_{i=1}^{s}(b_i - \hat{b}_i)\bm{k}_i\]</div>
+<p>は、低い方の公式の局所誤差 <span class="math notranslate nohighlight">\(O(h^p)\)</span> の良い推定値になる。追加の <span class="math notranslate nohighlight">\(f\)</span> の評価はほとんど要らない。本書では 3 次と 2 次の組であるボガツキ・シャンピーヌ法（Bogacki–Shampine method、BS3(2) 法）を実装する。ブッチャー表は次のとおりで、最後の行が 3 次の重み <span class="math notranslate nohighlight">\(\bm{b}\)</span>、その下が 2 次の重み <span class="math notranslate nohighlight">\(\hat{\bm{b}}\)</span> である。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|cccc}
+0 &amp; &amp; &amp; &amp; \\
+1/2 &amp; 1/2 &amp; &amp; &amp; \\
+3/4 &amp; 0 &amp; 3/4 &amp; &amp; \\
+1 &amp; 2/9 &amp; 1/3 &amp; 4/9 &amp; \\ \hline
+&amp; 2/9 &amp; 1/3 &amp; 4/9 &amp; 0 \\
+&amp; 7/24 &amp; 1/4 &amp; 1/3 &amp; 1/8
+\end{array}\end{split}\]</div>
+<p>4 段目は <span class="math notranslate nohighlight">\(\bm{k}_4 = \bm{f}(t_{n+1}, \bm{y}_{n+1})\)</span> であり、ステップを受理すれば次のステップの <span class="math notranslate nohighlight">\(\bm{k}_1\)</span> としてそのまま使える。この工夫を FSAL（first same as last）と呼び、1 ステップあたりの実質の評価回数は 3 回になる。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">12.4.2. </span>刻み幅の制御<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>誤差の大きさは、成分ごとに許容幅 <span class="math notranslate nohighlight">\(\mathrm{sc}_i = \mathrm{atol} + \mathrm{rtol}\cdot\max(|y_{n,i}|, |y_{n+1,i}|)\)</span> で割って正規化し、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-err-norm">
+<span class="eqno">(12.11)<a class="headerlink" href="#equation-eq-ch12-err-norm" title="Link to this equation"></a></span>\[\mathrm{err} = \sqrt{\frac{1}{m}\sum_{i=1}^{m}\left(\frac{E_{n+1,i}}{\mathrm{sc}_i}\right)^2}\]</div>
+<p>とする。<span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span> は相対許容誤差、<span class="math notranslate nohighlight">\(\mathrm{atol}\)</span> は絶対許容誤差であり、解が 0 に近い成分では <span class="math notranslate nohighlight">\(\mathrm{atol}\)</span> が効く。<span class="math notranslate nohighlight">\(\mathrm{err} \le 1\)</span> ならステップを受理し、そうでなければ棄却して刻み幅を小さくしてやり直す。どちらの場合も、次に試す刻み幅は誤差の推定値が <span class="math notranslate nohighlight">\(O(h^{q+1})\)</span>（<span class="math notranslate nohighlight">\(q\)</span> は低い方の次数、BS3(2) 法では <span class="math notranslate nohighlight">\(q = 2\)</span>）であることから</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-step-control">
+<span class="eqno">(12.12)<a class="headerlink" href="#equation-eq-ch12-step-control" title="Link to this equation"></a></span>\[h_{\mathrm{new}} = h \cdot \min\Bigl(f_{\max},\ \max\bigl(f_{\min},\ 0.9\,\mathrm{err}^{-1/(q+1)}\bigr)\Bigr)\]</div>
+<p>で決める。<span class="math notranslate nohighlight">\(\mathrm{err}^{-1/(q+1)}\)</span> は「次のステップで誤差がちょうど許容値になる刻み幅」の倍率であり、0.9 は棄却を減らすための安全係数、<span class="math notranslate nohighlight">\(f_{\min} = 0.2\)</span> と <span class="math notranslate nohighlight">\(f_{\max} = 5\)</span> は刻み幅の急変を防ぐ制限である。解は精度の高い 3 次の <span class="math notranslate nohighlight">\(\bm{y}_{n+1}\)</span> で進める。誤差を推定したのは 2 次の方なので、実際の誤差は推定値より小さいことが期待できる。これを局所補外と呼ぶ。</p>
+<div class="literal-block-wrapper docutils container" id="id35">
+<div class="code-block-caption"><span class="caption-number">リスト 12.4 </span><span class="caption-text">ode_adaptive_rk.py（BS3(2) 法による刻み幅の自動制御）</span><a class="headerlink" href="#id35" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">bs23</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">f</span><span class="p">:</span> <span class="n">RHS</span><span class="p">,</span>
+<span class="linenos"> 3</span>    <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">y0</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">h0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos"> 9</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AdaptiveResult</span><span class="p">:</span>
+<span class="linenos">10</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ボガツキ・シャンピーヌ 3(2) 法で刻み幅を自動制御しながら解く.</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Args:</span>
+<span class="linenos">13</span><span class="sd">        f: 右辺の関数 f(t, y)。</span>
+<span class="linenos">14</span><span class="sd">        t0: 初期時刻。</span>
+<span class="linenos">15</span><span class="sd">        t_end: 終了時刻。</span>
+<span class="linenos">16</span><span class="sd">        y0: 初期値（1 次元配列）。</span>
+<span class="linenos">17</span><span class="sd">        rtol: 相対許容誤差。</span>
+<span class="linenos">18</span><span class="sd">        atol: 絶対許容誤差。</span>
+<span class="linenos">19</span><span class="sd">        h0: 最初に試す刻み幅。None なら初期値と傾きの大きさから決める。</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="sd">    Returns:</span>
+<span class="linenos">22</span><span class="sd">        結果をまとめた AdaptiveResult。</span>
+<span class="linenos">23</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">24</span>    <span class="n">safety</span><span class="p">,</span> <span class="n">fac_min</span><span class="p">,</span> <span class="n">fac_max</span> <span class="o">=</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">5.0</span>
+<span class="linenos">25</span>    <span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">t0</span><span class="p">,</span> <span class="n">y0</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="linenos">26</span>    <span class="n">ts</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
+<span class="linenos">27</span>    <span class="n">n_accept</span> <span class="o">=</span> <span class="n">n_reject</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">28</span>    <span class="n">k1</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="linenos">29</span>    <span class="n">nfev</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="linenos">30</span>    <span class="k">if</span> <span class="n">h0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="c1"># 「解が 1 % 変わる程度の時間」を最初の刻み幅の目安にする</span>
+<span class="linenos">32</span>        <span class="n">scale0</span> <span class="o">=</span> <span class="n">atol</span> <span class="o">+</span> <span class="n">rtol</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="n">d0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">y</span> <span class="o">/</span> <span class="n">scale0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="linenos">34</span>        <span class="n">d1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">k1</span> <span class="o">/</span> <span class="n">scale0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="linenos">35</span>        <span class="n">h0</span> <span class="o">=</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">d0</span> <span class="o">/</span> <span class="n">d1</span> <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-5</span> <span class="k">else</span> <span class="mf">1e-6</span>
+<span class="linenos">36</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">h0</span>
+<span class="linenos">37</span>    <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">t_end</span><span class="p">:</span>
+<span class="linenos">38</span>        <span class="n">h</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">t_end</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span>  <span class="c1"># 終了時刻を越えないようにする</span>
+<span class="linenos">39</span>        <span class="n">k2</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">BS_C</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">BS_A</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">k1</span><span class="p">)</span>
+<span class="linenos">40</span>        <span class="n">k3</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">BS_C</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">BS_A</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">k2</span><span class="p">)</span>
+<span class="linenos">41</span>        <span class="n">y_new</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">BS_B3</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">k1</span> <span class="o">+</span> <span class="n">BS_B3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">k2</span> <span class="o">+</span> <span class="n">BS_B3</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">k3</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="n">k4</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">h</span><span class="p">,</span> <span class="n">y_new</span><span class="p">)</span>  <span class="c1"># FSAL: 受理すれば次のステップの k1 になる</span>
+<span class="linenos">43</span>        <span class="n">nfev</span> <span class="o">+=</span> <span class="mi">3</span>
+<span class="linenos">44</span>        <span class="c1"># 3 次と 2 次の解の差を局所誤差の推定値とする</span>
+<span class="linenos">45</span>        <span class="n">e</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="p">((</span><span class="n">BS_B3</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">BS_B2</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">k1</span> <span class="o">+</span> <span class="p">(</span><span class="n">BS_B3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">BS_B2</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">k2</span>
+<span class="linenos">46</span>                 <span class="o">+</span> <span class="p">(</span><span class="n">BS_B3</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">BS_B2</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">*</span> <span class="n">k3</span> <span class="o">+</span> <span class="p">(</span><span class="n">BS_B3</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">BS_B2</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="o">*</span> <span class="n">k4</span><span class="p">)</span>
+<span class="linenos">47</span>        <span class="n">scale</span> <span class="o">=</span> <span class="n">atol</span> <span class="o">+</span> <span class="n">rtol</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_new</span><span class="p">))</span>
+<span class="linenos">48</span>        <span class="n">err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">e</span> <span class="o">/</span> <span class="n">scale</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="linenos">49</span>        <span class="k">if</span> <span class="n">err</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+<span class="linenos">50</span>            <span class="c1"># 受理: 3 次の解で進める（局所補外）</span>
+<span class="linenos">51</span>            <span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">k1</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">h</span><span class="p">,</span> <span class="n">y_new</span><span class="p">,</span> <span class="n">k4</span>
+<span class="linenos">52</span>            <span class="n">ts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos">53</span>            <span class="n">ys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+<span class="linenos">54</span>            <span class="n">n_accept</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">55</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">56</span>            <span class="n">n_reject</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">57</span>        <span class="c1"># 誤差の推定値は O(h^3) なので、次の刻み幅は err^(-1/3) に比例させる</span>
+<span class="linenos">58</span>        <span class="n">factor</span> <span class="o">=</span> <span class="n">fac_max</span> <span class="k">if</span> <span class="n">err</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">safety</span> <span class="o">*</span> <span class="n">err</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+<span class="linenos">59</span>        <span class="n">h</span> <span class="o">*=</span> <span class="nb">min</span><span class="p">(</span><span class="n">fac_max</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">fac_min</span><span class="p">,</span> <span class="n">factor</span><span class="p">))</span>
+<span class="linenos">60</span>    <span class="k">return</span> <span class="n">AdaptiveResult</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ts</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ys</span><span class="p">),</span> <span class="n">n_accept</span><span class="p">,</span> <span class="n">n_reject</span><span class="p">,</span> <span class="n">nfev</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/d881e2994b884cf6562b3cc83b86bfd5/ode_adaptive_rk.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_adaptive_rk.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>試験問題として、<span class="math notranslate nohighlight">\(t = 5\)</span> 付近に幅 0.1 程度の鋭いパルス入力がある 1 次遅れ系 <span class="math notranslate nohighlight">\(y' = -0.5y + 10\exp(-((t-5)/0.1)^2)\)</span> を解く（厳密解は誤差関数で表せる）。<a class="reference internal" href="#fig-ch12-adaptive"><span class="std std-numref">図 12.4</span></a> のように、刻み幅はパルスの付近で数十分の 1 まで自動的に小さくなり、それ以外では大きく保たれる。</p>
+<figure class="align-default" id="fig-ch12-adaptive">
+<a class="reference internal image-reference" href="_images/fig_ch12_adaptive.svg"><img alt="_images/fig_ch12_adaptive.svg" src="_images/fig_ch12_adaptive.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.4 </span><span class="caption-text">刻み幅の自動制御。上: 受理したステップの点、下: 刻み幅の推移（<span class="math notranslate nohighlight">\(\mathrm{rtol} = 10^{-4}\)</span>、<span class="math notranslate nohighlight">\(\mathrm{atol} = 10^{-7}\)</span>）</span><a class="headerlink" href="#fig-ch12-adaptive" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>許容誤差を変えたときの結果は次のとおりである（<span class="math notranslate nohighlight">\(\mathrm{atol} = 10^{-3}\,\mathrm{rtol}\)</span>）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>パルス入力を受ける 1 次遅れ系 y&#39; = -0.5y + 10 exp(-((t-5)/0.1)^2), y(0) = 1, 0 &lt;= t &lt;= 10
+    rtol     受理     棄却    f 評価        最大誤差       最小 h       最大 h
+   1e-03     37     10     142   1.494e-03  1.843e-02  7.702e-01
+   1e-04     73     12     256   1.074e-04  8.391e-03  3.228e-01
+   1e-05    152     14     499   9.848e-06  3.867e-03  1.492e-01
+   1e-06    320     15    1006   1.123e-06  1.789e-03  6.645e-02
+   1e-07    684     14    2095   1.291e-07  8.293e-04  3.215e-02
+   1e-08   1470     15    4456   1.308e-08  3.847e-04  1.610e-02
+</pre></div>
+</div>
+<p>最大誤差はおおむね <code class="docutils literal notranslate"><span class="pre">rtol</span></code> に比例しており、許容誤差で精度を指定できていることが分かる。ステップ数は <code class="docutils literal notranslate"><span class="pre">rtol</span></code> を 1/10 にするごとに約 2.1 倍になる。これは 3 次の手法で局所誤差 <span class="math notranslate nohighlight">\(O(h^3)\)</span> を 1/10 にするには刻み幅を <span class="math notranslate nohighlight">\(10^{-1/3} \approx 0.46\)</span> 倍にすればよいことと合っている。ただし、許容誤差が制御するのは<strong>各ステップの局所誤差</strong>であって、大域誤差が許容誤差以下になる保証はない。大域誤差は問題の性質（式 <a class="reference internal" href="#equation-eq-ch12-global-bound">(12.5)</a> の増幅因子）によって許容誤差より大きくも小さくもなりうるので、重要な計算では許容誤差を変えて結果が変わらないことを確かめる。</p>
+<p>SciPy の <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の既定の手法 <code class="docutils literal notranslate"><span class="pre">RK45</span></code> は、5 次と 4 次の組であるドルマン・プリンス法（Dormand–Prince method、DOPRI5）である。<code class="docutils literal notranslate"><span class="pre">RK23</span></code> は本節の BS3(2) 法、<code class="docutils literal notranslate"><span class="pre">DOP853</span></code> は 8 次の手法であり、考え方は本節と同じである。</p>
+</section>
+</section>
+<section id="ch12-multistep">
+<span id="id12"></span><h2><span class="section-number">12.5. </span>線形多段法<a class="headerlink" href="#ch12-multistep" title="Link to this heading"></a></h2>
+<section id="id13">
+<h3><span class="section-number">12.5.1. </span>アダムス・バッシュフォース法<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>ルンゲ・クッタ法は 1 ステップの中で何回も <span class="math notranslate nohighlight">\(f\)</span> を評価し、ステップが終わるとそれらを捨ててしまう。過去のステップで計算した <span class="math notranslate nohighlight">\(f\)</span> の値を再利用すれば、1 ステップあたり 1 回の評価で高い次数が得られる。このように過去の複数の値を使う手法を<strong>線形多段法</strong>と呼ぶ。</p>
+<p><span class="math notranslate nohighlight">\(\bm{f}_n = \bm{f}(t_n, \bm{y}_n)\)</span> と書く。厳密な関係 <span class="math notranslate nohighlight">\(\bm{y}(t_{n+1}) = \bm{y}(t_n) + \int_{t_n}^{t_{n+1}}\bm{f}\,dt\)</span> の被積分関数を、過去の <span class="math notranslate nohighlight">\(k\)</span> 点 <span class="math notranslate nohighlight">\((t_n, \bm{f}_n), \dots, (t_{n-k+1}, \bm{f}_{n-k+1})\)</span> を通る補間多項式（<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>）で置き換えて積分すると、<span class="math notranslate nohighlight">\(k\)</span> 段のアダムス・バッシュフォース法（Adams–Bashforth method、AB 法）が得られる。例えば <span class="math notranslate nohighlight">\(k = 2\)</span> では、<span class="math notranslate nohighlight">\(\bm{f}_{n-1}\)</span> と <span class="math notranslate nohighlight">\(\bm{f}_n\)</span> を結ぶ 1 次式 <span class="math notranslate nohighlight">\(\bm{p}(t) = \bm{f}_n + (t - t_n)(\bm{f}_n - \bm{f}_{n-1})/h\)</span> を <span class="math notranslate nohighlight">\([t_n, t_{n+1}]\)</span> で積分して</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-ab2">
+<span class="eqno">(12.13)<a class="headerlink" href="#equation-eq-ch12-ab2" title="Link to this equation"></a></span>\[\bm{y}_{n+1} = \bm{y}_n + \frac{h}{2}\bigl(3\bm{f}_n - \bm{f}_{n-1}\bigr)\]</div>
+<p>となる（AB2）。同様に 3 段では <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + \frac{h}{12}(23\bm{f}_n - 16\bm{f}_{n-1} + 5\bm{f}_{n-2})\)</span>（AB3）である。補間誤差が <span class="math notranslate nohighlight">\(O(h^k)\)</span> なので局所誤差は <span class="math notranslate nohighlight">\(O(h^{k+1})\)</span>、<span class="math notranslate nohighlight">\(k\)</span> 段の AB 法は <span class="math notranslate nohighlight">\(k\)</span> 次になる。AB2 の局所打ち切り誤差の係数は確認問題で導く。</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">12.5.2. </span>アダムス・ムルトン法と予測子・修正子法<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>補間に未来の点 <span class="math notranslate nohighlight">\((t_{n+1}, \bm{f}_{n+1})\)</span> も含めると、アダムス・ムルトン法（Adams–Moulton method、AM 法）になる。<span class="math notranslate nohighlight">\(\bm{f}_{n+1}, \bm{f}_n\)</span> の 2 点を使えば台形則 <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + \frac{h}{2}(\bm{f}_{n+1} + \bm{f}_n)\)</span>（2 次）、3 点を使えば</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-am3">
+<span class="eqno">(12.14)<a class="headerlink" href="#equation-eq-ch12-am3" title="Link to this equation"></a></span>\[\bm{y}_{n+1} = \bm{y}_n + \frac{h}{12}\bigl(5\bm{f}_{n+1} + 8\bm{f}_n - \bm{f}_{n-1}\bigr)\]</div>
+<p>（3 次、AM3）である。右辺に未知の <span class="math notranslate nohighlight">\(\bm{y}_{n+1}\)</span> が現れるので、これは陰解法である。同じ次数なら AM 法の誤差定数は AB 法より小さく（3 次では AB3 の <span class="math notranslate nohighlight">\(3/8\)</span> に対して AM3 は <span class="math notranslate nohighlight">\(1/24\)</span>）、安定性も良い。</p>
+<p>陰的な式を解く代わりに、AB 法で <span class="math notranslate nohighlight">\(\bm{y}_{n+1}\)</span> を予測し（Predict）、その値で <span class="math notranslate nohighlight">\(\bm{f}\)</span> を評価し（Evaluate）、AM 法の右辺に代入して修正し（Correct）、もう一度評価する（Evaluate）方法を<strong>予測子・修正子法</strong>（PECE 法）と呼ぶ。1 ステップの評価は 2 回で、陽解法として計算できる。</p>
+<div class="literal-block-wrapper docutils container" id="id36">
+<div class="code-block-caption"><span class="caption-number">リスト 12.5 </span><span class="caption-text">ode_multistep.py（AB3 と AM3 の PECE 法）</span><a class="headerlink" href="#id36" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">abm3_pece</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">RHS</span><span class="p">,</span> <span class="n">t0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y0</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;3 次のアダムス・バッシュフォース法（予測子）とアダムス・ムルトン法（修正子）の PECE 法で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 右辺の関数 f(t, y)。</span>
+<span class="linenos"> 6</span><span class="sd">        t0: 初期時刻。</span>
+<span class="linenos"> 7</span><span class="sd">        t_end: 終了時刻。</span>
+<span class="linenos"> 8</span><span class="sd">        y0: 初期値（1 次元配列）。</span>
+<span class="linenos"> 9</span><span class="sd">        n: ステップ数。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        時刻の配列 t と解の配列 Y。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_end</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">15</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y0</span><span class="p">)))</span>
+<span class="linenos">17</span>    <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">Y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">y0</span>
+<span class="linenos">19</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+<span class="linenos">20</span>        <span class="n">Y</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">rk_step</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">h</span><span class="p">,</span> <span class="n">RK4</span><span class="p">)</span>  <span class="c1"># 出発値は RK4 で作る</span>
+<span class="linenos">21</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos">22</span>        <span class="n">F</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+<span class="linenos">23</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">24</span>        <span class="c1"># P（予測）: AB3 で y_{j+1} の予測値を作る</span>
+<span class="linenos">25</span>        <span class="n">y_pred</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">AB_COEFFS</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">@</span> <span class="n">F</span><span class="p">[</span><span class="n">j</span><span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">][:</span><span class="mi">3</span><span class="p">])</span>
+<span class="linenos">26</span>        <span class="c1"># E（評価）: 予測値で f を評価する</span>
+<span class="linenos">27</span>        <span class="n">f_pred</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="linenos">28</span>        <span class="c1"># C（修正）: AM3 の右辺の f_{j+1} に予測値での値を代入する</span>
+<span class="linenos">29</span>        <span class="n">Y</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">AM3_COEFFS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">f_pred</span> <span class="o">+</span> <span class="n">AM3_COEFFS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">F</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">AM3_COEFFS</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">F</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">30</span>        <span class="c1"># E（評価）: 修正後の値で f を評価して保存する</span>
+<span class="linenos">31</span>        <span class="n">F</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">32</span>    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">Y</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/4f2ba4e8d71c0ccd044c5f79d2c8dbc3/ode_multistep.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_multistep.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id15">
+<h3><span class="section-number">12.5.3. </span>出発値<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(k\)</span> 段法は過去の <span class="math notranslate nohighlight">\(k\)</span> 個の値を必要とするので、最初の <span class="math notranslate nohighlight">\(k - 1\)</span> ステップは別の方法で計算しなければならない。これを出発値と呼び、通常は同じ次数以上の 1 段法（ルンゲ・クッタ法）で作る。出発値の精度が低いと、その誤差が最後まで残る。次の実行結果では、AB3 の出発値を RK4 で作った場合と、1 次のオイラー法で作った場合を比べている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>減衰振動 x&#39;&#39; + 0.2x&#39; + x = 0 を t = 10 まで解いたときの誤差
+
+AB2（出発値 RK4）
+     n          h           誤差     観測次数
+    50  2.000e-01   5.8995e-02        -
+   100  1.000e-01   1.4605e-02    2.014
+   200  5.000e-02   3.6491e-03    2.001
+   400  2.500e-02   9.1270e-04    1.999
+   800  1.250e-02   2.2826e-04    1.999
+  1600  6.250e-03   5.7077e-05    2.000
+
+AB3（出発値 RK4）
+     n          h           誤差     観測次数
+    50  2.000e-01   1.1212e-02        -
+   100  1.000e-01   1.4368e-03    2.964
+   200  5.000e-02   1.8082e-04    2.990
+   400  2.500e-02   2.2658e-05    2.996
+   800  1.250e-02   2.8353e-06    2.998
+  1600  6.250e-03   3.5459e-07    2.999
+
+AB3（出発値オイラー法）
+     n          h           誤差     観測次数
+    50  2.000e-01   3.9984e-03        -
+   100  1.000e-01   2.4502e-03    0.707
+   200  5.000e-02   7.9152e-04    1.630
+   400  2.500e-02   2.2004e-04    1.847
+   800  1.250e-02   5.7769e-05    1.929
+  1600  6.250e-03   1.4787e-05    1.966
+
+AB3 + AM3（PECE）
+     n          h           誤差     観測次数
+    50  2.000e-01   1.4840e-03        -
+   100  1.000e-01   1.7035e-04    3.123
+   200  5.000e-02   2.0629e-05    3.046
+   400  2.500e-02   2.5471e-06    3.018
+   800  1.250e-02   3.1675e-07    3.007
+  1600  6.250e-03   3.9502e-08    3.003
+</pre></div>
+</div>
+<p>RK4 で出発させた AB2・AB3 は理論どおり 2 次・3 次になる。一方、オイラー法で出発させた AB3 は 2 次に落ちる。オイラー法の局所誤差 <span class="math notranslate nohighlight">\(O(h^2)\)</span> の 2 ステップ分は、後のステップで減らずにそのまま大域誤差に残るからである。PECE 法は AB3 と同じ 3 次だが、誤差は約 1/9 であり、<span class="math notranslate nohighlight">\(f\)</span> の評価回数が 2 倍になることを考えても有利である（<a class="reference internal" href="#fig-ch12-order"><span class="std std-numref">図 12.3</span></a> の右）。</p>
+<p>線形多段法は 1 ステップの計算量が小さいが、刻み幅を変えると係数を作り直す必要があり、ルンゲ・クッタ法ほど刻み幅の制御が簡単ではない。また、多段法には差分方程式としての<strong>零安定性</strong>の条件がある。試験的に <span class="math notranslate nohighlight">\(\bm{f} = \bm{0}\)</span> としたとき、漸化式の特性多項式 <span class="math notranslate nohighlight">\(\rho(\zeta)\)</span> の根がすべて <span class="math notranslate nohighlight">\(|\zeta| \le 1\)</span> で、<span class="math notranslate nohighlight">\(|\zeta| = 1\)</span> の根が単根であることが必要であり（根の条件）、これを満たさない多段法は <span class="math notranslate nohighlight">\(h \to 0\)</span> でも収束しない。アダムス法は <span class="math notranslate nohighlight">\(\rho(\zeta) = \zeta^k - \zeta^{k-1}\)</span> なので常にこの条件を満たす。実用のソルバー（<code class="docutils literal notranslate"><span class="pre">LSODA</span></code> など）は、刻み幅と次数の両方を自動で変える多段法を実装している。</p>
+</section>
+</section>
+<section id="ch12-stability">
+<span id="id16"></span><h2><span class="section-number">12.6. </span>安定性<a class="headerlink" href="#ch12-stability" title="Link to this heading"></a></h2>
+<section id="id17">
+<h3><span class="section-number">12.6.1. </span>試験方程式と安定領域<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>ここまでの誤差の議論は「<span class="math notranslate nohighlight">\(h \to 0\)</span> の極限での振る舞い」であった。実際には有限の <span class="math notranslate nohighlight">\(h\)</span> で計算するので、<span class="math notranslate nohighlight">\(h\)</span> がある値より大きいと誤差が爆発的に増える現象が問題になる。これを調べるために、<strong>試験方程式</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-test-equation">
+<span class="eqno">(12.15)<a class="headerlink" href="#equation-eq-ch12-test-equation" title="Link to this equation"></a></span>\[y' = \lambda y, \qquad \lambda \in \mathbb{C}, \quad \mathrm{Re}\,\lambda &lt; 0\]</div>
+<p>を考える。厳密解 <span class="math notranslate nohighlight">\(y = e^{\lambda t}y_0\)</span> は <span class="math notranslate nohighlight">\(t \to \infty\)</span> で 0 に減衰する。数値解も減衰してほしい。オイラー法を適用すると <span class="math notranslate nohighlight">\(y_{n+1} = (1 + h\lambda)y_n\)</span> なので、<span class="math notranslate nohighlight">\(z = h\lambda\)</span> とおいて</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-stability-function">
+<span class="eqno">(12.16)<a class="headerlink" href="#equation-eq-ch12-stability-function" title="Link to this equation"></a></span>\[y_{n+1} = R(z)\,y_n, \qquad R(z) = 1 + z\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(R(z)\)</span> を<strong>安定性関数</strong>と呼び、<span class="math notranslate nohighlight">\(|R(z)| \le 1\)</span> となる複素数 <span class="math notranslate nohighlight">\(z\)</span> の集合を<strong>安定領域</strong>と呼ぶ。オイラー法の安定領域は中心 <span class="math notranslate nohighlight">\(-1\)</span>、半径 1 の円板であり、<span class="math notranslate nohighlight">\(\lambda\)</span> が負の実数なら <span class="math notranslate nohighlight">\(h \le 2/|\lambda|\)</span> が安定の条件になる。この条件を破ると、精度とは無関係に、数値解が <span class="math notranslate nohighlight">\(|R(z)|^n\)</span> で増大する。</p>
+<p>試験方程式は単純すぎるように見えるが、線形の連立方程式 <span class="math notranslate nohighlight">\(\bm{y}' = A\bm{y}\)</span> は、<span class="math notranslate nohighlight">\(A\)</span> が対角化できれば固有ベクトルの座標で <span class="math notranslate nohighlight">\(m\)</span> 本の独立な試験方程式 <span class="math notranslate nohighlight">\(w_i' = \lambda_i w_i\)</span> に分解できる（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）。したがって、<strong>すべての固有値について</strong> <span class="math notranslate nohighlight">\(h\lambda_i\)</span> が安定領域に入ることが安定の条件になる。非線形の方程式でも、解の近くで線形化したヤコビ行列 <span class="math notranslate nohighlight">\(\partial\bm{f}/\partial\bm{y}\)</span> の固有値が同じ役割を果たす。</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">12.6.2. </span>ルンゲ・クッタ法と多段法の安定領域<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>陽的ルンゲ・クッタ法を試験方程式に適用すると、各段は <span class="math notranslate nohighlight">\(k_i = \lambda(y_n + h\sum_j a_{ij}k_j)\)</span> となり、まとめると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-rk-stability">
+<span class="eqno">(12.17)<a class="headerlink" href="#equation-eq-ch12-rk-stability" title="Link to this equation"></a></span>\[R(z) = 1 + z\,\bm{b}^{\mathsf{T}}(I - zA)^{-1}\bm{1} = 1 + \sum_{j=1}^{s} z^j\,\bm{b}^{\mathsf{T}}A^{j-1}\bm{1}\]</div>
+<p>を得る（<span class="math notranslate nohighlight">\(A\)</span> は狭義下三角なので <span class="math notranslate nohighlight">\(A^s = O\)</span> であり、ノイマン級数が有限で切れる）。<span class="math notranslate nohighlight">\(p\)</span> 次の手法は <span class="math notranslate nohighlight">\(R(z)\)</span> が <span class="math notranslate nohighlight">\(e^z\)</span> と <span class="math notranslate nohighlight">\(z^p\)</span> の項まで一致するので、<span class="math notranslate nohighlight">\(s = p \le 4\)</span> の手法では <span class="math notranslate nohighlight">\(R(z)\)</span> は <span class="math notranslate nohighlight">\(e^z\)</span> のテイラー多項式そのものになる。ホイン法は <span class="math notranslate nohighlight">\(R(z) = 1 + z + z^2/2\)</span>、RK4 は <span class="math notranslate nohighlight">\(R(z) = 1 + z + z^2/2 + z^3/6 + z^4/24\)</span> である。</p>
+<div class="literal-block-wrapper docutils container" id="id37">
+<div class="code-block-caption"><span class="caption-number">リスト 12.6 </span><span class="caption-text">ode_stability.py（ブッチャー表から安定性関数の係数を求める）</span><a class="headerlink" href="#id37" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">rk_stability_coeffs</span><span class="p">(</span><span class="n">tab</span><span class="p">:</span> <span class="n">ButcherTableau</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽的ルンゲ・クッタ法の安定性関数 R(z) の多項式の係数 gamma_0, ..., gamma_s を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    R(z) = 1 + z b^T (I - zA)^{-1} 1 で、陽的な手法では A が狭義下三角行列（A^s = 0）なので</span>
+<span class="linenos"> 5</span><span class="sd">    (I - zA)^{-1} = I + zA + ... + (zA)^{s-1} となり、gamma_0 = 1, gamma_j = b^T A^{j-1} 1 である。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        tab: ブッチャー表。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        係数の配列（長さ s + 1、z の次数の低い順）。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">s</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">gamma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">gamma</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="linenos">16</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="n">gamma</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">tab</span><span class="o">.</span><span class="n">b</span> <span class="o">@</span> <span class="n">v</span>
+<span class="linenos">19</span>        <span class="n">v</span> <span class="o">=</span> <span class="n">tab</span><span class="o">.</span><span class="n">A</span> <span class="o">@</span> <span class="n">v</span>
+<span class="linenos">20</span>    <span class="k">return</span> <span class="n">gamma</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/0478874a8e6ad8d152d817de33d37747/ode_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_stability.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>線形多段法の場合は、試験方程式に適用すると定数係数の線形漸化式になる。例えば AB2 では <span class="math notranslate nohighlight">\(y_{n+1} = y_n + \frac{z}{2}(3y_n - y_{n-1})\)</span> であり、<span class="math notranslate nohighlight">\(y_n = \zeta^n\)</span> とおくと特性方程式 <span class="math notranslate nohighlight">\(\zeta^2 - (1 + \frac{3}{2}z)\zeta + \frac{z}{2} = 0\)</span> を得る。この方程式の根がすべて <span class="math notranslate nohighlight">\(|\zeta| \le 1\)</span> となる <span class="math notranslate nohighlight">\(z\)</span> が安定領域である。サンプルでは、特性多項式のコンパニオン行列の固有値として根を求めている（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>の多項式の根の求め方と同じ）。</p>
+<p>各手法の安定領域を<a class="reference internal" href="#fig-ch12-stability"><span class="std std-numref">図 12.5</span></a> の左に示す。境界は <span class="math notranslate nohighlight">\(|R(z)| = 1\)</span>（多段法では根の絶対値の最大値が 1）の等高線である。実軸と虚軸の上での安定な区間を数値的に求めた結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>陽的ルンゲ・クッタ法の安定性関数 R(z) の係数（z^0, z^1, ...）
+  オイラー法: 1.000000, 1.000000
+  ホイン法: 1.000000, 1.000000, 0.500000
+  古典的 RK4: 1.000000, 1.000000, 0.500000, 0.166667, 0.041667
+
+試験方程式 y&#39; = λy、z = hλ。安定な区間（|R(z)| &lt;= 1）
+  オイラー法: 負の実軸 -2.0000 &lt;= z &lt;= 0、虚軸 原点のみ
+  ホイン法（RK2）: 負の実軸 -2.0000 &lt;= z &lt;= 0、虚軸 原点のみ
+  RK4: 負の実軸 -2.7853 &lt;= z &lt;= 0、虚軸 |Im z| &lt;= 2.8284
+  AB2: 負の実軸 -1.0000 &lt;= z &lt;= 0、虚軸 原点のみ
+  AB3: 負の実軸 -0.5455 &lt;= z &lt;= 0、虚軸 |Im z| &lt;= 0.7236
+  後退オイラー法: 負の実軸 全体、虚軸 全体
+  台形則: 負の実軸 全体、虚軸 全体
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch12-stability">
+<a class="reference internal image-reference" href="_images/fig_ch12_stability.svg"><img alt="_images/fig_ch12_stability.svg" src="_images/fig_ch12_stability.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.5 </span><span class="caption-text">安定領域（<span class="math notranslate nohighlight">\(z = h\lambda\)</span>）。左: 陽解法（境界の内側が安定）、右: 陰解法</span><a class="headerlink" href="#fig-ch12-stability" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>いくつか重要な点を読み取ろう。第 1 に、陽解法の安定領域はすべて有界である。陽的ルンゲ・クッタ法の <span class="math notranslate nohighlight">\(R(z)\)</span> は多項式なので <span class="math notranslate nohighlight">\(|z| \to \infty\)</span> で必ず無限大になり、<span class="math notranslate nohighlight">\(|\lambda|\)</span> が大きい問題では刻み幅を <span class="math notranslate nohighlight">\(|\lambda|\)</span> に反比例して小さくしなければならない。第 2 に、次数が高い手法ほど安定領域が広いとは限らない。RK4 の負の実軸上の区間は <span class="math notranslate nohighlight">\([-2.785, 0]\)</span> で、1 回の評価あたりに直せばオイラー法より狭い。AB2 は <span class="math notranslate nohighlight">\([-1, 0]\)</span>、AB3 は <span class="math notranslate nohighlight">\([-0.545, 0]\)</span> と、段数が増えるほど狭くなる。第 3 に、虚軸の扱いが手法によって大きく異なる。オイラー法・ホイン法・AB2 は虚軸上の原点以外で不安定であり、減衰の無い振動（<span class="math notranslate nohighlight">\(\lambda\)</span> が純虚数）を解くと振幅がわずかずつ増える。RK4 は <span class="math notranslate nohighlight">\(|\mathrm{Im}\,z| \le 2\sqrt{2} \approx 2.83\)</span> の範囲で安定であり、振動の問題や、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>で扱う波動・移流の方程式を線の方法で解く場合に適している。</p>
+</section>
+<section id="a">
+<h3><span class="section-number">12.6.3. </span>陰解法と A 安定<a class="headerlink" href="#a" title="Link to this heading"></a></h3>
+<p>後退オイラー法（backward Euler method）</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-backward-euler">
+<span class="eqno">(12.18)<a class="headerlink" href="#equation-eq-ch12-backward-euler" title="Link to this equation"></a></span>\[\bm{y}_{n+1} = \bm{y}_n + h\,\bm{f}(t_{n+1}, \bm{y}_{n+1})\]</div>
+<p>は、終点の傾きを使う 1 次の陰解法である。試験方程式では <span class="math notranslate nohighlight">\(y_{n+1} = y_n + zy_{n+1}\)</span> から <span class="math notranslate nohighlight">\(R(z) = 1/(1 - z)\)</span> となる。台形則 <span class="math notranslate nohighlight">\(\bm{y}_{n+1} = \bm{y}_n + \frac{h}{2}(\bm{f}_n + \bm{f}_{n+1})\)</span>（2 次）では <span class="math notranslate nohighlight">\(R(z) = (1 + z/2)/(1 - z/2)\)</span> である。<a class="reference internal" href="#fig-ch12-stability"><span class="std std-numref">図 12.5</span></a> の右のとおり、後退オイラー法の安定領域は中心 1、半径 1 の円の外側全体、台形則の安定領域はちょうど左半平面 <span class="math notranslate nohighlight">\(\mathrm{Re}\,z \le 0\)</span> である。</p>
+<p>安定領域が左半平面全体を含む手法を <strong>A 安定</strong>（A-stable）と呼ぶ。A 安定な手法は、<span class="math notranslate nohighlight">\(\mathrm{Re}\,\lambda &lt; 0\)</span> であればどんな刻み幅でも数値解が減衰する。上で述べたとおり陽解法は A 安定になりえない。また、線形多段法では A 安定なものの次数は 2 以下であることが知られている（ダールキストの第 2 障壁）。</p>
+<p>A 安定の中でも、<span class="math notranslate nohighlight">\(z \to -\infty\)</span> で <span class="math notranslate nohighlight">\(R(z) \to 0\)</span> となる性質を <strong>L 安定</strong>と呼ぶ。後退オイラー法は L 安定だが、台形則は <span class="math notranslate nohighlight">\(R(z) \to -1\)</span> なので L 安定ではない。台形則では、非常に速く減衰すべき成分が符号を反転しながらほとんど減衰せずに残る。この違いは確認問題で実験する。</p>
+</section>
+</section>
+<section id="ch12-stiff">
+<span id="id19"></span><h2><span class="section-number">12.7. </span>硬い問題と陰解法<a class="headerlink" href="#ch12-stiff" title="Link to this heading"></a></h2>
+<section id="id20">
+<h3><span class="section-number">12.7.1. </span>硬い問題とは<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>解の中に時間スケールが大きく異なる成分が含まれ、速い成分はすぐに減衰して見えなくなるのに、陽解法では速い成分の安定条件のために極端に小さな刻み幅を強いられる問題を<strong>硬い問題</strong>（stiff problem）と呼ぶ。次の例を考える。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-stiff-example">
+<span class="eqno">(12.19)<a class="headerlink" href="#equation-eq-ch12-stiff-example" title="Link to this equation"></a></span>\[y' = -1000\,(y - \cos t) - \sin t, \qquad y(0) = 0\]</div>
+<p>厳密解は <span class="math notranslate nohighlight">\(y(t) = \cos t - e^{-1000t}\)</span> であり、<span class="math notranslate nohighlight">\(e^{-1000t}\)</span> の成分は <span class="math notranslate nohighlight">\(t = 0.01\)</span> 程度で消え、その後は穏やかな <span class="math notranslate nohighlight">\(\cos t\)</span> だけが残る。精度の点では、<span class="math notranslate nohighlight">\(\cos t\)</span> を表すのに刻み幅 0.1 程度で十分なはずである。しかし <span class="math notranslate nohighlight">\(\lambda = -1000\)</span> なので、前進オイラー法の安定条件は <span class="math notranslate nohighlight">\(h \le 2/1000 = 0.002\)</span> である。</p>
+<div class="literal-block-wrapper docutils container" id="id38">
+<div class="code-block-caption"><span class="caption-number">リスト 12.7 </span><span class="caption-text">ode_stiff.py（硬い試験問題の右辺）</span><a class="headerlink" href="#id38" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">f_stiff</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;硬い試験問題 y&#39; = λ(y - cos t) - sin t の右辺（λ = -1000）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">result</span><span class="p">:</span> <span class="n">Vector</span> <span class="o">=</span> <span class="n">STIFF_LAMBDA</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/14ef9c47e7cccf4b709226c92cc1614d/ode_stiff.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_stiff.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><a class="reference internal" href="#fig-ch12-stiff"><span class="std std-numref">図 12.6</span></a> の左は初期の速い変化の部分である。前進オイラー法は安定条件をぎりぎり満たす <span class="math notranslate nohighlight">\(h = 0.001875\)</span>（<span class="math notranslate nohighlight">\(z = -1.875\)</span>、<span class="math notranslate nohighlight">\(R(z) = -0.875\)</span>）では、符号を反転しながらゆっくり減衰する。右は誤差の時間変化で、<span class="math notranslate nohighlight">\(h = 0.00205\)</span>（<span class="math notranslate nohighlight">\(|R| = 1.05\)</span>）では <span class="math notranslate nohighlight">\(\cos t\)</span> がとっくに滑らかになった後も誤差が指数関数的に増え続ける。後退オイラー法は 20 倍の刻み幅 <span class="math notranslate nohighlight">\(h = 0.04\)</span> でも安定である。</p>
+<figure class="align-default" id="fig-ch12-stiff">
+<a class="reference internal image-reference" href="_images/fig_ch12_stiff.svg"><img alt="_images/fig_ch12_stiff.svg" src="_images/fig_ch12_stiff.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.6 </span><span class="caption-text">硬い問題での前進オイラー法と後退オイラー法。左: 初期の速い変化、右: 誤差の時間変化</span><a class="headerlink" href="#fig-ch12-stiff" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id21">
+<h3><span class="section-number">12.7.2. </span>陰解法とニュートン法<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>後退オイラー法では、各ステップで <span class="math notranslate nohighlight">\(\bm{y}_{n+1}\)</span> についての（一般に非線形の）方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-implicit-equation">
+<span class="eqno">(12.20)<a class="headerlink" href="#equation-eq-ch12-implicit-equation" title="Link to this equation"></a></span>\[\bm{G}(\bm{Y}) = \bm{Y} - h\,\bm{f}(t_{n+1}, \bm{Y}) - \bm{y}_n = \bm{0}\]</div>
+<p>を解かなければならない。これには多変数のニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）を使う。<span class="math notranslate nohighlight">\(\bm{G}\)</span> のヤコビ行列は <span class="math notranslate nohighlight">\(I - hJ\)</span>（<span class="math notranslate nohighlight">\(J = \partial\bm{f}/\partial\bm{y}\)</span>）なので、反復は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-implicit-newton">
+<span class="eqno">(12.21)<a class="headerlink" href="#equation-eq-ch12-implicit-newton" title="Link to this equation"></a></span>\[(I - hJ(\bm{Y}^{(k)}))\,\Delta\bm{Y} = -\bm{G}(\bm{Y}^{(k)}), \qquad \bm{Y}^{(k+1)} = \bm{Y}^{(k)} + \Delta\bm{Y}\]</div>
+<p>となる。初期値には前のステップの値 <span class="math notranslate nohighlight">\(\bm{y}_n\)</span> を使えば、刻み幅が適切なら数回で収束する。なお、不動点反復 <span class="math notranslate nohighlight">\(\bm{Y} \leftarrow \bm{y}_n + h\bm{f}(t_{n+1}, \bm{Y})\)</span> は <span class="math notranslate nohighlight">\(h\|J\| &lt; 1\)</span> でないと収束せず、陽解法と同じ刻み幅の制限が戻ってきてしまうので、硬い問題には使えない。</p>
+<div class="literal-block-wrapper docutils container" id="id39">
+<div class="code-block-caption"><span class="caption-number">リスト 12.8 </span><span class="caption-text">ode_stiff.py（陰解法の各ステップの方程式をニュートン法で解く）</span><a class="headerlink" href="#id39" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_implicit</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">g_rhs</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">f</span><span class="p">:</span> <span class="n">RHS</span><span class="p">,</span> <span class="n">jac</span><span class="p">:</span> <span class="n">Jacobian</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y_guess</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">gamma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陰解法の各ステップの方程式 Y - gamma f(t, Y) = g_rhs をニュートン法で解く.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        g_rhs: 方程式の右辺（既知の値から作るベクトル）。</span>
+<span class="linenos"> 8</span><span class="sd">        f: 右辺の関数 f(t, y)。</span>
+<span class="linenos"> 9</span><span class="sd">        jac: ヤコビ行列 ∂f/∂y を返す関数。</span>
+<span class="linenos">10</span><span class="sd">        t: 新しい時刻。</span>
+<span class="linenos">11</span><span class="sd">        y_guess: ニュートン法の初期値（前のステップの値など）。</span>
+<span class="linenos">12</span><span class="sd">        gamma: f にかかる係数（後退オイラー法では h、BDF2 では 2h/3）。</span>
+<span class="linenos">13</span><span class="sd">        tol: 修正量の大きさに対する許容誤差。</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="sd">    Returns:</span>
+<span class="linenos">16</span><span class="sd">        方程式の解 Y と反復回数。</span>
+<span class="linenos">17</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">18</span>    <span class="n">Y</span> <span class="o">=</span> <span class="n">y_guess</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">19</span>    <span class="n">eye</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span>
+<span class="linenos">20</span>    <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">51</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="n">G</span> <span class="o">=</span> <span class="n">Y</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span> <span class="o">-</span> <span class="n">g_rhs</span>
+<span class="linenos">22</span>        <span class="c1"># ニュートン法の修正量: (I - gamma J) dY = -G</span>
+<span class="linenos">23</span>        <span class="n">dY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">eye</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">jac</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span> <span class="o">-</span><span class="n">G</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">Y</span> <span class="o">=</span> <span class="n">Y</span> <span class="o">+</span> <span class="n">dY</span>
+<span class="linenos">25</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dY</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">Y</span><span class="p">)):</span>
+<span class="linenos">26</span>            <span class="k">return</span> <span class="n">Y</span><span class="p">,</span> <span class="n">it</span>
+<span class="linenos">27</span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;ニュートン法が収束しなかった。&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>この関数は「<span class="math notranslate nohighlight">\(\bm{Y} - \gamma\bm{f}(t, \bm{Y}) = \bm{g}\)</span>」の形の方程式を解くように書いてあり、後退オイラー法（<span class="math notranslate nohighlight">\(\gamma = h\)</span>、<span class="math notranslate nohighlight">\(\bm{g} = \bm{y}_n\)</span>）と次の BDF2 で共用する。</p>
+<p>2 次の<strong>後退微分公式</strong>（backward differentiation formula、BDF）は、<span class="math notranslate nohighlight">\((t_{n-1}, \bm{y}_{n-1})\)</span>、<span class="math notranslate nohighlight">\((t_n, \bm{y}_n)\)</span>、<span class="math notranslate nohighlight">\((t_{n+1}, \bm{y}_{n+1})\)</span> を通る補間多項式の <span class="math notranslate nohighlight">\(t_{n+1}\)</span> での微分係数を <span class="math notranslate nohighlight">\(\bm{f}_{n+1}\)</span> に等しいとおいて得られる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-bdf2">
+<span class="eqno">(12.22)<a class="headerlink" href="#equation-eq-ch12-bdf2" title="Link to this equation"></a></span>\[\bm{y}_{n+1} - \frac{4}{3}\bm{y}_n + \frac{1}{3}\bm{y}_{n-1} = \frac{2}{3}h\,\bm{f}(t_{n+1}, \bm{y}_{n+1})\]</div>
+<p>左辺は <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>の 3 点の後退差分公式そのものである。BDF は 1 次（後退オイラー法）から 6 次まであり、1・2 次は A 安定、3〜6 次は A 安定ではないが負の実軸の近くを広く含む安定領域を持つ（7 次以上は零安定でなくなる）。BDF は硬い問題の標準的な解法であり、<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の <code class="docutils literal notranslate"><span class="pre">BDF</span></code> と <code class="docutils literal notranslate"><span class="pre">LSODA</span></code> の硬い問題用の部分はこれを可変次数・可変刻み幅で実装したものである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>硬い試験問題 y&#39; = -1000(y - cos t) - sin t, y(0) = 0, 0 &lt;= t &lt;= 2
+
+前進オイラー法（安定条件 h &lt;= 2/1000 = 0.002）
+         h        終端の誤差
+ 2.222e-03   2.7237e+78
+ 2.000e-03   1.0000e+00
+ 1.818e-03   3.7799e-07
+ 5.000e-04   1.0385e-07
+
+陰解法（大きな刻み幅でも安定）
+     n          h       後退オイラー     次数         BDF2     次数
+    10  2.000e-01   3.5330e-05      -   1.2785e-05      -
+    20  1.000e-01   1.9228e-05   0.88   3.1254e-06   2.03
+    40  5.000e-02   9.9995e-06   0.94   7.7040e-07   2.02
+    80  2.500e-02   5.0954e-06   0.97   1.9110e-07   2.01
+   160  1.250e-02   2.5715e-06   0.99   4.7581e-08   2.01
+   320  6.250e-03   1.2917e-06   0.99   1.1870e-08   2.00
+</pre></div>
+</div>
+<p>前進オイラー法は <span class="math notranslate nohighlight">\(h = 0.002\)</span>（<span class="math notranslate nohighlight">\(R = -1\)</span>）を境に結果が一変する。<span class="math notranslate nohighlight">\(h = 0.002\)</span> ちょうどでは初期の成分が振幅 1 のまま振動し続けて誤差が 1 になり、<span class="math notranslate nohighlight">\(h = 0.00222\)</span> では <span class="math notranslate nohighlight">\(10^{78}\)</span> まで発散する。一方、後退オイラー法と BDF2 は <span class="math notranslate nohighlight">\(h = 0.2\)</span>（前進オイラー法の安定限界の 100 倍）でも安定で、誤差はそれぞれ 1 次・2 次で減っている。誤差が非常に小さいのは、この問題の滑らかな成分 <span class="math notranslate nohighlight">\(\cos t\)</span> に対する誤差が <span class="math notranslate nohighlight">\(1/|\lambda|\)</span> 倍に抑えられるためである。</p>
+<p>陰解法の代償は 1 ステップの計算量である。<span class="math notranslate nohighlight">\(m\)</span> 元の方程式では、ニュートン法の各反復で <span class="math notranslate nohighlight">\(m \times m\)</span> の連立一次方程式を解く必要があり、密行列なら <span class="math notranslate nohighlight">\(O(m^3)\)</span> かかる（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）。実用のソルバーは、ヤコビ行列と LU 分解を複数のステップで使い回す簡易ニュートン法を使い、大規模な問題ではヤコビ行列の疎性（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）を利用する。それでも、硬い問題では刻み幅を何桁も大きくできる効果のほうがはるかに大きい。</p>
+</section>
+<section id="id22">
+<h3><span class="section-number">12.7.3. </span>硬い化学反応系<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<p>硬い問題の典型例が化学反応の速度式である。反応速度定数が桁違いに異なる 3 種の物質の反応を表す Robertson の問題</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-robertson">
+<span class="eqno">(12.23)<a class="headerlink" href="#equation-eq-ch12-robertson" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+y_1' &amp;= -0.04\,y_1 + 10^4\,y_2 y_3, \\
+y_2' &amp;= 0.04\,y_1 - 10^4\,y_2 y_3 - 3 \times 10^7\,y_2^2, \\
+y_3' &amp;= 3 \times 10^7\,y_2^2
+\end{aligned}\end{split}\]</div>
+<p>（<span class="math notranslate nohighlight">\(\bm{y}(0) = (1, 0, 0)^{\mathsf{T}}\)</span>）を <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の陽解法 <code class="docutils literal notranslate"><span class="pre">RK45</span></code> と陰解法 <code class="docutils literal notranslate"><span class="pre">Radau</span></code>・<code class="docutils literal notranslate"><span class="pre">BDF</span></code>、自動切り替えの <code class="docutils literal notranslate"><span class="pre">LSODA</span></code> で解いた結果は次のとおりである（計算時間は環境に依存する目安である）。</p>
+<div class="literal-block-wrapper docutils container" id="id40">
+<div class="code-block-caption"><span class="caption-number">リスト 12.9 </span><span class="caption-text">ode_robertson.py（Robertson の問題の右辺）</span><a class="headerlink" href="#id40" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">f_robertson</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Robertson の化学反応系の右辺（反応速度定数 0.04, 1e4, 3e7）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">y3</span> <span class="o">=</span> <span class="n">y</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span class="linenos">5</span>        <span class="o">-</span><span class="mf">0.04</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">+</span> <span class="mf">1e4</span> <span class="o">*</span> <span class="n">y2</span> <span class="o">*</span> <span class="n">y3</span><span class="p">,</span>
+<span class="linenos">6</span>        <span class="mf">0.04</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">-</span> <span class="mf">1e4</span> <span class="o">*</span> <span class="n">y2</span> <span class="o">*</span> <span class="n">y3</span> <span class="o">-</span> <span class="mf">3e7</span> <span class="o">*</span> <span class="n">y2</span> <span class="o">*</span> <span class="n">y2</span><span class="p">,</span>
+<span class="linenos">7</span>        <span class="mf">3e7</span> <span class="o">*</span> <span class="n">y2</span> <span class="o">*</span> <span class="n">y2</span><span class="p">,</span>
+<span class="linenos">8</span>    <span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/795062e83e3078b7e436b9ef50635995/ode_robertson.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_robertson.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Robertson の問題（rtol = 1e-6, atol = 1e-10）
+     T 手法          ステップ数     f の評価    LU 分解        y1(T)      計算時間の目安
+     1 RK45          672      4712        -   0.96645974       0.20 秒
+     1 Radau          41       352       58   0.96645974       0.11 秒
+     1 BDF            84       189       21   0.96645967       0.04 秒
+     1 LSODA          84       180        -   0.96645973       0.01 秒
+    10 RK45         7088     49718        -   0.84136992       2.22 秒
+    10 Radau          62       508       80   0.84136993       0.07 秒
+    10 BDF           116       281       27   0.84137017       0.07 秒
+    10 LSODA         140       294        -   0.84136994       0.01 秒
+   100 RK45       104142    729668        -   0.61723488      23.05 秒
+   100 Radau          88       726      110   0.61723489       0.17 秒
+   100 BDF           163       431       37   0.61723557       0.12 秒
+   100 LSODA         240       496        -   0.61723440       0.05 秒
+
+t = 100 でのヤコビ行列の固有値: -4.1968e+03, -8.9326e-03, -3.0878e-16
+陽的ルンゲ・クッタ法の安定条件 h &lt;= 3 / |λ| から見た刻み幅の上限の目安: 7.148e-04
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">RK45</span></code> のステップ数は積分区間の長さにほぼ比例して増え、<span class="math notranslate nohighlight">\(T = 100\)</span> では約 10 万ステップを要する。解は <span class="math notranslate nohighlight">\(t\)</span> が大きくなるとほとんど変化しないのに刻み幅を大きくできないのは、ヤコビ行列に <span class="math notranslate nohighlight">\(-4 \times 10^3\)</span> 程度の固有値が残り、安定条件で刻み幅が <span class="math notranslate nohighlight">\(10^{-3}\)</span> 程度に制限されるからである（ステップ数約 10 万 <span class="math notranslate nohighlight">\(\times\)</span> 刻み幅 <span class="math notranslate nohighlight">\(10^{-3}\)</span> = 区間の長さ 100 とつじつまが合う）。陰解法のステップ数は 100 程度にとどまる。<code class="docutils literal notranslate"><span class="pre">RK45</span></code> のように陽解法が許容誤差をきつくしていないのに異常に多くのステップを使うことが、問題が硬いことの実用的な目安になる。</p>
+</section>
+</section>
+<section id="ch12-symplectic">
+<span id="id23"></span><h2><span class="section-number">12.8. </span>保存量とシンプレクティック積分<a class="headerlink" href="#ch12-symplectic" title="Link to this heading"></a></h2>
+<section id="id24">
+<h3><span class="section-number">12.8.1. </span>ハミルトン系とエネルギーの保存<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<p>摩擦の無い力学系は、位置 <span class="math notranslate nohighlight">\(q\)</span> と運動量 <span class="math notranslate nohighlight">\(p\)</span> についての<strong>ハミルトン系</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-hamilton">
+<span class="eqno">(12.24)<a class="headerlink" href="#equation-eq-ch12-hamilton" title="Link to this equation"></a></span>\[q' = \frac{\partial H}{\partial p}, \qquad p' = -\frac{\partial H}{\partial q}, \qquad H(q, p) = \frac{p^2}{2} + V(q)\]</div>
+<p>で表される（質量を 1 とした）。<span class="math notranslate nohighlight">\(H\)</span> は全エネルギーであり、厳密解では <span class="math notranslate nohighlight">\(dH/dt = H_q q' + H_p p' = 0\)</span> なので保存される。さらに、ハミルトン系の流れは相空間 <span class="math notranslate nohighlight">\((q, p)\)</span> の面積を保つ（<strong>シンプレクティック</strong>である）という性質を持つ。惑星の軌道や分子の運動のように非常に長い時間を計算する場合、毎ステップの誤差は小さくても、エネルギーが一方向に少しずつずれていく（ドリフトする）と、結果が定性的に誤ったものになる。</p>
+<p>最も簡単な例として調和振動子 <span class="math notranslate nohighlight">\(H = (p^2 + q^2)/2\)</span>（<span class="math notranslate nohighlight">\(q' = p\)</span>、<span class="math notranslate nohighlight">\(p' = -q\)</span>）を考える。前進オイラー法は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} q_{n+1} \\ p_{n+1} \end{pmatrix} = \begin{pmatrix} 1 &amp; h \\ -h &amp; 1 \end{pmatrix}\begin{pmatrix} q_n \\ p_n \end{pmatrix}\end{split}\]</div>
+<p>であり、<span class="math notranslate nohighlight">\(q_{n+1}^2 + p_{n+1}^2 = (1 + h^2)(q_n^2 + p_n^2)\)</span> となるので、エネルギーは毎ステップ <span class="math notranslate nohighlight">\(1 + h^2\)</span> 倍に増える。行列式が <span class="math notranslate nohighlight">\(1 + h^2 &gt; 1\)</span> であることは、面積が広がることに対応する。</p>
+</section>
+<section id="verlet">
+<h3><span class="section-number">12.8.2. </span>シンプレクティック・オイラー法と Verlet 法<a class="headerlink" href="#verlet" title="Link to this heading"></a></h3>
+<p>運動量を先に更新し、その<strong>新しい</strong>運動量で位置を更新する</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-symplectic-euler">
+<span class="eqno">(12.25)<a class="headerlink" href="#equation-eq-ch12-symplectic-euler" title="Link to this equation"></a></span>\[p_{n+1} = p_n - h\,V'(q_n), \qquad q_{n+1} = q_n + h\,p_{n+1}\]</div>
+<p>を<strong>シンプレクティック・オイラー法</strong>（symplectic Euler method）と呼ぶ。調和振動子では行列が <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 - h^2 &amp; h \\ -h &amp; 1 \end{pmatrix}\)</span> となり、行列式がちょうど 1 なので面積を保つ。この手法は 1 次であり、エネルギー <span class="math notranslate nohighlight">\(H\)</span> 自体は保存しないが、少しずれた量 <span class="math notranslate nohighlight">\(\tilde{H} = (p^2 + q^2 - hqp)/2\)</span> を厳密に保存する。そのため、エネルギーの誤差は <span class="math notranslate nohighlight">\(O(h)\)</span> の範囲で振動するだけで、時間とともに増えていかない。</p>
+<p>2 次のシンプレクティック積分法として最もよく使われるのが<strong>速度 Verlet 法</strong>（velocity Verlet method）である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch12-verlet">
+<span class="eqno">(12.26)<a class="headerlink" href="#equation-eq-ch12-verlet" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+p_{n+1/2} &amp;= p_n + \frac{h}{2}F(q_n), \\
+q_{n+1} &amp;= q_n + h\,p_{n+1/2}, \\
+p_{n+1} &amp;= p_{n+1/2} + \frac{h}{2}F(q_{n+1})
+\end{aligned}\end{split}\]</div>
+<p>（<span class="math notranslate nohighlight">\(F = -V'\)</span> は力）。<span class="math notranslate nohighlight">\(p\)</span> を消去すると <span class="math notranslate nohighlight">\(q_{n+1} - 2q_n + q_{n-1} = h^2F(q_n)\)</span> となり、これは <span class="math notranslate nohighlight">\(q'' = F(q)\)</span> の 2 階微分を <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>の中心差分で近似した式（Störmer–Verlet 法）である。新しい位置での力 <span class="math notranslate nohighlight">\(F(q_{n+1})\)</span> は次のステップの最初でも使えるので、力の評価は 1 ステップに 1 回で済む。また、<span class="math notranslate nohighlight">\(h\)</span> を <span class="math notranslate nohighlight">\(-h\)</span> にすると逆向きに正確にたどれる（時間反転について対称）。</p>
+<div class="literal-block-wrapper docutils container" id="id41">
+<div class="code-block-caption"><span class="caption-number">リスト 12.10 </span><span class="caption-text">ode_symplectic.py（速度 Verlet 法）</span><a class="headerlink" href="#id41" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">velocity_verlet</span><span class="p">(</span><span class="n">force</span><span class="p">:</span> <span class="n">Force</span><span class="p">,</span> <span class="n">q0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;速度 Verlet 法（2 次のシンプレクティック積分法）で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    p_{k+1/2} = p_k + (h/2) F(q_k)、q_{k+1} = q_k + h p_{k+1/2}、p_{k+1} = p_{k+1/2} + (h/2) F(q_{k+1})。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        force: 力 F(q) を返す関数。</span>
+<span class="linenos"> 8</span><span class="sd">        q0: 位置の初期値。</span>
+<span class="linenos"> 9</span><span class="sd">        p0: 運動量の初期値。</span>
+<span class="linenos">10</span><span class="sd">        h: 刻み幅。</span>
+<span class="linenos">11</span><span class="sd">        n: ステップ数。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        位置の配列 q と運動量の配列 p（長さ n + 1）。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">q</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">q0</span><span class="p">,</span> <span class="n">p0</span>
+<span class="linenos">18</span>    <span class="n">a</span> <span class="o">=</span> <span class="n">force</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">19</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">20</span>        <span class="n">p_half</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">a</span>
+<span class="linenos">21</span>        <span class="n">q</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">p_half</span>
+<span class="linenos">22</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">force</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="n">k</span> <span class="o">+</span> <span class="mi">2</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># 新しい位置での力は次のステップでも使える（1 ステップで評価 1 回）</span>
+<span class="linenos">23</span>        <span class="n">p</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_half</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">a</span>
+<span class="linenos">24</span>    <span class="k">return</span> <span class="n">q</span><span class="p">,</span> <span class="n">p</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/946c9e8d22fd805bded453330737d5bc/ode_symplectic.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_symplectic.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id25">
+<h3><span class="section-number">12.8.3. </span>長時間のエネルギー誤差<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
+<p>調和振動子を <span class="math notranslate nohighlight">\(h = 0.25\)</span> で <span class="math notranslate nohighlight">\(t = 10^4\)</span>（4 万ステップ）まで解き、区間内でのエネルギーの相対誤差の最大値と、終端での位置の誤差を比べた。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>調和振動子 q&#39; = p, p&#39; = -q, q(0) = 1, p(0) = 0、刻み幅 h = 0.25
+エネルギーの相対誤差 max|H - H0| / H0（区間 [0, T] での最大値）と終端の位置の誤差 |q(T) - cos T|
+
+前進オイラー法
+       T        エネルギー誤差        位置の誤差
+      10     1.0302e+01   2.2899e+00
+     100     3.4008e+10   1.5198e+05
+
+シンプレクティック・オイラー法
+       T        エネルギー誤差        位置の誤差
+      10     1.4250e-01   8.5843e-02
+     100     1.4285e-01   1.3525e-01
+    1000     1.4286e-01   1.4055e+00
+   10000     1.4286e-01   9.1071e-01
+
+速度 Verlet 法
+       T        エネルギー誤差        位置の誤差
+      10     1.5586e-02   1.4555e-02
+     100     1.5625e-02   1.0180e-01
+    1000     1.5625e-02   1.4608e+00
+   10000     1.5625e-02   7.8646e-01
+
+RK4
+       T        エネルギー誤差        位置の誤差
+      10     1.3457e-04   1.1664e-04
+     100     1.3448e-03   2.1950e-03
+    1000     1.3367e-02   2.2083e-02
+   10000     1.2591e-01   1.7256e-02
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch12-energy">
+<a class="reference internal image-reference" href="_images/fig_ch12_energy.svg"><img alt="_images/fig_ch12_energy.svg" src="_images/fig_ch12_energy.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.7 </span><span class="caption-text">調和振動子のエネルギーの相対誤差（それまでの最大値、<span class="math notranslate nohighlight">\(h = 0.25\)</span>）</span><a class="headerlink" href="#fig-ch12-energy" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch12-energy"><span class="std std-numref">図 12.7</span></a> と実行結果から次のことが分かる。前進オイラー法はエネルギーが指数関数的に増え、<span class="math notranslate nohighlight">\(t = 100\)</span> で <span class="math notranslate nohighlight">\(10^{10}\)</span> 倍になる。シンプレクティック・オイラー法と Verlet 法のエネルギー誤差は、最初の 1 周期で決まる値（それぞれ約 0.14 と <span class="math notranslate nohighlight">\(h^2/4 = 0.0156\)</span>）から先に増えない。RK4 は短時間では桁違いに正確だが、エネルギー誤差が時間に比例して増え続ける（図の傾き 1）。RK4 の安定性関数は虚軸上で <span class="math notranslate nohighlight">\(|R(ih)|^2 = 1 - h^6/72 + h^8/576 &lt; 1\)</span> であり、毎ステップわずかにエネルギーが失われるからである。<span class="math notranslate nohighlight">\(h = 0.25\)</span> では 1 ステップあたり約 <span class="math notranslate nohighlight">\(3.4 \times 10^{-6}\)</span> の割合で減り、4 万ステップで約 13 % になる。</p>
+<p>一方で、終端の位置の誤差は RK4 のほうが小さい。Verlet 法は振動の周期がわずかにずれる（位相誤差が時間に比例して増える）ため、<span class="math notranslate nohighlight">\(t = 1000\)</span> では位置の誤差が振幅と同程度になっている。シンプレクティック積分法の利点は「あらゆる意味で正確」なことではなく、<strong>エネルギーのような保存量に系統的なずれが生じず、軌道の定性的な性質が長時間保たれる</strong>ことである。分子動力学や天体力学の長時間の計算で Verlet 法やその高次版が使われるのはこのためである。なお、ここでは同じ刻み幅で比べたが、1 ステップの力の評価回数は RK4 が 4 回、Verlet 法が 1 回なので、同じ計算量なら Verlet 法は刻み幅を 1/4 にでき、エネルギー誤差は 1/16 になる。</p>
+<p>非線形の振り子やケプラー問題（惑星の軌道）への応用は、<a class="reference internal" href="ch16_practice.html#ch16"><span class="std std-ref">16 章</span></a>の総合演習で詳しく扱う。</p>
+</section>
+</section>
+<section id="scipy">
+<span id="ch12-solve-ivp"></span><h2><span class="section-number">12.9. </span>SciPy による求解<a class="headerlink" href="#scipy" title="Link to this heading"></a></h2>
+<section id="id26">
+<h3><span class="section-number">12.9.1. </span>基本的な使い方と手法<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
+<p>実務では <code class="docutils literal notranslate"><span class="pre">scipy.integrate.solve_ivp</span></code> を使う。基本的な呼び出しは次のとおりである。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t_end</span><span class="p">),</span> <span class="n">y0</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;RK45&quot;</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span>      <span class="c1"># 受理したステップの時刻（1 次元配列）</span>
+<span class="linenos">5</span><span class="n">sol</span><span class="o">.</span><span class="n">y</span>      <span class="c1"># 解（形状は (成分の数, 時刻の数)。本章の自作関数とは転置の関係）</span>
+<span class="linenos">6</span><span class="n">sol</span><span class="o">.</span><span class="n">nfev</span>   <span class="c1"># 右辺 f の評価回数</span>
+</pre></div>
+</div>
+<p>右辺 <code class="docutils literal notranslate"><span class="pre">f(t,</span> <span class="pre">y)</span></code> は本章のサンプルと同じ約束で書く。主な手法を<a class="reference internal" href="#tab-ch12-solve-ivp"><span class="std std-numref">表 12.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch12-solve-ivp">
+<caption><span class="caption-number">表 12.1 </span><span class="caption-text">solve_ivp の主な手法</span><a class="headerlink" href="#tab-ch12-solve-ivp" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 45.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>手法</p></th>
+<th class="head"><p>中身</p></th>
+<th class="head"><p>向いている問題</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RK45</span></code></p></td>
+<td><p>陽的ルンゲ・クッタ法（ドルマン・プリンス 5(4) 法）。既定の手法</p></td>
+<td><p>硬くない問題の標準</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RK23</span></code></p></td>
+<td><p>陽的ルンゲ・クッタ法（ボガツキ・シャンピーヌ 3(2) 法）</p></td>
+<td><p>許容誤差が緩い場合、右辺が滑らかでない場合</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DOP853</span></code></p></td>
+<td><p>8 次の陽的ルンゲ・クッタ法</p></td>
+<td><p>硬くない問題で高い精度が必要な場合</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Radau</span></code></p></td>
+<td><p>5 次の陰的ルンゲ・クッタ法（ラダウ IIA 法）。A 安定かつ L 安定</p></td>
+<td><p>硬い問題で精度が必要な場合</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BDF</span></code></p></td>
+<td><p>1〜5 次の後退微分公式（次数と刻み幅を自動で変える）</p></td>
+<td><p>硬い問題、特に大規模な問題</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LSODA</span></code></p></td>
+<td><p>アダムス法と BDF を、硬さを判定して自動で切り替える（ODEPACK）</p></td>
+<td><p>硬いかどうか分からない問題</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Radau</span></code>・<code class="docutils literal notranslate"><span class="pre">BDF</span></code>・<code class="docutils literal notranslate"><span class="pre">LSODA</span></code> はヤコビ行列を必要とする。引数 <code class="docutils literal notranslate"><span class="pre">jac</span></code> に関数を渡さなければ差分で近似されるが、大きな問題では解析的なヤコビ行列を与えるか、疎性のパターンを <code class="docutils literal notranslate"><span class="pre">jac_sparsity</span></code> で与えると大幅に速くなる。</p>
+</section>
+<section id="id27">
+<h3><span class="section-number">12.9.2. </span>許容誤差の選び方<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rtol</span></code> と <code class="docutils literal notranslate"><span class="pre">atol</span></code> は式 <a class="reference internal" href="#equation-eq-ch12-err-norm">(12.11)</a> の相対・絶対許容誤差である。<strong>既定値は rtol = 1e-3、atol = 1e-6 と緩い</strong>ので、多くの場合は明示的に指定する。<code class="docutils literal notranslate"><span class="pre">rtol</span></code> は求めたい有効桁数（<code class="docutils literal notranslate"><span class="pre">1e-6</span></code> なら 6 桁程度）から決め、<code class="docutils literal notranslate"><span class="pre">atol</span></code> は各成分の「0 とみなしてよい大きさ」から決める。成分の大きさが桁違いに異なる場合（Robertson の問題の <span class="math notranslate nohighlight">\(y_2\)</span> は <span class="math notranslate nohighlight">\(10^{-5}\)</span> 程度）は、<code class="docutils literal notranslate"><span class="pre">atol</span></code> を成分ごとの配列で与えるか十分小さくする。減衰振動を各手法と許容誤差で解いた結果は次のとおりである。</p>
+<div class="literal-block-wrapper docutils container" id="id42">
+<div class="code-block-caption"><span class="caption-number">リスト 12.11 </span><span class="caption-text">ode_solve_ivp_methods.py（手法と許容誤差の比較）</span><a class="headerlink" href="#id42" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">compare_methods</span><span class="p">(</span><span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;減衰振動を各手法で解き、ステップ数・関数評価回数・終端の誤差を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        rtol: 相対許容誤差。</span>
+<span class="linenos"> 6</span><span class="sd">        atol: 絶対許容誤差。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        (手法名, ステップ数, f の評価回数, 誤差) のリスト。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">12</span>    <span class="n">exact</span> <span class="o">=</span> <span class="n">exact_oscillator</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
+<span class="linenos">14</span>        <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">f_oscillator</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">),</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">)</span>
+<span class="linenos">15</span>        <span class="n">err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">y</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">exact</span><span class="p">))</span>
+<span class="linenos">16</span>        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">method</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">nfev</span><span class="p">,</span> <span class="n">err</span><span class="p">))</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">results</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/452a800e63681e7273774c33ae9afd9f/ode_solve_ivp_methods.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_solve_ivp_methods.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>減衰振動 x&#39;&#39; + 0.2x&#39; + x = 0 を t = 10 まで解く
+
+rtol = 1e-03, atol = 1e-06
+手法            ステップ数    f の評価        終端の誤差
+RK23             42      164    3.606e-03
+RK45             15      104    8.419e-04
+DOP853            8       98    1.930e-04
+Radau            22      162    2.494e-05
+BDF              48      106    5.048e-04
+LSODA            65      141    2.063e-03
+
+rtol = 1e-06, atol = 1e-09
+手法            ステップ数    f の評価        終端の誤差
+RK23            426     1343    3.353e-06
+RK45             51      350    5.396e-07
+DOP853           13      158    2.480e-07
+Radau           120      890    6.709e-09
+BDF             127      279    6.127e-06
+LSODA            98      209    1.126e-06
+
+rtol = 1e-09, atol = 1e-12
+手法            ステップ数    f の評価        終端の誤差
+RK23           4304    12914    3.265e-09
+RK45            200     1244    4.923e-10
+DOP853           27      326    2.316e-10
+Radau           669     4790    1.203e-12
+BDF             370      814    2.338e-08
+LSODA           165      349    1.175e-09
+
+密出力（RK45, rtol = 1e-8）の 1001 点での最大誤差: 5.159e-09
+</pre></div>
+</div>
+<p>硬くない問題では、許容誤差をきつくするほど高次の <code class="docutils literal notranslate"><span class="pre">DOP853</span></code> が有利になる。<code class="docutils literal notranslate"><span class="pre">RK23</span></code> は許容誤差が <code class="docutils literal notranslate"><span class="pre">1e-9</span></code> では評価回数が <code class="docutils literal notranslate"><span class="pre">DOP853</span></code> の約 40 倍になる。陰解法の <code class="docutils literal notranslate"><span class="pre">Radau</span></code>・<code class="docutils literal notranslate"><span class="pre">BDF</span></code> も解けるが、各ステップでヤコビ行列と LU 分解を扱うので、評価回数以上に計算が重い。手法の選び方の原則は、まず <code class="docutils literal notranslate"><span class="pre">RK45</span></code> を試し、ステップ数が異常に多い（硬い）ようなら <code class="docutils literal notranslate"><span class="pre">Radau</span></code> か <code class="docutils literal notranslate"><span class="pre">BDF</span></code> に、高い精度が必要なら <code class="docutils literal notranslate"><span class="pre">DOP853</span></code> に替えることである。</p>
+</section>
+<section id="id28">
+<h3><span class="section-number">12.9.3. </span>密出力<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> は刻み幅を自動で選ぶので、<code class="docutils literal notranslate"><span class="pre">sol.t</span></code> は等間隔にならない。グラフを描くなどの目的で任意の時刻の値が必要なら、<code class="docutils literal notranslate"><span class="pre">dense_output=True</span></code> を指定する。<code class="docutils literal notranslate"><span class="pre">sol.sol(t)</span></code> が各ステップ内の補間式（ステップの段の値から作る、手法の次数に見合った精度の多項式）で値を返す。上の実行結果の最後の行のとおり、密出力の誤差はステップ点での誤差と同程度に保たれる。<code class="docutils literal notranslate"><span class="pre">t_eval</span></code> に時刻の配列を渡す方法もあるが、これは内部で密出力を評価して出力を間引いているだけで、刻み幅の選び方は変わらない。</p>
+</section>
+<section id="id29">
+<h3><span class="section-number">12.9.4. </span>イベント検出<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
+<p>「ボールが地面に着いた時刻」「振り子が最下点を通過した時刻」のように、解がある条件を満たす時刻を知りたいことがある。<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> は、時刻と状態の関数 <span class="math notranslate nohighlight">\(g(t, \bm{y})\)</span> を <code class="docutils literal notranslate"><span class="pre">events</span></code> に渡すと、ステップごとに <span class="math notranslate nohighlight">\(g\)</span> の符号の変化を調べ、変化があれば密出力の上で <span class="math notranslate nohighlight">\(g = 0\)</span> となる時刻を根の探索（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）で精密に求める。関数の属性 <code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">=</span> <span class="pre">True</span></code> にすると、そのイベントで積分を止める。<code class="docutils literal notranslate"><span class="pre">direction</span></code> は符号が変わる向き（<code class="docutils literal notranslate"><span class="pre">-1</span></code> なら正から負）を指定する。</p>
+<p>次の例は、速度の 2 乗に比例する空気抵抗を受けるボールの運動 <span class="math notranslate nohighlight">\(\bm{v}' = -g\bm{e}_z - k|\bm{v}|\bm{v}\)</span> を解き、最高点（<span class="math notranslate nohighlight">\(v_z = 0\)</span>）と着地（<span class="math notranslate nohighlight">\(z = 0\)</span>）の時刻を求めるものである。</p>
+<div class="literal-block-wrapper docutils container" id="id43">
+<div class="code-block-caption"><span class="caption-number">リスト 12.12 </span><span class="caption-text">ode_events.py（イベント検出）</span><a class="headerlink" href="#id43" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">&quot;&quot;&quot;solve_ivp のイベント検出で、空気抵抗のあるボールの最高点と着地の時刻を求める.&quot;&quot;&quot;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="kn">from</span><span class="w"> </span><span class="nn">ode_runge_kutta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vector</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="n">G</span> <span class="o">=</span> <span class="mf">9.81</span>  <span class="c1"># 重力加速度 [m/s^2]</span>
+<span class="linenos">13</span><span class="n">DRAG</span> <span class="o">=</span> <span class="mf">0.02</span>  <span class="c1"># 空気抵抗の係数 k [1/m]（加速度 = -k |v| v）</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="k">def</span><span class="w"> </span><span class="nf">f_ball</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">17</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;空気抵抗（速度の 2 乗に比例）のある放物運動の右辺（y = [x, z, vx, vz]）.&quot;&quot;&quot;</span>
+<span class="linenos">18</span>    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">vx</span><span class="p">,</span> <span class="n">vz</span> <span class="o">=</span> <span class="n">y</span>
+<span class="linenos">19</span>    <span class="n">speed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">vx</span><span class="p">,</span> <span class="n">vz</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">vx</span><span class="p">,</span> <span class="n">vz</span><span class="p">,</span> <span class="o">-</span><span class="n">DRAG</span> <span class="o">*</span> <span class="n">speed</span> <span class="o">*</span> <span class="n">vx</span><span class="p">,</span> <span class="o">-</span><span class="n">G</span> <span class="o">-</span> <span class="n">DRAG</span> <span class="o">*</span> <span class="n">speed</span> <span class="o">*</span> <span class="n">vz</span><span class="p">])</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="k">def</span><span class="w"> </span><span class="nf">hit_ground</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">24</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;イベント関数: 高さ z。0 になったとき（着地）を検出する.&quot;&quot;&quot;</span>
+<span class="linenos">25</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="k">def</span><span class="w"> </span><span class="nf">apex</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">29</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;イベント関数: 鉛直方向の速度 vz。0 になったとき（最高点）を検出する.&quot;&quot;&quot;</span>
+<span class="linenos">30</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="linenos">31</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span><span class="c1"># イベント関数の属性: terminal なら積分を止める、direction は符号の変わる向き（-1 は正から負）</span>
+<span class="linenos">34</span><span class="nb">setattr</span><span class="p">(</span><span class="n">hit_ground</span><span class="p">,</span> <span class="s2">&quot;terminal&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<span class="linenos">35</span><span class="nb">setattr</span><span class="p">(</span><span class="n">hit_ground</span><span class="p">,</span> <span class="s2">&quot;direction&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">36</span><span class="nb">setattr</span><span class="p">(</span><span class="n">apex</span><span class="p">,</span> <span class="s2">&quot;direction&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span><span class="k">def</span><span class="w"> </span><span class="nf">throw</span><span class="p">(</span><span class="n">speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">angle_deg</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="linenos">40</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;初速 speed [m/s]、仰角 angle_deg [度] でボールを投げ、着地まで解く.</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span><span class="sd">    Args:</span>
+<span class="linenos">43</span><span class="sd">        speed: 初速の大きさ。</span>
+<span class="linenos">44</span><span class="sd">        angle_deg: 仰角（度）。</span>
+<span class="linenos">45</span>
+<span class="linenos">46</span><span class="sd">    Returns:</span>
+<span class="linenos">47</span><span class="sd">        solve_ivp の結果（OdeResult）。t_events と y_events にイベントの時刻と状態が入る。</span>
+<span class="linenos">48</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">49</span>    <span class="n">th</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">angle_deg</span><span class="p">)</span>
+<span class="linenos">50</span>    <span class="n">y0</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">speed</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">speed</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)]</span>
+<span class="linenos">51</span>    <span class="k">return</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">f_ball</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span> <span class="n">y0</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[</span><span class="n">hit_ground</span><span class="p">,</span> <span class="n">apex</span><span class="p">],</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">dense_output</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos">52</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">55</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;仰角を変えて、最高点・着地の時刻と飛距離を表示する.&quot;&quot;&quot;</span>
+<span class="linenos">56</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;初速 30 m/s、空気抵抗の係数 k = </span><span class="si">{</span><span class="n">DRAG</span><span class="si">}</span><span class="s2"> 1/m のボール（空気抵抗が無ければ 45 度で最大 </span><span class="si">{</span><span class="mi">30</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">G</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m）&quot;</span><span class="p">)</span>
+<span class="linenos">57</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;仰角&#39;</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;最高点の時刻&#39;</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;最高点の高さ&#39;</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;着地の時刻&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;飛距離&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">58</span>    <span class="k">for</span> <span class="n">angle</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">35.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">45.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">]:</span>
+<span class="linenos">59</span>        <span class="n">sol</span> <span class="o">=</span> <span class="n">throw</span><span class="p">(</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span>
+<span class="linenos">60</span>        <span class="n">t_land</span><span class="p">,</span> <span class="n">y_land</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">sol</span><span class="o">.</span><span class="n">y_events</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">61</span>        <span class="n">t_top</span><span class="p">,</span> <span class="n">y_top</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">sol</span><span class="o">.</span><span class="n">y_events</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">62</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">angle</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t_top</span><span class="si">:</span><span class="s2">12.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y_top</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">12.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t_land</span><span class="si">:</span><span class="s2">10.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y_land</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">63</span>    <span class="n">sol</span> <span class="o">=</span> <span class="n">throw</span><span class="p">(</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">45.0</span><span class="p">)</span>
+<span class="linenos">64</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">終了の理由: status = </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">（1 は terminal なイベントで停止）, message = </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">65</span>
+<span class="linenos">66</span>
+<span class="linenos">67</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="linenos">68</span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/16cd8b7fc6f78c33012cc9aa0e59c8f6/ode_events.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_events.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>初速 30 m/s、空気抵抗の係数 k = 0.02 1/m のボール（空気抵抗が無ければ 45 度で最大 91.74 m）
+  仰角       最高点の時刻       最高点の高さ      着地の時刻      飛距離
+  30       1.1534       7.7206     2.4894   40.580
+  35       1.2921       9.7984     2.8041   41.882
+  40       1.4203      11.9349     3.0959   42.186
+  45       1.5385      14.0789     3.3652   41.553
+  50       1.6469      16.1808     3.6116   40.029
+
+終了の理由: status = 1（1 は terminal なイベントで停止）, message = A termination event occurred.
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch12-events">
+<a class="reference internal image-reference" href="_images/fig_ch12_events.svg"><img alt="_images/fig_ch12_events.svg" src="_images/fig_ch12_events.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.8 </span><span class="caption-text">空気抵抗のあるボールの軌道と、イベント検出で求めた最高点（三角）と着地点（丸）</span><a class="headerlink" href="#fig-ch12-events" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>空気抵抗があると飛距離は 45 度ではなく 40 度付近で最大になり、空気抵抗が無い場合の半分以下になる。イベントの時刻は刻み幅の点に限られず、ステップの内部で精密に求まるので、着地点を正しく得るために刻み幅を細かくする必要はない。跳ね返りのように状態が不連続に変わる現象は、イベントで積分を止め、状態を書き換えてから積分を再開すれば扱える（確認問題）。</p>
+</section>
+</section>
+<section id="id30">
+<h2><span class="section-number">12.10. </span>まとめ<a class="headerlink" href="#id30" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>初期値問題の数値解法は、高階の方程式を 1 階の連立方程式に直してから適用する。局所打ち切り誤差が <span class="math notranslate nohighlight">\(O(h^{p+1})\)</span> の手法は、大域誤差が <span class="math notranslate nohighlight">\(O(h^p)\)</span> の <span class="math notranslate nohighlight">\(p\)</span> 次の手法になる。次数は両対数グラフで確かめる。</p></li>
+<li><p>ルンゲ・クッタ法は 1 ステップ内で複数回 <span class="math notranslate nohighlight">\(f\)</span> を評価して次数を上げる。係数はブッチャー表で表され、RK4 が標準的である。埋め込み型の公式で局所誤差を推定し、許容誤差に合わせて刻み幅を自動制御できる。ただし制御されるのは局所誤差である。</p></li>
+<li><p>線形多段法は過去の <span class="math notranslate nohighlight">\(f\)</span> の値を再利用し、1 ステップの評価回数が少ない。出発値の精度と零安定性に注意する。</p></li>
+<li><p>有限の刻み幅での振る舞いは、試験方程式 <span class="math notranslate nohighlight">\(y' = \lambda y\)</span> の安定性関数 <span class="math notranslate nohighlight">\(R(z)\)</span> と安定領域で調べる。陽解法の安定領域は有界であり、<span class="math notranslate nohighlight">\(|\lambda|\)</span> の大きい成分があると刻み幅が安定条件で制限される。</p></li>
+<li><p>時間スケールの大きく異なる成分を含む硬い問題には、A 安定な陰解法（後退オイラー法、BDF、Radau）を使い、各ステップの非線形方程式はニュートン法で解く。</p></li>
+<li><p>ハミルトン系の長時間の計算では、エネルギーが系統的にずれないシンプレクティック積分法（Verlet 法）が有利である。</p></li>
+<li><p>実務では <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> を使い、手法（硬いかどうか）と <code class="docutils literal notranslate"><span class="pre">rtol</span></code>・<code class="docutils literal notranslate"><span class="pre">atol</span></code> を明示的に選ぶ。密出力とイベント検出で任意の時刻の値や条件を満たす時刻が得られる。</p></li>
+</ul>
+</section>
+<section id="id31">
+<h2><span class="section-number">12.11. </span>確認問題<a class="headerlink" href="#id31" title="Link to this heading"></a></h2>
+<p id="ex-ch12-1"><strong>問 12.1</strong>（計算・導出）ホイン法 <a class="reference internal" href="#equation-eq-ch12-heun">(12.6)</a> を試験方程式 <span class="math notranslate nohighlight">\(y' = \lambda y\)</span> に適用して安定性関数 <span class="math notranslate nohighlight">\(R(z) = 1 + z + z^2/2\)</span> を導け。また、<span class="math notranslate nohighlight">\(z\)</span> が負の実数のときの安定な区間と、<span class="math notranslate nohighlight">\(z = iy\)</span>（<span class="math notranslate nohighlight">\(y\)</span> は実数）のときの <span class="math notranslate nohighlight">\(|R(z)|\)</span> を求め、ホイン法で減衰の無い振動を解くと振幅がどうなるかを述べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch12-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch12-2"><strong>問 12.2</strong>（計算・導出）AB2 <a class="reference internal" href="#equation-eq-ch12-ab2">(12.13)</a> の局所打ち切り誤差が <span class="math notranslate nohighlight">\(\frac{5}{12}h^3y'''(t_n) + O(h^4)\)</span> であることを、テイラー展開を使って示せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch12-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch12-3"><strong>問 12.3</strong>（実装）硬い試験問題 <a class="reference internal" href="#equation-eq-ch12-stiff-example">(12.19)</a> を刻み幅 <span class="math notranslate nohighlight">\(h = 0.1\)</span> の後退オイラー法と台形則で解き、<span class="math notranslate nohighlight">\(t = 0.1, 0.2, \dots\)</span> での誤差を比べよ。台形則は 2 次の A 安定な手法なのに、なぜこの問題で誤差が大きいのかを安定性関数を使って説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch12-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch12-4"><strong>問 12.4</strong>（考察）次の (a)〜(c) の問題を <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> で解くとき、どの手法を選ぶか。理由とともに答えよ。(a) 太陽系の惑星の軌道を 1 年分、相対誤差 <span class="math notranslate nohighlight">\(10^{-10}\)</span> で求めたい。(b) 燃焼の化学反応を表す 50 元の方程式で、反応速度定数が <span class="math notranslate nohighlight">\(10^{-2}\)</span> から <span class="math notranslate nohighlight">\(10^{8}\)</span> まで分布している。(c) <code class="docutils literal notranslate"><span class="pre">RK45</span></code> で解いたところ、解はほとんど一定なのにステップ数が数十万になった。<a class="reference internal" href="appendix_f_answers.html#ans-ch12-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch12-5"><strong>問 12.5</strong>（実装）初速 10 m/s で真上に投げたボールが、地面で反発係数 0.8 で跳ね返る（衝突のたびに速度が <span class="math notranslate nohighlight">\(-0.8\)</span> 倍になる）。空気抵抗を無視し、<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> のイベント検出を使って最初の 6 回の衝突時刻を求め、解析解と比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch12-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch11_integration.html" class="btn btn-neutral float-left" title="11. 数値積分" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch13_ode_bvp.html" class="btn btn-neutral float-right" title="13. 常微分方程式（境界値問題）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

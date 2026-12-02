@@ -1,0 +1,651 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 B 記号表 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 C 用語集" href="appendix_c_glossary.html" />
+    <link rel="prev" title="付録 A 前提知識の確認" href="appendix_a_prerequisites.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 B 記号表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">全体の約束</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">誤差と条件数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">線形代数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">補間・近似・微積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">微分方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">モンテカルロ法・最適化・実践</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">注意が必要な記号</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 B 記号表</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="b">
+<span id="app-b"></span><h1>付録 B 記号表<a class="headerlink" href="#b" title="Link to this heading"></a></h1>
+<p>本書で使う主な記号を分野ごとにまとめる。「主な章」は、その記号を定義した章または主に使う章である。同じ文字を章によって別の意味に使っている場合は、最後の「注意が必要な記号」にまとめた。</p>
+<section id="id1">
+<h2>全体の約束<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bm{x}\)</span></p></td>
+<td><p>ベクトル（太字の小文字、列ベクトル）</p></td>
+<td><p>1 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td><p>行列（大文字）</p></td>
+<td><p>1 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A^\top\)</span>, <span class="math notranslate nohighlight">\(A^{\mathrm{T}}\)</span></p></td>
+<td><p>転置</p></td>
+<td><p>1 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x^*\)</span></p></td>
+<td><p>方程式の真の解</p></td>
+<td><p>1 章・4 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\hat{x}\)</span></p></td>
+<td><p>近似値・計算値</p></td>
+<td><p>2 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>刻み幅（空間の格子幅にも使う）</p></td>
+<td><p>1 章・10 章・12 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<td><p>時間刻み</p></td>
+<td><p>1 章・14 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Delta x\)</span></p></td>
+<td><p>空間の格子幅（1 次元の偏微分方程式）</p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(O(h^p)\)</span>, <span class="math notranslate nohighlight">\(O(n^q)\)</span></p></td>
+<td><p>オーダー記法（誤差の次数と計算量の 2 つの意味で使う）</p></td>
+<td><p>2 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span>, <span class="math notranslate nohighlight">\(\mathrm{atol}\)</span></p></td>
+<td><p>相対許容誤差・絶対許容誤差</p></td>
+<td><p>2 章・12 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>誤差と条件数<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\eps\)</span></p></td>
+<td><p>計算機イプシロン（倍精度では <span class="math notranslate nohighlight">\(2^{-52}\)</span>）</p></td>
+<td><p>2 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(u\)</span></p></td>
+<td><p>単位丸め誤差（<span class="math notranslate nohighlight">\(\eps/2\)</span>）</p></td>
+<td><p>2 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathrm{fl}(x)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span> を浮動小数点数に丸めた値、または浮動小数点演算で計算した値</p></td>
+<td><p>2 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>仮数の桁数（2 章）、誤差の次数・収束次数（3 章以降）</p></td>
+<td><p>2 章・3 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\kappa_f(x)\)</span></p></td>
+<td><p>関数 <span class="math notranslate nohighlight">\(f\)</span> の点 <span class="math notranslate nohighlight">\(x\)</span> での相対条件数</p></td>
+<td><p>3 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\cond(A) = \|A\|\,\|A^{-1}\|\)</span>, <span class="math notranslate nohighlight">\(\kappa(A)\)</span></p></td>
+<td><p>行列の条件数（<span class="math notranslate nohighlight">\(\kappa_2\)</span>, <span class="math notranslate nohighlight">\(\kappa_\infty\)</span> は使うノルムを明示する）</p></td>
+<td><p>3 章・5 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e_k\)</span></p></td>
+<td><p>反復法の第 <span class="math notranslate nohighlight">\(k\)</span> 反復の誤差 <span class="math notranslate nohighlight">\(x_k - x^*\)</span></p></td>
+<td><p>3 章・4 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C\)</span></p></td>
+<td><p>収束の誤差定数（<span class="math notranslate nohighlight">\(e_{k+1} \approx C e_k^p\)</span>）</p></td>
+<td><p>3 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\eta\)</span></p></td>
+<td><p>連立一次方程式の後退誤差</p></td>
+<td><p>3 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{r} = \bm{b} - A\hat{\bm{x}}\)</span></p></td>
+<td><p>残差</p></td>
+<td><p>3 章・5 章・6 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(E(h)\)</span>, <span class="math notranslate nohighlight">\(Q(h)\)</span></p></td>
+<td><p>刻み幅 <span class="math notranslate nohighlight">\(h\)</span> での誤差・近似値</p></td>
+<td><p>3 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p_{\mathrm{obs}}\)</span></p></td>
+<td><p>数値実験から推定した（観測された）収束次数</p></td>
+<td><p>16 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>線形代数<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\|\bm{x}\|_1\)</span>, <span class="math notranslate nohighlight">\(\|\bm{x}\|_2\)</span>, <span class="math notranslate nohighlight">\(\|\bm{x}\|_\infty\)</span></p></td>
+<td><p>ベクトルの 1 ノルム・2 ノルム・最大値ノルム（添字なしは 2 ノルム）</p></td>
+<td><p>付録 A・5 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\|A\|_1\)</span>, <span class="math notranslate nohighlight">\(\|A\|_2\)</span>, <span class="math notranslate nohighlight">\(\|A\|_\infty\)</span>, <span class="math notranslate nohighlight">\(\|A\|_F\)</span></p></td>
+<td><p>行列の誘導ノルム・フロベニウスノルム</p></td>
+<td><p>付録 A・5 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(U\)</span></p></td>
+<td><p>置換行列・単位下三角行列・上三角行列（<span class="math notranslate nohighlight">\(PA = LU\)</span>）</p></td>
+<td><p>5 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_{ik}\)</span></p></td>
+<td><p>ガウスの消去法の乗数</p></td>
+<td><p>5 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(a_i\)</span>, <span class="math notranslate nohighlight">\(b_i\)</span>, <span class="math notranslate nohighlight">\(c_i\)</span>, <span class="math notranslate nohighlight">\(d_i\)</span></p></td>
+<td><p>三重対角の方程式の下副対角・対角・上副対角・右辺（トーマス法）</p></td>
+<td><p>5 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sigma_k\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\max}\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\min}\)</span></p></td>
+<td><p>特異値（<span class="math notranslate nohighlight">\(\sigma_1 \ge \sigma_2 \ge \cdots\)</span>）</p></td>
+<td><p>5 章・9 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A = D + L + U\)</span></p></td>
+<td><p>対角部分・狭義下三角部分・狭義上三角部分への分割（5 章の LU 分解の <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(U\)</span> とは別物）</p></td>
+<td><p>6 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(G\)</span></p></td>
+<td><p>反復法の反復行列</p></td>
+<td><p>6 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rho(G)\)</span></p></td>
+<td><p>行列のスペクトル半径</p></td>
+<td><p>付録 A・6 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\|\bm{e}\|_A\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A\)</span> ノルム <span class="math notranslate nohighlight">\(\sqrt{\bm{e}^\top A\bm{e}}\)</span></p></td>
+<td><p>6 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathcal{K}_k(A, \bm{r}_0)\)</span></p></td>
+<td><p>クリロフ部分空間</p></td>
+<td><p>6 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(M\)</span></p></td>
+<td><p>前処理行列（6 章）、質量行列（7 章）</p></td>
+<td><p>6 章・7 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_i\)</span>, <span class="math notranslate nohighlight">\(\bm{v}_i\)</span></p></td>
+<td><p>固有値と固有ベクトル</p></td>
+<td><p>付録 A・7 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Lambda = \diag(\lambda_i)\)</span>, <span class="math notranslate nohighlight">\(V\)</span></p></td>
+<td><p>固有値を並べた対角行列・固有ベクトルを並べた行列</p></td>
+<td><p>付録 A</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\mu_k\)</span></p></td>
+<td><p>固有値計算のシフト</p></td>
+<td><p>7 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p>剛性行列</p></td>
+<td><p>7 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(U\)</span>, <span class="math notranslate nohighlight">\(\Sigma\)</span>, <span class="math notranslate nohighlight">\(V\)</span></p></td>
+<td><p>特異値分解 <span class="math notranslate nohighlight">\(A = U\Sigma V^{\mathrm{T}}\)</span> の因子</p></td>
+<td><p>9 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A^{+}\)</span></p></td>
+<td><p>擬似逆行列</p></td>
+<td><p>9 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(J\)</span></p></td>
+<td><p>ヤコビ行列</p></td>
+<td><p>付録 A・4 章・9 章・12 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>補間・近似・微積分<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\ell_k(x)\)</span></p></td>
+<td><p>ラグランジュの基底多項式</p></td>
+<td><p>8 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(w(x)\)</span></p></td>
+<td><p>節点多項式 <span class="math notranslate nohighlight">\(\prod_k (x - x_k)\)</span></p></td>
+<td><p>8 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(w_k\)</span></p></td>
+<td><p>重心形式の重み（8 章）、求積公式の重み（11 章では <span class="math notranslate nohighlight">\(w_i\)</span>）</p></td>
+<td><p>8 章・11 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(f[x_0, \ldots, x_k]\)</span></p></td>
+<td><p>差分商</p></td>
+<td><p>8 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Lambda_n\)</span></p></td>
+<td><p>ルベーグ定数</p></td>
+<td><p>8 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(M_i\)</span></p></td>
+<td><p>3 次スプラインの節点での 2 階導関数 <span class="math notranslate nohighlight">\(S''(x_i)\)</span></p></td>
+<td><p>8 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T_k(x)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span> 次のチェビシェフ多項式</p></td>
+<td><p>8 章・9 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P_k(x)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span> 次のルジャンドル多項式</p></td>
+<td><p>9 章・11 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\langle f, g \rangle\)</span></p></td>
+<td><p>重み付きの関数の内積</p></td>
+<td><p>9 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(f_k\)</span></p></td>
+<td><p>正則化のフィルター係数</p></td>
+<td><p>9 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_+ f\)</span>, <span class="math notranslate nohighlight">\(D_- f\)</span>, <span class="math notranslate nohighlight">\(D_0 f\)</span></p></td>
+<td><p>前進差分・後退差分・中心差分</p></td>
+<td><p>10 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D^2 f\)</span></p></td>
+<td><p>2 階微分の中心差分</p></td>
+<td><p>10 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(h^*\)</span></p></td>
+<td><p>最適な刻み幅</p></td>
+<td><p>10 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T_{i,j}\)</span>, <span class="math notranslate nohighlight">\(R_{i,j}\)</span></p></td>
+<td><p>リチャードソン補外の表・ロンバーグの表</p></td>
+<td><p>10 章・11 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(Q_n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\)</span> 点の求積公式による近似値</p></td>
+<td><p>11 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x_i\)</span>, <span class="math notranslate nohighlight">\(w_i\)</span></p></td>
+<td><p>求積公式の節点と重み</p></td>
+<td><p>11 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T_n\)</span>, <span class="math notranslate nohighlight">\(S_n\)</span>, <span class="math notranslate nohighlight">\(M_n\)</span></p></td>
+<td><p>複合台形則・複合シンプソン則・複合中点則の近似値</p></td>
+<td><p>11 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(B_{2k}\)</span></p></td>
+<td><p>ベルヌーイ数</p></td>
+<td><p>11 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>微分方程式<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bm{f}(t, \bm{y})\)</span></p></td>
+<td><p>常微分方程式の右辺</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{y}_n\)</span></p></td>
+<td><p>時刻 <span class="math notranslate nohighlight">\(t_n\)</span> での近似解</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(L\)</span></p></td>
+<td><p>リプシッツ定数（16 章では角運動量にも使う）</p></td>
+<td><p>付録 A・12 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{k}_i\)</span></p></td>
+<td><p>ルンゲ・クッタ法の段の傾き</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\bm{b}\)</span>, <span class="math notranslate nohighlight">\(\bm{c}\)</span></p></td>
+<td><p>ブッチャー表の係数</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(z = h\lambda\)</span></p></td>
+<td><p>試験方程式の刻み幅と固有値の積</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(R(z)\)</span></p></td>
+<td><p>安定性関数</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(H(q, p)\)</span></p></td>
+<td><p>ハミルトニアン（全エネルギー）</p></td>
+<td><p>12 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(u_i\)</span>, <span class="math notranslate nohighlight">\(u_j^n\)</span></p></td>
+<td><p>格子点での近似値（<span class="math notranslate nohighlight">\(n\)</span> は時刻の添字）</p></td>
+<td><p>13 章・14 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A_h\)</span></p></td>
+<td><p>差分法の係数行列</p></td>
+<td><p>13 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(F(s)\)</span></p></td>
+<td><p>シューティング関数</p></td>
+<td><p>13 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\delta_x^2 u_j\)</span></p></td>
+<td><p>2 階差分 <span class="math notranslate nohighlight">\(u_{j+1} - 2u_j + u_{j-1}\)</span></p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
+<td><p>熱拡散率</p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(r = \alpha\Delta t/\Delta x^2\)</span></p></td>
+<td><p>拡散数（16 章では無次元化した方程式で <span class="math notranslate nohighlight">\(r = \Delta t/h^2\)</span>）</p></td>
+<td><p>14 章・16 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\nu = c\Delta t/\Delta x\)</span></p></td>
+<td><p>クーラン数</p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(G(\theta)\)</span></p></td>
+<td><p>フォン・ノイマンの安定性解析の増幅率（<span class="math notranslate nohighlight">\(\theta = k\Delta x\)</span>）</p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_{\mathrm{num}}\)</span></p></td>
+<td><p>数値拡散係数</p></td>
+<td><p>14 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\varphi_i\)</span></p></td>
+<td><p>有限要素法の帽子関数</p></td>
+<td><p>14 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2>モンテカルロ法・最適化・実践<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>主な章</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\hat{I}_N\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span> 個の標本によるモンテカルロ推定値</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sigma\)</span></p></td>
+<td><p>被積分関数（標本）の標準偏差</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_N^*\)</span></p></td>
+<td><p>点列の（スター）食い違い量</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td><p>拡散係数</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\nabla f\)</span>, <span class="math notranslate nohighlight">\(\nabla^2 f\)</span></p></td>
+<td><p>勾配・ヘッセ行列</p></td>
+<td><p>付録 A・15 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{g}_k\)</span>, <span class="math notranslate nohighlight">\(H_k\)</span>, <span class="math notranslate nohighlight">\(B_k\)</span></p></td>
+<td><p>勾配、ヘッセ行列、ヘッセ行列（またはその逆行列）の近似</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\bm{s}_k\)</span>, <span class="math notranslate nohighlight">\(\bm{y}_k\)</span></p></td>
+<td><p>準ニュートン法での位置の変化・勾配の変化</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\alpha_k\)</span>, <span class="math notranslate nohighlight">\(\bm{p}_k\)</span></p></td>
+<td><p>歩幅・探索方向</p></td>
+<td><p>15 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(K(m)\)</span></p></td>
+<td><p>第 1 種完全楕円積分（パラメータ <span class="math notranslate nohighlight">\(m\)</span>）</p></td>
+<td><p>16 章</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(E\)</span>, <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(\bm{A}\)</span></p></td>
+<td><p>エネルギー・角運動量・ルンゲ・レンツ・ベクトル</p></td>
+<td><p>16 章</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e_h\)</span></p></td>
+<td><p>格子幅 <span class="math notranslate nohighlight">\(h\)</span> での誤差</p></td>
+<td><p>16 章</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2>注意が必要な記号<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>同じ文字を章によって別の意味に使っている。それぞれの章の中では意味は一定である。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味の違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\omega\)</span></p></td>
+<td><p>SOR 法の緩和係数（6 章）、固有角振動数（7 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p>スペクトル半径 <span class="math notranslate nohighlight">\(\rho(G)\)</span>（6 章）、レイリー商 <span class="math notranslate nohighlight">\(\rho(\bm{x})\)</span>（7 章）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda\)</span></p></td>
+<td><p>固有値（7 章ほか）、正則化パラメータ（9 章）、ブラトゥ問題のパラメータ（13 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(H\)</span></p></td>
+<td><p>ハウスホルダー行列と上ヘッセンベルグ行列（7 章）、ハミルトニアン（12 章）、ヘッセ行列の近似 <span class="math notranslate nohighlight">\(H_k\)</span>（15 章）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\tau\)</span></p></td>
+<td><p>黄金分割の比 <span class="math notranslate nohighlight">\((\sqrt{5} - 1)/2\)</span>（15 章）、無次元時間（16 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta\)</span>, <span class="math notranslate nohighlight">\(\vartheta\)</span></p></td>
+<td><p>14 章ではフォン・ノイマン解析の位相を <span class="math notranslate nohighlight">\(\theta\)</span>、θ 法のパラメータを <span class="math notranslate nohighlight">\(\vartheta\)</span> と書く。16 章では θ 法のパラメータを <span class="math notranslate nohighlight">\(\theta\)</span> と書く</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\varepsilon\)</span></p></td>
+<td><p>双対数の無限小 <span class="math notranslate nohighlight">\(\varepsilon\)</span>（<span class="math notranslate nohighlight">\(\varepsilon^2 = 0\)</span>、10 章）。計算機イプシロン <span class="math notranslate nohighlight">\(\eps\)</span> とは別物</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\bm{r}\)</span></p></td>
+<td><p>残差 <span class="math notranslate nohighlight">\(\bm{b} - A\bm{x}\)</span>（3・5・6 章）。9.8 節の非線形最小二乗法では「モデル − データ」と符号が逆</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_a_prerequisites.html" class="btn btn-neutral float-left" title="付録 A 前提知識の確認" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_c_glossary.html" class="btn btn-neutral float-right" title="付録 C 用語集" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

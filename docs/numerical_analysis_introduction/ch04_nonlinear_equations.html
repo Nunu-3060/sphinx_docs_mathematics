@@ -1,0 +1,1007 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. 非線形方程式 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="5. 連立一次方程式（直接法）" href="ch05_linear_direct.html" />
+    <link rel="prev" title="3. 条件数・安定性・収束" href="ch03_conditioning.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. 非線形方程式</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-setting">4.1. 問題の設定と解の存在</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-bisection">4.2. 二分法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-fixed-point">4.3. 不動点反復</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-newton">4.4. ニュートン法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">4.4.1. 導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">4.4.2. 2 次収束</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">4.4.3. 重根での収束の低下</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-secant-brent">4.5. 割線法とブレント法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">4.5.1. 割線法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">4.5.2. ブレント法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">4.5.3. 収束の速さの比較</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-failure">4.6. 失敗例とニュートン法の吸引領域</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">4.6.1. ニュートン法が失敗する例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">4.6.2. 複素平面での吸引領域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">4.6.3. 失敗を防ぐ工夫</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-polynomial">4.7. 多項式の根</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-newton-system">4.8. 多変数のニュートン法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scipy">4.9. SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">4.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">4.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>非線形方程式</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch04">
+<span id="id1"></span><h1><span class="section-number">4. </span>非線形方程式<a class="headerlink" href="#ch04" title="Link to this heading"></a></h1>
+<p>この章では、方程式 <span class="math notranslate nohighlight">\(f(x) = 0\)</span> の解を数値的に求める方法を学ぶ。<span class="math notranslate nohighlight">\(x^5 - x - 1 = 0\)</span> や <span class="math notranslate nohighlight">\(x = \cos x\)</span> のように、解を式で書き表せない方程式は工学のいたるところに現れる。例えば、陰解法で常微分方程式を解くとき（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）、境界値問題をシューティング法で解くとき（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>）、最適化で勾配が 0 になる点を探すとき（<a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>）は、いずれも非線形方程式を解く必要がある。本章では、確実だが遅い二分法、収束条件が分かりやすい不動点反復、速いが初期値に敏感なニュートン法、導関数を使わない割線法とブレント法を順に扱い、それぞれの収束の速さを <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で定義した収束次数で比べる。さらに、ニュートン法が失敗する例と複素平面での吸引領域、多項式の根、多変数の方程式、SciPy での解き方を説明する。</p>
+<section id="ch04-setting">
+<span id="id2"></span><h2><span class="section-number">4.1. </span>問題の設定と解の存在<a class="headerlink" href="#ch04-setting" title="Link to this heading"></a></h2>
+<p>連続な関数 <span class="math notranslate nohighlight">\(f: \mathbb{R} \to \mathbb{R}\)</span> について、<span class="math notranslate nohighlight">\(f(x^*) = 0\)</span> を満たす <span class="math notranslate nohighlight">\(x^*\)</span> を方程式の<strong>解</strong>（関数の<strong>零点</strong>、多項式なら<strong>根</strong>）という。一般の非線形方程式の解は有限回の四則演算と根号で書けるとは限らないので、数値解法では近似値の列 <span class="math notranslate nohighlight">\(x_0, x_1, x_2, \dots\)</span> を作り、<span class="math notranslate nohighlight">\(x_k \to x^*\)</span> となることを目指す。これを<strong>反復法</strong>という。反復法を設計するときに考えるべきことは、(1) 解が存在するか、(2) 近似値の列が収束するか、(3) どのくらい速く収束するか、(4) いつ反復を止めるか、の 4 点である。</p>
+<p>解の存在を保証する最も基本的な道具は<strong>中間値の定理</strong>である。<span class="math notranslate nohighlight">\(f\)</span> が区間 <span class="math notranslate nohighlight">\([a, b]\)</span> で連続で、<span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(b)\)</span> の符号が異なる（<span class="math notranslate nohighlight">\(f(a) f(b) &lt; 0\)</span>）ならば、<span class="math notranslate nohighlight">\(f(x^*) = 0\)</span> となる <span class="math notranslate nohighlight">\(x^*\)</span> が開区間 <span class="math notranslate nohighlight">\((a, b)\)</span> に少なくとも 1 つ存在する。符号が変わる区間を<strong>囲い込み区間</strong>（bracket）と呼ぶ。囲い込み区間が分かっていれば、次節の二分法で必ず解に近づける。ただし、中間値の定理は解の個数については何も言わない。区間内に解が 3 個あっても符号は変わるし、<span class="math notranslate nohighlight">\(f(x) = (x - 1)^2\)</span> のように解で符号が変わらない場合（偶数重の根）は囲い込み区間を作れない。</p>
+<p>解を数値的に求めるときには、解そのものの<strong>条件数</strong>（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）も意識しておく必要がある。<span class="math notranslate nohighlight">\(f\)</span> の値に大きさ <span class="math notranslate nohighlight">\(\delta\)</span> の誤差（丸め誤差や測定誤差）が加わり、<span class="math notranslate nohighlight">\(f(x) + \delta = 0\)</span> を解いたとする。解のずれを <span class="math notranslate nohighlight">\(\Delta x\)</span> とすると、テイラー展開 <span class="math notranslate nohighlight">\(f(x^* + \Delta x) \approx f'(x^*) \Delta x\)</span> から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-root-condition">
+<span class="eqno">(4.1)<a class="headerlink" href="#equation-eq-ch04-root-condition" title="Link to this equation"></a></span>\[|\Delta x| \approx \frac{|\delta|}{|f'(x^*)|}\]</div>
+<p>となる。つまり、解の近くで <span class="math notranslate nohighlight">\(f\)</span> のグラフが寝ている（<span class="math notranslate nohighlight">\(|f'(x^*)|\)</span> が小さい）ほど、関数値のわずかな誤差で解が大きくずれる。特に <span class="math notranslate nohighlight">\(f'(x^*) = 0\)</span> となる<strong>重根</strong>では、<span class="math notranslate nohighlight">\(m\)</span> 重根の近くで <span class="math notranslate nohighlight">\(f(x) \approx c (x - x^*)^m\)</span> なので <span class="math notranslate nohighlight">\(|\Delta x| \approx (|\delta| / |c|)^{1/m}\)</span> となり、関数値を <span class="math notranslate nohighlight">\(\eps\)</span> 程度の相対誤差で計算できても、解は <span class="math notranslate nohighlight">\(\eps^{1/m}\)</span> 程度（2 重根なら約 8 桁）しか決まらない。これはアルゴリズムの良し悪しではなく問題そのものの性質（悪条件）である。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch04-root-condition">(4.1)</a> は停止条件を考えるときにも役立つ。近似値 <span class="math notranslate nohighlight">\(x_k\)</span> での<strong>残差</strong> <span class="math notranslate nohighlight">\(|f(x_k)|\)</span> が小さくても、<span class="math notranslate nohighlight">\(|f'(x^*)|\)</span> が小さければ誤差 <span class="math notranslate nohighlight">\(|x_k - x^*| \approx |f(x_k)| / |f'(x^*)|\)</span> は大きいことがある。残差と誤差の違いは <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で説明した。本章の実装では、近似値の変化量 <span class="math notranslate nohighlight">\(|x_{k+1} - x_k|\)</span> が十分小さくなったら止める方法を主に使う。</p>
+</section>
+<section id="ch04-bisection">
+<span id="id3"></span><h2><span class="section-number">4.2. </span>二分法<a class="headerlink" href="#ch04-bisection" title="Link to this heading"></a></h2>
+<p><strong>二分法</strong>（bisection method）は、囲い込み区間を半分ずつ狭めていく方法である。区間 <span class="math notranslate nohighlight">\([a, b]\)</span> で <span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(b)\)</span> の符号が異なるとき、中点 <span class="math notranslate nohighlight">\(c = (a + b) / 2\)</span> での符号を調べ、<span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(c)\)</span> の符号が異なれば <span class="math notranslate nohighlight">\([a, c]\)</span> を、そうでなければ <span class="math notranslate nohighlight">\([c, b]\)</span> を新しい区間とする。どちらの場合も新しい区間は再び囲い込み区間になっているので、解は常に区間の中にある。<a class="reference internal" href="#fig-ch04-bisection"><span class="std std-numref">図 4.1</span></a> は <span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span> に区間 <span class="math notranslate nohighlight">\([1, 2]\)</span> から二分法を適用した様子である。</p>
+<figure class="align-default" id="fig-ch04-bisection">
+<a class="reference internal image-reference" href="_images/fig_ch04_bisection.svg"><img alt="_images/fig_ch04_bisection.svg" src="_images/fig_ch04_bisection.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.1 </span><span class="caption-text">二分法の区間の縮小（<span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span>、初期区間 <span class="math notranslate nohighlight">\([1, 2]\)</span>）</span><a class="headerlink" href="#fig-ch04-bisection" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>二分法の実装は次のとおりである。中点を <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">+</span> <span class="pre">b)</span> <span class="pre">/</span> <span class="pre">2</span></code> ではなく <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">(b</span> <span class="pre">-</span> <span class="pre">a)</span> <span class="pre">/</span> <span class="pre">2</span></code> で計算し、符号の判定に積 <code class="docutils literal notranslate"><span class="pre">fa</span> <span class="pre">*</span> <span class="pre">fc</span></code> を使わないのは、それぞれ区間が非常に狭いときに中点が区間の外に出ること、関数値が小さいときに積がアンダーフローして 0 になることを避けるためである。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 4.1 </span><span class="caption-text">bisection.py（二分法）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">bisection</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;二分法で区間 [a, b] にある f(x) = 0 の解を求める.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        f: 解を求める関数。</span>
+<span class="linenos"> 8</span><span class="sd">        a: 区間の左端。</span>
+<span class="linenos"> 9</span><span class="sd">        b: 区間の右端。f(a) と f(b) は異符号でなければならない。</span>
+<span class="linenos">10</span><span class="sd">        tol: 区間の幅の半分がこれより小さくなったら停止する。</span>
+<span class="linenos">11</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        解の近似値と、各反復の中点の履歴。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">fa</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">fb</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="k">if</span> <span class="n">fa</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">19</span>        <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="p">[</span><span class="n">a</span><span class="p">]</span>
+<span class="linenos">20</span>    <span class="k">if</span> <span class="n">fb</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="n">b</span><span class="p">,</span> <span class="p">[</span><span class="n">b</span><span class="p">]</span>
+<span class="linenos">22</span>    <span class="k">if</span> <span class="p">(</span><span class="n">fa</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">fb</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="linenos">23</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;f(a) と f(b) が同符号なので、区間に解があることを保証できない。&quot;</span><span class="p">)</span>
+<span class="linenos">24</span>    <span class="n">history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">25</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="c1"># (a + b) / 2 より a + (b - a) / 2 のほうが、区間が狭いときに中点が区間の外に出にくい</span>
+<span class="linenos">27</span>        <span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">28</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="n">fc</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="linenos">30</span>        <span class="k">if</span> <span class="n">fc</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+<span class="linenos">31</span>            <span class="k">return</span> <span class="n">c</span><span class="p">,</span> <span class="n">history</span>
+<span class="linenos">32</span>        <span class="c1"># 符号の比較で判定する（fa * fc の積はアンダーフローする恐れがある）</span>
+<span class="linenos">33</span>        <span class="k">if</span> <span class="p">(</span><span class="n">fa</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">fc</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="linenos">34</span>            <span class="n">a</span><span class="p">,</span> <span class="n">fa</span> <span class="o">=</span> <span class="n">c</span><span class="p">,</span> <span class="n">fc</span>
+<span class="linenos">35</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">36</span>            <span class="n">b</span> <span class="o">=</span> <span class="n">c</span>
+<span class="linenos">37</span>    <span class="k">return</span> <span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/b64b615714eb53a8bd3a8016b9e35a49/bisection.py"><code class="xref download docutils literal notranslate"><span class="pre">bisection.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>二分法の誤差は簡単に評価できる。初期区間の幅を <span class="math notranslate nohighlight">\(b - a\)</span> とすると、<span class="math notranslate nohighlight">\(k\)</span> 回目の中点 <span class="math notranslate nohighlight">\(c_k\)</span> を計算する時点の区間の幅は <span class="math notranslate nohighlight">\((b - a) / 2^{k-1}\)</span> であり、解はその区間の中にあるので</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-bisection-error">
+<span class="eqno">(4.2)<a class="headerlink" href="#equation-eq-ch04-bisection-error" title="Link to this equation"></a></span>\[|c_k - x^*| \le \frac{b - a}{2^k}\]</div>
+<p>が成り立つ。誤差の上界が 1 回ごとに半分になるので、二分法は <strong>1 次収束</strong>（縮小率 <span class="math notranslate nohighlight">\(1/2\)</span>）である。式 <a class="reference internal" href="#equation-eq-ch04-bisection-error">(4.2)</a> から、誤差を <span class="math notranslate nohighlight">\(\tau\)</span> 以下にするのに必要な反復回数は <span class="math notranslate nohighlight">\(k \ge \log_2((b - a)/\tau)\)</span> と事前に分かる。<span class="math notranslate nohighlight">\(b - a = 1\)</span>、<span class="math notranslate nohighlight">\(\tau = 10^{-10}\)</span> なら <span class="math notranslate nohighlight">\(\log_2 10^{10} \approx 33.2\)</span> なので 34 回である。実行結果は次のとおりで、確かに 34 回で停止している。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> k        中点 c_k            誤差 |c_k - √2|   区間幅の半分
+ 1  1.500000000000000  8.579e-02        5.000e-01
+ 2  1.250000000000000  1.642e-01        2.500e-01
+ 3  1.375000000000000  3.921e-02        1.250e-01
+ 4  1.437500000000000  2.329e-02        6.250e-02
+ 5  1.406250000000000  7.964e-03        3.125e-02
+ 6  1.421875000000000  7.661e-03        1.562e-02
+ 7  1.414062500000000  1.511e-04        7.812e-03
+ 8  1.417968750000000  3.755e-03        3.906e-03
+ …
+32  1.414213562151417  2.217e-10        2.328e-10
+33  1.414213562267832  1.053e-10        1.164e-10
+34  1.414213562326040  4.706e-11        5.821e-11
+反復回数: 34
+近似解:   1.414213562326040
+誤差:     4.706e-11
+</pre></div>
+</div>
+<p>この結果からは、二分法の性質がもう 1 つ読み取れる。誤差の上界（右端の列）は単調に半分になるが、実際の誤差は単調には減らない。7 回目の中点 1.4140625 は偶然 <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> に近く誤差が <span class="math notranslate nohighlight">\(1.5 \times 10^{-4}\)</span> まで下がるが、8 回目には <span class="math notranslate nohighlight">\(3.8 \times 10^{-3}\)</span> に増えている。二分法は <span class="math notranslate nohighlight">\(f\)</span> の符号しか使わず、値の大きさの情報を捨てているためである。</p>
+<p>二分法の長所は、囲い込み区間さえあれば連続関数に対して<strong>必ず収束する</strong>ことと、必要な反復回数が事前に分かることである。短所は収束が遅いこと（倍精度の限界まで 50 回程度かかる）、符号の変わらない偶数重の根を求められないこと、多変数に拡張できないことである。後で述べるブレント法は、二分法の確実さを保ちながら速さを改善した方法である。</p>
+</section>
+<section id="ch04-fixed-point">
+<span id="id4"></span><h2><span class="section-number">4.3. </span>不動点反復<a class="headerlink" href="#ch04-fixed-point" title="Link to this heading"></a></h2>
+<p>方程式 <span class="math notranslate nohighlight">\(f(x) = 0\)</span> を <span class="math notranslate nohighlight">\(x = g(x)\)</span> の形に書き換え、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-fixed-point">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-eq-ch04-fixed-point" title="Link to this equation"></a></span>\[x_{k+1} = g(x_k)\]</div>
+<p>と反復する方法を<strong>不動点反復</strong>（fixed-point iteration）という。<span class="math notranslate nohighlight">\(x^* = g(x^*)\)</span> を満たす点を <span class="math notranslate nohighlight">\(g\)</span> の<strong>不動点</strong>と呼ぶ。<span class="math notranslate nohighlight">\(x = \cos x\)</span> はそのままこの形をしており、電卓で cos を押し続けると約 0.739 に落ち着くことはよく知られている。同じ方程式でも書き換え方は無数にあり、例えば <span class="math notranslate nohighlight">\(x^2 - 2 = 0\)</span> は <span class="math notranslate nohighlight">\(x = 2/x\)</span>、<span class="math notranslate nohighlight">\(x = x - (x^2 - 2)/2\)</span>、<span class="math notranslate nohighlight">\(x = x + (x^2 - 2)\)</span> などと書き換えられる。どの書き換えが収束するかを決めるのが、不動点での導関数 <span class="math notranslate nohighlight">\(g'(x^*)\)</span> である。</p>
+<p>誤差 <span class="math notranslate nohighlight">\(e_k = x_k - x^*\)</span> の変化を調べる。<span class="math notranslate nohighlight">\(x_{k+1} - x^* = g(x_k) - g(x^*)\)</span> に平均値の定理を使うと、<span class="math notranslate nohighlight">\(x_k\)</span> と <span class="math notranslate nohighlight">\(x^*\)</span> の間のある <span class="math notranslate nohighlight">\(\xi_k\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-fixed-point-error">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-eq-ch04-fixed-point-error" title="Link to this equation"></a></span>\[e_{k+1} = g'(\xi_k)\, e_k\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(x_k \to x^*\)</span> なら <span class="math notranslate nohighlight">\(\xi_k \to x^*\)</span> なので、十分に解に近いところでは <span class="math notranslate nohighlight">\(e_{k+1} \approx g'(x^*) e_k\)</span> である。したがって <span class="math notranslate nohighlight">\(|g'(x^*)| &lt; 1\)</span> なら誤差は 1 回ごとにほぼ <span class="math notranslate nohighlight">\(|g'(x^*)|\)</span> 倍になって 1 次収束し、<span class="math notranslate nohighlight">\(|g'(x^*)| &gt; 1\)</span> なら解の近くから出発しても離れていく。<span class="math notranslate nohighlight">\(g'(x^*)\)</span> が負のときは誤差の符号が毎回反転し、近似値は解の両側を交互に行き来する。</p>
+<p>区間全体での収束を保証するのが<strong>縮小写像の原理</strong>（バナッハの不動点定理）である。<span class="math notranslate nohighlight">\(g\)</span> が閉区間 <span class="math notranslate nohighlight">\(I\)</span> を <span class="math notranslate nohighlight">\(I\)</span> 自身に写し、ある <span class="math notranslate nohighlight">\(L &lt; 1\)</span> について <span class="math notranslate nohighlight">\(I\)</span> 上で <span class="math notranslate nohighlight">\(|g'(x)| \le L\)</span> が成り立つ（このとき <span class="math notranslate nohighlight">\(g\)</span> を縮小写像という）ならば、<span class="math notranslate nohighlight">\(I\)</span> の中に不動点がただ 1 つ存在し、<span class="math notranslate nohighlight">\(I\)</span> のどの点から出発しても不動点反復はそこへ収束する。さらに誤差は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-contraction">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-eq-ch04-contraction" title="Link to this equation"></a></span>\[|x_k - x^*| \le \frac{L^k}{1 - L} |x_1 - x_0|\]</div>
+<p>で抑えられる。この式は <span class="math notranslate nohighlight">\(L\)</span> が 1 に近いと収束が遅く、また連続する近似値の差 <span class="math notranslate nohighlight">\(|x_{k+1} - x_k|\)</span> が小さくても誤差がその <span class="math notranslate nohighlight">\(1/(1 - L)\)</span> 倍程度まで大きい可能性があることを示している。</p>
+<p><a class="reference internal" href="#fig-ch04-fixed-point"><span class="std std-numref">図 4.2</span></a> は不動点反復の様子を<strong>くもの巣図</strong>（cobweb plot）で描いたものである。点 <span class="math notranslate nohighlight">\((x_k, x_k)\)</span> から縦に <span class="math notranslate nohighlight">\(y = g(x)\)</span> まで進むと高さが <span class="math notranslate nohighlight">\(x_{k+1}\)</span> になり、そこから横に <span class="math notranslate nohighlight">\(y = x\)</span> まで進むと次の点 <span class="math notranslate nohighlight">\((x_{k+1}, x_{k+1})\)</span> に着く。左の <span class="math notranslate nohighlight">\(g(x) = \cos x\)</span> では <span class="math notranslate nohighlight">\(g'(x^*) = -\sin x^* \approx -0.674\)</span> なので渦を巻きながら収束し、右の <span class="math notranslate nohighlight">\(g(x) = x + x^2 - 2\)</span> では <span class="math notranslate nohighlight">\(g'(\sqrt{2}) = 1 + 2\sqrt{2} \approx 3.83\)</span> なので階段状に離れていく。</p>
+<figure class="align-default" id="fig-ch04-fixed-point">
+<a class="reference internal image-reference" href="_images/fig_ch04_fixed_point.svg"><img alt="_images/fig_ch04_fixed_point.svg" src="_images/fig_ch04_fixed_point.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.2 </span><span class="caption-text">不動点反復のくもの巣図（左: 収束する例、右: 発散する例）</span><a class="headerlink" href="#fig-ch04-fixed-point" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>不動点反復の実装は短い。発散したときに無限に計算を続けないよう、値が有限でなくなったら打ち切る。</p>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 4.2 </span><span class="caption-text">fixed_point.py（不動点反復）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">fixed_point</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">g</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">x0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;不動点反復 x_{k+1} = g(x_k) で x = g(x) の解を求める.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        g: 反復関数。</span>
+<span class="linenos"> 8</span><span class="sd">        x0: 初期値。</span>
+<span class="linenos"> 9</span><span class="sd">        tol: 連続する近似値の差 |x_{k+1} - x_k| がこれより小さくなったら停止する。</span>
+<span class="linenos">10</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        最後の近似値と、初期値を含む近似値の履歴。収束しなかった場合も履歴を返す。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">x0</span><span class="p">]</span>
+<span class="linenos">16</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="n">x_new</span> <span class="o">=</span> <span class="n">g</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e100</span><span class="p">:</span>
+<span class="linenos">21</span>            <span class="k">break</span>  <span class="c1"># 発散した</span>
+<span class="linenos">22</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_new</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+<span class="linenos">23</span>            <span class="k">return</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">history</span>
+<span class="linenos">24</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">x_new</span>
+<span class="linenos">25</span>    <span class="k">return</span> <span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/18520653df7ae6950e8d38acec03d0d5/fixed_point.py"><code class="xref download docutils literal notranslate"><span class="pre">fixed_point.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(x = \cos x\)</span> と、<span class="math notranslate nohighlight">\(x^2 - 2 = 0\)</span> の 3 通りの書き換えを試した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: g(x) = cos x, x0 = 1
+ k   x_k                 誤差 e_k     e_k / e_(k-1)
+ 0  1.000000000000000  2.609e-01
+ 1  0.540302305868140  1.988e-01   0.7619
+ 2  0.857553215846393  1.185e-01   0.5960
+ 3  0.654289790497779  8.480e-02   0.7158
+ 4  0.793480358742566  5.440e-02   0.6415
+ 5  0.701368773622757  3.772e-02   0.6934
+ 6  0.763959682900654  2.487e-02   0.6595
+ 7  0.722102425026708  1.698e-02   0.6827
+ 8  0.750417761763761  1.133e-02   0.6673
+反復回数: 69, 近似解: 0.739085133214773
+|g&#39;(x*)| = |sin x*| = 0.6736
+
+例 2: x^2 - 2 = 0 の書き換え（x0 = 1.5）
+g1(x) = 2 / x               g&#39;(√2) = -1.0000  x_0..x_5 = 1.5, 1.333, 1.5, 1.333, 1.5, 1.333
+                            反復 60 回後の誤差 = 8.579e-02
+g2(x) = x - (x^2 - 2) / 2   g&#39;(√2) = -0.4142  x_0..x_5 = 1.5, 1.375, 1.43, 1.408, 1.417, 1.413
+                            反復 31 回後の誤差 = 1.246e-13
+g3(x) = x + (x^2 - 2)       g&#39;(√2) = +3.8284  x_0..x_5 = 1.5, 1.75, 2.812, 8.723, 82.81, 6938
+                            反復 10 回後の誤差 = 8.322e+122
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(x = \cos x\)</span> では誤差の比 <span class="math notranslate nohighlight">\(e_k / e_{k-1}\)</span> が <span class="math notranslate nohighlight">\(|g'(x^*)| = 0.6736\)</span> に近づいており、式 <a class="reference internal" href="#equation-eq-ch04-fixed-point-error">(4.4)</a> のとおり 1 次収束している。縮小率が 0.67 と 1 に近いため、許容誤差 <span class="math notranslate nohighlight">\(10^{-12}\)</span> に達するまで 69 回もかかっている。<span class="math notranslate nohighlight">\(x^2 - 2 = 0\)</span> の書き換えの結果を<a class="reference internal" href="#tab-ch04-rewrite"><span class="std std-numref">表 4.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch04-rewrite">
+<caption><span class="caption-number">表 4.1 </span><span class="caption-text"><span class="math notranslate nohighlight">\(x^2 - 2 = 0\)</span> の書き換えと不動点反復の振る舞い</span><a class="headerlink" href="#tab-ch04-rewrite" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>反復関数 <span class="math notranslate nohighlight">\(g(x)\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(g'(\sqrt{2})\)</span></p></th>
+<th class="head"><p>振る舞い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2/x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-1\)</span></p></td>
+<td><p>1.5 と 1.333 を交互に繰り返し、収束も発散もしない</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x - (x^2 - 2)/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 - \sqrt{2} \approx -0.414\)</span></p></td>
+<td><p>振動しながら 1 次収束する（31 回で誤差 <span class="math notranslate nohighlight">\(10^{-13}\)</span>）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x + (x^2 - 2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 + 2\sqrt{2} \approx 3.83\)</span></p></td>
+<td><p>急速に発散する</p></td>
+</tr>
+</tbody>
+</table>
+<p>この表から分かるように、不動点反復の成否は書き換え方で決まる。書き換えを工夫して <span class="math notranslate nohighlight">\(g'(x^*)\)</span> を 0 にできれば、式 <a class="reference internal" href="#equation-eq-ch04-fixed-point-error">(4.4)</a> の 1 次の項が消えて収束が速くなるはずである。この考えを推し進めたものが次節のニュートン法である。</p>
+</section>
+<section id="ch04-newton">
+<span id="id5"></span><h2><span class="section-number">4.4. </span>ニュートン法<a class="headerlink" href="#ch04-newton" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3><span class="section-number">4.4.1. </span>導出<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><strong>ニュートン法</strong>（Newton's method、ニュートン・ラフソン法とも呼ぶ）は、関数を近似値 <span class="math notranslate nohighlight">\(x_k\)</span> の周りで 1 次式（接線）で近似し、その 1 次式の零点を次の近似値とする方法である。テイラー展開 <span class="math notranslate nohighlight">\(f(x) \approx f(x_k) + f'(x_k)(x - x_k)\)</span> の右辺を 0 とおいて <span class="math notranslate nohighlight">\(x\)</span> について解くと</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-newton">
+<span class="eqno">(4.6)<a class="headerlink" href="#equation-eq-ch04-newton" title="Link to this equation"></a></span>\[x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}\]</div>
+<p>を得る。図形的には、点 <span class="math notranslate nohighlight">\((x_k, f(x_k))\)</span> で引いた接線と <span class="math notranslate nohighlight">\(x\)</span> 軸の交点が <span class="math notranslate nohighlight">\(x_{k+1}\)</span> になる（<a class="reference internal" href="#fig-ch04-newton-steps"><span class="std std-numref">図 4.3</span></a>）。<span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span> に適用すると <span class="math notranslate nohighlight">\(x_{k+1} = (x_k + 2/x_k)/2\)</span> となり、これは古代から知られる平方根の計算法（ヘロンの方法）に一致する。</p>
+<figure class="align-default" id="fig-ch04-newton-steps">
+<a class="reference internal image-reference" href="_images/fig_ch04_newton_steps.svg"><img alt="_images/fig_ch04_newton_steps.svg" src="_images/fig_ch04_newton_steps.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.3 </span><span class="caption-text">ニュートン法の接線による反復（<span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span>、<span class="math notranslate nohighlight">\(x_0 = 3\)</span>）</span><a class="headerlink" href="#fig-ch04-newton-steps" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ニュートン法は、反復関数を <span class="math notranslate nohighlight">\(g(x) = x - f(x)/f'(x)\)</span> とした不動点反復とみなせる。<span class="math notranslate nohighlight">\(g'(x) = f(x) f''(x) / f'(x)^2\)</span> であり、単根（<span class="math notranslate nohighlight">\(f'(x^*) \neq 0\)</span>）では <span class="math notranslate nohighlight">\(f(x^*) = 0\)</span> から <span class="math notranslate nohighlight">\(g'(x^*) = 0\)</span> となる。前節の最後に述べた「<span class="math notranslate nohighlight">\(g'(x^*) = 0\)</span> となる書き換え」がまさにニュートン法である。</p>
+<p>実装は次のとおりである。導関数 <code class="docutils literal notranslate"><span class="pre">df</span></code> を関数として受け取る。停止条件は、修正量 <span class="math notranslate nohighlight">\(|x_{k+1} - x_k|\)</span> が近似値の大きさに比べて <code class="docutils literal notranslate"><span class="pre">tol</span></code> 以下になったこととする。<span class="math notranslate nohighlight">\(|x|\)</span> が 1 より小さいときは絶対的な基準に切り替えるため <code class="docutils literal notranslate"><span class="pre">max(1,</span> <span class="pre">|x|)</span></code> を掛けている。</p>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 4.3 </span><span class="caption-text">newton.py（ニュートン法）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
+<span class="linenos"> 3</span>    <span class="n">df</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
+<span class="linenos"> 4</span>    <span class="n">x0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-14</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+<span class="linenos"> 7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ニュートン法 x_{k+1} = x_k - f(x_k) / f&#39;(x_k) で f(x) = 0 の解を求める.</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Args:</span>
+<span class="linenos">11</span><span class="sd">        f: 解を求める関数。</span>
+<span class="linenos">12</span><span class="sd">        df: f の導関数。</span>
+<span class="linenos">13</span><span class="sd">        x0: 初期値。</span>
+<span class="linenos">14</span><span class="sd">        tol: 修正量 |x_{k+1} - x_k| が tol * max(1, |x_{k+1}|) 以下になったら停止する。</span>
+<span class="linenos">15</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="sd">    Returns:</span>
+<span class="linenos">18</span><span class="sd">        最後の近似値と、初期値を含む近似値の履歴。</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="sd">    Raises:</span>
+<span class="linenos">21</span><span class="sd">        ZeroDivisionError: 導関数の値が 0 になった場合。</span>
+<span class="linenos">22</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">23</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">x0</span><span class="p">]</span>
+<span class="linenos">24</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span>
+<span class="linenos">25</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="n">d</span> <span class="o">=</span> <span class="n">df</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">27</span>        <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">28</span>            <span class="k">raise</span> <span class="ne">ZeroDivisionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x = </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> で f&#39;(x) = 0 になった。&quot;</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="n">dx</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span>
+<span class="linenos">30</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">dx</span>
+<span class="linenos">31</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">32</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+<span class="linenos">33</span>            <span class="k">break</span>
+<span class="linenos">34</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/58002b94603451b04fed7c73702e8d42/newton.py"><code class="xref download docutils literal notranslate"><span class="pre">newton.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id7">
+<h3><span class="section-number">4.4.2. </span>2 次収束<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>ニュートン法の収束の速さを導く。<span class="math notranslate nohighlight">\(f\)</span> が解の近くで 2 回連続微分可能で、<span class="math notranslate nohighlight">\(f'(x^*) \neq 0\)</span> とする。<span class="math notranslate nohighlight">\(x_k\)</span> の周りで <span class="math notranslate nohighlight">\(f(x^*)\)</span> をテイラー展開すると、<span class="math notranslate nohighlight">\(x_k\)</span> と <span class="math notranslate nohighlight">\(x^*\)</span> の間のある <span class="math notranslate nohighlight">\(\xi_k\)</span> について</p>
+<div class="math notranslate nohighlight">
+\[0 = f(x^*) = f(x_k) + f'(x_k)(x^* - x_k) + \frac{f''(\xi_k)}{2} (x^* - x_k)^2\]</div>
+<p>が成り立つ。両辺を <span class="math notranslate nohighlight">\(f'(x_k)\)</span> で割り、式 <a class="reference internal" href="#equation-eq-ch04-newton">(4.6)</a> の <span class="math notranslate nohighlight">\(x_{k+1} = x_k - f(x_k)/f'(x_k)\)</span> を使って整理すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-newton-error">
+<span class="eqno">(4.7)<a class="headerlink" href="#equation-eq-ch04-newton-error" title="Link to this equation"></a></span>\[e_{k+1} = x_{k+1} - x^* = \frac{f''(\xi_k)}{2 f'(x_k)}\, e_k^2\]</div>
+<p>となる。誤差が前の誤差の 2 乗に比例するので、ニュートン法は <strong>2 次収束</strong>する。漸近的な誤差定数は <span class="math notranslate nohighlight">\(C = |f''(x^*) / (2 f'(x^*))|\)</span> である。2 次収束では、誤差が十分小さくなると 1 回ごとに正しい桁数がおよそ 2 倍になる。ただしこの議論は「<span class="math notranslate nohighlight">\(x_k\)</span> が解に十分近い」ことを前提とした<strong>局所的な収束</strong>の結果であり、初期値が遠いと収束しないことがある（<a class="reference internal" href="#ch04-failure"><span class="std std-numref">4.6 節</span></a>）。</p>
+<p><span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span>、<span class="math notranslate nohighlight">\(x_0 = 1\)</span> での実行結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: f(x) = x^2 - 2, x0 = 1（単根）
+ k   x_k                 誤差 e_k     e_k / e_(k-1)^2
+ 0  1.000000000000000  4.142e-01
+ 1  1.500000000000000  8.579e-02   0.5000
+ 2  1.416666666666667  2.453e-03   0.3333
+ 3  1.414215686274510  2.124e-06   0.3529
+ 4  1.414213562374690  1.595e-12   0.3535
+ 5  1.414213562373095  0.000e+00
+ 6  1.414213562373095  2.220e-16
+理論値 |f&#39;&#39;(x*) / (2 f&#39;(x*))| = 1 / (2√2) = 0.3536
+</pre></div>
+</div>
+<p>誤差は <span class="math notranslate nohighlight">\(8.6 \times 10^{-2}\)</span>、<span class="math notranslate nohighlight">\(2.5 \times 10^{-3}\)</span>、<span class="math notranslate nohighlight">\(2.1 \times 10^{-6}\)</span>、<span class="math notranslate nohighlight">\(1.6 \times 10^{-12}\)</span> と、指数がほぼ倍々に減っている。比 <span class="math notranslate nohighlight">\(e_k / e_{k-1}^2\)</span> は理論値 <span class="math notranslate nohighlight">\(|f''(x^*)/(2f'(x^*))| = 1/(2\sqrt{2}) \approx 0.3536\)</span> に近づいている。5 回目で誤差が 0（倍精度で最も近い数に一致）になったあと、6 回目では <span class="math notranslate nohighlight">\(2.2 \times 10^{-16}\)</span> となっている。これは解の近くでは <span class="math notranslate nohighlight">\(f(x_k)\)</span> の計算に丸め誤差が入り、近似値が <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> に隣接する浮動小数点数の間で揺れるためであり、これ以上の精度は原理的に得られない（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）。停止条件を「修正量が 0 になるまで」とすると、この揺れのせいで止まらないことがあるので、許容誤差には <span class="math notranslate nohighlight">\(\eps\)</span> より少し大きい値を使う。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">4.4.3. </span>重根での収束の低下<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>2 次収束の導出では <span class="math notranslate nohighlight">\(f'(x^*) \neq 0\)</span> を仮定した。<span class="math notranslate nohighlight">\(x^*\)</span> が <span class="math notranslate nohighlight">\(m\)</span> 重根（<span class="math notranslate nohighlight">\(m \ge 2\)</span>）、つまり <span class="math notranslate nohighlight">\(f(x) = (x - x^*)^m h(x)\)</span>（<span class="math notranslate nohighlight">\(h(x^*) \neq 0\)</span>）の場合を考える。このとき</p>
+<div class="math notranslate nohighlight">
+\[g(x) = x - \frac{f(x)}{f'(x)} = x - \frac{(x - x^*) h(x)}{m h(x) + (x - x^*) h'(x)}\]</div>
+<p>であり、<span class="math notranslate nohighlight">\(x \to x^*\)</span> の極限を考えると <span class="math notranslate nohighlight">\(g'(x^*) = 1 - 1/m\)</span> となる。<span class="math notranslate nohighlight">\(m \ge 2\)</span> では <span class="math notranslate nohighlight">\(g'(x^*) \neq 0\)</span> なので、ニュートン法は縮小率 <span class="math notranslate nohighlight">\((m - 1)/m\)</span> の <strong>1 次収束に落ちる</strong>。2 重根なら誤差は 1 回ごとに半分、3 重根なら <span class="math notranslate nohighlight">\(2/3\)</span> 倍にしかならず、二分法と同程度かそれより遅い。<span class="math notranslate nohighlight">\(f(x) = (x - 1)^2 (x + 2)\)</span> での実行結果の後半は次のとおりで、誤差の比が <span class="math notranslate nohighlight">\(1/2\)</span> に近づいている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 2: f(x) = (x - 1)^2 (x + 2), x0 = 2（x = 1 は 2 重根）
+ k   x_k                 誤差 e_k     e_k / e_(k-1)
+ 0  2.000000000000000  1.000e+00
+ 1  1.555555555555556  5.556e-01   0.5556
+ 2  1.297906602254428  2.979e-01   0.5362
+ 3  1.155390199213767  1.554e-01   0.5216
+ 4  1.079562210414361  7.956e-02   0.5120
+ 5  1.040288435171016  4.029e-02   0.5064
+ 6  1.020276809786734  2.028e-02   0.5033
+ 7  1.010172323431422  1.017e-02   0.5017
+ 8  1.005094741093275  5.095e-03   0.5008
+ 9  1.002549528082827  2.550e-03   0.5004
+10  1.001275305026240  1.275e-03   0.5002
+11  1.000637787960327  6.378e-04   0.5001
+反復回数: 34, 最終誤差: 7.605e-11
+</pre></div>
+</div>
+<p><a class="reference internal" href="#fig-ch04-multiple-root"><span class="std std-numref">図 4.4</span></a> は単根・2 重根・3 重根で誤差の推移を比べたものである。単根では数回で誤差が丸め誤差の水準に達するのに対し、重根では片対数グラフ上で直線（1 次収束）になり、その傾きは <span class="math notranslate nohighlight">\(\log_{10}((m-1)/m)\)</span> に一致する。2 重根では誤差が <span class="math notranslate nohighlight">\(10^{-10}\)</span> 程度で頭打ちになっている。これは <a class="reference internal" href="#ch04-setting"><span class="std std-numref">4.1 節</span></a>で述べた重根の悪条件のためで、<span class="math notranslate nohighlight">\(f\)</span> の値の丸め誤差 <span class="math notranslate nohighlight">\(\eps\)</span> 程度に対して解は <span class="math notranslate nohighlight">\(\sqrt{\eps} \approx 10^{-8}\)</span> 程度しか決まらず、それより先は修正量が停止条件を満たすかどうかが丸め誤差に左右される。</p>
+<figure class="align-default" id="fig-ch04-multiple-root">
+<a class="reference internal image-reference" href="_images/fig_ch04_multiple_root.svg"><img alt="_images/fig_ch04_multiple_root.svg" src="_images/fig_ch04_multiple_root.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.4 </span><span class="caption-text">単根と重根でのニュートン法の誤差の推移（<span class="math notranslate nohighlight">\(x_0 = 2\)</span>）</span><a class="headerlink" href="#fig-ch04-multiple-root" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>重複度 <span class="math notranslate nohighlight">\(m\)</span> が分かっていれば、修正量を <span class="math notranslate nohighlight">\(m\)</span> 倍した<strong>修正ニュートン法</strong> <span class="math notranslate nohighlight">\(x_{k+1} = x_k - m f(x_k)/f'(x_k)\)</span> で 2 次収束を取り戻せる（問 4.4）。重複度が分からない場合は、<span class="math notranslate nohighlight">\(u(x) = f(x)/f'(x)\)</span> が <span class="math notranslate nohighlight">\(x^*\)</span> を単根にもつことを利用して <span class="math notranslate nohighlight">\(u\)</span> にニュートン法を適用する方法もあるが、<span class="math notranslate nohighlight">\(f''\)</span> が必要になる。実務では、重根そのものが悪条件であることを踏まえて、問題の定式化を見直す（例えば <span class="math notranslate nohighlight">\(f\)</span> を 2 乗した形で解いていないか確認する）ほうがよい場合も多い。</p>
+</section>
+</section>
+<section id="ch04-secant-brent">
+<span id="id9"></span><h2><span class="section-number">4.5. </span>割線法とブレント法<a class="headerlink" href="#ch04-secant-brent" title="Link to this heading"></a></h2>
+<section id="id10">
+<h3><span class="section-number">4.5.1. </span>割線法<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>ニュートン法は導関数 <span class="math notranslate nohighlight">\(f'\)</span> を必要とする。<span class="math notranslate nohighlight">\(f\)</span> が複雑なシミュレーションの結果として与えられる場合など、導関数を式で書けないことは珍しくない。そこで、<span class="math notranslate nohighlight">\(f'(x_k)\)</span> を直前の 2 点を結ぶ直線（割線）の傾き <span class="math notranslate nohighlight">\((f(x_k) - f(x_{k-1}))/(x_k - x_{k-1})\)</span> で置き換えたのが<strong>割線法</strong>（secant method）である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-secant">
+<span class="eqno">(4.8)<a class="headerlink" href="#equation-eq-ch04-secant" title="Link to this equation"></a></span>\[x_{k+1} = x_k - f(x_k)\, \frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}\]</div>
+<p>初期値は 2 つ必要だが、囲い込み区間である必要はない。1 反復あたりの関数の評価は新しい点での 1 回だけで済む。実装では直前の関数値を保存しておき、同じ点で <span class="math notranslate nohighlight">\(f\)</span> を 2 回評価しないようにする。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 4.4 </span><span class="caption-text">secant.py（割線法）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">secant</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
+<span class="linenos"> 3</span>    <span class="n">x0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-14</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+<span class="linenos"> 7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;割線法 x_{k+1} = x_k - f(x_k) (x_k - x_{k-1}) / (f(x_k) - f(x_{k-1})) で f(x) = 0 の解を求める.</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Args:</span>
+<span class="linenos">11</span><span class="sd">        f: 解を求める関数。</span>
+<span class="linenos">12</span><span class="sd">        x0: 1 つ目の初期値。</span>
+<span class="linenos">13</span><span class="sd">        x1: 2 つ目の初期値。</span>
+<span class="linenos">14</span><span class="sd">        tol: 修正量 |x_{k+1} - x_k| が tol * max(1, |x_{k+1}|) 以下になったら停止する。</span>
+<span class="linenos">15</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="sd">    Returns:</span>
+<span class="linenos">18</span><span class="sd">        最後の近似値と、2 つの初期値を含む近似値の履歴。</span>
+<span class="linenos">19</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">20</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">]</span>
+<span class="linenos">21</span>    <span class="n">f0</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="linenos">22</span>    <span class="n">f1</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">24</span>        <span class="k">if</span> <span class="n">f1</span> <span class="o">==</span> <span class="n">f0</span><span class="p">:</span>
+<span class="linenos">25</span>            <span class="k">break</span>  <span class="c1"># 割線が水平になり、次の点を決められない（収束して f の値が一致した場合も含む）</span>
+<span class="linenos">26</span>        <span class="n">dx</span> <span class="o">=</span> <span class="n">f1</span> <span class="o">*</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">f1</span> <span class="o">-</span> <span class="n">f0</span><span class="p">)</span>
+<span class="linenos">27</span>        <span class="n">x0</span><span class="p">,</span> <span class="n">f0</span> <span class="o">=</span> <span class="n">x1</span><span class="p">,</span> <span class="n">f1</span>
+<span class="linenos">28</span>        <span class="n">x1</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">dx</span>
+<span class="linenos">29</span>        <span class="n">f1</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>  <span class="c1"># 1 反復あたりの関数の評価は 1 回だけ</span>
+<span class="linenos">30</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span>
+<span class="linenos">31</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x1</span><span class="p">)):</span>
+<span class="linenos">32</span>            <span class="k">break</span>
+<span class="linenos">33</span>    <span class="k">return</span> <span class="n">x1</span><span class="p">,</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/0688b785388819a0e1320f0d5248ce2f/secant.py"><code class="xref download docutils literal notranslate"><span class="pre">secant.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>割線法の誤差は、ニュートン法と同様の解析により解の近くで</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-secant-error">
+<span class="eqno">(4.9)<a class="headerlink" href="#equation-eq-ch04-secant-error" title="Link to this equation"></a></span>\[e_{k+1} \approx \frac{f''(x^*)}{2 f'(x^*)}\, e_k\, e_{k-1}\]</div>
+<p>を満たすことが示せる（導出は補間の誤差の式を使う。<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>を参照）。<span class="math notranslate nohighlight">\(|e_{k+1}| \approx C |e_k|^p\)</span> の形を仮定して代入すると、<span class="math notranslate nohighlight">\(|e_k|^p \propto |e_k| \cdot |e_k|^{1/p}\)</span> から <span class="math notranslate nohighlight">\(p = 1 + 1/p\)</span>、すなわち <span class="math notranslate nohighlight">\(p^2 - p - 1 = 0\)</span> を得る。その正の解は黄金比 <span class="math notranslate nohighlight">\(p = (1 + \sqrt{5})/2 \approx 1.618\)</span> であり、割線法は 2 次には届かないが 1 次より速い<strong>超 1 次収束</strong>をする。実行結果では、連続する 3 つの誤差から推定した次数が 1.6 前後で揺れながら 1.618 に近い値を示している。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>f(x) = x^2 - 2, x0 = 1, x1 = 2
+ k   x_k                 誤差 e_k     log(e_k/e_(k-1)) / log(e_(k-1)/e_(k-2))
+ 0  1.000000000000000  4.142e-01
+ 1  2.000000000000000  5.858e-01
+ 2  1.333333333333333  8.088e-02
+ 3  1.400000000000000  1.421e-02   0.878
+ 4  1.414634146341463  4.206e-04   2.025
+ 5  1.414211438474870  2.124e-06   1.502
+ 6  1.414213562057320  3.158e-10   1.667
+ 7  1.414213562373095  2.220e-16   1.607
+ 8  1.414213562373095  0.000e+00
+黄金比 (1 + √5) / 2 = 1.618
+</pre></div>
+</div>
+<p>収束次数だけを見るとニュートン法（2 次）のほうが速いが、ニュートン法は 1 反復で <span class="math notranslate nohighlight">\(f\)</span> と <span class="math notranslate nohighlight">\(f'\)</span> を 1 回ずつ評価する。<span class="math notranslate nohighlight">\(f'\)</span> の評価の手間が <span class="math notranslate nohighlight">\(f\)</span> と同程度なら、関数の評価 1 回あたりの収束次数はニュートン法が <span class="math notranslate nohighlight">\(\sqrt{2} \approx 1.414\)</span>、割線法が 1.618 となり、むしろ割線法が有利である。この「評価 1 回あたりの次数」を<strong>効率指数</strong>と呼ぶ。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">4.5.2. </span>ブレント法<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>割線法やニュートン法は速いが、初期値が悪いと発散することがある。一方、二分法は遅いが必ず収束する。<strong>ブレント法</strong>（Brent's method）は両者の長所を組み合わせた方法で、SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code> が実装している、1 変数の方程式の実用上の標準である。本書では実装はせず、考え方だけを説明する。</p>
+<p>ブレント法は、常に囲い込み区間 <span class="math notranslate nohighlight">\([a, b]\)</span>（<span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(b)\)</span> が異符号）を保持し、その中で次の点を次の順に試す。</p>
+<ol class="arabic simple">
+<li><p><strong>逆 2 次補間</strong>: 直近の 3 点 <span class="math notranslate nohighlight">\((x_i, f(x_i))\)</span> を通る 2 次式を、<span class="math notranslate nohighlight">\(x\)</span> を <span class="math notranslate nohighlight">\(y = f(x)\)</span> の関数とみなして作り（<span class="math notranslate nohighlight">\(x = q(y)\)</span>）、<span class="math notranslate nohighlight">\(q(0)\)</span> を次の点とする。<span class="math notranslate nohighlight">\(y\)</span> の関数として補間するので、2 次方程式を解く必要がなく、値を代入するだけで済む。3 点のうち 2 点で関数値が一致するなどして使えない場合は割線法の点を使う。</p></li>
+<li><p><strong>安全確認</strong>: 候補の点が囲い込み区間の中の妥当な範囲にあり、かつ 1 回の修正量が前々回の修正量の半分より小さい（十分な速さで区間が縮んでいる）ことを確かめる。</p></li>
+<li><p><strong>二分法への切り替え</strong>: 安全確認に失敗した場合は、その回は二分法の中点を使う。</p></li>
+</ol>
+<p>新しい点を計算したら、符号を調べて囲い込み区間を更新する。この仕組みにより、ブレント法は滑らかな関数では解の近くで逆 2 次補間による超 1 次収束（次数は約 1.84）を示し、補間がうまくいかない関数でも二分法の確実さを失わない。Brent は、関数の評価回数が最悪でも二分法の回数の 2 乗程度で抑えられることを示している。<a class="reference internal" href="#fig-ch04-brent-flow"><span class="std std-numref">図 4.5</span></a> にブレント法の 1 反復の判断の流れを示す。</p>
+<figure class="align-default" id="fig-ch04-brent-flow">
+<div class="graphviz"><object data="_images/graphviz-a0102f2c16a98df2dd4d05de05430e0a9ee62b35.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph brent {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontsize=11];
+  start [label=&quot;囲い込み区間 [a, b] と直近の点&quot;];
+  iqi [label=&quot;逆 2 次補間（または割線法）で\n候補点 s を計算&quot;];
+  check [label=&quot;s は区間内で、修正量は\n十分に小さいか&quot;, shape=diamond];
+  use [label=&quot;s を採用&quot;];
+  bis [label=&quot;二分法の中点を採用&quot;];
+  update [label=&quot;f(s) の符号で\n囲い込み区間を更新&quot;];
+  stop [label=&quot;区間の幅 &lt; 許容誤差なら終了&quot;, shape=box];
+  start -&gt; iqi -&gt; check;
+  check -&gt; use [label=&quot;はい&quot;];
+  check -&gt; bis [label=&quot;いいえ&quot;];
+  use -&gt; update;
+  bis -&gt; update;
+  update -&gt; stop;
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 4.5 </span><span class="caption-text">ブレント法の 1 反復の流れ</span><a class="headerlink" href="#fig-ch04-brent-flow" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id12">
+<h3><span class="section-number">4.5.3. </span>収束の速さの比較<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>ここまでの 4 つの手法を同じ問題 <span class="math notranslate nohighlight">\(f(x) = x - \cos x = 0\)</span>（<span class="math notranslate nohighlight">\(x^* \approx 0.7390851332151607\)</span>）に適用し、誤差の推移を比べる。二分法は区間 <span class="math notranslate nohighlight">\([0, 1]\)</span>、不動点反復は <span class="math notranslate nohighlight">\(g(x) = \cos x\)</span> で <span class="math notranslate nohighlight">\(x_0 = 1\)</span>、ニュートン法は <span class="math notranslate nohighlight">\(x_0 = 1\)</span>、割線法は <span class="math notranslate nohighlight">\(x_0 = 0, x_1 = 1\)</span> から始める。<a class="reference internal" href="#fig-ch04-convergence"><span class="std std-numref">図 4.6</span></a> は誤差を片対数グラフに描いたものである。</p>
+<figure class="align-default" id="fig-ch04-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch04_convergence.svg"><img alt="_images/fig_ch04_convergence.svg" src="_images/fig_ch04_convergence.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.6 </span><span class="caption-text">各手法の誤差の推移（<span class="math notranslate nohighlight">\(f(x) = x - \cos x\)</span>）</span><a class="headerlink" href="#fig-ch04-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で説明したように、片対数グラフでは 1 次収束が直線になり、その傾きから縮小率が読み取れる。二分法（傾き <span class="math notranslate nohighlight">\(\log_{10} 0.5\)</span>）と不動点反復（傾き <span class="math notranslate nohighlight">\(\log_{10} 0.674\)</span>）は直線的に、ニュートン法と割線法は下に曲がりながら急速に減っている。超 1 次収束の次数は片対数グラフからは読み取りにくいので、連続する誤差の組 <span class="math notranslate nohighlight">\((e_k, e_{k+1})\)</span> を両対数グラフに描く（<a class="reference internal" href="#fig-ch04-order"><span class="std std-numref">図 4.7</span></a>）。<span class="math notranslate nohighlight">\(e_{k+1} \approx C e_k^p\)</span> なら <span class="math notranslate nohighlight">\(\log e_{k+1} \approx p \log e_k + \log C\)</span> なので、点列の傾きが収束次数 <span class="math notranslate nohighlight">\(p\)</span> になる。</p>
+<figure class="align-default" id="fig-ch04-order">
+<a class="reference internal image-reference" href="_images/fig_ch04_order.svg"><img alt="_images/fig_ch04_order.svg" src="_images/fig_ch04_order.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.7 </span><span class="caption-text">連続する誤差 <span class="math notranslate nohighlight">\(e_k\)</span> と <span class="math notranslate nohighlight">\(e_{k+1}\)</span> の関係（傾きが収束次数）</span><a class="headerlink" href="#fig-ch04-order" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>数値的に次数を推定するには、連続する 3 つの誤差から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-order-estimate">
+<span class="eqno">(4.10)<a class="headerlink" href="#equation-eq-ch04-order-estimate" title="Link to this equation"></a></span>\[p_k = \frac{\log(e_{k+1}/e_k)}{\log(e_k/e_{k-1})}\]</div>
+<p>を計算すればよい。比較のサンプルは次のとおりである。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 4.5 </span><span class="caption-text">root_convergence.py（収束次数の推定）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">order_estimates</span><span class="p">(</span><span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;連続する 3 つの誤差から収束次数 p を推定する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    p_k = log(e_{k+1} / e_k) / log(e_k / e_{k-1}) を計算する。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        errors: 誤差の列。値が 0 の要素は除いて計算する。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        推定した収束次数の列（0 を除いた誤差の個数より 2 少ない）。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">nonzero</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errors</span> <span class="k">if</span> <span class="n">e</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">]</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="p">[</span>
+<span class="linenos">14</span>        <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">nonzero</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">nonzero</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">nonzero</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">nonzero</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">15</span>        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonzero</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7319ecf01b88c1fa62ab229b5031efe9/root_convergence.py"><code class="xref download docutils literal notranslate"><span class="pre">root_convergence.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>二分法: 誤差が 1e-12 を下回るまでの反復回数 = 38
+不動点反復: 誤差が 1e-12 を下回るまでの反復回数 = 67
+ニュートン法: 誤差が 1e-12 を下回るまでの反復回数 = 4
+割線法: 誤差が 1e-12 を下回るまでの反復回数 = 6
+
+ニュートン法・割線法の誤差と収束次数の推定値 p_k
+[ニュートン法]
+ k   誤差 e_k     p_k
+ 0  2.609e-01
+ 1  1.128e-02   1.912
+ 2  2.776e-05   1.998
+ 3  1.701e-10
+ 4  0.000e+00
+[割線法]
+ k   誤差 e_k     p_k
+ 0  7.391e-01
+ 1  2.609e-01   1.513
+ 2  5.401e-02   1.882
+ 3  2.786e-03   1.484
+ 4  3.423e-05   1.680
+ 5  2.109e-08   1.595
+ 6  1.594e-13
+ 7  0.000e+00
+
+1 次収束の手法の 1 反復あたりの誤差の縮小率 (e_35 / e_5)^(1/30)
+二分法: 0.5186
+不動点反復: 0.6733
+参考: |g&#39;(x*)| = sin x* = 0.6736
+</pre></div>
+</div>
+<p>ニュートン法の推定値は 1.912、1.998 と 2 に近づき、割線法は 1.5〜1.9 の間を揺れながら 1.618 付近の値になっている。1 次収束の 2 つの手法では、反復 5 回目から 35 回目までの平均の縮小率が二分法で 0.5186（理論値 0.5）、不動点反復で 0.6733（理論値 <span class="math notranslate nohighlight">\(\sin x^* = 0.6736\)</span>）となった。二分法の値が 0.5 からややずれるのは、先に見たように実際の誤差が単調に減らないためである。誤差が <span class="math notranslate nohighlight">\(10^{-12}\)</span> を下回るまでの反復回数は、二分法 38 回、不動点反復 67 回、ニュートン法 4 回、割線法 6 回であった。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch04-order-estimate">(4.10)</a> の推定式を使うときは、誤差が丸め誤差の水準（<span class="math notranslate nohighlight">\(\eps |x^*| \approx 10^{-16}\)</span>）に達した後の値を使わないよう注意する。そこでは誤差が理論どおりに減らないので、推定値は意味を持たない。真の解が分からない実際の問題では、<span class="math notranslate nohighlight">\(e_k\)</span> の代わりに修正量 <span class="math notranslate nohighlight">\(|x_{k+1} - x_k|\)</span> を使って推定することが多い。超 1 次収束なら <span class="math notranslate nohighlight">\(|x_{k+1} - x_k| \approx |e_k|\)</span> となるためである。</p>
+</section>
+</section>
+<section id="ch04-failure">
+<span id="id13"></span><h2><span class="section-number">4.6. </span>失敗例とニュートン法の吸引領域<a class="headerlink" href="#ch04-failure" title="Link to this heading"></a></h2>
+<section id="id14">
+<h3><span class="section-number">4.6.1. </span>ニュートン法が失敗する例<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>ニュートン法の 2 次収束は解の近くでの性質であり、初期値が解から遠いと次のような失敗が起こる。</p>
+<ul class="simple">
+<li><p><strong>振動</strong>: <span class="math notranslate nohighlight">\(f(x) = x^3 - 2x + 2\)</span> に <span class="math notranslate nohighlight">\(x_0 = 0\)</span> から適用すると、<span class="math notranslate nohighlight">\(x_1 = 1\)</span>、<span class="math notranslate nohighlight">\(x_2 = 0\)</span> となり、0 と 1 を永遠に繰り返す（<a class="reference internal" href="#fig-ch04-newton-failure"><span class="std std-numref">図 4.8</span></a> 左）。</p></li>
+<li><p><strong>発散</strong>: <span class="math notranslate nohighlight">\(f(x) = \arctan x\)</span> は <span class="math notranslate nohighlight">\(x = 0\)</span> に唯一の解をもつが、<span class="math notranslate nohighlight">\(|x|\)</span> が大きいところでグラフがほぼ水平なので、接線と <span class="math notranslate nohighlight">\(x\)</span> 軸の交点が遠くへ飛ぶ。<span class="math notranslate nohighlight">\(|x_0|\)</span> が約 1.3917 より大きいと、近似値は符号を変えながら絶対値が増えていく（<a class="reference internal" href="#fig-ch04-newton-failure"><span class="std std-numref">図 4.8</span></a> 右）。<span class="math notranslate nohighlight">\(x_0 = 1.3\)</span> なら収束する。</p></li>
+<li><p><strong>導関数が 0</strong>: <span class="math notranslate nohighlight">\(f'(x_k) = 0\)</span> となる点では接線が <span class="math notranslate nohighlight">\(x\)</span> 軸と交わらず、式 <a class="reference internal" href="#equation-eq-ch04-newton">(4.6)</a> を計算できない。<span class="math notranslate nohighlight">\(f'(x_k)\)</span> が 0 に近いだけでも <span class="math notranslate nohighlight">\(x_{k+1}\)</span> は遠くへ飛ぶ。</p></li>
+<li><p><strong>解で微分可能でない</strong>: <span class="math notranslate nohighlight">\(f(x) = x^{1/3}\)</span> では <span class="math notranslate nohighlight">\(x_{k+1} = -2 x_k\)</span> となり、どの初期値（<span class="math notranslate nohighlight">\(x_0 \ne 0\)</span>）からも発散する。2 次収束の仮定（<span class="math notranslate nohighlight">\(f''\)</span> の存在と <span class="math notranslate nohighlight">\(f'(x^*) \neq 0\)</span>）が成り立たない例である。</p></li>
+</ul>
+<figure class="align-default" id="fig-ch04-newton-failure">
+<a class="reference internal image-reference" href="_images/fig_ch04_newton_failure.svg"><img alt="_images/fig_ch04_newton_failure.svg" src="_images/fig_ch04_newton_failure.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.8 </span><span class="caption-text">ニュートン法が失敗する例（左: 振動、右: 発散）</span><a class="headerlink" href="#fig-ch04-newton-failure" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>これらの例の最初の 6 回の反復を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x^3 - 2x + 2, x0 = 0（振動）
+  0, 1, 0, 1, 0, 1, 0
+arctan x, x0 = 1.5（発散）
+  1.5, -1.694, 2.321, -5.114, 32.3, -1575, 3.895e+06
+arctan x, x0 = 1.3（収束）
+  1.3, -1.162, 0.8589, -0.3742, 0.03402, -2.624e-05, 1.205e-14
+x^(1/3), x0 = 0.1（発散）
+  0.1, -0.2, 0.4, -0.8, 1.6, -3.2, 6.4
+</pre></div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/6fcaad314b5458f417f13486ed4e509e/newton_failures.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_failures.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id15">
+<h3><span class="section-number">4.6.2. </span>複素平面での吸引領域<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>ニュートン法は複素数の方程式にもそのまま使える。<span class="math notranslate nohighlight">\(f(z) = z^3 - 1\)</span> には <span class="math notranslate nohighlight">\(1\)</span>、<span class="math notranslate nohighlight">\(e^{2\pi i/3}\)</span>、<span class="math notranslate nohighlight">\(e^{-2\pi i/3}\)</span> の 3 つの根がある。複素平面の各点を初期値としてニュートン法 <span class="math notranslate nohighlight">\(z_{k+1} = z_k - (z_k^3 - 1)/(3 z_k^2)\)</span> を行い、どの根に収束したかで色分けしたのが<a class="reference internal" href="#fig-ch04-basin"><span class="std std-numref">図 4.9</span></a> である。各根に収束する初期値の集合をその根の<strong>吸引領域</strong>（basin of attraction）という。色の明るさは収束までの反復回数を表し、暗いほど回数が多い。</p>
+<figure class="align-default" id="fig-ch04-basin">
+<a class="reference internal image-reference" href="_images/fig_ch04_basin.png"><img alt="_images/fig_ch04_basin.png" src="_images/fig_ch04_basin.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.9 </span><span class="caption-text">ニュートン法の吸引領域（<span class="math notranslate nohighlight">\(z^3 = 1\)</span>、<span class="math notranslate nohighlight">\(600 \times 600\)</span> の格子）</span><a class="headerlink" href="#fig-ch04-basin" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>根の近くには、その根に速く収束する広い領域がある。ところが、3 つの領域の境界は単純な曲線ではなく、境界のどの点の近くにも 3 つすべての吸引領域が入り組んで現れる、フラクタルと呼ばれる複雑な構造をしている。境界の近くから出発すると、初期値のわずかな違いで収束先の根が変わる。原点 <span class="math notranslate nohighlight">\(z = 0\)</span> では <span class="math notranslate nohighlight">\(f'(0) = 0\)</span> なので反復できず、原点に写される点もまた反復が破綻する。格子の各点について同時に反復を計算するサンプルは次のとおりである。NumPy の配列演算で全格子点を一度に更新している。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 4.6 </span><span class="caption-text">newton_basin.py（吸引領域の計算）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_basin</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">re_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 3</span>    <span class="n">re_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 4</span>    <span class="n">im_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">im_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="linenos"> 7</span>    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span>
+<span class="linenos"> 8</span>    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span>
+<span class="linenos"> 9</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">]]:</span>
+<span class="linenos">10</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;格子上の各点を初期値としてニュートン法を行い、どの根に収束したかを調べる.</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    z^3 - 1 = 0 に対するニュートン法 z_{k+1} = z_k - (z_k^3 - 1) / (3 z_k^2) を、</span>
+<span class="linenos">13</span><span class="sd">    格子のすべての点について同時に（配列演算で）反復する。</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="sd">    Args:</span>
+<span class="linenos">16</span><span class="sd">        re_min: 実部の最小値。</span>
+<span class="linenos">17</span><span class="sd">        re_max: 実部の最大値。</span>
+<span class="linenos">18</span><span class="sd">        im_min: 虚部の最小値。</span>
+<span class="linenos">19</span><span class="sd">        im_max: 虚部の最大値。</span>
+<span class="linenos">20</span><span class="sd">        n: 各方向の格子点の数。</span>
+<span class="linenos">21</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">22</span><span class="sd">        tol: 根との距離がこれより小さくなったら収束したとみなす。</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="sd">    Returns:</span>
+<span class="linenos">25</span><span class="sd">        各点が収束した根の番号（0, 1, 2。収束しなければ -1）の配列と、</span>
+<span class="linenos">26</span><span class="sd">        収束までの反復回数の配列。どちらも形は (n, n) で、行が虚部、列が実部に対応する。</span>
+<span class="linenos">27</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">28</span>    <span class="n">re</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">re_min</span><span class="p">,</span> <span class="n">re_max</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">29</span>    <span class="n">im</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">im_min</span><span class="p">,</span> <span class="n">im_max</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">30</span>    <span class="n">z</span> <span class="o">=</span> <span class="n">re</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">im</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
+<span class="linenos">31</span>    <span class="n">root_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">)</span>
+<span class="linenos">32</span>    <span class="n">iterations</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">)</span>
+<span class="linenos">33</span>    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">over</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+<span class="linenos">34</span>        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">35</span>            <span class="n">z</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">z</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">36</span>            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ROOTS</span><span class="p">):</span>
+<span class="linenos">37</span>                <span class="c1"># まだ収束していない点のうち、根 r の近くに来た点を記録する</span>
+<span class="linenos">38</span>                <span class="n">hit</span> <span class="o">=</span> <span class="p">(</span><span class="n">root_index</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)</span>
+<span class="linenos">39</span>                <span class="n">root_index</span><span class="p">[</span><span class="n">hit</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span>
+<span class="linenos">40</span>                <span class="n">iterations</span><span class="p">[</span><span class="n">hit</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span>
+<span class="linenos">41</span>    <span class="k">return</span> <span class="n">root_index</span><span class="p">,</span> <span class="n">iterations</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/0c63061a5daac3157d691f252ad34cfe/newton_basin.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_basin.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>格子点の数: 160801
+根 0: z = +1.0000 +0.0000i  収束した割合 = 0.3532
+根 1: z = -0.5000 +0.8660i  収束した割合 = 0.3234
+根 2: z = -0.5000 -0.8660i  収束した割合 = 0.3234
+収束しなかった点の数 = 1
+収束までの反復回数: 平均 7.26, 最大 39
+実軸上の 401 点のうち根 1 に収束した点の数 = 400
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(401 \times 401\)</span> の格子では、実根 1 に収束する点が約 35%、2 つの複素根にそれぞれ約 32% であった。収束しなかったのは原点の 1 点だけで、実軸上の初期値は原点を除いてすべて実根 1 に収束した（実数の初期値からは実数の近似値しか生まれないため）。</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">4.6.3. </span>失敗を防ぐ工夫<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>ニュートン法を実用で使うときは、次のような工夫で大域的な振る舞いを改善する。</p>
+<p>1 つ目は<strong>囲い込みとの併用</strong>である。囲い込み区間を保持しておき、ニュートン法の次の点が区間の外に出たら二分法の中点で置き換える。前節のブレント法と同じ考え方で、導関数が使える場合の安全なニュートン法になる。2 つ目は<strong>減速</strong>（ダンピング）である。修正量 <span class="math notranslate nohighlight">\(s_k = -f(x_k)/f'(x_k)\)</span> をそのまま使わず、<span class="math notranslate nohighlight">\(|f(x_k + \lambda s_k)| &lt; |f(x_k)|\)</span> となるまで <span class="math notranslate nohighlight">\(\lambda = 1, 1/2, 1/4, \dots\)</span> と縮めてから更新する。多変数の方程式（<a class="reference internal" href="#ch04-newton-system"><span class="std std-numref">4.8 節</span></a>）や最適化（<a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>）で広く使われる直線探索の最も簡単な形である。3 つ目は<strong>良い初期値</strong>を用意することで、グラフを描いて解のおおよその位置を確かめる、二分法で数回絞り込んでからニュートン法に切り替える、物理的に妥当な値から始める、といった方法がある。</p>
+</section>
+</section>
+<section id="ch04-polynomial">
+<span id="id17"></span><h2><span class="section-number">4.7. </span>多項式の根<a class="headerlink" href="#ch04-polynomial" title="Link to this heading"></a></h2>
+<p>多項式 <span class="math notranslate nohighlight">\(p(x) = c_0 x^n + c_1 x^{n-1} + \cdots + c_n\)</span> のすべての根（複素根を含む）を求める問題は、行列の固有値問題に置き換えられる。<span class="math notranslate nohighlight">\(c_0 = 1\)</span> として、次の <span class="math notranslate nohighlight">\(n \times n\)</span> 行列を考える。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-companion">
+<span class="eqno">(4.11)<a class="headerlink" href="#equation-eq-ch04-companion" title="Link to this equation"></a></span>\[\begin{split}C = \begin{pmatrix}
+-c_1 &amp; -c_2 &amp; \cdots &amp; -c_{n-1} &amp; -c_n \\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; \cdots &amp; 0 &amp; 0 \\
+\vdots &amp; &amp; \ddots &amp; &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0
+\end{pmatrix}\end{split}\]</div>
+<p>この行列の固有多項式 <span class="math notranslate nohighlight">\(\det(\lambda I - C)\)</span> は <span class="math notranslate nohighlight">\(p(\lambda)\)</span> に一致する（1 行目に沿って余因子展開するとよい）。したがって <span class="math notranslate nohighlight">\(p\)</span> の根は <span class="math notranslate nohighlight">\(C\)</span> の固有値である。この行列を<strong>コンパニオン行列</strong>（companion matrix）と呼ぶ。固有値は <a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>で扱う QR 法で、すべてまとめて安定に求められる。NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.roots</span></code> もこの方法で多項式の根を計算している。ニュートン法で根を 1 つずつ求めて因数を割り出していく方法（減次）に比べ、初期値を選ぶ必要がなく、重根や複素根も同じように扱える。計算量は <span class="math notranslate nohighlight">\(O(n^3)\)</span> である。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 4.7 </span><span class="caption-text">polynomial_roots.py（コンパニオン行列）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">companion</span><span class="p">(</span><span class="n">coeffs</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;多項式 c_0 x^n + c_1 x^(n-1) + ... + c_n のコンパニオン行列を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    固有多項式が（モニックにした）元の多項式に一致する n x n 行列を返す。</span>
+<span class="linenos"> 5</span><span class="sd">    1 行目に -c_1/c_0, ..., -c_n/c_0 を並べ、その下の副対角に 1 を並べる（numpy.roots と同じ形）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        coeffs: 次数の高い順に並べた係数（c_0 != 0）。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        コンパニオン行列。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="linenos">15</span>    <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="linenos">16</span>    <span class="n">C</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">17</span>    <span class="n">C</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">C</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/688126cc413fc0797661a5e8993f523f/polynomial_roots.py"><code class="xref download docutils literal notranslate"><span class="pre">polynomial_roots.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>注意すべきは、多項式を係数で表すこと自体が悪条件になりうることである。有名な例が<strong>ウィルキンソンの多項式</strong> <span class="math notranslate nohighlight">\(w(x) = (x-1)(x-2)\cdots(x-20)\)</span> である。根は 1 から 20 の整数ではっきり離れているが、展開した係数は <span class="math notranslate nohighlight">\(x^{19}\)</span> の係数が <span class="math notranslate nohighlight">\(-210\)</span>、定数項が <span class="math notranslate nohighlight">\(20! \approx 2.4 \times 10^{18}\)</span> と桁が大きく異なる。Wilkinson は <span class="math notranslate nohighlight">\(x^{19}\)</span> の係数を <span class="math notranslate nohighlight">\(2^{-23} \approx 1.2 \times 10^{-7}\)</span> だけ変えると、根の多くが複素数になることを示した。サンプルの実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: x^3 - 6x^2 + 11x - 6
+コンパニオン行列:
+[[  6. -11.   6.]
+ [  1.   0.   0.]
+ [  0.   1.   0.]]
+固有値として求めた根: [1. 2. 3.]
+numpy.roots の結果:    [1. 2. 3.]
+
+例 2: ウィルキンソンの多項式 (x - 1)(x - 2)...(x - 20)
+x^19 の係数: -210.0, 定数項: 2.432902e+18
+係数から求めた根の最大誤差: 9.325e-02
+x^19 の係数を 2^-23（約 1.19e-07）だけ減らしたときの根:
+    1.000000  +0.000000i
+    2.000000  +0.000000i
+    3.000000  +0.000000i
+    4.000000  +0.000000i
+    5.000000  +0.000000i
+    6.000006  +0.000000i
+    6.999704  +0.000000i
+    8.007227  +0.000000i
+    8.917397  +0.000000i
+   10.095290  -0.643277i
+   10.095290  +0.643277i
+   11.793589  -1.652254i
+   11.793589  +1.652254i
+   13.992331  -2.518820i
+   13.992331  +2.518820i
+   16.730730  -2.812627i
+   16.730730  +2.812627i
+   19.502439  -1.940332i
+   19.502439  +1.940332i
+   20.846909  +0.000000i
+</pre></div>
+</div>
+<p>係数を相対的に <span class="math notranslate nohighlight">\(10^{-9}\)</span> 程度変えただけで、10 以上の根が <span class="math notranslate nohighlight">\(16.73 \pm 2.81i\)</span> のような複素数の組に変わっている。摂動しない係数から <code class="docutils literal notranslate"><span class="pre">numpy.roots</span></code> で求めた根でさえ、最大で約 0.09 の誤差がある。係数そのものが倍精度で正確に表せない（<span class="math notranslate nohighlight">\(20!\)</span> は <span class="math notranslate nohighlight">\(2^{53}\)</span> を超える）うえに、根が係数のわずかな変化に極めて敏感だからである。これは固有値の計算法の問題ではなく、「係数から根を求める」という問題の悪条件である。根の位置が重要な場面では、多項式を係数ではなく根や他の表現（直交多項式の展開など。<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）で扱うことを考える。</p>
+</section>
+<section id="ch04-newton-system">
+<span id="id18"></span><h2><span class="section-number">4.8. </span>多変数のニュートン法<a class="headerlink" href="#ch04-newton-system" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(n\)</span> 個の未知数 <span class="math notranslate nohighlight">\(\bm{x} = (x_1, \dots, x_n)^\top\)</span> についての <span class="math notranslate nohighlight">\(n\)</span> 本の方程式 <span class="math notranslate nohighlight">\(\bm{F}(\bm{x}) = \bm{0}\)</span> を考える。1 変数のときと同様に、<span class="math notranslate nohighlight">\(\bm{x}_k\)</span> の周りで 1 次の近似 <span class="math notranslate nohighlight">\(\bm{F}(\bm{x}) \approx \bm{F}(\bm{x}_k) + J(\bm{x}_k)(\bm{x} - \bm{x}_k)\)</span> をとり、右辺を 0 とおく。ここで <span class="math notranslate nohighlight">\(J\)</span> は<strong>ヤコビ行列</strong>（Jacobian matrix）で、その <span class="math notranslate nohighlight">\((i, j)\)</span> 成分は <span class="math notranslate nohighlight">\(\partial F_i / \partial x_j\)</span> である。こうして多変数のニュートン法</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-newton-system">
+<span class="eqno">(4.12)<a class="headerlink" href="#equation-eq-ch04-newton-system" title="Link to this equation"></a></span>\[J(\bm{x}_k)\, \bm{s}_k = -\bm{F}(\bm{x}_k), \qquad \bm{x}_{k+1} = \bm{x}_k + \bm{s}_k\]</div>
+<p>を得る。各反復で連立一次方程式を 1 つ解くことになる。式の上では <span class="math notranslate nohighlight">\(\bm{x}_{k+1} = \bm{x}_k - J^{-1} \bm{F}\)</span> と書けるが、逆行列は計算せずに連立一次方程式として解く（理由は <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>で説明する）。解の近くでヤコビ行列が正則で、<span class="math notranslate nohighlight">\(\bm{F}\)</span> が滑らかなら、1 変数と同じく 2 次収束する。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 4.8 </span><span class="caption-text">newton_system.py（多変数のニュートン法）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_system</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Vector</span><span class="p">],</span> <span class="n">Vector</span><span class="p">],</span>
+<span class="linenos"> 3</span>    <span class="n">J</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Vector</span><span class="p">],</span> <span class="n">Matrix</span><span class="p">],</span>
+<span class="linenos"> 4</span>    <span class="n">x0</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span>
+<span class="linenos"> 5</span>    <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span>
+<span class="linenos"> 6</span>    <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+<span class="linenos"> 7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Vector</span><span class="p">]]:</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;多変数のニュートン法で F(x) = 0 の解を求める.</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    各反復で連立一次方程式 J(x_k) s = -F(x_k) を解き、x_{k+1} = x_k + s とする。</span>
+<span class="linenos">11</span><span class="sd">    ヤコビ行列の逆行列は計算しない。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Args:</span>
+<span class="linenos">14</span><span class="sd">        F: 解を求めるベクトル値関数。</span>
+<span class="linenos">15</span><span class="sd">        J: F のヤコビ行列を返す関数。</span>
+<span class="linenos">16</span><span class="sd">        x0: 初期値。</span>
+<span class="linenos">17</span><span class="sd">        tol: 修正量のノルム ||s|| が tol * max(1, ||x||) 以下になったら停止する。</span>
+<span class="linenos">18</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="sd">    Returns:</span>
+<span class="linenos">21</span><span class="sd">        最後の近似値と、初期値を含む近似値の履歴。</span>
+<span class="linenos">22</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">23</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">24</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
+<span class="linenos">25</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">J</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="o">-</span><span class="n">F</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="linenos">27</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">s</span>
+<span class="linenos">28</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+<span class="linenos">29</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">))):</span>
+<span class="linenos">30</span>            <span class="k">break</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/da7be0d46890b5f1c46281a9fb74e5a9/newton_system.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_system.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>例として、円 <span class="math notranslate nohighlight">\(x^2 + y^2 = 4\)</span> と双曲線 <span class="math notranslate nohighlight">\(xy = 1\)</span> の第 1 象限の交点を求める。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\bm{F}(x, y) = \begin{pmatrix} x^2 + y^2 - 4 \\ xy - 1 \end{pmatrix}, \qquad
+J(x, y) = \begin{pmatrix} 2x &amp; 2y \\ y &amp; x \end{pmatrix}\end{split}\]</div>
+<p>厳密解は <span class="math notranslate nohighlight">\(x = \sqrt{2 + \sqrt{3}}\)</span>、<span class="math notranslate nohighlight">\(y = 1/x\)</span> である。初期値 <span class="math notranslate nohighlight">\((2, 0)\)</span> からの実行結果は次のとおりで、誤差が <span class="math notranslate nohighlight">\(10^{-2}\)</span>、<span class="math notranslate nohighlight">\(10^{-3}\)</span>、<span class="math notranslate nohighlight">\(10^{-6}\)</span>、<span class="math notranslate nohighlight">\(10^{-12}\)</span> と 2 次収束している。残差 <span class="math notranslate nohighlight">\(\|\bm{F}(\bm{x}_k)\|\)</span> も同じ速さで減っている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>円 x^2 + y^2 = 4 と双曲線 xy = 1 の交点（初期値 (2, 0)）
+ k   x_k                 y_k                 ||x_k - x*||   ||F(x_k)||
+ 0  2.000000000000000  0.000000000000000  5.221e-01      1.000e+00
+ 1  2.000000000000000  0.500000000000000  7.039e-02      2.500e-01
+ 2  1.933333333333333  0.516666666666667  1.772e-03      4.851e-03
+ 3  1.931852741096439  0.517637054821929  1.502e-06      3.447e-06
+ 4  1.931851652578934  0.517638090204244  1.128e-12      2.523e-12
+ 5  1.931851652578136  0.517638090205042  2.483e-16      4.441e-16
+厳密解: (1.931851652578137, 0.517638090205041)
+求めた解: (1.931851652578136, 0.517638090205042)
+</pre></div>
+</div>
+<p>多変数のニュートン法の 1 反復の計算量は、ヤコビ行列の <span class="math notranslate nohighlight">\(n^2\)</span> 個の成分の計算と、連立一次方程式の求解 <span class="math notranslate nohighlight">\(O(n^3)\)</span>（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）である。ヤコビ行列を式で書けない場合は、<span class="math notranslate nohighlight">\(j\)</span> 列目を差分 <span class="math notranslate nohighlight">\((\bm{F}(\bm{x} + h \bm{e}_j) - \bm{F}(\bm{x}))/h\)</span> で近似することが多い（問 4.5。刻み幅 <span class="math notranslate nohighlight">\(h\)</span> の選び方は <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>で扱う）。<span class="math notranslate nohighlight">\(n\)</span> が大きく毎回ヤコビ行列を作り直すのが高価な場合は、ヤコビ行列を前の反復の情報から少しずつ更新する<strong>準ニュートン法</strong>（ブロイデン法など）が使われる。収束は超 1 次に落ちるが、1 反復の手間が大幅に減る。最適化での準ニュートン法（BFGS 法）は <a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>で扱う。</p>
+<p>多変数の場合、二分法のような「必ず収束する」方法は無い。そのため、初期値の選び方や減速の工夫は 1 変数のとき以上に重要になる。境界値問題を差分法で離散化して得られる非線形方程式（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>）や、陰解法の各ステップで解く方程式（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）では、物理的に妥当な初期値や前の時刻の解を初期値にすることで、ニュートン法がよく収束する。</p>
+</section>
+<section id="scipy">
+<span id="ch04-scipy"></span><h2><span class="section-number">4.9. </span>SciPy による求解<a class="headerlink" href="#scipy" title="Link to this heading"></a></h2>
+<p>実務では、自作の実装ではなく SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.optimize</span></code> の関数を使う。1 変数の方程式には <code class="docutils literal notranslate"><span class="pre">brentq</span></code> と <code class="docutils literal notranslate"><span class="pre">root_scalar</span></code>、多変数の方程式には <code class="docutils literal notranslate"><span class="pre">root</span></code> がある。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 4.9 </span><span class="caption-text">scipy_rootfinding.py（SciPy による求解）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;1 変数・多変数の方程式を SciPy の関数で解く.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="c1"># brentq: 符号の変わる区間を与える（最も手堅い）</span>
+<span class="linenos"> 4</span>    <span class="n">x</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">,</span> <span class="n">full_output</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 5</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;brentq:         x = </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.16f</span><span class="si">}</span><span class="s2">, 反復 </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">iterations</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> 回, 関数の評価 </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">function_calls</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> 回&quot;</span><span class="p">)</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>    <span class="c1"># root_scalar: 手法を選んで呼び出す（同じ結果の型 RootResults を返す）</span>
+<span class="linenos"> 8</span>    <span class="n">results</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos"> 9</span>        <span class="p">(</span><span class="s2">&quot;bisect&quot;</span><span class="p">,</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root_scalar</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;bisect&quot;</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)),</span>
+<span class="linenos">10</span>        <span class="p">(</span><span class="s2">&quot;brentq&quot;</span><span class="p">,</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root_scalar</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;brentq&quot;</span><span class="p">,</span> <span class="n">bracket</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)),</span>
+<span class="linenos">11</span>        <span class="p">(</span><span class="s2">&quot;newton&quot;</span><span class="p">,</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root_scalar</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;newton&quot;</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">fprime</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)),</span>
+<span class="linenos">12</span>        <span class="p">(</span><span class="s2">&quot;secant&quot;</span><span class="p">,</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root_scalar</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;secant&quot;</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)),</span>
+<span class="linenos">13</span>    <span class="p">]</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="n">method</span><span class="p">,</span> <span class="n">sol</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+<span class="linenos">15</span>        <span class="nb">print</span><span class="p">(</span>
+<span class="linenos">16</span>            <span class="sa">f</span><span class="s2">&quot;root_scalar(</span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2">): x = </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">root</span><span class="si">:</span><span class="s2">.16f</span><span class="si">}</span><span class="s2">, 反復 </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">iterations</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> 回, &quot;</span>
+<span class="linenos">17</span>            <span class="sa">f</span><span class="s2">&quot;関数の評価 </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">function_calls</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> 回, 収束 </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">converged</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">18</span>        <span class="p">)</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="c1"># root: 多変数の方程式（既定は MINPACK の hybr 法。ヤコビ行列は差分で近似される）</span>
+<span class="linenos">21</span>    <span class="n">res</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">root</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]))</span>
+<span class="linenos">22</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;root(hybr):     x = </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, 成功 </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">success</span><span class="si">}</span><span class="s2">, F の評価 </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">nfev</span><span class="si">}</span><span class="s2"> 回&quot;</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;                ||F(x)|| = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="p">))</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/819b51c028866550ef042f9c17eca38a/scipy_rootfinding.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_rootfinding.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>brentq:         x = 0.7390851332151612, 反復  7 回, 関数の評価  8 回
+root_scalar(bisect): x = 0.7390851332151627, 反復 47 回, 関数の評価 49 回, 収束 True
+root_scalar(brentq): x = 0.7390851332151612, 反復  7 回, 関数の評価  8 回, 収束 True
+root_scalar(newton): x = 0.7390851332151607, 反復  4 回, 関数の評価  9 回, 収束 True
+root_scalar(secant): x = 0.7390851332151607, 反復  7 回, 関数の評価  8 回, 収束 True
+root(hybr):     x = [1.93185165 0.51763809], 成功 True, F の評価 12 回
+                ||F(x)|| = 1.404e-10
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">brentq(f,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> は囲い込み区間 <span class="math notranslate nohighlight">\([a, b]\)</span> を与えてブレント法で解く。<span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(b)\)</span> が同符号だとエラーになる。<code class="docutils literal notranslate"><span class="pre">full_output=True</span></code> を指定すると、反復回数などの情報を含む <code class="docutils literal notranslate"><span class="pre">RootResults</span></code> も返す。許容誤差は <code class="docutils literal notranslate"><span class="pre">xtol</span></code>（絶対）と <code class="docutils literal notranslate"><span class="pre">rtol</span></code>（相対）で指定し、既定の <code class="docutils literal notranslate"><span class="pre">rtol</span></code> は計算機イプシロンの 4 倍程度に設定されている。この例では、ブレント法は 7 回の反復（関数の評価 8 回）で二分法（47 回）と同じ精度に達している。</p>
+<p><code class="docutils literal notranslate"><span class="pre">root_scalar</span></code> は 1 変数の解法を統一した窓口で、<code class="docutils literal notranslate"><span class="pre">method</span></code> に <code class="docutils literal notranslate"><span class="pre">&quot;brentq&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;bisect&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;newton&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;secant&quot;</span></code> などを指定する。<code class="docutils literal notranslate"><span class="pre">bracket</span></code> を与えると囲い込み型の手法が、<code class="docutils literal notranslate"><span class="pre">x0</span></code> と <code class="docutils literal notranslate"><span class="pre">fprime</span></code> を与えるとニュートン法が使われる。結果の <code class="docutils literal notranslate"><span class="pre">converged</span></code> 属性で収束したかどうかを必ず確かめる。<code class="docutils literal notranslate"><span class="pre">root</span></code> は多変数の方程式の解法で、既定の <code class="docutils literal notranslate"><span class="pre">method=&quot;hybr&quot;</span></code> は MINPACK のパウエルのハイブリッド法（ニュートン法の方向と最急降下の方向を組み合わせ、修正量の大きさを制限する方法）である。ヤコビ行列を <code class="docutils literal notranslate"><span class="pre">jac</span></code> で与えなければ差分で近似される。</p>
+<p>手法の選び方を<a class="reference internal" href="#tab-ch04-choice"><span class="std std-numref">表 4.2</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch04-choice">
+<caption><span class="caption-number">表 4.2 </span><span class="caption-text">非線形方程式の解法の選び方</span><a class="headerlink" href="#tab-ch04-choice" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>状況</p></th>
+<th class="head"><p>推奨</p></th>
+<th class="head"><p>理由</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 変数で、符号の変わる区間が分かる</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brentq</span></code></p></td>
+<td><p>必ず収束し、通常は超 1 次収束で速い</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 変数で、良い初期値と導関数がある</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_scalar(method=&quot;newton&quot;)</span></code></p></td>
+<td><p>2 次収束。ただし失敗に備えて <code class="docutils literal notranslate"><span class="pre">converged</span></code> を確認する</p></td>
+</tr>
+<tr class="row-even"><td><p>1 変数で、導関数が無く区間も分からない</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root_scalar(method=&quot;secant&quot;)</span></code></p></td>
+<td><p>導関数が不要。失敗したら区間を探してから <code class="docutils literal notranslate"><span class="pre">brentq</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>多項式のすべての根</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">numpy.roots</span></code></p></td>
+<td><p>コンパニオン行列の固有値として一度に求める</p></td>
+</tr>
+<tr class="row-even"><td><p>多変数の方程式</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root</span></code>（必要なら <code class="docutils literal notranslate"><span class="pre">jac</span></code> を与える）</p></td>
+<td><p>ニュートン法系の手法で、大域的な収束の工夫がある</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id19">
+<h2><span class="section-number">4.10. </span>まとめ<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>非線形方程式は反復法で解く。解の存在は中間値の定理で確かめ、解の条件数 <span class="math notranslate nohighlight">\(1/|f'(x^*)|\)</span> が大きい（特に重根）と、どの方法でも解は精度よく決まらない。</p></li>
+<li><p>二分法は囲い込み区間があれば必ず収束し、必要な反復回数が事前に分かるが、1 次収束（縮小率 1/2）で遅い。</p></li>
+<li><p>不動点反復 <span class="math notranslate nohighlight">\(x_{k+1} = g(x_k)\)</span> は <span class="math notranslate nohighlight">\(|g'(x^*)| &lt; 1\)</span> なら縮小率 <span class="math notranslate nohighlight">\(|g'(x^*)|\)</span> で 1 次収束する。同じ方程式でも書き換え方で収束・発散が変わる。</p></li>
+<li><p>ニュートン法は単根で 2 次収束するが、局所的な収束であり、初期値によっては振動・発散する。重根では 1 次収束に落ちる。<span class="math notranslate nohighlight">\(z^3 = 1\)</span> の吸引領域の境界はフラクタルになる。</p></li>
+<li><p>割線法は導関数を使わずに次数 1.618 で収束する。ブレント法は囲い込みと逆 2 次補間・割線法を組み合わせ、確実さと速さを両立する。</p></li>
+<li><p>収束次数は連続する誤差から <span class="math notranslate nohighlight">\(p_k = \log(e_{k+1}/e_k)/\log(e_k/e_{k-1})\)</span> で推定でき、<span class="math notranslate nohighlight">\((e_k, e_{k+1})\)</span> の両対数グラフの傾きとしても読み取れる。</p></li>
+<li><p>多項式の根はコンパニオン行列の固有値として求められるが、係数から根を求める問題は悪条件になりやすい。</p></li>
+<li><p>多変数のニュートン法は各反復でヤコビ行列を係数とする連立一次方程式を解く。実務では <code class="docutils literal notranslate"><span class="pre">brentq</span></code>・<code class="docutils literal notranslate"><span class="pre">root_scalar</span></code>・<code class="docutils literal notranslate"><span class="pre">root</span></code> を使う。</p></li>
+</ul>
+</section>
+<section id="id20">
+<h2><span class="section-number">4.11. </span>確認問題<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
+<p id="ex-ch04-1"><strong>問 4.1</strong>（計算・導出）正の数 <span class="math notranslate nohighlight">\(a\)</span> について、<span class="math notranslate nohighlight">\(f(x) = x^2 - a\)</span> にニュートン法を適用した反復式を導け。また、誤差 <span class="math notranslate nohighlight">\(e_k = x_k - \sqrt{a}\)</span> について <span class="math notranslate nohighlight">\(e_{k+1} = e_k^2 / (2 x_k)\)</span> が成り立つことを示し、<span class="math notranslate nohighlight">\(x_0 &gt; 0\)</span> ならば <span class="math notranslate nohighlight">\(k \ge 1\)</span> で <span class="math notranslate nohighlight">\(x_k \ge \sqrt{a}\)</span> となること（したがって収束が単調になること）を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch04-2"><strong>問 4.2</strong>（計算・導出）区間 <span class="math notranslate nohighlight">\([0, 4]\)</span> で二分法を行い、解の誤差を <span class="math notranslate nohighlight">\(10^{-8}\)</span> 以下に保証したい。中点を何回計算すればよいか。また、倍精度の浮動小数点数で区間 <span class="math notranslate nohighlight">\([1, 2]\)</span> から二分法を続けると、およそ何回で区間がそれ以上縮まなくなるか。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch04-3"><strong>問 4.3</strong>（考察）方程式 <span class="math notranslate nohighlight">\(x^3 - x - 1 = 0\)</span>（実数解は約 1.3247）を解くため、<span class="math notranslate nohighlight">\(g_1(x) = x^3 - 1\)</span> と <span class="math notranslate nohighlight">\(g_2(x) = (x + 1)^{1/3}\)</span> の 2 通りの不動点反復を考える。それぞれが解の近くから出発して収束するかどうかを <span class="math notranslate nohighlight">\(g'(x^*)\)</span> から判定し、収束する場合は 1 回あたりおよそ何倍に誤差が縮むかを答えよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch04-4"><strong>問 4.4</strong>（実装）<span class="math notranslate nohighlight">\(f(x) = (x - 1)^2 (x + 2)\)</span> に、通常のニュートン法と修正ニュートン法 <span class="math notranslate nohighlight">\(x_{k+1} = x_k - 2 f(x_k)/f'(x_k)\)</span> を <span class="math notranslate nohighlight">\(x_0 = 2\)</span> から適用し、誤差の比 <span class="math notranslate nohighlight">\(e_k/e_{k-1}\)</span> と <span class="math notranslate nohighlight">\(e_k/e_{k-1}^2\)</span> を比べよ。修正ニュートン法が 2 次収束することを確かめ、漸近的な誤差定数を理論値と比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch04-5"><strong>問 4.5</strong>（実装）連立方程式 <span class="math notranslate nohighlight">\(x^2 + y^2 = 4\)</span>、<span class="math notranslate nohighlight">\(e^x + y = 1\)</span> を、初期値 <span class="math notranslate nohighlight">\((1, -1.5)\)</span> から多変数のニュートン法で解け。ヤコビ行列を解析的に与えた場合と、前進差分（刻み幅 <span class="math notranslate nohighlight">\(h = \sqrt{\eps}\max(1, |x_j|)\)</span>）で近似した場合とで誤差の推移を比べ、差分近似が収束の速さにどう影響するかを考察せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-5"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch04-6"><strong>問 4.6</strong>（考察）ある装置の設計で、パラメータ <span class="math notranslate nohighlight">\(x\)</span> を変えて 1 回数分かかるシミュレーションを実行し、その出力 <span class="math notranslate nohighlight">\(f(x)\)</span> が 0 になる <span class="math notranslate nohighlight">\(x\)</span> を求めたい。<span class="math notranslate nohighlight">\(f\)</span> の導関数は得られないが、<span class="math notranslate nohighlight">\(f(0) &lt; 0\)</span>、<span class="math notranslate nohighlight">\(f(10) &gt; 0\)</span> であることは分かっている。二分法・ニュートン法（導関数を差分で近似）・割線法・ブレント法のどれを使うべきか、関数の評価回数と確実さの観点から論じよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch04-6"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch03_conditioning.html" class="btn btn-neutral float-left" title="3. 条件数・安定性・収束" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch05_linear_direct.html" class="btn btn-neutral float-right" title="5. 連立一次方程式（直接法）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

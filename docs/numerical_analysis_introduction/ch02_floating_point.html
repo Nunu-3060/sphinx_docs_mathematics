@@ -1,0 +1,727 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. 浮動小数点数と誤差 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="3. 条件数・安定性・収束" href="ch03_conditioning.html" />
+    <link rel="prev" title="1. はじめに" href="ch01_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. 浮動小数点数と誤差</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-representation">2.1. 計算機での数の表現</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">2.1.1. 整数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.1.2. 浮動小数点数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ieee-754">2.2. IEEE 754</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2.2.1. 倍精度と単精度</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.2.2. 特別な値</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-epsilon">2.3. 計算機イプシロンと丸め</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.3.1. 計算機イプシロン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.3.2. 丸めと単位丸め誤差</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.3.3. 浮動小数点数の演算の誤差</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-error-types">2.4. 誤差の種類</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.4.1. 打ち切り誤差と丸め誤差の兼ね合い</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-relative">2.5. 絶対誤差と相対誤差、有効桁数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-cancellation">2.6. 桁落ちと情報落ち</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">2.6.1. 桁落ち</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">2.6.2. 2 次方程式の解の公式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e-x-1-expm1">2.6.3. <span class="math notranslate nohighlight">\(e^x - 1\)</span> と <code class="docutils literal notranslate"><span class="pre">expm1</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">2.6.4. 情報落ち</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-propagation">2.7. 誤差の伝播と総和の誤差</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id19">2.7.1. 関数の評価での誤差の伝播</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">2.7.2. 総和の誤差</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-big-o">2.8. オーダー記法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#h-to-0">2.8.1. <span class="math notranslate nohighlight">\(h \to 0\)</span> の極限（誤差）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-to-infty">2.8.2. <span class="math notranslate nohighlight">\(n \to \infty\)</span> の極限（計算量）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-summary">2.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-exercises">2.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>浮動小数点数と誤差</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch02">
+<span id="id1"></span><h1><span class="section-number">2. </span>浮動小数点数と誤差<a class="headerlink" href="#ch02" title="Link to this heading"></a></h1>
+<p>計算機の中の実数は、有限桁の浮動小数点数で近似されている。本章では、浮動小数点数の仕組み（IEEE 754）と、それに由来する丸め誤差の性質を調べる。中心となるのは<strong>計算機イプシロン</strong>と、丸めの相対誤差が単位丸め誤差 <span class="math notranslate nohighlight">\(u\)</span> 以下に収まるという性質である。続いて、誤差の種類（丸め誤差・打ち切り誤差・モデル誤差・データの誤差）を整理し、有効な桁が一度に失われる<strong>桁落ち</strong>と、その回避方法、多数の数を足すときの誤差を扱う。最後に、本書で誤差と計算量の両方に使うオーダー記法をまとめる。本章の概念は以降のすべての章で前提とする。</p>
+<section id="ch02-representation">
+<span id="id2"></span><h2><span class="section-number">2.1. </span>計算機での数の表現<a class="headerlink" href="#ch02-representation" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3><span class="section-number">2.1.1. </span>整数<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>計算機は数を 0 と 1 の列（ビット列）で表す。整数は 2 進数でそのまま表せるので、範囲内であれば誤差なく表現でき、足し算・引き算・掛け算も正確である。たとえば 64 ビットの符号付き整数は <span class="math notranslate nohighlight">\(-2^{63}\)</span> から <span class="math notranslate nohighlight">\(2^{63} - 1\)</span>（約 <span class="math notranslate nohighlight">\(\pm 9.2 \times 10^{18}\)</span>）までの整数を表す。ただし範囲を超えると桁あふれ（オーバーフロー）が起き、NumPy の <code class="docutils literal notranslate"><span class="pre">int64</span></code> の配列では値が負の数に回り込む。Python の組み込みの <code class="docutils literal notranslate"><span class="pre">int</span></code> は桁数に制限が無いので桁あふれしないが、その代わりに計算は遅い。</p>
+<p>整数で表せない数（<span class="math notranslate nohighlight">\(0.1\)</span>、<span class="math notranslate nohighlight">\(1/3\)</span>、<span class="math notranslate nohighlight">\(\sqrt{2}\)</span> など）を扱うには、何らかの近似が必要になる。小数点の位置を固定した 2 進数（固定小数点数）では、非常に大きな数と非常に小さな数を同時に扱えない。物理量のように桁の大きさがさまざまな数を扱うには、小数点の位置を数ごとに変えられる表現が必要である。</p>
+</section>
+<section id="id4">
+<h3><span class="section-number">2.1.2. </span>浮動小数点数<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>アボガドロ数を <span class="math notranslate nohighlight">\(6.022 \times 10^{23}\)</span> と書くように、数を「有効数字」と「桁の位置（指数）」の組で表すのが浮動小数点表現である。計算機では基数を 2 として、0 でない数を</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-float">
+<span class="eqno">(2.1)<a class="headerlink" href="#equation-eq-ch02-float" title="Link to this equation"></a></span>\[x = \pm \left(1 + \frac{b_1}{2} + \frac{b_2}{2^2} + \cdots + \frac{b_{p-1}}{2^{p-1}}\right) \times 2^{e}, \qquad b_i \in \{0, 1\}\]</div>
+<p>の形で表す。括弧の中を<strong>仮数</strong>（significand）、<span class="math notranslate nohighlight">\(e\)</span> を<strong>指数</strong>（exponent）、<span class="math notranslate nohighlight">\(p\)</span> を仮数の桁数（精度）という。仮数は <span class="math notranslate nohighlight">\(1 \le (\text{仮数}) &lt; 2\)</span> に正規化しておく。こうすると先頭の桁は必ず 1 なので、その 1 は記憶せずに済む（ケチ表現、hidden bit）。</p>
+<p>仮数の桁数 <span class="math notranslate nohighlight">\(p\)</span> と指数の範囲 <span class="math notranslate nohighlight">\(e_{\min} \le e \le e_{\max}\)</span> を決めると、表せる数の集合が決まる。<a class="reference internal" href="#fig-ch02-float-grid"><span class="std std-numref">図 2.1</span></a> は、<span class="math notranslate nohighlight">\(p = 3\)</span>、<span class="math notranslate nohighlight">\(-2 \le e \le 2\)</span> という小さな体系で表せる正の数をすべて数直線上に描いたものである。</p>
+<figure class="align-default" id="fig-ch02-float-grid">
+<a class="reference internal image-reference" href="_images/fig_ch02_float_grid.svg"><img alt="_images/fig_ch02_float_grid.svg" src="_images/fig_ch02_float_grid.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.1 </span><span class="caption-text">仮数部 3 ビット、指数 <span class="math notranslate nohighlight">\(-2\)</span> 〜 <span class="math notranslate nohighlight">\(2\)</span> の浮動小数点数の体系で表せる正の数</span><a class="headerlink" href="#fig-ch02-float-grid" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この図から、浮動小数点数の重要な性質が読み取れる。第一に、表せる数は有限個であり、その間の実数は表せない。第二に、<span class="math notranslate nohighlight">\([2^e, 2^{e+1})\)</span> の各区間の中では数は等間隔に並び、その間隔は <span class="math notranslate nohighlight">\(2^{e-(p-1)}\)</span> である。区間が 1 つ右に移るごとに間隔は 2 倍になる。したがって、数の<strong>絶対的な</strong>間隔は数の大きさとともに広がるが、<strong>相対的な</strong>間隔（間隔 / 数の大きさ）はおおむね一定に保たれる。この「相対的な精度が一定」という性質こそが、浮動小数点数が科学技術計算に使われる理由である。第三に、0 の近くには、正規化数の最小値 <span class="math notranslate nohighlight">\(2^{e_{\min}}\)</span> より小さい数を等間隔に埋める非正規化数（図の橙色）がある。これについては次節で述べる。</p>
+</section>
+</section>
+<section id="ieee-754">
+<span id="ch02-ieee754"></span><h2><span class="section-number">2.2. </span>IEEE 754<a class="headerlink" href="#ieee-754" title="Link to this heading"></a></h2>
+<p>現在の計算機のほぼすべてが、浮動小数点数の形式と演算の規則を定めた規格 IEEE 754 に従っている。Python の <code class="docutils literal notranslate"><span class="pre">float</span></code> と NumPy の <code class="docutils literal notranslate"><span class="pre">float64</span></code> は IEEE 754 の<strong>倍精度</strong>（binary64）、NumPy の <code class="docutils literal notranslate"><span class="pre">float32</span></code> は<strong>単精度</strong>（binary32）である。</p>
+<section id="id5">
+<h3><span class="section-number">2.2.1. </span>倍精度と単精度<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>倍精度の数は 64 ビットで、先頭から符号部 1 ビット、指数部 11 ビット、仮数部 52 ビットに分かれている（<a class="reference internal" href="#fig-ch02-bits"><span class="std std-numref">図 2.2</span></a>）。</p>
+<figure class="align-default" id="fig-ch02-bits">
+<div class="graphviz"><object data="_images/graphviz-a33eff8f17b6620fab5643e50cbaca609ccabe6d.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph bits {
+  node [shape=record, fontsize=11, style=filled, fillcolor=&quot;#e8f0fa&quot;];
+  b [label=&quot;{符号 s|1 ビット}|{指数部 E|11 ビット}|{仮数部 f（小数部）|52 ビット}&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 2.2 </span><span class="caption-text">倍精度浮動小数点数（64 ビット）のビットの配置</span><a class="headerlink" href="#fig-ch02-bits" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>符号部を <span class="math notranslate nohighlight">\(s\)</span>、指数部を符号なし整数とみなした値を <span class="math notranslate nohighlight">\(E\)</span>、仮数部のビット列を <span class="math notranslate nohighlight">\(f_1 f_2 \ldots f_{52}\)</span> とすると、表す数は <span class="math notranslate nohighlight">\(E\)</span> の値によって次のように決まる。</p>
+<table class="docutils align-default" id="tab-ch02-exponent">
+<caption><span class="caption-number">表 2.1 </span><span class="caption-text">倍精度の指数部 <span class="math notranslate nohighlight">\(E\)</span> と表す数</span><a class="headerlink" href="#tab-ch02-exponent" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>指数部 <span class="math notranslate nohighlight">\(E\)</span></p></th>
+<th class="head"><p>種類</p></th>
+<th class="head"><p>値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(1 \le E \le 2046\)</span></p></td>
+<td><p>正規化数</p></td>
+<td><p><span class="math notranslate nohighlight">\((-1)^s \times 1.f_1 f_2 \ldots f_{52} \times 2^{E - 1023}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(E = 0\)</span>, <span class="math notranslate nohighlight">\(f = 0\)</span></p></td>
+<td><p>ゼロ</p></td>
+<td><p><span class="math notranslate nohighlight">\(+0\)</span> または <span class="math notranslate nohighlight">\(-0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(E = 0\)</span>, <span class="math notranslate nohighlight">\(f \ne 0\)</span></p></td>
+<td><p>非正規化数</p></td>
+<td><p><span class="math notranslate nohighlight">\((-1)^s \times 0.f_1 f_2 \ldots f_{52} \times 2^{-1022}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(E = 2047\)</span>, <span class="math notranslate nohighlight">\(f = 0\)</span></p></td>
+<td><p>無限大</p></td>
+<td><p><span class="math notranslate nohighlight">\(+\infty\)</span> または <span class="math notranslate nohighlight">\(-\infty\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(E = 2047\)</span>, <span class="math notranslate nohighlight">\(f \ne 0\)</span></p></td>
+<td><p>NaN</p></td>
+<td><p>非数（Not a Number）</p></td>
+</tr>
+</tbody>
+</table>
+<p>指数は <span class="math notranslate nohighlight">\(E\)</span> から 1023（バイアス）を引いた値なので、正規化数の指数の範囲は <span class="math notranslate nohighlight">\(-1022 \le e \le 1023\)</span> である。仮数はケチ表現の 1 を含めて <span class="math notranslate nohighlight">\(p = 53\)</span> 桁あり、10 進数に直すと約 <span class="math notranslate nohighlight">\(53 \log_{10} 2 \approx 15.95\)</span> 桁に相当する。単精度は符号部 1 ビット、指数部 8 ビット（バイアス 127）、仮数部 23 ビット（<span class="math notranslate nohighlight">\(p = 24\)</span>、10 進で約 7 桁）である。</p>
+<p>実際のビット列を調べてみる。<code class="docutils literal notranslate"><span class="pre">struct</span></code> モジュールで <code class="docutils literal notranslate"><span class="pre">float</span></code> を 64 ビットの整数として読み直せば、ビット列が得られる。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 2.1 </span><span class="caption-text">float_representation.py（ビット列の取り出し）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">float_bits</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;倍精度浮動小数点数のビット列を符号部・指数部・仮数部に分けて返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        x: 調べる数。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        (符号部 1 ビット, 指数部 11 ビット, 仮数部 52 ビット) の 0/1 の文字列。</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="p">(</span><span class="n">n</span><span class="p">,)</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&gt;Q&quot;</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&gt;d&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>  <span class="c1"># 64 ビットの整数として読み直す</span>
+<span class="linenos">11</span>    <span class="n">bits</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">064b</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">bits</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bits</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">12</span><span class="p">],</span> <span class="n">bits</span><span class="p">[</span><span class="mi">12</span><span class="p">:]</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/6dec6657c23325f9c1b731fc45573f2a/float_representation.py"><code class="xref download docutils literal notranslate"><span class="pre">float_representation.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。後半は <code class="docutils literal notranslate"><span class="pre">np.finfo</span></code> で調べた倍精度と単精度の主な定数である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>倍精度のビット列（符号 | 指数部 11 ビット | 仮数部 52 ビットの先頭 12 ビット...）
+     1.0: 0 | 01111111111 | 000000000000...  正規化数 +1.f * 2^0 (1.f = 1.00000000000000000)
+    -2.5: 1 | 10000000000 | 010000000000...  正規化数 -1.f * 2^1 (1.f = 1.25000000000000000)
+     0.1: 0 | 01111111011 | 100110011001...  正規化数 +1.f * 2^-4 (1.f = 1.60000000000000009)
+  1e-310: 0 | 00000000000 | 000000010010...  非正規化数 +0.f * 2^-1022 (f = 0.004494)
+     inf: 0 | 11111111111 | 000000000000...  +無限大
+     nan: 0 | 11111111111 | 100000000000...  NaN
+
+attribute                     float64      float32
+nmant + 1 (p)                      53           24
+eps                        2.2204e-16   1.1921e-07
+max                       1.7977e+308   3.4028e+38
+smallest_normal           2.2251e-308   1.1755e-38
+smallest_subnormal        4.9407e-324   1.4013e-45
+precision                          15            6
+
+0.1 + 0.2 == 0.3 -&gt; False
+0.1 + 0.2 = 0.30000000000000004
+0.3       = 0.29999999999999999
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(1.0\)</span> は <span class="math notranslate nohighlight">\(E = 1023\)</span>（<code class="docutils literal notranslate"><span class="pre">01111111111</span></code>）、仮数部がすべて 0 で、<span class="math notranslate nohighlight">\(1.0 \times 2^0\)</span> を表す。<span class="math notranslate nohighlight">\(0.1\)</span> は <span class="math notranslate nohighlight">\(1.6 \times 2^{-4}\)</span> と表されるが、仮数部は <code class="docutils literal notranslate"><span class="pre">1001</span></code> が繰り返す無限に続くビット列を 52 ビットで打ち切ったものであり、正確には <span class="math notranslate nohighlight">\(0.1\)</span> ではない。表示された仮数 <code class="docutils literal notranslate"><span class="pre">1.60000000000000009</span></code> の末尾の 9 は、この丸めの痕跡である。10 進数の <span class="math notranslate nohighlight">\(0.1\)</span> は 2 進数では循環小数になるので、どれほどビットを増やしても正確には表せない。最後の 3 行の <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> が <code class="docutils literal notranslate"><span class="pre">False</span></code> になるのも、<span class="math notranslate nohighlight">\(0.1\)</span>、<span class="math notranslate nohighlight">\(0.2\)</span>、<span class="math notranslate nohighlight">\(0.3\)</span> がそれぞれ丸められており、<span class="math notranslate nohighlight">\(\mathrm{fl}(0.1) + \mathrm{fl}(0.2)\)</span> を丸めた結果が <span class="math notranslate nohighlight">\(\mathrm{fl}(0.3)\)</span> と一致しないためである。</p>
+<p>表の <code class="docutils literal notranslate"><span class="pre">eps</span></code> が計算機イプシロン、<code class="docutils literal notranslate"><span class="pre">max</span></code> が最大の有限の数、<code class="docutils literal notranslate"><span class="pre">smallest_normal</span></code> が最小の正の正規化数、<code class="docutils literal notranslate"><span class="pre">smallest_subnormal</span></code> が最小の正の非正規化数、<code class="docutils literal notranslate"><span class="pre">precision</span></code> が 10 進で保証される有効桁数の目安である。単精度は記憶容量と計算時間が倍精度の約半分で済むが、有効桁が約 7 桁しかない。本書では断らない限り倍精度を使う。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">2.2.2. </span>特別な値<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>IEEE 754 は、通常の数のほかに次の特別な値を定めている。これらは、計算の途中で例外的な状況が起きても計算を止めずに続け、後でその状況を検出できるようにするためのものである。</p>
+<ul class="simple">
+<li><p><strong>非正規化数</strong>（subnormal number）: 最小の正規化数 <span class="math notranslate nohighlight">\(2^{-1022} \approx 2.2 \times 10^{-308}\)</span> より絶対値の小さい数を、仮数の先頭の 1 を外した形 <span class="math notranslate nohighlight">\(0.f \times 2^{-1022}\)</span> で表す。これにより、0 と最小の正規化数の間が等間隔に埋められ、<span class="math notranslate nohighlight">\(x \ne y\)</span> ならば <span class="math notranslate nohighlight">\(x - y \ne 0\)</span> が保証される（段階的アンダーフロー）。ただし非正規化数では仮数の有効桁が減るので、相対的な精度は落ちる。実行結果の <code class="docutils literal notranslate"><span class="pre">1e-310</span></code> は非正規化数で、仮数部の先頭に 0 が並んでいる。</p></li>
+<li><p><strong>無限大</strong>（<span class="math notranslate nohighlight">\(\pm\infty\)</span>）: 結果が最大の数を超えたとき（オーバーフロー）や、<span class="math notranslate nohighlight">\(1/0\)</span> などで生じる。<code class="docutils literal notranslate"><span class="pre">1e308</span> <span class="pre">*</span> <span class="pre">10</span></code> は <code class="docutils literal notranslate"><span class="pre">inf</span></code> になる。</p></li>
+<li><p><strong>NaN</strong>: <span class="math notranslate nohighlight">\(0/0\)</span>、<span class="math notranslate nohighlight">\(\infty - \infty\)</span>、負の数の平方根（実数として計算した場合）など、結果が定義できない演算で生じる。NaN はそれ自身を含むどの数とも等しくない（<code class="docutils literal notranslate"><span class="pre">nan</span> <span class="pre">==</span> <span class="pre">nan</span></code> は <code class="docutils literal notranslate"><span class="pre">False</span></code>）。NaN かどうかの判定には <code class="docutils literal notranslate"><span class="pre">math.isnan</span></code> や <code class="docutils literal notranslate"><span class="pre">np.isnan</span></code> を使う。</p></li>
+<li><p><strong>符号付きゼロ</strong>: <span class="math notranslate nohighlight">\(+0\)</span> と <span class="math notranslate nohighlight">\(-0\)</span> は比較では等しいが、<span class="math notranslate nohighlight">\(1/(+0) = +\infty\)</span>、<span class="math notranslate nohighlight">\(1/(-0) = -\infty\)</span> のように振る舞いが異なる。</p></li>
+</ul>
+<p>Python の <code class="docutils literal notranslate"><span class="pre">float</span></code> の演算では、<span class="math notranslate nohighlight">\(1/0\)</span> は NaN や無限大を返さずに <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code> の例外になり、<code class="docutils literal notranslate"><span class="pre">math.sqrt(-1)</span></code> も例外になる。一方、NumPy の配列の演算では IEEE 754 の規則どおり <code class="docutils literal notranslate"><span class="pre">inf</span></code> や <code class="docutils literal notranslate"><span class="pre">nan</span></code> を返し、警告を出すだけで計算を続ける。数値計算で NaN が出たときは、どこで最初に生じたかをさかのぼって調べる必要がある。</p>
+</section>
+</section>
+<section id="ch02-epsilon">
+<span id="id7"></span><h2><span class="section-number">2.3. </span>計算機イプシロンと丸め<a class="headerlink" href="#ch02-epsilon" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3><span class="section-number">2.3.1. </span>計算機イプシロン<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><strong>計算機イプシロン</strong>（machine epsilon）<span class="math notranslate nohighlight">\(\eps\)</span> を、<strong>1 と、1 より大きい最小の浮動小数点数との差</strong>と定義する。仮数が <span class="math notranslate nohighlight">\(p\)</span> 桁なら、1 の次の数は <span class="math notranslate nohighlight">\(1 + 2^{-(p-1)}\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-eps">
+<span class="eqno">(2.2)<a class="headerlink" href="#equation-eq-ch02-eps" title="Link to this equation"></a></span>\[\eps = 2^{1-p}\]</div>
+<p>であり、倍精度では <span class="math notranslate nohighlight">\(\eps = 2^{-52} \approx 2.22 \times 10^{-16}\)</span>、単精度では <span class="math notranslate nohighlight">\(\eps = 2^{-23} \approx 1.19 \times 10^{-7}\)</span> である。<span class="math notranslate nohighlight">\(\eps\)</span> は、1 の近くでの浮動小数点数の間隔そのものである。</p>
+<p>計算機イプシロンの定義は文献によって異なり、ここでの <span class="math notranslate nohighlight">\(\eps\)</span> の半分の値（次に述べる単位丸め誤差 <span class="math notranslate nohighlight">\(u\)</span>）を計算機イプシロンと呼ぶ文献もある。本書の <span class="math notranslate nohighlight">\(\eps\)</span> は NumPy の <code class="docutils literal notranslate"><span class="pre">np.finfo(float).eps</span></code> と一致する。</p>
+<p>計算機イプシロンは、<span class="math notranslate nohighlight">\(1 + \varepsilon &gt; 1\)</span> となる 2 のべき乗 <span class="math notranslate nohighlight">\(\varepsilon\)</span> を半分ずつ小さくしていく方法でも求められる。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 2.2 </span><span class="caption-text">machine_epsilon.py（計算機イプシロンを求める）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">machine_epsilon</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;1 + eps &gt; 1 となる 2 のべき乗の eps のうち最小のもの（計算機イプシロン）を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Returns:</span>
+<span class="linenos"> 5</span><span class="sd">        倍精度の計算機イプシロン（2^-52）。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">eps</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="linenos"> 8</span>    <span class="k">while</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">eps</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>  <span class="c1"># eps / 2 を足しても 1 より大きければ、さらに半分にする</span>
+<span class="linenos"> 9</span>        <span class="n">eps</span> <span class="o">/=</span> <span class="mi">2</span>
+<span class="linenos">10</span>    <span class="k">return</span> <span class="n">eps</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/4ae2d93376d60721c0a7960f4001ff06/machine_epsilon.py"><code class="xref download docutils literal notranslate"><span class="pre">machine_epsilon.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ループで求めた eps (float64) = 2.220446e-16 = 2^-52
+np.finfo(float).eps          = 2.220446e-16
+ループで求めた eps (float32) = 1.192093e-07 = 2^-23
+単位丸め誤差 u = eps / 2     = 1.110223e-16
+1 + u   == 1 -&gt; True（ちょうど中間なので偶数側の 1 に丸める）
+1 + 2u  == 1 -&gt; False
+
+数 x と、x の次に大きい浮動小数点数との間隔 np.spacing(x)
+         x   spacing(x)  spacing(x)/x
+         1   2.2204e-16    2.2204e-16
+       1.5   2.2204e-16    1.4803e-16
+         2   4.4409e-16    2.2204e-16
+     1e+03   1.1369e-13    1.1369e-16
+     1e+08   1.4901e-08    1.4901e-16
+     1e+16   2.0000e+00    2.0000e-16
+
+10 進数を倍精度に丸めたときの相対誤差（厳密に計算）
+       x    (fl(x) - x) / x  |.| / u
+    1/10       5.551115e-17   0.5000
+     1/3      -5.551115e-17   0.5000
+     2/3      -5.551115e-17   0.5000
+    7/10      -6.344132e-17   0.5714
+  1/1000       2.081668e-17   0.1875
+0.1 の倍精度での厳密な値 = 3602879701896397/36028797018963968
+                         = 0.1000000000000000055511151231257827021181583404541015625
+</pre></div>
+</div>
+<p>ループで求めた値は <code class="docutils literal notranslate"><span class="pre">np.finfo(float).eps</span></code> と一致し、<span class="math notranslate nohighlight">\(2^{-52}\)</span> である。<code class="docutils literal notranslate"><span class="pre">np.spacing(x)</span></code> は <span class="math notranslate nohighlight">\(x\)</span> とその次に大きい浮動小数点数との間隔を返す。間隔そのものは <span class="math notranslate nohighlight">\(x\)</span> とともに大きくなり、<span class="math notranslate nohighlight">\(x = 10^{16}\)</span> では 2 にもなる（つまり <span class="math notranslate nohighlight">\(10^{16} + 1\)</span> は表せない）。しかし、間隔を <span class="math notranslate nohighlight">\(x\)</span> で割った相対的な間隔は常に <span class="math notranslate nohighlight">\(\eps/2\)</span> から <span class="math notranslate nohighlight">\(\eps\)</span> の間にある。<a class="reference internal" href="#fig-ch02-spacing"><span class="std std-numref">図 2.3</span></a> は、この相対的な間隔を <span class="math notranslate nohighlight">\(x\)</span> に対して描いたもので、<span class="math notranslate nohighlight">\(x\)</span> が 2 のべき乗のところで <span class="math notranslate nohighlight">\(\eps\)</span> に跳ね上がり、次の 2 のべき乗に向かって <span class="math notranslate nohighlight">\(\eps/2\)</span> まで下がるのこぎり形になる。</p>
+<figure class="align-default" id="fig-ch02-spacing">
+<a class="reference internal image-reference" href="_images/fig_ch02_spacing.svg"><img alt="_images/fig_ch02_spacing.svg" src="_images/fig_ch02_spacing.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.3 </span><span class="caption-text">隣り合う倍精度の数の相対的な間隔 <code class="docutils literal notranslate"><span class="pre">np.spacing(x)</span> <span class="pre">/</span> <span class="pre">x</span></code>（<span class="math notranslate nohighlight">\(\eps\)</span> を 1 とした値）</span><a class="headerlink" href="#fig-ch02-spacing" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id9">
+<h3><span class="section-number">2.3.2. </span>丸めと単位丸め誤差<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>実数 <span class="math notranslate nohighlight">\(x\)</span> を浮動小数点数で表すには、<span class="math notranslate nohighlight">\(x\)</span> に近い浮動小数点数を選ぶ。これを<strong>丸め</strong>（rounding）といい、丸めた結果を <span class="math notranslate nohighlight">\(\mathrm{fl}(x)\)</span> と書く。IEEE 754 の既定の丸め方は「最も近い数に丸め、ちょうど中間の場合は仮数の最後のビットが 0（偶数）になる側に丸める」（round to nearest, ties to even）である。</p>
+<p>最も近い数に丸めるので、丸めの誤差は数の間隔の半分以下である。相対的な間隔は <span class="math notranslate nohighlight">\(\eps\)</span> 以下なので、次が成り立つ。<span class="math notranslate nohighlight">\(x\)</span> が正規化数の範囲にあるとき、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-fl">
+<span class="eqno">(2.3)<a class="headerlink" href="#equation-eq-ch02-fl" title="Link to this equation"></a></span>\[\mathrm{fl}(x) = x(1 + \delta), \qquad |\delta| \le u, \qquad u = \frac{\eps}{2} = 2^{-p}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(u\)</span> を<strong>単位丸め誤差</strong>（unit roundoff）という。倍精度では <span class="math notranslate nohighlight">\(u = 2^{-53} \approx 1.11 \times 10^{-16}\)</span> である。式 <a class="reference internal" href="#equation-eq-ch02-fl">(2.3)</a> は「浮動小数点数に丸めると、相対誤差が <span class="math notranslate nohighlight">\(u\)</span> 以下の誤差が加わる」ことを意味し、本書の誤差解析の出発点になる。</p>
+<p>実行結果の後半では、いくつかの有理数を倍精度に丸めたときの相対誤差を、<code class="docutils literal notranslate"><span class="pre">fractions.Fraction</span></code> を使って厳密に計算している。どの数でも <span class="math notranslate nohighlight">\(|\delta| / u \le 1\)</span> であり、式 <a class="reference internal" href="#equation-eq-ch02-fl">(2.3)</a> が成り立っている。<span class="math notranslate nohighlight">\(0.1\)</span> の倍精度での厳密な値は <span class="math notranslate nohighlight">\(3602879701896397 / 2^{55}\)</span> で、10 進数で書くと <span class="math notranslate nohighlight">\(0.1000000000000000055511\ldots\)</span> である。<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">u</span> <span class="pre">==</span> <span class="pre">1</span></code> が <code class="docutils literal notranslate"><span class="pre">True</span></code> になるのは、<span class="math notranslate nohighlight">\(1 + u\)</span> がちょうど 1 と <span class="math notranslate nohighlight">\(1 + \eps\)</span> の中間にあり、偶数側の 1 に丸められるためである。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">2.3.3. </span>浮動小数点数の演算の誤差<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>2 つの浮動小数点数 <span class="math notranslate nohighlight">\(x, y\)</span> の四則演算の結果は、一般に浮動小数点数ではない（たとえば積の仮数は約 <span class="math notranslate nohighlight">\(2p\)</span> 桁になる）。IEEE 754 は、四則演算と平方根について「正確な結果を計算してから丸めたもの」を返すことを要求している。したがって、演算を <span class="math notranslate nohighlight">\(\circ \in \{+, -, \times, /\}\)</span> とすると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-model">
+<span class="eqno">(2.4)<a class="headerlink" href="#equation-eq-ch02-model" title="Link to this equation"></a></span>\[\mathrm{fl}(x \circ y) = (x \circ y)(1 + \delta), \qquad |\delta| \le u\]</div>
+<p>が成り立つ（結果がオーバーフローやアンダーフローを起こさない場合）。これを浮動小数点演算の<strong>標準モデル</strong>という。1 回の演算の相対誤差は <span class="math notranslate nohighlight">\(u\)</span> 以下と小さい。問題は、この小さな誤差が多数回の演算で積み重なったり、後の演算で拡大されたりすることである。本章の残りと <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>では、その積み重なりと拡大を調べる。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch02-model">(2.4)</a> から分かる実用上の注意として、浮動小数点数の計算結果を <code class="docutils literal notranslate"><span class="pre">==</span></code> で比較してはならない。<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> の例のように、数学的に等しい式でも計算の順序や丸めの違いで結果が最後の数ビット異なる。比較には許容誤差を指定する <code class="docutils literal notranslate"><span class="pre">math.isclose(a,</span> <span class="pre">b,</span> <span class="pre">rel_tol=...,</span> <span class="pre">abs_tol=...)</span></code> や <code class="docutils literal notranslate"><span class="pre">np.isclose</span></code> / <code class="docutils literal notranslate"><span class="pre">np.allclose</span></code> を使う。<code class="docutils literal notranslate"><span class="pre">math.isclose</span></code> の既定は相対許容誤差 <span class="math notranslate nohighlight">\(10^{-9}\)</span>、絶対許容誤差 0 であり、<code class="docutils literal notranslate"><span class="pre">np.isclose</span></code> の既定は相対許容誤差 <span class="math notranslate nohighlight">\(10^{-5}\)</span>、絶対許容誤差 <span class="math notranslate nohighlight">\(10^{-8}\)</span> である。<code class="docutils literal notranslate"><span class="pre">np.isclose</span></code> の既定の絶対許容誤差は、<span class="math notranslate nohighlight">\(10^{-8}\)</span> より小さい量を比べると何でも「等しい」と判定してしまうので、扱う量の大きさに合わせて指定するのがよい。</p>
+</section>
+</section>
+<section id="ch02-error-types">
+<span id="id11"></span><h2><span class="section-number">2.4. </span>誤差の種類<a class="headerlink" href="#ch02-error-types" title="Link to this heading"></a></h2>
+<p>数値計算の結果に含まれる誤差は、その原因によって次の 4 つに分けられる。</p>
+<table class="docutils align-default" id="tab-ch02-error-types">
+<caption><span class="caption-number">表 2.2 </span><span class="caption-text">誤差の種類</span><a class="headerlink" href="#tab-ch02-error-types" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 45.0%" />
+<col style="width: 37.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>種類</p></th>
+<th class="head"><p>原因</p></th>
+<th class="head"><p>例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>丸め誤差</p></td>
+<td><p>数を有限桁の浮動小数点数で表し、演算のたびに丸めること</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.1\)</span> を正確に表せない、<span class="math notranslate nohighlight">\(1 + 10^{-17}\)</span> が 1 になる</p></td>
+</tr>
+<tr class="row-odd"><td><p>打ち切り誤差</p></td>
+<td><p>無限の操作（極限・無限級数・反復）を有限で打ち切ること</p></td>
+<td><p>差分による微分の近似、テイラー級数を有限項で止める、反復法を有限回で止める</p></td>
+</tr>
+<tr class="row-even"><td><p>モデル誤差</p></td>
+<td><p>現象を数式で表すときに単純化すること</p></td>
+<td><p>空気抵抗を無視する、<span class="math notranslate nohighlight">\(\sin\theta \approx \theta\)</span> と近似する</p></td>
+</tr>
+<tr class="row-odd"><td><p>データの誤差</p></td>
+<td><p>入力データ（測定値、物性値）が不正確であること</p></td>
+<td><p>測定器の精度、有効数字 3 桁の物性値</p></td>
+</tr>
+</tbody>
+</table>
+<p>丸め誤差と打ち切り誤差は数値計算の方法に由来し、本書の主な対象である。モデル誤差とデータの誤差は数値計算では減らせないが、<a class="reference internal" href="ch01_introduction.html#ch01"><span class="std std-ref">1 章</span></a>で述べたように、計算の目標精度を決めるときの基準になる。データに 3 桁の精度しかないのに、数値計算の誤差を <span class="math notranslate nohighlight">\(10^{-12}\)</span> まで減らしても意味は無い。</p>
+<section id="id12">
+<h3><span class="section-number">2.4.1. </span>打ち切り誤差と丸め誤差の兼ね合い<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>打ち切り誤差と丸め誤差は、しばしば逆の方向に働く。典型的な例として、関数 <span class="math notranslate nohighlight">\(f\)</span> の微分係数 <span class="math notranslate nohighlight">\(f'(x)\)</span> を前進差分</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-forward">
+<span class="eqno">(2.5)<a class="headerlink" href="#equation-eq-ch02-forward" title="Link to this equation"></a></span>\[D_h f(x) = \frac{f(x + h) - f(x)}{h}\]</div>
+<p>で近似する場合を考える（数値微分は <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>で詳しく扱う）。テイラー展開（<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a>）<span class="math notranslate nohighlight">\(f(x + h) = f(x) + h f'(x) + \frac{h^2}{2} f''(\xi)\)</span>（<span class="math notranslate nohighlight">\(\xi\)</span> は <span class="math notranslate nohighlight">\(x\)</span> と <span class="math notranslate nohighlight">\(x + h\)</span> の間の数）より、</p>
+<div class="math notranslate nohighlight">
+\[D_h f(x) - f'(x) = \frac{h}{2} f''(\xi)\]</div>
+<p>なので、打ち切り誤差はおよそ <span class="math notranslate nohighlight">\(\frac{h}{2}|f''(x)|\)</span> であり、<span class="math notranslate nohighlight">\(h\)</span> に比例して減る。一方、<span class="math notranslate nohighlight">\(f(x + h)\)</span> と <span class="math notranslate nohighlight">\(f(x)\)</span> を計算するときにそれぞれ相対誤差 <span class="math notranslate nohighlight">\(u\)</span> 程度の丸め誤差が入るとすると、分子の誤差は最大で <span class="math notranslate nohighlight">\(2u|f(x)|\)</span> 程度であり、それを <span class="math notranslate nohighlight">\(h\)</span> で割るので、丸め誤差は最大で <span class="math notranslate nohighlight">\(2u|f(x)|/h\)</span> 程度になる。これは <span class="math notranslate nohighlight">\(h\)</span> を小さくするほど大きくなる。合計の誤差の目安</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-tradeoff">
+<span class="eqno">(2.6)<a class="headerlink" href="#equation-eq-ch02-tradeoff" title="Link to this equation"></a></span>\[E(h) = \frac{h}{2}|f''(x)| + \frac{2u|f(x)|}{h}\]</div>
+<p>は、<span class="math notranslate nohighlight">\(h = 2\sqrt{u |f(x)| / |f''(x)|}\)</span> で最小になり、そのときの誤差は <span class="math notranslate nohighlight">\(2\sqrt{u |f(x)\,f''(x)|}\)</span>、すなわち <span class="math notranslate nohighlight">\(\sqrt{u} \approx 10^{-8}\)</span> 程度である。前進差分では、どれほど <span class="math notranslate nohighlight">\(h\)</span> を工夫しても約 8 桁の精度しか得られない。</p>
+<p><span class="math notranslate nohighlight">\(f(x) = \sin x\)</span> の <span class="math notranslate nohighlight">\(x = 1\)</span> での微分で確かめる。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 2.3 </span><span class="caption-text">truncation_rounding.py（前進差分）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">forward_difference</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;前進差分 (f(x + h) - f(x)) / h で f&#39;(x) を近似する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 微分する関数。</span>
+<span class="linenos"> 6</span><span class="sd">        x: 微分係数を求める点。</span>
+<span class="linenos"> 7</span><span class="sd">        h: 刻み幅（正）。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        f&#39;(x) の近似値。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">h</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/a2e1e86bcdfae4fc9ed7fdb7f8f5aa6b/truncation_rounding.py"><code class="xref download docutils literal notranslate"><span class="pre">truncation_rounding.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。trunc は打ち切り誤差の目安 <span class="math notranslate nohighlight">\(h|f''(x)|/2\)</span>、round は丸め誤差の上限の目安 <span class="math notranslate nohighlight">\(2u|f(x)|/h\)</span> である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>f(x) = sin x の x = 1 での微分を前進差分で近似する
+       h               approx       error  trunc ~ h/2  round ~ 2u/h
+   1e-01   0.4973637525353891   4.294e-02    4.207e-02     1.868e-15
+   1e-02   0.5360859810118690   4.216e-03    4.207e-03     1.868e-14
+   1e-03   0.5398814803603269   4.208e-04    4.207e-04     1.868e-13
+   1e-04   0.5402602314186211   4.207e-05    4.207e-05     1.868e-12
+   1e-05   0.5402980985058647   4.207e-06    4.207e-06     1.868e-11
+   1e-06   0.5403018851213304   4.207e-07    4.207e-07     1.868e-10
+   1e-07   0.5403022640404487   4.183e-08    4.207e-08     1.868e-09
+   1e-08   0.5403023028982545   2.970e-09    4.207e-09     1.868e-08
+   1e-09   0.5403023584094058   5.254e-08    4.207e-10     1.868e-07
+   1e-10   0.5403022473871033   5.848e-08    4.207e-11     1.868e-06
+   1e-11   0.5403011371640787   1.169e-06    4.207e-12     1.868e-05
+   1e-12   0.5403455460850637   4.324e-05    4.207e-13     1.868e-04
+   1e-13   0.5395683899678261   7.339e-04    4.207e-14     1.868e-03
+   1e-14   0.5440092820663267   3.707e-03    4.207e-15     1.868e-02
+   1e-15   0.5551115123125783   1.481e-02    4.207e-16     1.868e-01
+最適な刻み幅の目安 2 sqrt(u) = 2.107e-08
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(h \ge 10^{-7}\)</span> では誤差が打ち切り誤差の目安とよく一致し、<span class="math notranslate nohighlight">\(h\)</span> を 10 分の 1 にするごとに誤差も 10 分の 1 になる。誤差は <span class="math notranslate nohighlight">\(h = 10^{-8}\)</span> 付近で最小（約 <span class="math notranslate nohighlight">\(3 \times 10^{-9}\)</span>）となり、それより <span class="math notranslate nohighlight">\(h\)</span> を小さくすると逆に増え、<span class="math notranslate nohighlight">\(h = 10^{-15}\)</span> では 2 桁しか正しくない。<a class="reference internal" href="#fig-ch02-tradeoff"><span class="std std-numref">図 2.4</span></a> はこれを両対数グラフに描いたもので、誤差は V 字形になる。右側の直線部分が打ち切り誤差、左側のばらついた部分が丸め誤差である。丸め誤差は目安の線より小さいことが多いが、これは目安が上限（最悪の場合）を表しているためである。</p>
+<figure class="align-default" id="fig-ch02-tradeoff">
+<a class="reference internal image-reference" href="_images/fig_ch02_tradeoff.svg"><img alt="_images/fig_ch02_tradeoff.svg" src="_images/fig_ch02_tradeoff.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.4 </span><span class="caption-text">前進差分の誤差と刻み幅 <span class="math notranslate nohighlight">\(h\)</span> の関係（打ち切り誤差と丸め誤差の兼ね合い）</span><a class="headerlink" href="#fig-ch02-tradeoff" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この V 字形のグラフは、数値微分（<a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>）だけでなく、常微分方程式の解法で刻み幅を極端に小さくした場合など、さまざまな場面に現れる。<strong>刻み幅を小さくすれば精度が上がるとは限らない</strong>ことを覚えておいてほしい。</p>
+</section>
+</section>
+<section id="ch02-relative">
+<span id="id13"></span><h2><span class="section-number">2.5. </span>絶対誤差と相対誤差、有効桁数<a class="headerlink" href="#ch02-relative" title="Link to this heading"></a></h2>
+<p>真の値を <span class="math notranslate nohighlight">\(x\)</span>、近似値を <span class="math notranslate nohighlight">\(\hat{x}\)</span> とする。誤差の大きさの測り方には次の 2 つがある。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-abs-rel">
+<span class="eqno">(2.7)<a class="headerlink" href="#equation-eq-ch02-abs-rel" title="Link to this equation"></a></span>\[\text{absolute error} = |\hat{x} - x|, \qquad \text{relative error} = \frac{|\hat{x} - x|}{|x|} \quad (x \ne 0)\]</div>
+<p>前者を<strong>絶対誤差</strong>、後者を<strong>相対誤差</strong>という。絶対誤差は量の単位を持ち、相対誤差は単位を持たない。<span class="math notranslate nohighlight">\(1\ \mathrm{mm}\)</span> の誤差は、<span class="math notranslate nohighlight">\(1\ \mathrm{m}\)</span> の長さを測る場合には小さいが、<span class="math notranslate nohighlight">\(1\ \mathrm{\mu m}\)</span> の部品を測る場合には大きすぎる。大きさの異なる量を扱う数値計算では、多くの場合、相対誤差のほうが意味のある尺度である。浮動小数点数の丸め誤差が相対誤差で <span class="math notranslate nohighlight">\(u\)</span> 以下に抑えられること（式 <a class="reference internal" href="#equation-eq-ch02-fl">(2.3)</a>）も、相対誤差が自然な尺度であることを示している。</p>
+<p>ただし、真の値が 0 か 0 に近い場合、相対誤差は意味を失う（<span class="math notranslate nohighlight">\(x = 0\)</span> では定義できず、<span class="math notranslate nohighlight">\(x\)</span> が小さいと非常に大きくなる）。そのため、実用的な判定には絶対誤差と相対誤差を組み合わせた</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-mixed">
+<span class="eqno">(2.8)<a class="headerlink" href="#equation-eq-ch02-mixed" title="Link to this equation"></a></span>\[|\hat{x} - x| \le \mathrm{atol} + \mathrm{rtol} \cdot |x|\]</div>
+<p>の形がよく使われる。<span class="math notranslate nohighlight">\(\mathrm{rtol}\)</span> は相対許容誤差、<span class="math notranslate nohighlight">\(\mathrm{atol}\)</span> は絶対許容誤差である。<span class="math notranslate nohighlight">\(|x|\)</span> が大きいときは相対誤差による判定、<span class="math notranslate nohighlight">\(|x|\)</span> が小さいときは絶対誤差による判定になる。<code class="docutils literal notranslate"><span class="pre">np.isclose</span></code> も、SciPy の <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）の許容誤差 <code class="docutils literal notranslate"><span class="pre">rtol</span></code>・<code class="docutils literal notranslate"><span class="pre">atol</span></code> も、この形である。反復法の停止条件でも同じ考え方を使う（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。</p>
+<p>相対誤差が <span class="math notranslate nohighlight">\(10^{-k}\)</span> 程度のとき、近似値は 10 進でおよそ <span class="math notranslate nohighlight">\(k\)</span> 桁正しいという。これを<strong>有効桁数</strong>といい、相対誤差 <span class="math notranslate nohighlight">\(r\)</span> から <span class="math notranslate nohighlight">\(-\log_{10} r\)</span> で見積もれる。たとえば相対誤差 <span class="math notranslate nohighlight">\(3 \times 10^{-9}\)</span> は約 8.5 桁の精度である。倍精度の数そのものは約 16 桁の精度を持つが、計算の結果がいつも 16 桁正しいわけではない。前節の前進差分では 8 桁、次節の桁落ちの例ではさらに少ない桁しか正しくない。</p>
+</section>
+<section id="ch02-cancellation">
+<span id="id14"></span><h2><span class="section-number">2.6. </span>桁落ちと情報落ち<a class="headerlink" href="#ch02-cancellation" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3><span class="section-number">2.6.1. </span>桁落ち<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>ほぼ等しい 2 つの数の引き算で、有効な桁が大きく失われる現象を<strong>桁落ち</strong>（cancellation）という。たとえば、10 進 8 桁の精度で <span class="math notranslate nohighlight">\(a = 1.2345678\)</span>、<span class="math notranslate nohighlight">\(b = 1.2345601\)</span> が求まっているとする。<span class="math notranslate nohighlight">\(a - b = 0.0000077\)</span> は正確に計算できるが、結果の有効桁は 2 桁しかない。<span class="math notranslate nohighlight">\(a\)</span> と <span class="math notranslate nohighlight">\(b\)</span> がそれぞれ 8 桁目に誤差を含んでいれば、その誤差が差の 2 桁目に現れる。</p>
+<p>これを式で見る。<span class="math notranslate nohighlight">\(x, y\)</span> に相対誤差 <span class="math notranslate nohighlight">\(\delta_x, \delta_y\)</span>（<span class="math notranslate nohighlight">\(|\delta_x|, |\delta_y| \le \delta\)</span>）が含まれているとすると、差の相対誤差は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-cancel">
+<span class="eqno">(2.9)<a class="headerlink" href="#equation-eq-ch02-cancel" title="Link to this equation"></a></span>\[\frac{|(x(1 + \delta_x) - y(1 + \delta_y)) - (x - y)|}{|x - y|} = \frac{|x\delta_x - y\delta_y|}{|x - y|} \le \frac{|x| + |y|}{|x - y|}\,\delta\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(x \approx y\)</span> だと係数 <span class="math notranslate nohighlight">\((|x| + |y|)/|x - y|\)</span> が非常に大きくなり、入力の小さな相対誤差が拡大される。大事なのは、桁落ちは引き算そのものの誤差ではないということである。実際、<span class="math notranslate nohighlight">\(y/2 \le x \le 2y\)</span> なら <span class="math notranslate nohighlight">\(x - y\)</span> は浮動小数点数で正確に計算できる（ステルベンツの補題、Sterbenz lemma）。桁落ちは、<strong>それ以前の計算で入った誤差を、引き算が表に引き出す</strong>現象である。したがって、入力が正確な数なら引き算は問題を起こさない。問題になるのは、丸め誤差を含む計算結果どうしを引く場合である。</p>
+<p>桁落ちを避ける基本的な方法は、<strong>ほぼ等しい数の引き算が起きないように式を変形する</strong>ことである。代表的な例を 2 つ見る。</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">2.6.2. </span>2 次方程式の解の公式<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>2 次方程式 <span class="math notranslate nohighlight">\(ax^2 + bx + c = 0\)</span> の解の公式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-quadratic">
+<span class="eqno">(2.10)<a class="headerlink" href="#equation-eq-ch02-quadratic" title="Link to this equation"></a></span>\[x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\]</div>
+<p>は、<span class="math notranslate nohighlight">\(b^2 \gg |4ac|\)</span> のとき問題を起こす。このとき <span class="math notranslate nohighlight">\(\sqrt{b^2 - 4ac} \approx |b|\)</span> なので、<span class="math notranslate nohighlight">\(-b\)</span> と <span class="math notranslate nohighlight">\(\sqrt{b^2 - 4ac}\)</span> の符号が逆になるほうの解（<span class="math notranslate nohighlight">\(b &gt; 0\)</span> なら <span class="math notranslate nohighlight">\(+\)</span> を選んだ解）で桁落ちが起きる。<span class="math notranslate nohighlight">\(\sqrt{b^2 - 4ac}\)</span> の計算には丸め誤差が入っているので、それが拡大される。</p>
+<p>対策は、桁落ちしないほうの解を先に求め、もう一方の解を解と係数の関係 <span class="math notranslate nohighlight">\(x_1 x_2 = c/a\)</span> から求めることである。<span class="math notranslate nohighlight">\(q = -\frac{1}{2}\left(b + \sign(b)\sqrt{b^2 - 4ac}\right)\)</span> とおくと、<span class="math notranslate nohighlight">\(b\)</span> と <span class="math notranslate nohighlight">\(\sign(b)\sqrt{b^2 - 4ac}\)</span> は同じ符号なので足し算で桁落ちは起きず、2 つの解は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-quadratic-stable">
+<span class="eqno">(2.11)<a class="headerlink" href="#equation-eq-ch02-quadratic-stable" title="Link to this equation"></a></span>\[x_1 = \frac{q}{a}, \qquad x_2 = \frac{c}{q}\]</div>
+<p>で求められる。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 2.4 </span><span class="caption-text">cancellation.py（桁落ちを避けた 2 次方程式の解）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">quadratic_roots_stable</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;桁落ちを避けた形で 2 次方程式の実数解を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    絶対値の大きい解を、b と sqrt(D) が同じ符号で足し合わされる式で求め、</span>
+<span class="linenos"> 5</span><span class="sd">    もう一方の解は解と係数の関係 x1 * x2 = c / a から求める。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        a: 2 次の係数（0 でない）。</span>
+<span class="linenos"> 9</span><span class="sd">        b: 1 次の係数。</span>
+<span class="linenos">10</span><span class="sd">        c: 定数項。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        2 つの解（絶対値の大きい解, 絶対値の小さい解）。判別式は非負とする。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">b</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">q</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">copysign</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>  <span class="c1"># b と copysign(d, b) は同符号なので桁落ちしない</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">q</span> <span class="o">/</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span> <span class="o">/</span> <span class="n">q</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/24305dcadf9e3fccb31b5d8d7bf040bd/cancellation.py"><code class="xref download docutils literal notranslate"><span class="pre">cancellation.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><code class="docutils literal notranslate"><span class="pre">math.copysign(d,</span> <span class="pre">b)</span></code> は、絶対値が <span class="math notranslate nohighlight">\(d\)</span> で符号が <span class="math notranslate nohighlight">\(b\)</span> と同じ数を返す。<span class="math notranslate nohighlight">\(x^2 + bx + 1 = 0\)</span> の絶対値の小さい解を、解の公式そのまま（naive）と変形した式（stable）で計算した結果は次のとおりである（相対誤差は、10 進 50 桁の演算で求めた値を基準にしている）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x^2 + b x + 1 = 0 の絶対値の小さい解（厳密値はほぼ -1/b）
+       b                    naive                   stable  rel.err(naive) rel.err(stable)
+   1e+02  -1.0001000200048793e-02  -1.0001000200050014e-02       1.221e-13       0.000e+00
+   1e+04  -1.0000000111176632e-04  -1.0000000100000001e-04       1.118e-09       0.000e+00
+   1e+06  -1.0000076144933701e-06  -1.0000000000010001e-06       7.614e-06       0.000e+00
+   1e+08  -7.4505805969238281e-09  -1.0000000000000000e-08       2.549e-01       0.000e+00
+   1e+10   0.0000000000000000e+00  -1.0000000000000000e-10       1.000e+00       0.000e+00
+
+e^x - 1 の計算（expm1 は桁落ちしない専用の関数）
+       x               exp(x) - 1                 expm1(x)  rel.err(naive)
+   1e-01   1.0517091807564771e-01   1.0517091807564763e-01       7.917e-16
+   1e-04   1.0000500016671410e-04   1.0000500016667085e-04       4.324e-13
+   1e-08   9.9999999392252903e-09   1.0000000049999999e-08       1.108e-08
+   1e-12   1.0000889005823410e-12   1.0000000000005000e-12       8.890e-05
+   1e-16   0.0000000000000000e+00   9.9999999999999998e-17       1.000e+00
+
+情報落ち: 大きな数に小さな数を足す
+(1e16 + 1.0) - 1e16 = 0.0
+(1e16 - 1e16) + 1.0 = 1.0
+</pre></div>
+</div>
+<p>解の公式そのままでは、<span class="math notranslate nohighlight">\(b\)</span> が大きくなるにつれて相対誤差が増え、<span class="math notranslate nohighlight">\(b = 10^8\)</span> では 25 %、<span class="math notranslate nohighlight">\(b = 10^{10}\)</span> では解が 0 になってしまう。一方、変形した式はどの <span class="math notranslate nohighlight">\(b\)</span> でも正しく丸めた値を返している。<a class="reference internal" href="#fig-ch02-cancellation"><span class="std std-numref">図 2.5</span></a> の左は、この相対誤差を <span class="math notranslate nohighlight">\(b\)</span> に対して描いたものである。解の公式そのままの誤差はおよそ <span class="math notranslate nohighlight">\(u b^2\)</span> に比例して増える。これは、<span class="math notranslate nohighlight">\(\sqrt{b^2 - 4}\)</span> の絶対誤差が <span class="math notranslate nohighlight">\(u b\)</span> 程度であるのに対し、求める解の大きさが <span class="math notranslate nohighlight">\(1/b\)</span> 程度しかないためである。</p>
+<figure class="align-default" id="fig-ch02-cancellation">
+<a class="reference internal image-reference" href="_images/fig_ch02_cancellation.svg"><img alt="_images/fig_ch02_cancellation.svg" src="_images/fig_ch02_cancellation.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.5 </span><span class="caption-text">桁落ちによる相対誤差（左: <span class="math notranslate nohighlight">\(x^2 + bx + 1 = 0\)</span> の小さい解、右: <span class="math notranslate nohighlight">\(e^x - 1\)</span>）。誤差 0 は下端に描いた。</span><a class="headerlink" href="#fig-ch02-cancellation" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="e-x-1-expm1">
+<h3><span class="section-number">2.6.3. </span><span class="math notranslate nohighlight">\(e^x - 1\)</span> と <code class="docutils literal notranslate"><span class="pre">expm1</span></code><a class="headerlink" href="#e-x-1-expm1" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(|x|\)</span> が小さいとき、<span class="math notranslate nohighlight">\(e^x - 1\)</span> をそのまま計算すると、<span class="math notranslate nohighlight">\(e^x \approx 1\)</span> から 1 を引くので桁落ちする。<span class="math notranslate nohighlight">\(e^x\)</span> の計算結果には相対誤差 <span class="math notranslate nohighlight">\(u\)</span> 程度、すなわち絶対誤差 <span class="math notranslate nohighlight">\(u\)</span> 程度の誤差があり、それを <span class="math notranslate nohighlight">\(e^x - 1 \approx x\)</span> で割った <span class="math notranslate nohighlight">\(u/|x|\)</span> 程度が結果の相対誤差になる。実行結果の後半では、<span class="math notranslate nohighlight">\(x = 10^{-8}\)</span> で 8 桁、<span class="math notranslate nohighlight">\(x = 10^{-12}\)</span> で 4 桁しか正しくなく、<span class="math notranslate nohighlight">\(x = 10^{-16}\)</span> では <span class="math notranslate nohighlight">\(e^x\)</span> が 1 に丸められて結果が 0 になる（<a class="reference internal" href="#fig-ch02-cancellation"><span class="std std-numref">図 2.5</span></a> の右）。</p>
+<p>この計算のために、多くの言語の数学ライブラリには <span class="math notranslate nohighlight">\(e^x - 1\)</span> を直接計算する関数 <code class="docutils literal notranslate"><span class="pre">expm1</span></code>（Python では <code class="docutils literal notranslate"><span class="pre">math.expm1</span></code>、NumPy では <code class="docutils literal notranslate"><span class="pre">np.expm1</span></code>）が用意されている。同様に、<span class="math notranslate nohighlight">\(\log(1 + x)\)</span> を計算する <code class="docutils literal notranslate"><span class="pre">log1p</span></code> もある。小さな <span class="math notranslate nohighlight">\(x\)</span> に対して <span class="math notranslate nohighlight">\(\log(1 + x)\)</span> を計算すると、<span class="math notranslate nohighlight">\(1 + x\)</span> を丸めた時点で <span class="math notranslate nohighlight">\(x\)</span> の下位の桁が失われるからである。金利の計算 <span class="math notranslate nohighlight">\((1 + r)^n - 1 = \mathrm{expm1}(n\,\mathrm{log1p}(r))\)</span> などで役に立つ。</p>
+<p>桁落ちを避けるための式の変形には、ほかに次のようなものがある。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\sqrt{x + 1} - \sqrt{x} = \dfrac{1}{\sqrt{x + 1} + \sqrt{x}}\)</span>（分子の有理化。問 2.3）</p></li>
+<li><p><span class="math notranslate nohighlight">\(1 - \cos x = 2\sin^2(x/2)\)</span>（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で扱う）</p></li>
+<li><p><span class="math notranslate nohighlight">\(\log x - \log y = \log(x/y)\)</span></p></li>
+<li><p>分散の計算: <span class="math notranslate nohighlight">\(\frac{1}{n}\sum x_i^2 - \bar{x}^2\)</span> ではなく <span class="math notranslate nohighlight">\(\frac{1}{n}\sum (x_i - \bar{x})^2\)</span>（問 2.5）</p></li>
+</ul>
+</section>
+<section id="id17">
+<h3><span class="section-number">2.6.4. </span>情報落ち<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>絶対値が大きく異なる 2 つの数を足すと、小さいほうの数の下位の桁が失われる。これを<strong>情報落ち</strong>という。倍精度で <span class="math notranslate nohighlight">\(10^{16}\)</span> の近くの数の間隔は 2 なので、<span class="math notranslate nohighlight">\(10^{16} + 1\)</span> は <span class="math notranslate nohighlight">\(10^{16}\)</span> に丸められる。実行結果の最後の 2 行は、<span class="math notranslate nohighlight">\((10^{16} + 1) - 10^{16}\)</span> が 0 になり、足す順序を変えた <span class="math notranslate nohighlight">\((10^{16} - 10^{16}) + 1\)</span> は 1 になることを示している。浮動小数点数の足し算は結合法則を満たさない。</p>
+<p>1 回の情報落ちで失われる量は小さい数のほうの一部にすぎないが、大きな数に小さな数を何度も足し込む計算（総和、時間発展の計算での <span class="math notranslate nohighlight">\(t \leftarrow t + \Delta t\)</span> など）では、それが積み重なる。これが次節の総和の誤差である。</p>
+</section>
+</section>
+<section id="ch02-propagation">
+<span id="id18"></span><h2><span class="section-number">2.7. </span>誤差の伝播と総和の誤差<a class="headerlink" href="#ch02-propagation" title="Link to this heading"></a></h2>
+<section id="id19">
+<h3><span class="section-number">2.7.1. </span>関数の評価での誤差の伝播<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>入力 <span class="math notranslate nohighlight">\(x\)</span> に誤差 <span class="math notranslate nohighlight">\(\Delta x\)</span> があるとき、関数の値 <span class="math notranslate nohighlight">\(f(x)\)</span> の誤差は、テイラー展開により</p>
+<div class="math notranslate nohighlight">
+\[f(x + \Delta x) - f(x) \approx f'(x)\,\Delta x\]</div>
+<p>となる。相対誤差で書くと</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-propagation">
+<span class="eqno">(2.12)<a class="headerlink" href="#equation-eq-ch02-propagation" title="Link to this equation"></a></span>\[\frac{f(x + \Delta x) - f(x)}{f(x)} \approx \frac{x f'(x)}{f(x)} \cdot \frac{\Delta x}{x}\]</div>
+<p>であり、入力の相対誤差が係数 <span class="math notranslate nohighlight">\(x f'(x)/f(x)\)</span> 倍されて出力に伝わる。この係数の絶対値は、<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で問題の<strong>相対条件数</strong>と呼ぶ量である。たとえば <span class="math notranslate nohighlight">\(f(x) = x - 1\)</span> では係数は <span class="math notranslate nohighlight">\(x/(x - 1)\)</span> で、<span class="math notranslate nohighlight">\(x \approx 1\)</span> で大きくなる。これは式 <a class="reference internal" href="#equation-eq-ch02-cancel">(2.9)</a> の桁落ちの係数と同じものである。</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">2.7.2. </span>総和の誤差<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(n\)</span> 個の数 <span class="math notranslate nohighlight">\(x_1, \ldots, x_n\)</span> を先頭から順に足す計算 <span class="math notranslate nohighlight">\(s_k = s_{k-1} + x_k\)</span> を考える。式 <a class="reference internal" href="#equation-eq-ch02-model">(2.4)</a> より、各ステップで <span class="math notranslate nohighlight">\(\hat{s}_k = (\hat{s}_{k-1} + x_k)(1 + \delta_k)\)</span>、<span class="math notranslate nohighlight">\(|\delta_k| \le u\)</span> となる。これを展開して <span class="math notranslate nohighlight">\(u\)</span> の 2 次以上の項を無視すると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-sum-error">
+<span class="eqno">(2.13)<a class="headerlink" href="#equation-eq-ch02-sum-error" title="Link to this equation"></a></span>\[|\hat{s}_n - s_n| \lesssim (n - 1)\,u \sum_{i=1}^{n} |x_i|\]</div>
+<p>が得られる。最初のほうで足した数ほど多くの回数の丸めを受けるので、誤差の上限は項数 <span class="math notranslate nohighlight">\(n\)</span> に比例して増える。実際には丸め誤差の符号がばらつくので、誤差は上限より小さく、おおむね <span class="math notranslate nohighlight">\(\sqrt{n}\,u\)</span> に比例することが多いが、同じ数を足し続けるなど丸めの向きがそろう場合は <span class="math notranslate nohighlight">\(n u\)</span> に近くなる。</p>
+<p><strong>カハンの総和</strong>（Kahan summation、補償付き総和）は、足し算で失われた下位の桁を別の変数 <span class="math notranslate nohighlight">\(c\)</span> に保存し、次の足し算で加え戻す方法である。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 2.5 </span><span class="caption-text">kahan_sum.py（カハンの総和）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">kahan_sum</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;カハンの総和（補償付き総和）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    足し算で失われた下位の桁を補正項 c に保存し、次の足し算で加え戻す。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        x: 足し合わせる数の列。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        総和の計算値。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">s</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos">13</span>    <span class="n">c</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># これまでに失われた下位の桁（の符号を反転したもの）</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
+<span class="linenos">15</span>        <span class="n">y</span> <span class="o">=</span> <span class="n">xi</span> <span class="o">-</span> <span class="n">c</span>  <span class="c1"># 前回失われた分を加えて足す</span>
+<span class="linenos">16</span>        <span class="n">t</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">y</span>  <span class="c1"># ここで y の下位の桁が失われる</span>
+<span class="linenos">17</span>        <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span>  <span class="c1"># (t - s) は実際に足された量。y との差が失われた量</span>
+<span class="linenos">18</span>        <span class="n">s</span> <span class="o">=</span> <span class="n">t</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">s</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/8d5776adea77a952d9f0d9ef9f981a15/kahan_sum.py"><code class="xref download docutils literal notranslate"><span class="pre">kahan_sum.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>16 行目の <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">s</span> <span class="pre">+</span> <span class="pre">y</span></code> で <span class="math notranslate nohighlight">\(y\)</span> の下位の桁が失われる。17 行目の <code class="docutils literal notranslate"><span class="pre">(t</span> <span class="pre">-</span> <span class="pre">s)</span></code> は「実際に <span class="math notranslate nohighlight">\(s\)</span> に足された量」であり、<span class="math notranslate nohighlight">\(t\)</span> と <span class="math notranslate nohighlight">\(s\)</span> は近い数なのでこの引き算は正確に計算できる。それから <span class="math notranslate nohighlight">\(y\)</span> を引くと、失われた量（の符号を反転したもの）が <span class="math notranslate nohighlight">\(c\)</span> に得られ、次のステップの 15 行目で補正される。カハンの総和の誤差は</p>
+<div class="math notranslate nohighlight">
+\[|\hat{s}_n - s_n| \le \left(2u + O(n u^2)\right) \sum_{i=1}^{n} |x_i|\]</div>
+<p>で抑えられ、<span class="math notranslate nohighlight">\(n u \ll 1\)</span> である限り項数 <span class="math notranslate nohighlight">\(n\)</span> によらない。この式の変形はコンパイラの最適化で「<span class="math notranslate nohighlight">\((t - s) - y = 0\)</span>」と簡約されると意味を失うが、Python や NumPy ではそのような簡約は行われない。</p>
+<p>ほかの方法も比べておく。NumPy の <code class="docutils literal notranslate"><span class="pre">np.sum</span></code> は、配列を分割して部分和を足し合わせる<strong>ペアごとの総和</strong>（pairwise summation）を使っており、誤差の上限は <span class="math notranslate nohighlight">\(O(u \log n)\sum|x_i|\)</span> と、単純な総和よりはるかに小さい。<code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> は、途中の結果を複数の浮動小数点数で正確に保持し、最終結果を正しく丸めて返す。また、Python 3.12 以降では組み込みの <code class="docutils literal notranslate"><span class="pre">sum</span></code> も浮動小数点数に対して補償付きの総和を使う。</p>
+<p>0.1 を <span class="math notranslate nohighlight">\(n\)</span> 回足す計算と、<span class="math notranslate nohighlight">\([0, 1)\)</span> の一様乱数の総和で、これらの方法の相対誤差を比べた結果は次のとおりである。0.1 の例では <span class="math notranslate nohighlight">\(n/10\)</span> を基準にしている。格納された 0.1 は真の 0.1 と相対的に <span class="math notranslate nohighlight">\(5.6 \times 10^{-17}\)</span> 異なるが、その違いは結果を丸める幅より小さいので、正しく丸めた総和は <span class="math notranslate nohighlight">\(n/10\)</span> に一致する。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.1 を n 回足す（厳密値 n / 10 との相対誤差）
+        n       naive       kahan      np.sum   math.fsum
+       10   1.110e-16   0.000e+00   0.000e+00   0.000e+00
+     1000   1.407e-14   0.000e+00   1.421e-16   0.000e+00
+   100000   1.885e-12   0.000e+00   0.000e+00   0.000e+00
+  1000000   1.333e-11   0.000e+00   2.910e-16   0.000e+00
+
+[0, 1) の一様乱数 n 個の総和（math.fsum の値との相対誤差、シード 0）
+        n       naive       kahan      np.sum
+     1000   2.199e-16   0.000e+00   0.000e+00
+   100000   5.974e-15   0.000e+00   1.457e-16
+  1000000   1.885e-14   0.000e+00   0.000e+00
+
+0.1 を 10 回足す
+naive_sum([0.1] * 10) = 0.9999999999999999
+sum([0.1] * 10)       = 1.0（Python 3.12 以降の sum は補償付き総和）
+math.fsum([0.1] * 10) = 1.0
+</pre></div>
+</div>
+<p>単純な総和（naive）の誤差は <span class="math notranslate nohighlight">\(n\)</span> とともに増え、0.1 を <span class="math notranslate nohighlight">\(10^6\)</span> 回足すと相対誤差は <span class="math notranslate nohighlight">\(10^{-11}\)</span> に達する。カハンの総和と <code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> はこの範囲ではすべて誤差 0 であり、<code class="docutils literal notranslate"><span class="pre">np.sum</span></code> も誤差は <span class="math notranslate nohighlight">\(u\)</span> 程度にとどまる。最後の 3 行は、単純なループで 0.1 を 10 回足すと 1.0 にならないが、Python 3.12 以降の <code class="docutils literal notranslate"><span class="pre">sum</span></code> と <code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> では 1.0 になることを示している。<a class="reference internal" href="#fig-ch02-summation"><span class="std std-numref">図 2.6</span></a> は、0.1 を <span class="math notranslate nohighlight">\(n\)</span> 回足したときの相対誤差を描いたものである。単純な総和の誤差は上限 <span class="math notranslate nohighlight">\(n u\)</span> よりは小さいものの、<span class="math notranslate nohighlight">\(n\)</span> にほぼ比例して増えている。</p>
+<figure class="align-default" id="fig-ch02-summation">
+<a class="reference internal image-reference" href="_images/fig_ch02_summation.svg"><img alt="_images/fig_ch02_summation.svg" src="_images/fig_ch02_summation.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2.6 </span><span class="caption-text">0.1 を <span class="math notranslate nohighlight">\(n\)</span> 回足したときの各方法の相対誤差（誤差 0 は下端に表示）</span><a class="headerlink" href="#fig-ch02-summation" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>実務では、配列の総和には <code class="docutils literal notranslate"><span class="pre">np.sum</span></code> を、特に高い精度が必要な場合には <code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> を使えばよい。自分でループを書いて大量の数を足し込む場合（時間発展の計算で時刻を <span class="math notranslate nohighlight">\(t \leftarrow t + \Delta t\)</span> と更新する場合を含む）は、誤差が項数に比例して積み重なることを意識する必要がある。時刻は <span class="math notranslate nohighlight">\(t_i = t_0 + i\,\Delta t\)</span> のように整数の添字から毎回計算すれば、誤差は積み重ならない（問 2.4）。</p>
+</section>
+</section>
+<section id="ch02-big-o">
+<span id="id21"></span><h2><span class="section-number">2.8. </span>オーダー記法<a class="headerlink" href="#ch02-big-o" title="Link to this heading"></a></h2>
+<p>本書では、誤差の大きさと計算量の大きさを表すのに<strong>オーダー記法</strong>（<span class="math notranslate nohighlight">\(O\)</span> 記法、big O notation）を使う。同じ記号が 2 つの異なる極限で使われるので、ここで整理しておく。</p>
+<section id="h-to-0">
+<h3><span class="section-number">2.8.1. </span><span class="math notranslate nohighlight">\(h \to 0\)</span> の極限（誤差）<a class="headerlink" href="#h-to-0" title="Link to this heading"></a></h3>
+<p>関数 <span class="math notranslate nohighlight">\(E(h)\)</span> が、十分小さいすべての <span class="math notranslate nohighlight">\(h &gt; 0\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-big-o">
+<span class="eqno">(2.14)<a class="headerlink" href="#equation-eq-ch02-big-o" title="Link to this equation"></a></span>\[|E(h)| \le C h^p \qquad (C \text{ is a constant independent of } h)\]</div>
+<p>を満たすとき、<span class="math notranslate nohighlight">\(E(h) = O(h^p)\)</span>（<span class="math notranslate nohighlight">\(h \to 0\)</span>）と書く。たとえばテイラー展開 <span class="math notranslate nohighlight">\(e^h = 1 + h + O(h^2)\)</span> は、<span class="math notranslate nohighlight">\(e^h - (1 + h)\)</span> の大きさが <span class="math notranslate nohighlight">\(h \to 0\)</span> で <span class="math notranslate nohighlight">\(h^2\)</span> の定数倍以下であることを意味する。前進差分の打ち切り誤差は <span class="math notranslate nohighlight">\(O(h)\)</span>、<a class="reference internal" href="ch01_introduction.html#ch01"><span class="std std-ref">1 章</span></a>のオイラー法の誤差も <span class="math notranslate nohighlight">\(O(h)\)</span> である。</p>
+<p>誤差が <span class="math notranslate nohighlight">\(O(h^p)\)</span> の方法を <strong>p 次の方法</strong>といい、<span class="math notranslate nohighlight">\(p\)</span> を<strong>誤差の次数</strong>という。<span class="math notranslate nohighlight">\(p\)</span> が大きいほど、<span class="math notranslate nohighlight">\(h\)</span> を小さくしたときに誤差が速く減る。<span class="math notranslate nohighlight">\(h\)</span> を半分にすると、1 次の方法では誤差が約 1/2、2 次の方法では約 1/4、4 次の方法では約 1/16 になる。この関係を使って、実験から次数を求める方法を <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で説明する。</p>
+<p>なお、<span class="math notranslate nohighlight">\(O(h^p)\)</span> は上限を表すだけなので、厳密には <span class="math notranslate nohighlight">\(O(h^2)\)</span> の量は <span class="math notranslate nohighlight">\(O(h)\)</span> でもある。本書で「誤差の次数が <span class="math notranslate nohighlight">\(p\)</span>」というときは、誤差が <span class="math notranslate nohighlight">\(C h^p\)</span>（<span class="math notranslate nohighlight">\(C \ne 0\)</span>）とほぼ等しく振る舞う、つまり <span class="math notranslate nohighlight">\(p\)</span> がそれ以上大きくできない次数であることを意味する。</p>
+</section>
+<section id="n-to-infty">
+<h3><span class="section-number">2.8.2. </span><span class="math notranslate nohighlight">\(n \to \infty\)</span> の極限（計算量）<a class="headerlink" href="#n-to-infty" title="Link to this heading"></a></h3>
+<p>計算量 <span class="math notranslate nohighlight">\(W(n)\)</span> が、十分大きいすべての <span class="math notranslate nohighlight">\(n\)</span> について <span class="math notranslate nohighlight">\(W(n) \le C n^q\)</span> を満たすとき、<span class="math notranslate nohighlight">\(W(n) = O(n^q)\)</span>（<span class="math notranslate nohighlight">\(n \to \infty\)</span>）と書く。<span class="math notranslate nohighlight">\(n\)</span> 元の連立一次方程式のガウスの消去法は <span class="math notranslate nohighlight">\(\frac{2}{3}n^3 + O(n^2)\)</span> 回の演算を要するので、計算量は <span class="math notranslate nohighlight">\(O(n^3)\)</span> である（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）。行列とベクトルの積は <span class="math notranslate nohighlight">\(O(n^2)\)</span>、三重対角行列の連立一次方程式（トーマス法）は <span class="math notranslate nohighlight">\(O(n)\)</span> である。</p>
+<p>2 つの使い方の違いに注意する。誤差の <span class="math notranslate nohighlight">\(O(h^p)\)</span> では<strong>指数 p が大きいほど良い</strong>（誤差が速く減る）が、計算量の <span class="math notranslate nohighlight">\(O(n^q)\)</span> では<strong>指数 q が小さいほど良い</strong>（問題を大きくしても計算時間の増え方が緩やか）。また、オーダー記法は定数 <span class="math notranslate nohighlight">\(C\)</span> を無視するので、<span class="math notranslate nohighlight">\(h\)</span> が大きい（<span class="math notranslate nohighlight">\(n\)</span> が小さい）範囲では、次数の低い方法のほうが誤差（計算量）が小さいこともある。</p>
+<p>2 つの意味は組み合わせて使うこともできる。1 次元の問題を刻み幅 <span class="math notranslate nohighlight">\(h\)</span> で離散化すると格子点の数は <span class="math notranslate nohighlight">\(N \propto 1/h\)</span> なので、誤差 <span class="math notranslate nohighlight">\(O(h^p)\)</span> の方法では誤差は <span class="math notranslate nohighlight">\(O(N^{-p})\)</span> となる。<span class="math notranslate nohighlight">\(d\)</span> 次元の問題では格子点の数は <span class="math notranslate nohighlight">\(N \propto h^{-d}\)</span> になるので、誤差は <span class="math notranslate nohighlight">\(O(N^{-p/d})\)</span> となり、次元が高いほど同じ計算量で得られる精度が下がる。これは <a class="reference internal" href="ch11_integration.html#ch11"><span class="std std-ref">11 章</span></a>と <a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>で扱う「次元の呪い」の一つの表れである。</p>
+</section>
+</section>
+<section id="ch02-summary">
+<span id="id22"></span><h2><span class="section-number">2.9. </span>まとめ<a class="headerlink" href="#ch02-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>浮動小数点数は、数を符号・仮数・指数の組で表す。数の絶対的な間隔は数の大きさに比例して広がるが、相対的な間隔はほぼ一定である。</p></li>
+<li><p>Python の <code class="docutils literal notranslate"><span class="pre">float</span></code> は IEEE 754 の倍精度（符号 1・指数 11・仮数 52 ビット、<span class="math notranslate nohighlight">\(p = 53\)</span>）であり、10 進で約 16 桁の精度を持つ。非正規化数・無限大・NaN・符号付きゼロという特別な値がある。</p></li>
+<li><p><strong>計算機イプシロン</strong> <span class="math notranslate nohighlight">\(\eps = 2^{1-p}\)</span> は 1 とその次の数との差で、倍精度では <span class="math notranslate nohighlight">\(2^{-52} \approx 2.22 \times 10^{-16}\)</span> である。丸めの相対誤差は<strong>単位丸め誤差</strong> <span class="math notranslate nohighlight">\(u = \eps/2\)</span> 以下であり、四則演算の結果も <span class="math notranslate nohighlight">\(\mathrm{fl}(x \circ y) = (x \circ y)(1 + \delta)\)</span>、<span class="math notranslate nohighlight">\(|\delta| \le u\)</span> を満たす。</p></li>
+<li><p>誤差には、丸め誤差・打ち切り誤差・モデル誤差・データの誤差がある。打ち切り誤差と丸め誤差は逆の方向に働くことが多く、刻み幅を小さくしすぎると丸め誤差が支配的になる。</p></li>
+<li><p>誤差は相対誤差で測るのが基本であり、判定には <span class="math notranslate nohighlight">\(|\hat{x} - x| \le \mathrm{atol} + \mathrm{rtol}\,|x|\)</span> の形を使う。</p></li>
+<li><p><strong>桁落ち</strong>は、誤差を含むほぼ等しい数の引き算で有効な桁が失われる現象であり、式の変形（解の公式の改良、<code class="docutils literal notranslate"><span class="pre">expm1</span></code>、<code class="docutils literal notranslate"><span class="pre">log1p</span></code> など）で避ける。</p></li>
+<li><p>単純な総和の誤差は項数に比例して増え得る。カハンの総和、<code class="docutils literal notranslate"><span class="pre">np.sum</span></code>（ペアごとの総和）、<code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> を使えば誤差を抑えられる。</p></li>
+<li><p>オーダー記法 <span class="math notranslate nohighlight">\(O(h^p)\)</span>（誤差、<span class="math notranslate nohighlight">\(p\)</span> が大きいほど良い）と <span class="math notranslate nohighlight">\(O(n^q)\)</span>（計算量、<span class="math notranslate nohighlight">\(q\)</span> が小さいほど良い）を区別する。</p></li>
+</ul>
+</section>
+<section id="ch02-exercises">
+<span id="id23"></span><h2><span class="section-number">2.10. </span>確認問題<a class="headerlink" href="#ch02-exercises" title="Link to this heading"></a></h2>
+<p id="ex-ch02-1"><strong>問 2.1</strong>（計算・導出）IEEE 754 の単精度（符号部 1 ビット、指数部 8 ビット、バイアス 127、仮数部 23 ビット）について、計算機イプシロン、単位丸め誤差、最大の有限の数、最小の正の正規化数、最小の正の非正規化数をそれぞれ 2 のべき乗の形で求め、<code class="docutils literal notranslate"><span class="pre">np.finfo(np.float32)</span></code> の値（本文の実行結果）と比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch02-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch02-2"><strong>問 2.2</strong>（計算・導出）10 進数の 0.1 を 2 進数で表すと <span class="math notranslate nohighlight">\(0.0\dot{0}01\dot{1}\)</span>（<span class="math notranslate nohighlight">\(0.000110011001100\ldots\)</span>）と循環することを示せ。また、<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">==</span> <span class="pre">0.3</span></code> が <code class="docutils literal notranslate"><span class="pre">False</span></code> になる理由を、丸めの観点から説明し、2 つの計算結果が「等しい」かどうかを判定する適切な方法を述べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch02-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch02-3"><strong>問 2.3</strong>（実装）<span class="math notranslate nohighlight">\(x\)</span> が大きいとき、<span class="math notranslate nohighlight">\(\sqrt{x + 1} - \sqrt{x}\)</span> をそのまま計算すると桁落ちが起きる。桁落ちしない式に変形し、<span class="math notranslate nohighlight">\(x = 10^2, 10^5, 10^8, 10^{11}, 10^{14}, 10^{16}\)</span> について 2 つの計算方法の相対誤差を比べるプログラムを書け。基準の値は <code class="docutils literal notranslate"><span class="pre">decimal</span></code> モジュールの 50 桁の演算で求めよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch02-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch02-4"><strong>問 2.4</strong>（考察）次のプログラムは終了しない。その理由を説明せよ。また、時刻を <span class="math notranslate nohighlight">\(\Delta t = 0.1\)</span> ずつ進めながら <span class="math notranslate nohighlight">\(t = 1\)</span> まで計算したい場合に、どのように書けばよいかを、誤差の積み重なりの観点から述べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch02-4"><span class="std std-ref">→ 解答</span></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">t</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos">2</span><span class="k">while</span> <span class="n">t</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="n">t</span> <span class="o">+=</span> <span class="mf">0.1</span>
+</pre></div>
+</div>
+<p id="ex-ch02-5"><strong>問 2.5</strong>（実装）データ <span class="math notranslate nohighlight">\(x_1, \ldots, x_n\)</span> の分散は、<span class="math notranslate nohighlight">\(\frac{1}{n}\sum x_i^2 - \bar{x}^2\)</span>（1 パス公式）と <span class="math notranslate nohighlight">\(\frac{1}{n}\sum (x_i - \bar{x})^2\)</span>（2 パス公式）のどちらでも数学的には同じである。平均 0・分散 1 程度の乱数 10000 個に定数 <span class="math notranslate nohighlight">\(10^4, 10^6, 10^8, 10^{10}\)</span> を加えたデータで、2 つの公式の結果を比べよ。どちらの公式が、なぜ不正確になるか。データを 1 回しか読めない場合に使えるウェルフォード法（Welford's method）も試せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch02-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_introduction.html" class="btn btn-neutral float-left" title="1. はじめに" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch03_conditioning.html" class="btn btn-neutral float-right" title="3. 条件数・安定性・収束" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

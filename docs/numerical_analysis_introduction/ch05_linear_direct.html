@@ -1,0 +1,993 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. 連立一次方程式（直接法） &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="6. 連立一次方程式（反復法）" href="ch06_linear_iterative.html" />
+    <link rel="prev" title="4. 非線形方程式" href="ch04_nonlinear_equations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. 連立一次方程式（直接法）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-setting">5.1. 問題の設定と計算量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-gauss">5.2. ガウスの消去法と後退代入</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">5.2.1. 前進消去</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">5.2.2. 後退代入</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-pivot">5.3. ピボット選択</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">5.3.1. ピボットが 0 や小さい値になる場合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">5.3.2. 部分ピボット選択</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lu">5.4. LU 分解</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">5.4.1. 消去を行列の分解として見る</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">5.4.2. 実装</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-cholesky">5.5. コレスキー分解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-thomas">5.6. 三重対角行列とトーマス法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">5.6.1. 三重対角行列と LU 分解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">5.6.2. トーマス法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">5.6.3. トーマス法が安全に使える条件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-condition">5.7. ノルムと条件数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id17">5.7.1. ベクトルと行列のノルム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">5.7.2. 条件数と誤差の評価式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">5.7.3. 残差による誤差の評価</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">5.7.4. 評価式を実験で確かめる</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">5.7.5. ヒルベルト行列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch05-inverse">5.8. 逆行列を求めずに解く理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#numpyscipy">5.9. NumPy・SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id23">5.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id24">5.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>連立一次方程式（直接法）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch05">
+<span id="id1"></span><h1><span class="section-number">5. </span>連立一次方程式（直接法）<a class="headerlink" href="#ch05" title="Link to this heading"></a></h1>
+<p>この章では、連立一次方程式 <span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> を有限回の演算で解く<strong>直接法</strong>を学ぶ。連立一次方程式は数値計算で最も頻繁に解かれる問題であり、偏微分方程式の離散化（<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）、最小二乗法（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）、多変数のニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）、陰解法（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）など、本書の多くの手法が内部でこれを解いている。本章では、ガウスの消去法とその行列による表現である LU 分解を出発点に、ピボット選択が必要な理由、対称正定値行列のためのコレスキー分解、三重対角行列を <span class="math notranslate nohighlight">\(O(n)\)</span> で解くトーマス法を説明する。後半では、解の誤差を評価する道具である行列のノルムと条件数を詳しく扱い、「逆行列を求めずに解く」べき理由を誤差と計算量の両面から確かめる。大規模な疎行列に向く反復法は <a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>で扱う。</p>
+<section id="ch05-setting">
+<span id="id2"></span><h2><span class="section-number">5.1. </span>問題の設定と計算量<a class="headerlink" href="#ch05-setting" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(A\)</span> を <span class="math notranslate nohighlight">\(n \times n\)</span> の正則な行列、<span class="math notranslate nohighlight">\(\bm{b}\)</span> を長さ <span class="math notranslate nohighlight">\(n\)</span> のベクトルとし、<span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> を満たす <span class="math notranslate nohighlight">\(\bm{x}\)</span> を求める。<span class="math notranslate nohighlight">\(A\)</span> が正則なら解はただ 1 つ存在する。線形代数の授業で習うクラメルの公式は解を行列式の比で表すが、行列式を定義どおり計算すると <span class="math notranslate nohighlight">\(n!\)</span> 個の項の和になり、<span class="math notranslate nohighlight">\(n = 20\)</span> でも約 <span class="math notranslate nohighlight">\(2.4 \times 10^{18}\)</span> 項と、計算機では到底扱えない。数値計算では、次節以降のように行列を三角行列に変形する方法を使う。</p>
+<p>直接法の手間は<strong>浮動小数点演算の回数</strong>（加減乗除の回数。flop と数える）で見積もる。演算回数は実行時間の目安になり、計算機によらず比べられる。実際の実行時間はメモリアクセスやキャッシュ、BLAS・LAPACK の最適化に大きく左右されるので、本章では時間ではなく演算回数で比べる。<a class="reference internal" href="#tab-ch05-cost"><span class="std std-numref">表 5.1</span></a> に本章で扱う手法の演算回数をまとめる（<span class="math notranslate nohighlight">\(n\)</span> が大きいときの主要項）。</p>
+<table class="docutils align-default" id="tab-ch05-cost">
+<caption><span class="caption-number">表 5.1 </span><span class="caption-text">直接法の演算回数（主要項）</span><a class="headerlink" href="#tab-ch05-cost" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>計算</p></th>
+<th class="head"><p>演算回数</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LU 分解（ガウスの消去法の前進消去）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{2}{3} n^3\)</span></p></td>
+<td><p>密行列</p></td>
+</tr>
+<tr class="row-odd"><td><p>前進代入 + 後退代入</p></td>
+<td><p><span class="math notranslate nohighlight">\(2 n^2\)</span></p></td>
+<td><p>右辺 1 本あたり</p></td>
+</tr>
+<tr class="row-even"><td><p>コレスキー分解</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{3} n^3\)</span></p></td>
+<td><p>対称正定値行列</p></td>
+</tr>
+<tr class="row-odd"><td><p>トーマス法</p></td>
+<td><p><span class="math notranslate nohighlight">\(8 n\)</span></p></td>
+<td><p>三重対角行列</p></td>
+</tr>
+<tr class="row-even"><td><p>逆行列の計算</p></td>
+<td><p><span class="math notranslate nohighlight">\(2 n^3\)</span></p></td>
+<td><p>LU 分解を含む</p></td>
+</tr>
+</tbody>
+</table>
+<p>演算回数を数えるサンプルを実行すると、実際の回数と主要項の比は <span class="math notranslate nohighlight">\(n\)</span> が大きくなるにつれて 1 に近づく。<a class="reference internal" href="#fig-ch05-operation-count"><span class="std std-numref">図 5.1</span></a> は同じ結果を両対数グラフに描いたもので、傾き 3・2・1 の直線に沿っている（傾きの読み方は <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。<span class="math notranslate nohighlight">\(n\)</span> を 10 倍にすると、LU 分解の手間は 1000 倍、代入は 100 倍、トーマス法は 10 倍になる。目安として、<span class="math notranslate nohighlight">\(n = 1000\)</span> の密行列の LU 分解は約 <span class="math notranslate nohighlight">\(6.7 \times 10^8\)</span> 回の演算であり、最近の PC では 1 秒もかからないが、<span class="math notranslate nohighlight">\(n = 10^5\)</span> になると <span class="math notranslate nohighlight">\(10^{15}\)</span> 回を超え、記憶容量（<span class="math notranslate nohighlight">\(n^2\)</span> 個の成分で 80 GB）も含めて密行列の直接法は現実的でなくなる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>     n      LU 分解    2n^3/3 との比   前進・後退代入   2n^2 との比   トーマス法   8n との比
+    10    6.1500e+02   0.9225         1.9000e+02   0.9500            73    0.9125
+   100    6.6165e+05   0.9925         1.9900e+04   0.9950           793    0.9912
+  1000    6.6617e+08   0.9992         1.9990e+06   0.9995          7993    0.9991
+ 10000    6.6662e+11   0.9999         1.9999e+08   1.0000         79993    0.9999
+</pre></div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/08b7adfca7cc1750ad6b287b5052db6e/operation_count.py"><code class="xref download docutils literal notranslate"><span class="pre">operation_count.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<figure class="align-default" id="fig-ch05-operation-count">
+<a class="reference internal image-reference" href="_images/fig_ch05_operation_count.svg"><img alt="_images/fig_ch05_operation_count.svg" src="_images/fig_ch05_operation_count.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.1 </span><span class="caption-text">LU 分解・前進後退代入・トーマス法の演算回数</span><a class="headerlink" href="#fig-ch05-operation-count" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch05-gauss">
+<span id="id3"></span><h2><span class="section-number">5.2. </span>ガウスの消去法と後退代入<a class="headerlink" href="#ch05-gauss" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">5.2.1. </span>前進消去<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p><strong>ガウスの消去法</strong>（Gaussian elimination）は、方程式の行の定数倍を他の行から引く操作を繰り返して、係数行列を上三角行列に変形する方法である。第 <span class="math notranslate nohighlight">\(k\)</span> 段（<span class="math notranslate nohighlight">\(k = 1, \dots, n-1\)</span>）では、第 <span class="math notranslate nohighlight">\(k\)</span> 行を使って第 <span class="math notranslate nohighlight">\(k+1\)</span> 行以下の第 <span class="math notranslate nohighlight">\(k\)</span> 列の成分を 0 にする。対角成分 <span class="math notranslate nohighlight">\(a_{kk}^{(k)}\)</span> を<strong>ピボット</strong>と呼び、<span class="math notranslate nohighlight">\(i &gt; k\)</span> の各行について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-elimination">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-eq-ch05-elimination" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+l_{ik} &amp;= \frac{a_{ik}^{(k)}}{a_{kk}^{(k)}}, \\
+a_{ij}^{(k+1)} &amp;= a_{ij}^{(k)} - l_{ik}\, a_{kj}^{(k)} \quad (j = k, \dots, n), \\
+b_{i}^{(k+1)} &amp;= b_{i}^{(k)} - l_{ik}\, b_{k}^{(k)}
+\end{aligned}\end{split}\]</div>
+<p>と更新する。<span class="math notranslate nohighlight">\(l_{ik}\)</span> を<strong>乗数</strong>という。<span class="math notranslate nohighlight">\(n - 1\)</span> 段の後、係数行列は上三角行列 <span class="math notranslate nohighlight">\(U\)</span> になり、方程式は <span class="math notranslate nohighlight">\(U\bm{x} = \bm{y}\)</span> の形になる。この段階を<strong>前進消去</strong>と呼ぶ。</p>
+<p>第 <span class="math notranslate nohighlight">\(k\)</span> 段では、<span class="math notranslate nohighlight">\(m = n - k\)</span> 行のそれぞれについて乗数の計算に除算 1 回、行の更新に乗算と減算を <span class="math notranslate nohighlight">\(m\)</span> 回ずつ行う（第 <span class="math notranslate nohighlight">\(k\)</span> 列は 0 になることが分かっているので計算しない）。したがって係数行列の前進消去の演算回数は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-lu-count">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-eq-ch05-lu-count" title="Link to this equation"></a></span>\[\sum_{m=1}^{n-1} (2m^2 + m) = \frac{2}{3} n^3 + O(n^2)\]</div>
+<p>である。右辺の更新は <span class="math notranslate nohighlight">\(n^2\)</span> 回程度で、主要項には影響しない。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">5.2.2. </span>後退代入<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>上三角の方程式 <span class="math notranslate nohighlight">\(U\bm{x} = \bm{y}\)</span> は、最後の行から順に</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-back-substitution">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-eq-ch05-back-substitution" title="Link to this equation"></a></span>\[x_i = \frac{1}{u_{ii}} \left( y_i - \sum_{j=i+1}^{n} u_{ij} x_j \right), \qquad i = n, n-1, \dots, 1\]</div>
+<p>で解ける。これを<strong>後退代入</strong>という。第 <span class="math notranslate nohighlight">\(i\)</span> 行の計算は乗算と減算が <span class="math notranslate nohighlight">\(n - i\)</span> 回ずつと除算 1 回なので、合計は <span class="math notranslate nohighlight">\(n^2\)</span> 回である。前進消去の <span class="math notranslate nohighlight">\(\frac{2}{3}n^3\)</span> に比べれば無視できる。</p>
+<p>実装は次のとおりである。後退代入の内側の和は NumPy の内積 <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> で計算している。前進消去では、引数 <code class="docutils literal notranslate"><span class="pre">pivoting</span></code> で次節の部分ピボット選択の有無を切り替えられるようにした。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 5.1 </span><span class="caption-text">gauss_elimination.py（後退代入）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">back_substitution</span><span class="p">(</span><span class="n">U</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;上三角行列 U について U x = y を後退代入で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        U: 対角成分が 0 でない上三角行列（n x n）。</span>
+<span class="linenos"> 6</span><span class="sd">        y: 右辺のベクトル（長さ n）。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        解 x。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="c1"># x_i = (y_i - Σ_{j&gt;i} u_ij x_j) / u_ii</span>
+<span class="linenos">15</span>        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">U</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">@</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="n">U</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 5.2 </span><span class="caption-text">gauss_elimination.py（ガウスの消去法）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">gauss_elimination</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">pivoting</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ガウスの消去法（前進消去 + 後退代入）で A x = b を解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 係数行列（n x n）。書き換えないようにコピーして使う。</span>
+<span class="linenos"> 6</span><span class="sd">        b: 右辺のベクトル（長さ n）。</span>
+<span class="linenos"> 7</span><span class="sd">        pivoting: True なら部分ピボット選択を行う。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        解 x。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Raises:</span>
+<span class="linenos">13</span><span class="sd">        ZeroDivisionError: ピボットが 0 になった場合。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">19</span>        <span class="k">if</span> <span class="n">pivoting</span><span class="p">:</span>
+<span class="linenos">20</span>            <span class="c1"># 第 k 列の k 行目以下で絶対値が最大の行を k 行目と入れ替える</span>
+<span class="linenos">21</span>            <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">])))</span>
+<span class="linenos">22</span>            <span class="k">if</span> <span class="n">p</span> <span class="o">!=</span> <span class="n">k</span><span class="p">:</span>
+<span class="linenos">23</span>                <span class="n">U</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">U</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="p">:]</span>
+<span class="linenos">24</span>                <span class="n">y</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]]</span>
+<span class="linenos">25</span>        <span class="k">if</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">26</span>            <span class="k">raise</span> <span class="ne">ZeroDivisionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;第 </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> 段のピボットが 0 になった。&quot;</span><span class="p">)</span>
+<span class="linenos">27</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">28</span>            <span class="n">m</span> <span class="o">=</span> <span class="n">U</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>  <span class="c1"># 乗数</span>
+<span class="linenos">29</span>            <span class="n">U</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">:]</span>
+<span class="linenos">30</span>            <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="n">back_substitution</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/120f94f29610a010fab156987eca3ed4/gauss_elimination.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_elimination.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+</section>
+<section id="ch05-pivot">
+<span id="id6"></span><h2><span class="section-number">5.3. </span>ピボット選択<a class="headerlink" href="#ch05-pivot" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">5.3.1. </span>ピボットが 0 や小さい値になる場合<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>式 <a class="reference internal" href="#equation-eq-ch05-elimination">(5.1)</a> はピボット <span class="math notranslate nohighlight">\(a_{kk}^{(k)}\)</span> で割るので、ピボットが 0 になると計算できない。例えば <span class="math notranslate nohighlight">\(A = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\)</span> は正則（行列式は <span class="math notranslate nohighlight">\(-1\)</span>）なのに、そのままでは第 1 段で 0 で割ることになる。行を入れ替えれば問題なく解けるので、これは行列ではなく解き方の問題である。</p>
+<p>より深刻なのは、ピボットが 0 ではないが非常に小さい場合である。<span class="math notranslate nohighlight">\(\delta\)</span> を小さな正の数として</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-pivot-example">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-eq-ch05-pivot-example" title="Link to this equation"></a></span>\[\begin{split}\begin{pmatrix} \delta &amp; 1 \\ 1 &amp; 1 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+= \begin{pmatrix} 1 \\ 2 \end{pmatrix}\end{split}\]</div>
+<p>を考える。厳密解は <span class="math notranslate nohighlight">\(x_1 = 1/(1 - \delta)\)</span>、<span class="math notranslate nohighlight">\(x_2 = (1 - 2\delta)/(1 - \delta)\)</span> で、<span class="math notranslate nohighlight">\(\delta\)</span> が小さければどちらもほぼ 1 である。この行列の条件数（<a class="reference internal" href="#ch05-condition"><span class="std std-numref">5.7 節</span></a>）は約 2.6 と小さく、問題自体は全く難しくない。ところがピボット選択をせずに消去すると、乗数は <span class="math notranslate nohighlight">\(l_{21} = 1/\delta\)</span> となり、</p>
+<div class="math notranslate nohighlight">
+\[u_{22} = 1 - \frac{1}{\delta}, \qquad y_2 = 2 - \frac{1}{\delta}\]</div>
+<p>を計算することになる。<span class="math notranslate nohighlight">\(\delta = 10^{-20}\)</span> なら、<span class="math notranslate nohighlight">\(1/\delta = 10^{20}\)</span> に比べて 1 や 2 は計算機イプシロン <span class="math notranslate nohighlight">\(\eps \approx 2.2 \times 10^{-16}\)</span> より小さな相対量なので、丸めによって失われ（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>の情報落ち）、<span class="math notranslate nohighlight">\(u_{22} = -10^{20}\)</span>、<span class="math notranslate nohighlight">\(y_2 = -10^{20}\)</span> となる。後退代入で <span class="math notranslate nohighlight">\(x_2 = y_2/u_{22} = 1\)</span> は正しく求まるが、続く</p>
+<div class="math notranslate nohighlight">
+\[x_1 = \frac{1 - x_2}{\delta}\]</div>
+<p>では、<span class="math notranslate nohighlight">\(x_2\)</span> の小さな誤差が <span class="math notranslate nohighlight">\(1 - x_2\)</span> の桁落ちで相対的に大きくなり、さらに <span class="math notranslate nohighlight">\(1/\delta\)</span> 倍に拡大される。<span class="math notranslate nohighlight">\(x_2\)</span> がちょうど 1 に丸められた場合は <span class="math notranslate nohighlight">\(x_1 = 0\)</span> となり、真の値 1 とは全く違う解になる。サンプルの実行結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>例 1: 3 元連立一次方程式
+ガウスの消去法の解:    [1. 1. 2.]
+numpy.linalg.solve:  [1. 1. 2.]
+
+例 2: A = [[δ, 1], [1, 1]], b = [1, 2]（真の解は x1 = 1/(1-δ), x2 = (1-2δ)/(1-δ)）
+   δ        ピボット選択なしの解             誤差        ピボット選択ありの解             誤差
+1e-02  (1.0101010101, 0.9898989899)  4.66e-15  (1.0101010101, 0.9898989899)  2.22e-16
+1e-04  (1.0001000100, 0.9998999900)  2.81e-13  (1.0001000100, 0.9998999900)  2.22e-16
+1e-06  (1.0000010000, 0.9999990000)  5.63e-12  (1.0000010000, 0.9999990000)  2.22e-16
+1e-08  (1.0000000050, 0.9999999900)  4.98e-09  (1.0000000100, 0.9999999900)  2.22e-16
+1e-10  (1.0000000827, 0.9999999999)  8.26e-08  (1.0000000001, 0.9999999999)  0.00e+00
+1e-12  (0.9999778783, 1.0000000000)  2.21e-05  (1.0000000000, 1.0000000000)  0.00e+00
+1e-14  (0.9992007222, 1.0000000000)  7.99e-04  (1.0000000000, 1.0000000000)  0.00e+00
+1e-16  (2.2204460493, 1.0000000000)  1.22e+00  (1.0000000000, 1.0000000000)  2.22e-16
+1e-18  (0.0000000000, 1.0000000000)  1.00e+00  (1.0000000000, 1.0000000000)  0.00e+00
+1e-20  (0.0000000000, 1.0000000000)  1.00e+00  (1.0000000000, 1.0000000000)  0.00e+00
+条件数 cond(A)（δ = 1e-20）: 2.618
+</pre></div>
+</div>
+<p>ピボット選択をしない場合、誤差はおよそ <span class="math notranslate nohighlight">\(\eps/\delta\)</span> に比例して増え、<span class="math notranslate nohighlight">\(\delta \le 10^{-16}\)</span> では解が全く信用できなくなる（<span class="math notranslate nohighlight">\(\delta = 10^{-16}\)</span> では <span class="math notranslate nohighlight">\(x_1 \approx 2.22\)</span> という値さえ出ている）。一方、行を入れ替えてから解くと、<span class="math notranslate nohighlight">\(\delta\)</span> によらず誤差は <span class="math notranslate nohighlight">\(\eps\)</span> 程度である（<a class="reference internal" href="#fig-ch05-pivot-error"><span class="std std-numref">図 5.2</span></a>。誤差がちょうど 0 の点は下端に描いた）。条件数の小さい問題で解が壊れているので、これは <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で述べた「悪い問題」ではなく「悪い解き方」の典型例である。</p>
+<figure class="align-default" id="fig-ch05-pivot-error">
+<a class="reference internal image-reference" href="_images/fig_ch05_pivot_error.svg"><img alt="_images/fig_ch05_pivot_error.svg" src="_images/fig_ch05_pivot_error.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.2 </span><span class="caption-text">ピボット選択の有無による解の誤差（<span class="math notranslate nohighlight">\(A = [[\delta, 1], [1, 1]]\)</span>）</span><a class="headerlink" href="#fig-ch05-pivot-error" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id8">
+<h3><span class="section-number">5.3.2. </span>部分ピボット選択<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>小さなピボットを避けるため、第 <span class="math notranslate nohighlight">\(k\)</span> 段の消去の前に、第 <span class="math notranslate nohighlight">\(k\)</span> 列の第 <span class="math notranslate nohighlight">\(k\)</span> 行以下で絶対値が最大の成分をもつ行を探し、第 <span class="math notranslate nohighlight">\(k\)</span> 行と入れ替える。これを<strong>部分ピボット選択</strong>（partial pivoting）という。上の例では第 1 段で 2 行を入れ替え、ピボットは 1、乗数は <span class="math notranslate nohighlight">\(l_{21} = \delta\)</span> となる。</p>
+<p>部分ピボット選択をすると、すべての乗数が <span class="math notranslate nohighlight">\(|l_{ik}| \le 1\)</span> を満たす。乗数が大きいと、式 <a class="reference internal" href="#equation-eq-ch05-elimination">(5.1)</a> の更新で行列の成分が大きくなり、その大きな値に対する相対誤差 <span class="math notranslate nohighlight">\(\eps\)</span> が元の成分にとっては大きな誤差になる。乗数を 1 以下に抑えれば、消去の途中で成分が大きく成長することを（ほとんどの場合）防げる。消去の途中に現れる成分の最大値と元の行列の成分の最大値の比を<strong>増大因子</strong>という。部分ピボット選択付きのガウスの消去法で計算した解 <span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> は、増大因子が小さければ、ある小さな摂動 <span class="math notranslate nohighlight">\(\delta A\)</span>（<span class="math notranslate nohighlight">\(\|\delta A\| / \|A\|\)</span> が <span class="math notranslate nohighlight">\(\eps\)</span> の数倍程度）について <span class="math notranslate nohighlight">\((A + \delta A)\hat{\bm{x}} = \bm{b}\)</span> を正確に満たす。つまり<strong>後退安定</strong>（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）である。</p>
+<p>部分ピボット選択の増大因子は最悪の場合 <span class="math notranslate nohighlight">\(2^{n-1}\)</span> まで大きくなる行列が作れるが、実際の問題でそのような行列に出会うことは極めてまれであり、部分ピボット選択は LAPACK（したがって NumPy・SciPy）の標準になっている。行と列の両方を入れ替えて残り全体の最大成分を選ぶ<strong>完全ピボット選択</strong>はより安全だが、探索に <span class="math notranslate nohighlight">\(O(n^3)\)</span> の比較が加わるため、ほとんど使われない。なお、ある行だけを <span class="math notranslate nohighlight">\(10^{10}\)</span> 倍するなど、行ごとの尺度が極端に違う方程式では部分ピボット選択の判定が尺度に引きずられる。方程式の各行を同程度の大きさにそろえる（スケーリング）ことも、問題を立てる段階で考えておくとよい。</p>
+</section>
+</section>
+<section id="lu">
+<span id="ch05-lu"></span><h2><span class="section-number">5.4. </span>LU 分解<a class="headerlink" href="#lu" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3><span class="section-number">5.4.1. </span>消去を行列の分解として見る<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>ガウスの消去法の前進消去は、行列の分解として書き直せる。ピボット選択をしない場合、乗数を並べた単位下三角行列</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L = \begin{pmatrix}
+1 &amp; &amp; &amp; \\
+l_{21} &amp; 1 &amp; &amp; \\
+\vdots &amp; \ddots &amp; \ddots &amp; \\
+l_{n1} &amp; \cdots &amp; l_{n,n-1} &amp; 1
+\end{pmatrix}\end{split}\]</div>
+<p>と、消去で得た上三角行列 <span class="math notranslate nohighlight">\(U\)</span> について <span class="math notranslate nohighlight">\(A = LU\)</span> が成り立つ。これを <strong>LU 分解</strong>（LU decomposition）という。部分ピボット選択をする場合は、行の入れ替えを表す置換行列 <span class="math notranslate nohighlight">\(P\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-plu">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-eq-ch05-plu" title="Link to this equation"></a></span>\[PA = LU\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> は <span class="math notranslate nohighlight">\(LU\bm{x} = P\bm{b}\)</span> と同値なので、</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(L\bm{y} = P\bm{b}\)</span> を<strong>前進代入</strong>で解く（<span class="math notranslate nohighlight">\(y_i = (P\bm{b})_i - \sum_{j&lt;i} l_{ij} y_j\)</span>）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(U\bm{x} = \bm{y}\)</span> を後退代入で解く。</p></li>
+</ol>
+<p>の 2 段階で解が得られる。どちらも <span class="math notranslate nohighlight">\(n^2\)</span> 回程度の演算である。</p>
+<p>LU 分解の利点は、<span class="math notranslate nohighlight">\(O(n^3)\)</span> の分解と <span class="math notranslate nohighlight">\(O(n^2)\)</span> の代入を分離できることである。同じ係数行列で右辺だけが異なる方程式を何本も解く場合（陰解法の時間発展で毎ステップ同じ行列を使う場合など。<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）、分解は 1 回だけ行い、右辺ごとに代入だけを行えばよい。右辺が <span class="math notranslate nohighlight">\(r\)</span> 本なら手間は <span class="math notranslate nohighlight">\(\frac{2}{3}n^3 + 2rn^2\)</span> で、<span class="math notranslate nohighlight">\(r\)</span> 回消去をやり直す <span class="math notranslate nohighlight">\(\frac{2}{3}rn^3\)</span> に比べて大幅に少ない。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">5.4.2. </span>実装<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>部分ピボット選択付きの LU 分解の実装を示す。行を入れ替えるときは、<span class="math notranslate nohighlight">\(U\)</span> の行に加えて、すでに確定した <span class="math notranslate nohighlight">\(L\)</span> の部分（第 <span class="math notranslate nohighlight">\(k\)</span> 列より左）も入れ替える必要がある。行の並びは置換行列ではなく添字の配列 <code class="docutils literal notranslate"><span class="pre">perm</span></code> で表し、<span class="math notranslate nohighlight">\(PA\)</span> を <code class="docutils literal notranslate"><span class="pre">A[perm]</span></code> で表す。内側のループは外積 <code class="docutils literal notranslate"><span class="pre">np.outer</span></code> を使ってベクトル化した。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 5.3 </span><span class="caption-text">lu.py（部分ピボット選択付きの LU 分解）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">lu_decompose</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Permutation</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;部分ピボット選択付きの LU 分解 P A = L U を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 正則な正方行列（n x n）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        行の並び perm（P A は A[perm] に等しい）、単位下三角行列 L、上三角行列 U。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Raises:</span>
+<span class="linenos">11</span><span class="sd">        ZeroDivisionError: 行列が（数値的に）特異でピボットが 0 になった場合。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">15</span>    <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">])))</span>
+<span class="linenos">19</span>        <span class="k">if</span> <span class="n">p</span> <span class="o">!=</span> <span class="n">k</span><span class="p">:</span>
+<span class="linenos">20</span>            <span class="c1"># U の行、perm、L の確定済みの部分（第 k 列より左）を入れ替える</span>
+<span class="linenos">21</span>            <span class="n">U</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">U</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="p">:]</span>
+<span class="linenos">22</span>            <span class="n">perm</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">]]</span> <span class="o">=</span> <span class="n">perm</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]]</span>
+<span class="linenos">23</span>            <span class="n">L</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">L</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span>
+<span class="linenos">24</span>        <span class="k">if</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">25</span>            <span class="k">raise</span> <span class="ne">ZeroDivisionError</span><span class="p">(</span><span class="s2">&quot;行列が特異である。&quot;</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="c1"># 乗数を L に記録し、k 行目より下の行から k 行目の倍数を引く（ベクトル化した前進消去）</span>
+<span class="linenos">27</span>        <span class="n">L</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span>
+<span class="linenos">28</span>        <span class="n">U</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">],</span> <span class="n">U</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">:])</span>
+<span class="linenos">29</span>    <span class="k">return</span> <span class="n">perm</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 5.4 </span><span class="caption-text">lu.py（LU 分解を使った求解）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">lu_solve</span><span class="p">(</span><span class="n">perm</span><span class="p">:</span> <span class="n">Permutation</span><span class="p">,</span> <span class="n">L</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">U</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;LU 分解の結果を使って A x = b を解く（O(n^2) の計算量）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        perm: lu_decompose が返した行の並び。</span>
+<span class="linenos"> 6</span><span class="sd">        L: 単位下三角行列。</span>
+<span class="linenos"> 7</span><span class="sd">        U: 上三角行列。</span>
+<span class="linenos"> 8</span><span class="sd">        b: 右辺のベクトル。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        解 x。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">forward_substitution</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="n">perm</span><span class="p">])</span>  <span class="c1"># L y = P b</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">back_substitution</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>  <span class="c1"># U x = y</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/b471943db5c87d9bd83bda2bd0238f99/lu.py"><code class="xref download docutils literal notranslate"><span class="pre">lu.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>LU 分解から<strong>行列式</strong>も得られる。<span class="math notranslate nohighlight">\(\det P \cdot \det A = \det L \cdot \det U\)</span> で、<span class="math notranslate nohighlight">\(\det L = 1\)</span>、<span class="math notranslate nohighlight">\(\det U = \prod_i u_{ii}\)</span>、<span class="math notranslate nohighlight">\(\det P = \pm 1\)</span>（行の入れ替えの回数が偶数なら <span class="math notranslate nohighlight">\(+1\)</span>、奇数なら <span class="math notranslate nohighlight">\(-1\)</span>）なので</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-det">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-eq-ch05-det" title="Link to this equation"></a></span>\[\det A = (\det P) \prod_{i=1}^{n} u_{ii}\]</div>
+<p>である。<code class="docutils literal notranslate"><span class="pre">numpy.linalg.det</span></code> もこの方法で計算している。ただし、<span class="math notranslate nohighlight">\(n\)</span> が大きいと積がオーバーフローやアンダーフローを起こしやすいので、対数をとって和にする <code class="docutils literal notranslate"><span class="pre">numpy.linalg.slogdet</span></code> を使うほうが安全である。また、行列式の大きさは行列が特異に近いかどうかの目安にならない（問 5.4）。その目安は <a class="reference internal" href="#ch05-condition"><span class="std std-numref">5.7 節</span></a>の条件数である。</p>
+<p>実行結果は次のとおりである。<span class="math notranslate nohighlight">\(3 \times 3\)</span> の例では 1 行目と 2 行目が入れ替わり、<span class="math notranslate nohighlight">\(L\)</span> の成分の絶対値はすべて 1 以下になっている。1 回の分解で 3 本の右辺を解き、<span class="math notranslate nohighlight">\(n = 200\)</span> のランダム行列では SciPy の結果と <span class="math notranslate nohighlight">\(10^{-14}\)</span> 程度の差で一致した。相対残差 <span class="math notranslate nohighlight">\(\|\bm{b} - A\hat{\bm{x}}\| / (\|A\|\,\|\hat{\bm{x}}\|)\)</span> は <span class="math notranslate nohighlight">\(10^{-15}\)</span> 程度で、後退安定性から期待されるとおり <span class="math notranslate nohighlight">\(\eps\)</span> の数倍に収まっている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>行の並び perm: [1 0 2]
+L =
+[[ 1.   0.   0. ]
+ [ 0.5  1.   0. ]
+ [-0.5  1.   1. ]]
+U =
+[[ 4. -6.  0.]
+ [ 0.  4.  1.]
+ [ 0.  0.  1.]]
+||P A - L U||_max = 0.000e+00
+
+右辺を 3 本変えて解く（列ごとに lu_solve）
+  b = [ 5. -2.  9.] -&gt; x = [1. 1. 2.]
+  b = [1. 0. 0.] -&gt; x = [ 0.75  0.5  -1.  ]
+  b = [0. 1. 0.] -&gt; x = [-0.3125 -0.375   1.    ]
+
+det(A): LU から -16.000000, numpy.linalg.det -16.000000
+
+n = 200 のランダム行列: ||x - x_scipy||_inf = 1.699e-14
+相対残差 ||b - A x|| / (||A|| ||x||) = 9.671e-16
+L の成分の絶対値の最大値 = 1.000（部分ピボット選択により 1 以下）
+</pre></div>
+</div>
+<p><a class="reference internal" href="#fig-ch05-lu-structure"><span class="std std-numref">図 5.3</span></a> の上段は、<span class="math notranslate nohighlight">\(10 \times 10\)</span> の密行列の <span class="math notranslate nohighlight">\(PA\)</span>・<span class="math notranslate nohighlight">\(L\)</span>・<span class="math notranslate nohighlight">\(U\)</span> の非零成分の位置を示している。<span class="math notranslate nohighlight">\(L\)</span> と <span class="math notranslate nohighlight">\(U\)</span> を合わせると元の行列と同じ <span class="math notranslate nohighlight">\(n^2\)</span> 個の成分になり、実際の実装（LAPACK の <code class="docutils literal notranslate"><span class="pre">getrf</span></code>）では <span class="math notranslate nohighlight">\(L\)</span> と <span class="math notranslate nohighlight">\(U\)</span> を元の行列の領域に上書きして格納する。下段については <a class="reference internal" href="#ch05-thomas"><span class="std std-numref">5.6 節</span></a>で説明する。</p>
+<figure class="align-default" id="fig-ch05-lu-structure">
+<a class="reference internal image-reference" href="_images/fig_ch05_lu_structure.svg"><img alt="_images/fig_ch05_lu_structure.svg" src="_images/fig_ch05_lu_structure.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.3 </span><span class="caption-text">LU 分解の因子の非零構造（上: 密行列、下: 三重対角行列）</span><a class="headerlink" href="#fig-ch05-lu-structure" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch05-cholesky">
+<span id="id11"></span><h2><span class="section-number">5.5. </span>コレスキー分解<a class="headerlink" href="#ch05-cholesky" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(A\)</span> が<strong>対称正定値</strong>（symmetric positive definite）、つまり <span class="math notranslate nohighlight">\(A^\top = A\)</span> で、零でないすべての <span class="math notranslate nohighlight">\(\bm{x}\)</span> について <span class="math notranslate nohighlight">\(\bm{x}^\top A \bm{x} &gt; 0\)</span> が成り立つとき、<span class="math notranslate nohighlight">\(A\)</span> は対角成分が正の下三角行列 <span class="math notranslate nohighlight">\(L\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-cholesky">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-eq-ch05-cholesky" title="Link to this equation"></a></span>\[A = L L^\top\]</div>
+<p>と一意に分解できる。これを<strong>コレスキー分解</strong>（Cholesky decomposition）という。対称正定値行列は、拡散や弾性の問題の離散化（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）、最小二乗法の正規方程式（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）、共分散行列など、応用で非常によく現れる。</p>
+<p>両辺の成分を比べると、<span class="math notranslate nohighlight">\(L\)</span> の第 <span class="math notranslate nohighlight">\(j\)</span> 列は左の列から順に</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-cholesky-formula">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-eq-ch05-cholesky-formula" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+l_{jj} &amp;= \sqrt{a_{jj} - \sum_{k=1}^{j-1} l_{jk}^2}, \\
+l_{ij} &amp;= \frac{1}{l_{jj}} \left( a_{ij} - \sum_{k=1}^{j-1} l_{ik} l_{jk} \right) \quad (i &gt; j)
+\end{aligned}\end{split}\]</div>
+<p>で計算できる。対称性を使って下三角部分だけを計算するので、演算回数は LU 分解の約半分の <span class="math notranslate nohighlight">\(\frac{1}{3}n^3\)</span> で、記憶領域も半分で済む（このほかに <span class="math notranslate nohighlight">\(n\)</span> 回の平方根がある）。</p>
+<p>コレスキー分解には<strong>ピボット選択が不要</strong>という利点もある。式 <a class="reference internal" href="#equation-eq-ch05-cholesky-formula">(5.8)</a> の第 1 式から <span class="math notranslate nohighlight">\(a_{jj} = \sum_{k \le j} l_{jk}^2\)</span> なので、すべての <span class="math notranslate nohighlight">\(k\)</span> について <span class="math notranslate nohighlight">\(|l_{jk}| \le \sqrt{a_{jj}}\)</span> が成り立つ。<span class="math notranslate nohighlight">\(L\)</span> の成分が元の対角成分で抑えられ、消去の途中で成分が成長しないので、ピボット選択なしで後退安定である。逆に、平方根の中身が 0 以下になったら <span class="math notranslate nohighlight">\(A\)</span> は正定値ではない。この性質を利用して、コレスキー分解は行列が正定値かどうかの判定にも使われる。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 5.5 </span><span class="caption-text">cholesky.py（コレスキー分解）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">cholesky</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;対称正定値行列 A のコレスキー分解 A = L L^T を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 対称正定値行列（n x n）。下三角部分だけを使う。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        対角成分が正の下三角行列 L。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Raises:</span>
+<span class="linenos">11</span><span class="sd">        ValueError: A が正定値でない（平方根の中身が正でない）場合。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">14</span>    <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="c1"># l_jj = sqrt(a_jj - Σ_{k&lt;j} l_jk^2)</span>
+<span class="linenos">17</span>        <span class="n">s</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">@</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="p">:</span><span class="n">j</span><span class="p">]</span>
+<span class="linenos">18</span>        <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">19</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;第 </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2"> 段で a_jj - Σ l_jk^2 = </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> &lt;= 0 となった（正定値でない）。&quot;</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="linenos">21</span>        <span class="c1"># l_ij = (a_ij - Σ_{k&lt;j} l_ik l_jk) / l_jj  (i &gt; j)</span>
+<span class="linenos">22</span>        <span class="n">L</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="o">@</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="p">:</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">L</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/a3f1fcc049597b43248c82b8e44f820f/cholesky.py"><code class="xref download docutils literal notranslate"><span class="pre">cholesky.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>対角成分が 2、隣が <span class="math notranslate nohighlight">\(-1\)</span> の三重対角行列（1 次元の拡散方程式の差分近似で現れる行列）を分解した結果を示す。<span class="math notranslate nohighlight">\(L\)</span> は対角とその 1 つ下だけに非零成分をもつ。後半の <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{pmatrix}\)</span> は対称だが固有値 <span class="math notranslate nohighlight">\(-1\)</span> をもつので正定値ではなく、第 2 列（添字 1）で平方根の中身が負になって分解が止まっている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A =
+[[ 2. -1.  0.  0.  0.]
+ [-1.  2. -1.  0.  0.]
+ [ 0. -1.  2. -1.  0.]
+ [ 0.  0. -1.  2. -1.]
+ [ 0.  0.  0. -1.  2.]]
+L =
+[[ 1.4142  0.      0.      0.      0.    ]
+ [-0.7071  1.2247  0.      0.      0.    ]
+ [ 0.     -0.8165  1.1547  0.      0.    ]
+ [ 0.      0.     -0.866   1.118   0.    ]
+ [ 0.      0.      0.     -0.8944  1.0954]]
+||A - L L^T||_max = 4.441e-16
+numpy.linalg.cholesky との差 = 0.000e+00
+A x = (1, ..., 1) の解: [2.5 4.  4.5 4.  2.5]
+残差 ||b - A x||_inf = 1.776e-15
+
+B = [[1, 2], [2, 1]] の固有値: [-1.  3.]
+cholesky(B): 第 1 段で a_jj - Σ l_jk^2 = -3.000e+00 &lt;= 0 となった（正定値でない）。
+</pre></div>
+</div>
+</section>
+<section id="ch05-thomas">
+<span id="id12"></span><h2><span class="section-number">5.6. </span>三重対角行列とトーマス法<a class="headerlink" href="#ch05-thomas" title="Link to this heading"></a></h2>
+<section id="id13">
+<h3><span class="section-number">5.6.1. </span>三重対角行列と LU 分解<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>対角成分とその 1 つ上・1 つ下の成分だけが非零の行列を<strong>三重対角行列</strong>という。区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> で <span class="math notranslate nohighlight">\(-u''(t) = f(t)\)</span> を <span class="math notranslate nohighlight">\(n\)</span> 個の内部の格子点（間隔 <span class="math notranslate nohighlight">\(h = 1/(n+1)\)</span>）で差分近似すると、<span class="math notranslate nohighlight">\(u''(t_i) \approx (u_{i-1} - 2u_i + u_{i+1})/h^2\)</span> から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-poisson-1d">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-eq-ch05-poisson-1d" title="Link to this equation"></a></span>\[-u_{i-1} + 2u_i - u_{i+1} = h^2 f(t_i), \qquad i = 1, \dots, n\]</div>
+<p>という三重対角の連立一次方程式が得られる。境界値問題の差分法（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>）、熱方程式の陰解法やクランク・ニコルソン法（<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）、3 次スプライン（<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>）など、三重対角の方程式は本書の多くの場面で現れる。</p>
+<p>三重対角行列を密行列として LU 分解すると <span class="math notranslate nohighlight">\(\frac{2}{3}n^3\)</span> 回の演算が必要だが、ほとんどは 0 に対する無駄な計算である。ピボット選択をしなければ、三重対角行列の LU 分解の <span class="math notranslate nohighlight">\(L\)</span> は対角とその 1 つ下だけ、<span class="math notranslate nohighlight">\(U\)</span> は対角とその 1 つ上だけに非零成分をもつ（<a class="reference internal" href="#fig-ch05-lu-structure"><span class="std std-numref">図 5.3</span></a> の下段）。分解によって元々 0 だった位置に非零成分が生まれる現象を<strong>フィルイン</strong>というが、三重対角行列ではフィルインが起こらない。これを利用すると、分解と代入をあわせて <span class="math notranslate nohighlight">\(O(n)\)</span> の演算で解ける。</p>
+</section>
+<section id="id14">
+<h3><span class="section-number">5.6.2. </span>トーマス法<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>方程式を <span class="math notranslate nohighlight">\(i = 0, \dots, n-1\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-tridiagonal">
+<span class="eqno">(5.10)<a class="headerlink" href="#equation-eq-ch05-tridiagonal" title="Link to this equation"></a></span>\[a_{i-1} x_{i-1} + b_i x_i + c_i x_{i+1} = d_i\]</div>
+<p>と書く（<span class="math notranslate nohighlight">\(a\)</span> は下副対角で長さ <span class="math notranslate nohighlight">\(n-1\)</span>、<span class="math notranslate nohighlight">\(b\)</span> は対角で長さ <span class="math notranslate nohighlight">\(n\)</span>、<span class="math notranslate nohighlight">\(c\)</span> は上副対角で長さ <span class="math notranslate nohighlight">\(n-1\)</span>。<span class="math notranslate nohighlight">\(a_{-1} = c_{n-1} = 0\)</span> とみなす）。第 <span class="math notranslate nohighlight">\(i\)</span> 行を、対角成分が 1 で下副対角が 0 の形 <span class="math notranslate nohighlight">\(x_i + c'_i x_{i+1} = d'_i\)</span> に順に変形していく。第 <span class="math notranslate nohighlight">\(i-1\)</span> 行が <span class="math notranslate nohighlight">\(x_{i-1} = d'_{i-1} - c'_{i-1} x_i\)</span> の形になっていれば、これを第 <span class="math notranslate nohighlight">\(i\)</span> 行に代入して</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-thomas">
+<span class="eqno">(5.11)<a class="headerlink" href="#equation-eq-ch05-thomas" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+c'_0 &amp;= \frac{c_0}{b_0}, \qquad d'_0 = \frac{d_0}{b_0}, \\
+c'_i &amp;= \frac{c_i}{b_i - a_{i-1} c'_{i-1}}, \qquad
+d'_i = \frac{d_i - a_{i-1} d'_{i-1}}{b_i - a_{i-1} c'_{i-1}} \quad (i = 1, \dots, n-1)
+\end{aligned}\end{split}\]</div>
+<p>を得る（前進消去）。最後の行は <span class="math notranslate nohighlight">\(x_{n-1} = d'_{n-1}\)</span> となるので、あとは</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-thomas-back">
+<span class="eqno">(5.12)<a class="headerlink" href="#equation-eq-ch05-thomas-back" title="Link to this equation"></a></span>\[x_i = d'_i - c'_i x_{i+1}, \qquad i = n-2, \dots, 0\]</div>
+<p>と後退代入すればよい。この方法を<strong>トーマス法</strong>（Thomas algorithm、三重対角行列アルゴリズム、TDMA とも呼ぶ）という。中身はピボット選択をしない LU 分解そのものである。演算回数は 1 行あたり前進消去で 6 回、後退代入で 2 回の約 <span class="math notranslate nohighlight">\(8n\)</span> 回であり、記憶領域も 4 本のベクトル分の <span class="math notranslate nohighlight">\(O(n)\)</span> で済む。<span class="math notranslate nohighlight">\(n = 10^6\)</span> の方程式でも一瞬で解ける。</p>
+<p>本書の後の章（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>・<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>など）で三重対角の方程式を解くときは、次の <code class="docutils literal notranslate"><span class="pre">thomas(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d)</span></code> と同じ引数の約束（下副対角・対角・上副対角・右辺の順。副対角の長さは <span class="math notranslate nohighlight">\(n-1\)</span>）を使う。</p>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 5.6 </span><span class="caption-text">thomas.py（トーマス法）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">thomas</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;三重対角行列の連立一次方程式をトーマス法（ピボット選択なしの LU 分解）で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    解く方程式は、i = 0, ..., n-1 について</span>
+<span class="linenos"> 5</span><span class="sd">    a_{i-1} x_{i-1} + b_i x_i + c_i x_{i+1} = d_i（ただし a_{-1} = c_{n-1} = 0 とみなす）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        a: 対角の 1 つ下（下副対角）の成分（長さ n-1）。</span>
+<span class="linenos"> 9</span><span class="sd">        b: 対角成分（長さ n）。</span>
+<span class="linenos">10</span><span class="sd">        c: 対角の 1 つ上（上副対角）の成分（長さ n-1）。</span>
+<span class="linenos">11</span><span class="sd">        d: 右辺（長さ n）。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        解 x（長さ n）。</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="sd">    Raises:</span>
+<span class="linenos">17</span><span class="sd">        ZeroDivisionError: 消去の途中でピボットが 0 になった場合。</span>
+<span class="linenos">18</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">19</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">cp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 消去後の上副対角（対角を 1 に正規化した値）</span>
+<span class="linenos">21</span>    <span class="n">dp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>  <span class="c1"># 消去後の右辺</span>
+<span class="linenos">22</span>    <span class="c1"># 前進消去: 対角成分を 1 にしながら、下副対角を消す</span>
+<span class="linenos">23</span>    <span class="n">denom</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">24</span>    <span class="k">if</span> <span class="n">denom</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">25</span>        <span class="k">raise</span> <span class="ne">ZeroDivisionError</span><span class="p">(</span><span class="s2">&quot;第 0 段のピボットが 0 になった。&quot;</span><span class="p">)</span>
+<span class="linenos">26</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">27</span>        <span class="n">cp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">denom</span>
+<span class="linenos">28</span>    <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">denom</span>
+<span class="linenos">29</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">30</span>        <span class="n">denom</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">cp</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">31</span>        <span class="k">if</span> <span class="n">denom</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">32</span>            <span class="k">raise</span> <span class="ne">ZeroDivisionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;第 </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> 段のピボットが 0 になった。&quot;</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">34</span>            <span class="n">cp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">denom</span>
+<span class="linenos">35</span>        <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">denom</span>
+<span class="linenos">36</span>    <span class="c1"># 後退代入</span>
+<span class="linenos">37</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">38</span>    <span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">39</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="linenos">40</span>        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">cp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">41</span>    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/8acaca75b8e01b152c54e26a70a76315/thomas.py"><code class="xref download docutils literal notranslate"><span class="pre">thomas.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>式 <a class="reference internal" href="#equation-eq-ch05-poisson-1d">(5.9)</a> で <span class="math notranslate nohighlight">\(f = 1\)</span> とした方程式を解き、SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded</span></code> の結果、および厳密解 <span class="math notranslate nohighlight">\(u(t) = t(1-t)/2\)</span> と比べた結果を示す。<span class="math notranslate nohighlight">\(u\)</span> は 2 次式なので 2 階差分は <span class="math notranslate nohighlight">\(u''\)</span> に一致し、離散化の誤差は無い。したがって差は丸め誤差だけである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n =     10: ||x - x_solve_banded||_inf = 1.388e-17, ||x - u||_inf = 3.469e-17
+n =   1000: ||x - x_solve_banded||_inf = 3.469e-16, ||x - u||_inf = 4.581e-14
+n = 100000: ||x - x_solve_banded||_inf = 9.576e-16, ||x - u||_inf = 5.255e-11
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(n = 10^5\)</span> で誤差が <span class="math notranslate nohighlight">\(5 \times 10^{-11}\)</span> まで増えているのは、この行列の条件数が <span class="math notranslate nohighlight">\(n^2\)</span> に比例して大きくなる（<span class="math notranslate nohighlight">\(n = 10^5\)</span> で約 <span class="math notranslate nohighlight">\(4 \times 10^9\)</span>）ためである。<a class="reference internal" href="#ch05-condition"><span class="std std-numref">5.7 節</span></a>の評価式から誤差の上界は <span class="math notranslate nohighlight">\(\kappa \eps \approx 10^{-6}\)</span> 程度で、実際の誤差はそれよりずっと小さい。</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">5.6.3. </span>トーマス法が安全に使える条件<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>トーマス法はピボット選択をしないので、式 <a class="reference internal" href="#equation-eq-ch05-thomas">(5.11)</a> の分母 <span class="math notranslate nohighlight">\(b_i - a_{i-1} c'_{i-1}\)</span> が 0 や小さい値になると破綻する（<a class="reference internal" href="#ch05-pivot"><span class="std std-numref">5.3 節</span></a>と同じ理由）。次のどちらかが成り立てば、分母が 0 にならず、誤差も成長しないことが示せる。</p>
+<ul class="simple">
+<li><p><strong>優対角</strong>: すべての行で <span class="math notranslate nohighlight">\(|b_i| \ge |a_{i-1}| + |c_i|\)</span> が成り立ち、少なくとも 1 行で不等号が厳密に成り立つ（かつ行列が既約である）。このとき <span class="math notranslate nohighlight">\(|c'_i| \le 1\)</span> が保たれる。</p></li>
+<li><p><strong>対称正定値</strong>: このとき LU 分解はコレスキー分解と本質的に同じで、ピボット選択なしで安定である。</p></li>
+</ul>
+<p>式 <a class="reference internal" href="#equation-eq-ch05-poisson-1d">(5.9)</a> の行列（対角 2、隣が <span class="math notranslate nohighlight">\(-1\)</span>）は両方を満たし、拡散方程式の陰解法で現れる <span class="math notranslate nohighlight">\(I + \alpha \cdot \operatorname{tridiag}(-1, 2, -1)\)</span> も同様である。このため、本書で扱う三重対角の方程式の多くはトーマス法で安全に解ける。どちらの条件も満たさない三重対角行列（移流が強い問題の中心差分など）では、部分ピボット選択付きの帯行列ソルバーである <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded</span></code> を使う（問 5.5）。</p>
+</section>
+</section>
+<section id="ch05-condition">
+<span id="id16"></span><h2><span class="section-number">5.7. </span>ノルムと条件数<a class="headerlink" href="#ch05-condition" title="Link to this heading"></a></h2>
+<section id="id17">
+<h3><span class="section-number">5.7.1. </span>ベクトルと行列のノルム<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>解の誤差を評価するには、ベクトルや行列の「大きさ」を測る<strong>ノルム</strong>が必要である（定義は<a class="reference internal" href="appendix_a_prerequisites.html#app-a"><span class="std std-ref">付録 A</span></a> を参照）。ベクトルのノルムとしては次の 3 つがよく使われる。</p>
+<div class="math notranslate nohighlight">
+\[\|\bm{x}\|_1 = \sum_i |x_i|, \qquad
+\|\bm{x}\|_2 = \sqrt{\sum_i x_i^2}, \qquad
+\|\bm{x}\|_\infty = \max_i |x_i|\]</div>
+<p>行列のノルムには、ベクトルのノルムから誘導される<strong>作用素ノルム</strong> <span class="math notranslate nohighlight">\(\|A\| = \max_{\bm{x} \ne \bm{0}} \|A\bm{x}\| / \|\bm{x}\|\)</span> を使う。行列が最大で何倍にベクトルを引き伸ばすかを表す量であり、定義から <span class="math notranslate nohighlight">\(\|A\bm{x}\| \le \|A\|\,\|\bm{x}\|\)</span> と <span class="math notranslate nohighlight">\(\|AB\| \le \|A\|\,\|B\|\)</span> が成り立つ。各ノルムは次のように計算できる。</p>
+<div class="math notranslate nohighlight">
+\[\|A\|_1 = \max_j \sum_i |a_{ij}|, \qquad
+\|A\|_\infty = \max_i \sum_j |a_{ij}|, \qquad
+\|A\|_2 = \sigma_{\max}(A)\]</div>
+<p><span class="math notranslate nohighlight">\(\|A\|_1\)</span> は列の絶対値の和の最大値、<span class="math notranslate nohighlight">\(\|A\|_\infty\)</span> は行の絶対値の和の最大値、<span class="math notranslate nohighlight">\(\|A\|_2\)</span> は最大特異値（<span class="math notranslate nohighlight">\(A^\top A\)</span> の最大固有値の平方根）である。</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">5.7.2. </span>条件数と誤差の評価式<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>では、入力の相対的な変化が出力の相対的な変化に何倍に拡大されるかを表す量として、問題の条件数を一般的に定義した。連立一次方程式についてこれを具体的に求める。右辺 <span class="math notranslate nohighlight">\(\bm{b}\)</span> に誤差 <span class="math notranslate nohighlight">\(\delta\bm{b}\)</span> が加わり、解が <span class="math notranslate nohighlight">\(\bm{x} + \delta\bm{x}\)</span> に変わったとする。<span class="math notranslate nohighlight">\(A(\bm{x} + \delta\bm{x}) = \bm{b} + \delta\bm{b}\)</span> と <span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> の差をとると <span class="math notranslate nohighlight">\(A\,\delta\bm{x} = \delta\bm{b}\)</span>、つまり <span class="math notranslate nohighlight">\(\delta\bm{x} = A^{-1}\delta\bm{b}\)</span> なので</p>
+<div class="math notranslate nohighlight">
+\[\|\delta\bm{x}\| \le \|A^{-1}\|\,\|\delta\bm{b}\|\]</div>
+<p>である。一方、<span class="math notranslate nohighlight">\(\bm{b} = A\bm{x}\)</span> から <span class="math notranslate nohighlight">\(\|\bm{b}\| \le \|A\|\,\|\bm{x}\|\)</span>、すなわち <span class="math notranslate nohighlight">\(1/\|\bm{x}\| \le \|A\| / \|\bm{b}\|\)</span> である。2 つの不等式を掛け合わせると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-error-bound">
+<span class="eqno">(5.13)<a class="headerlink" href="#equation-eq-ch05-error-bound" title="Link to this equation"></a></span>\[\frac{\|\delta\bm{x}\|}{\|\bm{x}\|} \le \kappa(A)\, \frac{\|\delta\bm{b}\|}{\|\bm{b}\|}, \qquad
+\kappa(A) = \|A\|\,\|A^{-1}\|\]</div>
+<p>を得る。<span class="math notranslate nohighlight">\(\kappa(A)\)</span>（<span class="math notranslate nohighlight">\(\cond(A)\)</span> とも書く）を行列 <span class="math notranslate nohighlight">\(A\)</span> の<strong>条件数</strong>（condition number）という。右辺の相対誤差が解では最大で <span class="math notranslate nohighlight">\(\kappa(A)\)</span> 倍に拡大される。条件数は使うノルムによって値が変わるが、桁数はほぼ同じである。2 ノルムでは <span class="math notranslate nohighlight">\(\kappa_2(A) = \sigma_{\max}/\sigma_{\min}\)</span>（最大特異値と最小特異値の比）となり、対称行列なら絶対値最大と最小の固有値の比である。<span class="math notranslate nohighlight">\(I = AA^{-1}\)</span> から <span class="math notranslate nohighlight">\(1 = \|I\| \le \|A\|\,\|A^{-1}\|\)</span> なので常に <span class="math notranslate nohighlight">\(\kappa(A) \ge 1\)</span> であり、<span class="math notranslate nohighlight">\(A\)</span> が特異に近いほど <span class="math notranslate nohighlight">\(\kappa(A)\)</span> は大きくなる。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch05-error-bound">(5.13)</a> の等号が成り立つのは、<span class="math notranslate nohighlight">\(\bm{b}\)</span> が <span class="math notranslate nohighlight">\(A\)</span> に最も引き伸ばされる方向（2 ノルムでは最大特異値の左特異ベクトル <span class="math notranslate nohighlight">\(\bm{u}_1\)</span>）にあり、<span class="math notranslate nohighlight">\(\delta\bm{b}\)</span> が最も縮められる方向（最小特異値の左特異ベクトル <span class="math notranslate nohighlight">\(\bm{u}_n\)</span>）にある場合である。このとき <span class="math notranslate nohighlight">\(\|\bm{x}\| = \|\bm{b}\|/\sigma_{\max}\)</span>、<span class="math notranslate nohighlight">\(\|\delta\bm{x}\| = \|\delta\bm{b}\|/\sigma_{\min}\)</span> となり、比はちょうど <span class="math notranslate nohighlight">\(\kappa_2(A)\)</span> になる。つまり式 <a class="reference internal" href="#equation-eq-ch05-error-bound">(5.13)</a> の評価式は、最悪の場合として達成される上界である。</p>
+<p>係数行列 <span class="math notranslate nohighlight">\(A\)</span> 自体に誤差 <span class="math notranslate nohighlight">\(\delta A\)</span> がある場合も同様に、<span class="math notranslate nohighlight">\((A + \delta A)(\bm{x} + \delta\bm{x}) = \bm{b}\)</span> から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-error-bound-matrix">
+<span class="eqno">(5.14)<a class="headerlink" href="#equation-eq-ch05-error-bound-matrix" title="Link to this equation"></a></span>\[\frac{\|\delta\bm{x}\|}{\|\bm{x} + \delta\bm{x}\|} \le \kappa(A)\, \frac{\|\delta A\|}{\|A\|}\]</div>
+<p>が導ける。部分ピボット選択付きの LU 分解は後退安定で、計算した解 <span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> は <span class="math notranslate nohighlight">\(\|\delta A\|/\|A\|\)</span> が <span class="math notranslate nohighlight">\(\eps\)</span> の数倍程度の摂動を加えた方程式の厳密解である。これと式 <a class="reference internal" href="#equation-eq-ch05-error-bound-matrix">(5.14)</a> を合わせると、計算した解の相対誤差はおよそ</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-rule-of-thumb">
+<span class="eqno">(5.15)<a class="headerlink" href="#equation-eq-ch05-rule-of-thumb" title="Link to this equation"></a></span>\[\frac{\|\hat{\bm{x}} - \bm{x}\|}{\|\bm{x}\|} \lesssim \kappa(A)\, \eps\]</div>
+<p>となる。倍精度では <span class="math notranslate nohighlight">\(\eps \approx 10^{-16}\)</span> なので、<strong>条件数が</strong> <span class="math notranslate nohighlight">\(10^k\)</span> <strong>なら解の正しい桁数は約</strong> <span class="math notranslate nohighlight">\(16 - k\)</span> <strong>桁</strong>という目安が得られる。<span class="math notranslate nohighlight">\(\kappa(A)\)</span> が <span class="math notranslate nohighlight">\(1/\eps \approx 10^{16}\)</span> に達すると、解は 1 桁も信用できない。</p>
+</section>
+<section id="id19">
+<h3><span class="section-number">5.7.3. </span>残差による誤差の評価<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>真の解が分からないとき、計算した解 <span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> の良さは<strong>残差</strong> <span class="math notranslate nohighlight">\(\bm{r} = \bm{b} - A\hat{\bm{x}}\)</span> で確かめることが多い。<span class="math notranslate nohighlight">\(A(\bm{x} - \hat{\bm{x}}) = \bm{r}\)</span> なので、式 <a class="reference internal" href="#equation-eq-ch05-error-bound">(5.13)</a> で <span class="math notranslate nohighlight">\(\delta\bm{b}\)</span> を <span class="math notranslate nohighlight">\(\bm{r}\)</span> に置き換えると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-residual-bound">
+<span class="eqno">(5.16)<a class="headerlink" href="#equation-eq-ch05-residual-bound" title="Link to this equation"></a></span>\[\frac{\|\hat{\bm{x}} - \bm{x}\|}{\|\bm{x}\|} \le \kappa(A)\, \frac{\|\bm{r}\|}{\|\bm{b}\|}\]</div>
+<p>が成り立つ。残差が小さくても、条件数が大きければ誤差は大きいことがある。残差が小さいことは「解き方が良い（後退安定）」ことを示すが、「答えが正しい」ことは条件数が小さいときにしか保証されない。</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">5.7.4. </span>評価式を実験で確かめる<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>ランダムな直交行列 <span class="math notranslate nohighlight">\(U, V\)</span> と、1 から <span class="math notranslate nohighlight">\(1/\kappa\)</span> まで等比的に並ぶ特異値から <span class="math notranslate nohighlight">\(A = U\Sigma V^\top\)</span> を作ると、条件数がちょうど <span class="math notranslate nohighlight">\(\kappa\)</span> の行列が得られる。この行列でランダムな <span class="math notranslate nohighlight">\(\bm{b}\)</span> と <span class="math notranslate nohighlight">\(\delta\bm{b}\)</span> について比 <span class="math notranslate nohighlight">\((\|\delta\bm{x}\|/\|\bm{x}\|)/(\|\delta\bm{b}\|/\|\bm{b}\|)\)</span> を計算し、特異ベクトルの方向にとった最悪の場合と比べる。</p>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">リスト 5.7 </span><span class="caption-text">condition_bound.py（条件数を指定した行列）</span><a class="headerlink" href="#id31" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">matrix_with_condition</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">kappa</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;2 ノルムの条件数が kappa の n x n 行列を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    ランダムな直交行列 U, V と、1 から 1/kappa まで等比的に並ぶ特異値 Σ から A = U Σ V^T を作る。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        n: 行列の大きさ。</span>
+<span class="linenos"> 8</span><span class="sd">        kappa: 条件数（1 以上）。</span>
+<span class="linenos"> 9</span><span class="sd">        rng: 乱数生成器。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        行列 A。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">U</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">qr</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>
+<span class="linenos">15</span>    <span class="n">V</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">qr</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>
+<span class="linenos">16</span>    <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">kappa</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">A</span><span class="p">:</span> <span class="n">Matrix</span> <span class="o">=</span> <span class="n">U</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span> <span class="o">@</span> <span class="n">V</span><span class="o">.</span><span class="n">T</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">A</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/8bc15bba6c49d680f96acfbd1d83a825/condition_bound.py"><code class="xref download docutils literal notranslate"><span class="pre">condition_bound.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n = 20, ランダムな b と δb を 1000 組ずつ試す
+  κ(A)       比の中央値    比の最大値    最大値 / κ   最悪の場合の比 / κ
+  1e+02    9.911e-01     3.971e+00     3.971e-02    1.000000
+  1e+04    1.049e+00     7.622e+00     7.622e-04    1.000000
+  1e+06    9.571e-01     1.682e+01     1.682e-05    1.000000
+  1e+08    1.043e+00     2.511e+01     2.511e-07    1.000000
+  1e+10    9.834e-01     1.936e+01     1.936e-09    1.000000
+  1e+12    1.013e+00     2.253e+01     2.253e-11    1.000010
+</pre></div>
+</div>
+<p>最悪の方向では比が条件数に一致し（<span class="math notranslate nohighlight">\(\kappa = 10^{12}\)</span> で 1.00001 とわずかに 1 を超えるのは、解く計算そのものの丸め誤差のため）、式 <a class="reference internal" href="#equation-eq-ch05-error-bound">(5.13)</a> の評価式が最良の上界であることが確かめられる。一方、ランダムな方向の比は条件数によらず 1 前後で、最大でも数十にとどまっている（<a class="reference internal" href="#fig-ch05-condition-bound"><span class="std std-numref">図 5.4</span></a>）。ランダムな摂動の成分のうち、<span class="math notranslate nohighlight">\(\bm{u}_n\)</span> 方向の成分はごく一部だからである。条件数は「最悪の場合にどこまで悪くなりうるか」を表す量であり、実際の誤差がいつもその大きさになるわけではない。ただし丸め誤差の方向は選べないので、安全側の見積もりとして条件数を使う。</p>
+<figure class="align-default" id="fig-ch05-condition-bound">
+<a class="reference internal image-reference" href="_images/fig_ch05_condition_bound.svg"><img alt="_images/fig_ch05_condition_bound.svg" src="_images/fig_ch05_condition_bound.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.4 </span><span class="caption-text">右辺の摂動に対する解の相対変化の拡大率と条件数（<span class="math notranslate nohighlight">\(n = 20\)</span>）</span><a class="headerlink" href="#fig-ch05-condition-bound" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id21">
+<h3><span class="section-number">5.7.5. </span>ヒルベルト行列<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>悪条件の行列の代表例が<strong>ヒルベルト行列</strong> <span class="math notranslate nohighlight">\(H_n\)</span>（<span class="math notranslate nohighlight">\((i, j)\)</span> 成分が <span class="math notranslate nohighlight">\(1/(i + j - 1)\)</span>）である。区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> で単項式 <span class="math notranslate nohighlight">\(1, x, \dots, x^{n-1}\)</span> による最小二乗近似を行うと現れる行列で、対称正定値だが、条件数は <span class="math notranslate nohighlight">\(n\)</span> とともに指数的に増える。真の解を <span class="math notranslate nohighlight">\(\bm{x} = (1, \dots, 1)^\top\)</span> として <span class="math notranslate nohighlight">\(\bm{b} = H_n\bm{x}\)</span> を作り、<code class="docutils literal notranslate"><span class="pre">numpy.linalg.solve</span></code> で解いた結果を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 5.8 </span><span class="caption-text">hilbert_condition.py（ヒルベルト行列の実験）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">hilbert_experiment</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;n 次のヒルベルト行列 H で H x = H (1, ..., 1)^T を解き、誤差を調べる.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        n: 行列の大きさ。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        2 ノルムの条件数、解の相対誤差、相対残差 ||b - H x|| / ||b|| の組。</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">H</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">hilbert</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="n">x_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">x_true</span>
+<span class="linenos">13</span>    <span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">kappa</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cond</span><span class="p">(</span><span class="n">H</span><span class="p">))</span>
+<span class="linenos">15</span>    <span class="n">rel_err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_true</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x_true</span><span class="p">))</span>
+<span class="linenos">16</span>    <span class="n">rel_res</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">H</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">kappa</span><span class="p">,</span> <span class="n">rel_err</span><span class="p">,</span> <span class="n">rel_res</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/b385136d33e0137e913c116d12e7a3b4/hilbert_condition.py"><code class="xref download docutils literal notranslate"><span class="pre">hilbert_condition.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> n   cond(H)      相対誤差     κ·ε          相対残差     κ·(相対残差)
+ 2  1.928e+01    5.661e-16    4.281e-15    0.000e+00    0.000e+00
+ 3  5.241e+02    8.351e-15    1.164e-13    0.000e+00    0.000e+00
+ 4  1.551e+04    3.366e-14    3.445e-12    0.000e+00    0.000e+00
+ 5  4.766e+05    1.257e-12    1.058e-10    7.910e-17    3.770e-11
+ 6  1.495e+07    4.076e-11    3.320e-09    1.487e-16    2.222e-09
+ 7  4.754e+08    1.773e-09    1.056e-07    6.470e-17    3.076e-08
+ 8  1.526e+10    6.744e-08    3.388e-06    1.584e-16    2.417e-06
+ 9  4.932e+11    3.000e-06    1.095e-04    7.914e-17    3.903e-05
+10  1.603e+13    1.249e-05    3.558e-03    1.564e-16    2.506e-03
+11  5.230e+14    1.132e-03    1.161e-01    6.703e-17    3.505e-02
+12  1.620e+16    1.289e-01    3.597e+00    1.146e-16    1.857e+00
+13  3.662e+17    2.137e+01    8.131e+01    5.246e-16    1.921e+02
+</pre></div>
+</div>
+<p>条件数は <span class="math notranslate nohighlight">\(n\)</span> が 1 増えるごとに約 30 倍になり、<span class="math notranslate nohighlight">\(n = 10\)</span> で <span class="math notranslate nohighlight">\(1.6 \times 10^{13}\)</span>、<span class="math notranslate nohighlight">\(n = 12\)</span> で <span class="math notranslate nohighlight">\(10^{16}\)</span> を超える。解の相対誤差は <span class="math notranslate nohighlight">\(\kappa \eps\)</span> を上界としてそれと同じ傾きで増え、<span class="math notranslate nohighlight">\(n = 10\)</span> で <span class="math notranslate nohighlight">\(10^{-5}\)</span>（約 5 桁しか正しくない）、<span class="math notranslate nohighlight">\(n = 13\)</span> では誤差が解そのものより大きくなった。一方、相対残差はどの <span class="math notranslate nohighlight">\(n\)</span> でも <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度と非常に小さい（<a class="reference internal" href="#fig-ch05-hilbert"><span class="std std-numref">図 5.5</span></a>）。解き方は後退安定で、悪いのは問題のほうである。なお、<span class="math notranslate nohighlight">\(\kappa\)</span> が <span class="math notranslate nohighlight">\(1/\eps\)</span> を超えると <code class="docutils literal notranslate"><span class="pre">numpy.linalg.cond</span></code> で計算した条件数そのものも丸め誤差の影響で正確ではなくなる。</p>
+<figure class="align-default" id="fig-ch05-hilbert">
+<a class="reference internal image-reference" href="_images/fig_ch05_hilbert.svg"><img alt="_images/fig_ch05_hilbert.svg" src="_images/fig_ch05_hilbert.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.5 </span><span class="caption-text">ヒルベルト行列の条件数と、解の相対誤差・相対残差</span><a class="headerlink" href="#fig-ch05-hilbert" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>悪条件の方程式に出会ったときは、解き方を工夫するより問題の立て方を見直すほうが効果的である。ヒルベルト行列の例なら、単項式の代わりに直交多項式を基底に使えば条件数は劇的に改善する（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）。どうしても悪条件の方程式を解く必要がある場合は、正則化（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）や高い精度の演算を検討する。</p>
+</section>
+</section>
+<section id="ch05-inverse">
+<span id="id22"></span><h2><span class="section-number">5.8. </span>逆行列を求めずに解く理由<a class="headerlink" href="#ch05-inverse" title="Link to this heading"></a></h2>
+<p>数式では <span class="math notranslate nohighlight">\(\bm{x} = A^{-1}\bm{b}\)</span> と書くので、逆行列を計算してから <span class="math notranslate nohighlight">\(\bm{b}\)</span> に掛ければよいように思える。しかし数値計算では、特別な理由が無い限り逆行列を計算せず、LU 分解などで方程式として解く。理由は計算量・精度・記憶容量の 3 つである。</p>
+<p><strong>計算量</strong>: 逆行列は <span class="math notranslate nohighlight">\(A X = I\)</span> を <span class="math notranslate nohighlight">\(n\)</span> 本の右辺について解くことに相当し、LU 分解の後に <span class="math notranslate nohighlight">\(n\)</span> 本の代入を行う。単位行列の 0 を利用しても合計で約 <span class="math notranslate nohighlight">\(2n^3\)</span> 回の演算が必要で、方程式を 1 本解く <span class="math notranslate nohighlight">\(\frac{2}{3}n^3\)</span> の 3 倍である。右辺が何本あっても、LU 分解を 1 回して代入を繰り返すほうが速い（<span class="math notranslate nohighlight">\(A^{-1}\)</span> を掛けるのも代入するのも 1 本あたり <span class="math notranslate nohighlight">\(2n^2\)</span> 回で同じ）。</p>
+<p><strong>精度</strong>: 計算した逆行列にも丸め誤差があり、<span class="math notranslate nohighlight">\(\widehat{A^{-1}}\bm{b}\)</span> は後退安定ではない。次のサンプルは、条件数を変えた <span class="math notranslate nohighlight">\(n = 200\)</span> の行列で、逆行列を掛ける方法と <code class="docutils literal notranslate"><span class="pre">numpy.linalg.solve</span></code>（LU 分解）を比べたものである。</p>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">リスト 5.9 </span><span class="caption-text">inverse_vs_solve.py（逆行列と solve の比較）</span><a class="headerlink" href="#id33" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">x_true</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;b = A x_true として、逆行列による解と solve による解の誤差と残差を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 係数行列。</span>
+<span class="linenos"> 6</span><span class="sd">        x_true: 真の解。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        (逆行列の相対誤差, solve の相対誤差, 逆行列の相対残差, solve の相対残差)。</span>
+<span class="linenos">10</span><span class="sd">        相対残差は ||b - A x|| / (||A|| ||x||)（後退誤差の目安）で測る。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">x_true</span>
+<span class="linenos">13</span>    <span class="n">x_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">@</span> <span class="n">b</span>
+<span class="linenos">14</span>    <span class="n">x_sol</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">norm_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">def</span><span class="w"> </span><span class="nf">rel_err</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">18</span>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_true</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x_true</span><span class="p">))</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="k">def</span><span class="w"> </span><span class="nf">rel_res</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">norm_a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">rel_err</span><span class="p">(</span><span class="n">x_inv</span><span class="p">),</span> <span class="n">rel_err</span><span class="p">(</span><span class="n">x_sol</span><span class="p">),</span> <span class="n">rel_res</span><span class="p">(</span><span class="n">x_inv</span><span class="p">),</span> <span class="n">rel_res</span><span class="p">(</span><span class="n">x_sol</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/a00202fd64054abdc71433d47232e1dc/inverse_vs_solve.py"><code class="xref download docutils literal notranslate"><span class="pre">inverse_vs_solve.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n = 200、各条件数で 5 個の行列の平均
+  κ(A)      相対誤差(inv)  相対誤差(solve)  相対残差(inv)  相対残差(solve)
+  1e+02    4.466e-14      1.036e-14        5.674e-15      5.452e-16
+  1e+05    2.297e-11      2.350e-12        7.376e-13      1.869e-16
+  1e+08    1.918e-08      1.355e-09        2.547e-10      1.095e-16
+  1e+11    1.719e-05      9.371e-07        1.789e-07      9.789e-17
+  1e+14    1.835e-02      7.365e-04        1.404e-04      8.405e-17
+
+演算回数の目安（n が大きいとき、加減乗除の回数）
+  LU 分解 + 前進・後退代入:      2n^3/3 + 2n^2
+  逆行列（LU 分解 + n 本の代入） + 行列ベクトル積: 2n^3 + 2n^2
+  n = 200: 5.413e+06 回 と 1.608e+07 回
+</pre></div>
+</div>
+<p>相対誤差はどちらの方法も <span class="math notranslate nohighlight">\(\kappa \eps\)</span> 程度に増えるが、逆行列を掛ける方法のほうが常に 10 倍前後大きい。違いがはっきり現れるのは相対残差 <span class="math notranslate nohighlight">\(\|\bm{b} - A\hat{\bm{x}}\| / (\|A\|\,\|\hat{\bm{x}}\|)\)</span> で、<code class="docutils literal notranslate"><span class="pre">solve</span></code> は条件数によらず <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度（後退安定）なのに対し、逆行列を掛ける方法は条件数に比例して大きくなる（<a class="reference internal" href="#fig-ch05-inverse-vs-solve"><span class="std std-numref">図 5.6</span></a>）。逆行列を掛けて得た解は「少しだけ違う方程式の正確な解」にすらなっていない。</p>
+<figure class="align-default" id="fig-ch05-inverse-vs-solve">
+<a class="reference internal image-reference" href="_images/fig_ch05_inverse_vs_solve.svg"><img alt="_images/fig_ch05_inverse_vs_solve.svg" src="_images/fig_ch05_inverse_vs_solve.svg" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5.6 </span><span class="caption-text">逆行列を掛ける方法と solve（LU 分解）の比較（<span class="math notranslate nohighlight">\(n = 100\)</span>）</span><a class="headerlink" href="#fig-ch05-inverse-vs-solve" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>記憶容量</strong>: 疎行列の逆行列は一般に密行列になる。例えば式 <a class="reference internal" href="#equation-eq-ch05-poisson-1d">(5.9)</a> の三重対角行列の逆行列は、すべての成分が非零である（<span class="math notranslate nohighlight">\((i, j)\)</span> 成分は <span class="math notranslate nohighlight">\(i \le j\)</span> のとき <span class="math notranslate nohighlight">\(i(n + 1 - j)/(n + 1)\)</span>）。<span class="math notranslate nohighlight">\(n = 10^6\)</span> なら、三重対角行列は約 <span class="math notranslate nohighlight">\(3 \times 10^6\)</span> 個の数で表せてトーマス法で <span class="math notranslate nohighlight">\(O(n)\)</span> で解けるのに、逆行列は <span class="math notranslate nohighlight">\(10^{12}\)</span> 個（8 TB）の数になる。大規模な疎行列（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）では、逆行列を作ることはそもそも不可能である。</p>
+<p>逆行列が本当に必要な場面は、統計で推定値の共分散行列 <span class="math notranslate nohighlight">\((X^\top X)^{-1}\)</span> の成分そのものを知りたいときなど、限られている。<span class="math notranslate nohighlight">\(A^{-1}B\)</span> のような積が必要な場合も、<code class="docutils literal notranslate"><span class="pre">scipy.linalg.lu_factor</span></code> で分解してから <code class="docutils literal notranslate"><span class="pre">lu_solve</span></code> に <span class="math notranslate nohighlight">\(B\)</span> を渡せばよい。数式の <span class="math notranslate nohighlight">\(A^{-1}\bm{b}\)</span> は「<span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> の解」と読み替える習慣をつけるとよい。</p>
+</section>
+<section id="numpyscipy">
+<span id="ch05-scipy"></span><h2><span class="section-number">5.9. </span>NumPy・SciPy による求解<a class="headerlink" href="#numpyscipy" title="Link to this heading"></a></h2>
+<p>実務では、NumPy・SciPy の関数（内部では LAPACK）を使う。行列の性質に応じて適切な関数を選ぶと、計算量と精度の両面で有利になる。</p>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">リスト 5.10 </span><span class="caption-text">scipy_linear_solvers.py（NumPy・SciPy による求解）</span><a class="headerlink" href="#id34" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;行列の性質に応じた関数で同じ方程式を解き、結果を比べる.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos"> 4</span>    <span class="n">n</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="linenos"> 5</span>    <span class="c1"># 対角に 4、隣に -1 が並ぶ三重対角行列（対称正定値）</span>
+<span class="linenos"> 6</span>    <span class="n">A</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>    <span class="c1"># 1. 一般の行列: numpy.linalg.solve（内部で LAPACK の LU 分解 gesv を使う）</span>
+<span class="linenos">10</span>    <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="c1"># 2. 同じ行列で右辺を何度も変える: lu_factor で 1 回分解し、lu_solve を繰り返す</span>
+<span class="linenos">13</span>    <span class="n">lu_piv</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lu_factor</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">x2</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lu_solve</span><span class="p">(</span><span class="n">lu_piv</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">B</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># 右辺を 3 本まとめて解くこともできる</span>
+<span class="linenos">16</span>    <span class="n">X</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lu_solve</span><span class="p">(</span><span class="n">lu_piv</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span>    <span class="c1"># 3. 対称正定値行列: cho_factor と cho_solve（LU 分解の約半分の計算量）</span>
+<span class="linenos">19</span>    <span class="n">c_low</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cho_factor</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">x3</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cho_solve</span><span class="p">(</span><span class="n">c_low</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>    <span class="c1"># 4. 帯行列（ここでは三重対角）: solve_banded に帯の部分だけを渡す（O(n) の計算量）</span>
+<span class="linenos">23</span>    <span class="n">ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="linenos">24</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 上副対角</span>
+<span class="linenos">25</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># 対角</span>
+<span class="linenos">26</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 下副対角</span>
+<span class="linenos">27</span>    <span class="n">x4</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve_banded</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ab</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span>    <span class="c1"># 5. scipy.linalg.solve に行列の性質を伝える</span>
+<span class="linenos">30</span>    <span class="n">x5</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">assume_a</span><span class="o">=</span><span class="s2">&quot;positive definite&quot;</span><span class="p">)</span>
+<span class="linenos">31</span>
+<span class="linenos">32</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x (numpy.linalg.solve):&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
+<span class="linenos">33</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;lu_factor/lu_solve&quot;</span><span class="p">,</span> <span class="n">x2</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;cho_factor/cho_solve&quot;</span><span class="p">,</span> <span class="n">x3</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;solve_banded&quot;</span><span class="p">,</span> <span class="n">x4</span><span class="p">),</span>
+<span class="linenos">34</span>                    <span class="p">(</span><span class="s2">&quot;solve(assume_a=...)&quot;</span><span class="p">,</span> <span class="n">x5</span><span class="p">)]:</span>
+<span class="linenos">35</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> と solve の差 ||Δx||_inf = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x1</span><span class="p">))</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">36</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;右辺 3 本の残差 ||B - A X||_max = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">B</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">X</span><span class="p">))</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">37</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;条件数 cond(A) = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cond</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/be54483927c405b8d6a718bba0244f00/scipy_linear_solvers.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_linear_solvers.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x (numpy.linalg.solve): [ 0.367796 -0.569736 -0.091074 -0.212658 -0.191788 -0.101846]
+lu_factor/lu_solve     と solve の差 ||Δx||_inf = 0.000e+00
+cho_factor/cho_solve   と solve の差 ||Δx||_inf = 1.110e-16
+solve_banded           と solve の差 ||Δx||_inf = 1.388e-17
+solve(assume_a=...)    と solve の差 ||Δx||_inf = 1.110e-16
+右辺 3 本の残差 ||B - A X||_max = 2.220e-16
+条件数 cond(A) = 2.6396
+</pre></div>
+</div>
+<p>どの関数でも、解の差は <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度で一致している。主な関数を<a class="reference internal" href="#tab-ch05-functions"><span class="std std-numref">表 5.2</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch05-functions">
+<caption><span class="caption-number">表 5.2 </span><span class="caption-text">連立一次方程式を解く主な関数</span><a class="headerlink" href="#tab-ch05-functions" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>関数</p></th>
+<th class="head"><p>対象</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numpy.linalg.solve(A,</span> <span class="pre">b)</span></code></p></td>
+<td><p>一般の正方行列</p></td>
+<td><p>部分ピボット選択付き LU 分解（LAPACK <code class="docutils literal notranslate"><span class="pre">gesv</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve(A,</span> <span class="pre">b,</span> <span class="pre">assume_a=...)</span></code></p></td>
+<td><p>一般・対称・正定値・帯行列など</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assume_a</span></code> で専用の解法を選ぶ。悪条件なら <code class="docutils literal notranslate"><span class="pre">LinAlgWarning</span></code> を出す</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.lu_factor</span></code> / <code class="docutils literal notranslate"><span class="pre">lu_solve</span></code></p></td>
+<td><p>同じ行列で右辺が多数</p></td>
+<td><p>分解を 1 回だけ行う</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.cho_factor</span></code> / <code class="docutils literal notranslate"><span class="pre">cho_solve</span></code></p></td>
+<td><p>対称正定値行列</p></td>
+<td><p>LU 分解の約半分の演算回数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded((l,</span> <span class="pre">u),</span> <span class="pre">ab,</span> <span class="pre">b)</span></code></p></td>
+<td><p>帯行列（三重対角を含む）</p></td>
+<td><p>帯の部分だけを格納し、<span class="math notranslate nohighlight">\(O(n)\)</span> で解く（部分ピボット選択付き）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.spsolve</span></code></p></td>
+<td><p>大規模な疎行列</p></td>
+<td><p>疎行列用の直接法（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">solve_banded</span></code> には、行列を帯の部分だけ詰めた <span class="math notranslate nohighlight">\((l + u + 1) \times n\)</span> の配列 <code class="docutils literal notranslate"><span class="pre">ab</span></code> を渡す。三重対角行列（<span class="math notranslate nohighlight">\(l = u = 1\)</span>）では、1 行目に上副対角（先頭を空けて右詰め）、2 行目に対角、3 行目に下副対角（末尾を空けて左詰め）を置く。<code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve</span></code> は、推定した条件数の逆数が計算機イプシロンより小さいと <code class="docutils literal notranslate"><span class="pre">LinAlgWarning</span></code>（ill-conditioned matrix）を出すので、悪条件に気付くきっかけになる。<code class="docutils literal notranslate"><span class="pre">numpy.linalg.solve</span></code> はこの警告を出さず、行列が厳密に特異な場合にだけ <code class="docutils literal notranslate"><span class="pre">LinAlgError</span></code> を送出する。条件数そのものは <code class="docutils literal notranslate"><span class="pre">numpy.linalg.cond</span></code> で計算できるが、特異値分解を使うので <span class="math notranslate nohighlight">\(O(n^3)\)</span> の手間がかかる。</p>
+<p>関数の選び方を<a class="reference internal" href="#fig-ch05-choice"><span class="std std-numref">図 5.7</span></a> に示す。</p>
+<figure class="align-default" id="fig-ch05-choice">
+<div class="graphviz"><object data="_images/graphviz-b76023b432d930f2778dc0f11dc9581e1c107f82.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph choice {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontsize=11];
+  q1 [label=&quot;大規模な疎行列か&quot;, shape=diamond];
+  q2 [label=&quot;帯行列（三重対角など）か&quot;, shape=diamond];
+  q3 [label=&quot;対称正定値か&quot;, shape=diamond];
+  q4 [label=&quot;同じ行列で右辺が多数か&quot;, shape=diamond];
+  sparse [label=&quot;scipy.sparse.linalg\n（spsolve・反復法、6 章）&quot;];
+  band [label=&quot;solve_banded\n（優対角ならトーマス法も可）&quot;];
+  cho [label=&quot;cho_factor / cho_solve&quot;];
+  lu [label=&quot;lu_factor / lu_solve&quot;];
+  solve [label=&quot;numpy.linalg.solve&quot;];
+  q1 -&gt; sparse [label=&quot;はい&quot;];
+  q1 -&gt; q2 [label=&quot;いいえ&quot;];
+  q2 -&gt; band [label=&quot;はい&quot;];
+  q2 -&gt; q3 [label=&quot;いいえ&quot;];
+  q3 -&gt; cho [label=&quot;はい&quot;];
+  q3 -&gt; q4 [label=&quot;いいえ&quot;];
+  q4 -&gt; lu [label=&quot;はい&quot;];
+  q4 -&gt; solve [label=&quot;いいえ&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 5.7 </span><span class="caption-text">連立一次方程式の解法の選び方</span><a class="headerlink" href="#fig-ch05-choice" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id23">
+<h2><span class="section-number">5.10. </span>まとめ<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>連立一次方程式の直接法は、行列を三角行列に分解して代入で解く。手間は演算回数で見積もり、密行列の LU 分解は <span class="math notranslate nohighlight">\(\frac{2}{3}n^3\)</span>、代入は <span class="math notranslate nohighlight">\(2n^2\)</span> 回である。</p></li>
+<li><p>ガウスの消去法は小さなピボットで破綻する。<span class="math notranslate nohighlight">\([[\delta, 1], [1, 1]]\)</span> のように条件の良い問題でも、ピボット選択をしないと解が全く信用できなくなる。部分ピボット選択で乗数を 1 以下に抑えると、実用上は後退安定になる。</p></li>
+<li><p>LU 分解 <span class="math notranslate nohighlight">\(PA = LU\)</span> は、分解（<span class="math notranslate nohighlight">\(O(n^3)\)</span>）と代入（<span class="math notranslate nohighlight">\(O(n^2)\)</span>）を分け、同じ行列で多数の右辺を効率よく解ける。行列式も得られる。</p></li>
+<li><p>対称正定値行列はコレスキー分解 <span class="math notranslate nohighlight">\(A = LL^\top\)</span> で、ピボット選択なしに LU 分解の半分の手間で解ける。</p></li>
+<li><p>三重対角行列はトーマス法で <span class="math notranslate nohighlight">\(O(n)\)</span> の手間で解ける。優対角または対称正定値ならピボット選択は不要で、そうでなければ <code class="docutils literal notranslate"><span class="pre">solve_banded</span></code> を使う。</p></li>
+<li><p>条件数 <span class="math notranslate nohighlight">\(\kappa(A) = \|A\|\,\|A^{-1}\|\)</span> は、右辺の相対誤差が解で何倍に拡大されうるかを表し、<span class="math notranslate nohighlight">\(\|\delta\bm{x}\|/\|\bm{x}\| \le \kappa(A)\,\|\delta\bm{b}\|/\|\bm{b}\|\)</span> が成り立つ。後退安定な解法でも相対誤差は <span class="math notranslate nohighlight">\(\kappa \eps\)</span> 程度になり、残差が小さくても誤差が小さいとは限らない。</p></li>
+<li><p>逆行列は計算量が 3 倍で、後退安定でなく、疎行列では密になる。<span class="math notranslate nohighlight">\(A^{-1}\bm{b}\)</span> は方程式として解く。</p></li>
+</ul>
+</section>
+<section id="id24">
+<h2><span class="section-number">5.11. </span>確認問題<a class="headerlink" href="#id24" title="Link to this heading"></a></h2>
+<p id="ex-ch05-1"><strong>問 5.1</strong>（計算・導出）<span class="math notranslate nohighlight">\(n \times n\)</span> の上三角行列について、後退代入の演算回数（加減乗除の回数）がちょうど <span class="math notranslate nohighlight">\(n^2\)</span> になることを示せ。また、LU 分解の演算回数 <a class="reference internal" href="#equation-eq-ch05-lu-count">(5.2)</a> の主要項が <span class="math notranslate nohighlight">\(\frac{2}{3}n^3\)</span> になることを和の公式から確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch05-2"><strong>問 5.2</strong>（計算・導出）<span class="math notranslate nohighlight">\(A = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\)</span> を部分ピボット選択付きで LU 分解し、<span class="math notranslate nohighlight">\(P\)</span>・<span class="math notranslate nohighlight">\(L\)</span>・<span class="math notranslate nohighlight">\(U\)</span> と <span class="math notranslate nohighlight">\(\det A\)</span> を求めよ。さらに <span class="math notranslate nohighlight">\(\infty\)</span> ノルムの条件数 <span class="math notranslate nohighlight">\(\kappa_\infty(A)\)</span> を求めよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch05-3"><strong>問 5.3</strong>（考察）10 次のヒルベルト行列で方程式を解いたところ、相対残差は <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度だった。この解は何桁くらい信用できるか。また、残差が小さいのに誤差が大きい理由を、後退安定と条件数の言葉を使って説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch05-4"><strong>問 5.4</strong>（考察）<span class="math notranslate nohighlight">\(A = 0.1 I\)</span>（<span class="math notranslate nohighlight">\(I\)</span> は <span class="math notranslate nohighlight">\(100 \times 100\)</span> の単位行列）の行列式と条件数を求めよ。この結果から、行列式の大きさで「行列が特異に近いか」を判定してはいけない理由を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch05-5"><strong>問 5.5</strong>（実装）対角成分が 1、副対角がすべて 1 の <span class="math notranslate nohighlight">\(6 \times 6\)</span> 三重対角行列の左上の成分 <span class="math notranslate nohighlight">\(b_0\)</span> を <span class="math notranslate nohighlight">\(10^{-8}\)</span>、<span class="math notranslate nohighlight">\(10^{-12}\)</span>、<span class="math notranslate nohighlight">\(10^{-14}\)</span>、0 と変えて、トーマス法と <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded</span></code> で解き、誤差を比べよ。条件数が小さいにもかかわらずトーマス法が失敗する理由を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-5"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch05-6"><strong>問 5.6</strong>（実装）8 次のヒルベルト行列について、右辺 <span class="math notranslate nohighlight">\(\bm{b}\)</span> と摂動 <span class="math notranslate nohighlight">\(\delta\bm{b}\)</span> をランダムに選んだ場合と、特異ベクトルを使って選んだ場合とで、拡大率 <span class="math notranslate nohighlight">\((\|\delta\bm{x}\|/\|\bm{x}\|)/(\|\delta\bm{b}\|/\|\bm{b}\|)\)</span> を計算せよ。式 <a class="reference internal" href="#equation-eq-ch05-error-bound">(5.13)</a> の評価式の等号が成り立つ例を作れ。<a class="reference internal" href="appendix_f_answers.html#ans-ch05-6"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch04_nonlinear_equations.html" class="btn btn-neutral float-left" title="4. 非線形方程式" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch06_linear_iterative.html" class="btn btn-neutral float-right" title="6. 連立一次方程式（反復法）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

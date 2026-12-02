@@ -1,0 +1,849 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. 補間 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="9. 最小二乗法と関数近似" href="ch09_least_squares.html" />
+    <link rel="prev" title="7. 固有値問題" href="ch07_eigenvalues.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. 補間</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-interp-vs-approx">8.1. 補間と近似の違い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-lagrange">8.2. ラグランジュ補間と補間誤差の式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">8.2.1. ラグランジュの補間公式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">8.2.2. 補間誤差の式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">8.2.3. 重心形式</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-newton">8.3. ニュートン補間と差分商</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">8.3.1. 差分商</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">8.3.2. ニュートン形式</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-runge">8.4. ルンゲ現象とチェビシェフ点</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">8.4.1. ルンゲ現象</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">8.4.2. チェビシェフ点</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-piecewise">8.5. 区分線形補間とエルミート補間</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">8.5.1. 区分線形補間</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">8.5.2. エルミート補間</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-spline">8.6. 3 次スプライン</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id17">8.6.1. スプラインの条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">8.6.2. 連立方程式の導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">8.6.3. 境界条件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-multidim">8.7. 多次元の補間</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id21">8.7.1. 格子上のデータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">8.7.2. 散布データの補間</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scipy">8.8. SciPy による補間</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id23">8.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id24">8.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>補間</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch08">
+<span id="id1"></span><h1><span class="section-number">8. </span>補間<a class="headerlink" href="#ch08" title="Link to this heading"></a></h1>
+<p>実験や数値計算で得られるのは、とびとびの点での関数の値だけであることが多い。測定点の間の値を知りたい、表で与えられた物性値を滑らかな関数として微分方程式に組み込みたい、粗い格子の計算結果を細かい格子に写したい、といった場面では、与えられた点をすべて通る関数を作る<strong>補間</strong>（interpolation）が必要になる。本章では、多項式による補間（ラグランジュ形式・重心形式・ニュートン形式）と補間誤差の式から始め、次数を上げると誤差が爆発するルンゲ現象と、節点の選び方（チェビシェフ点）による対策を学ぶ。続いて、実用上もっとも重要な区分的な補間（区分線形補間・エルミート補間・3 次スプライン）を導き、3 次スプラインが <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>の三重対角行列の連立一次方程式に帰着することを示す。最後に、多次元の補間と SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> の使い方をまとめる。</p>
+<section id="ch08-interp-vs-approx">
+<span id="id2"></span><h2><span class="section-number">8.1. </span>補間と近似の違い<a class="headerlink" href="#ch08-interp-vs-approx" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(n + 1\)</span> 個の互いに異なる点 <span class="math notranslate nohighlight">\(x_0, x_1, \ldots, x_n\)</span>（<strong>節点</strong>、node）と、そこでの値 <span class="math notranslate nohighlight">\(y_0, y_1, \ldots, y_n\)</span> が与えられたとき、すべての点で <span class="math notranslate nohighlight">\(p(x_i) = y_i\)</span> を満たす関数 <span class="math notranslate nohighlight">\(p\)</span> を求めることを補間という。これに対して、<span class="math notranslate nohighlight">\(p(x_i)\)</span> と <span class="math notranslate nohighlight">\(y_i\)</span> が一致することは求めず、全体として差が小さくなる関数を求めることを<strong>近似</strong>（approximation）という。近似の代表例は、残差の 2 乗和を最小にする最小二乗法である（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）。</p>
+<p>どちらを使うかは、データの性質で決まる。データが正確な関数値（数式で計算した値や、高精度の数値計算の結果）であれば、すべての点を通る補間が自然である。一方、測定値のように雑音を含むデータを補間すると、雑音まで忠実に再現した波打つ曲線になってしまう。<a class="reference internal" href="#fig-ch08-interp-vs-approx"><span class="std std-numref">図 8.1</span></a> は、直線に雑音を加えた 9 点のデータを 8 次の多項式で補間した結果と、最小二乗法で 2 次式を当てはめた結果である。補間多項式はすべての点を通るが、データの間で大きく振動しており、元の直線の傾向を表しているのは近似のほうである。</p>
+<figure class="align-default" id="fig-ch08-interp-vs-approx">
+<a class="reference internal image-reference" href="_images/fig_ch08_interp_vs_approx.svg"><img alt="_images/fig_ch08_interp_vs_approx.svg" src="_images/fig_ch08_interp_vs_approx.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.1 </span><span class="caption-text">雑音のあるデータの補間（8 次多項式）と近似（最小二乗法の 2 次式）</span><a class="headerlink" href="#fig-ch08-interp-vs-approx" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>補間に使う関数の候補はいろいろあるが、本章では主に多項式と区分多項式を扱う。多項式は計算が四則演算だけで済み、微分・積分も簡単なので、数値計算の部品として使いやすい。<span class="math notranslate nohighlight">\(n + 1\)</span> 個の節点が互いに異なれば、それらを通る <span class="math notranslate nohighlight">\(n\)</span> 次以下の多項式はただ 1 つ存在する。実際、<span class="math notranslate nohighlight">\(p(x) = a_0 + a_1 x + \cdots + a_n x^n\)</span> とおいて条件 <span class="math notranslate nohighlight">\(p(x_i) = y_i\)</span> を並べると、係数 <span class="math notranslate nohighlight">\(a_j\)</span> についての連立一次方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-vandermonde">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-eq-ch08-vandermonde" title="Link to this equation"></a></span>\[\begin{split}\begin{pmatrix} 1 &amp; x_0 &amp; \cdots &amp; x_0^n \\ 1 &amp; x_1 &amp; \cdots &amp; x_1^n \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 1 &amp; x_n &amp; \cdots &amp; x_n^n \end{pmatrix} \begin{pmatrix} a_0 \\ a_1 \\ \vdots \\ a_n \end{pmatrix} = \begin{pmatrix} y_0 \\ y_1 \\ \vdots \\ y_n \end{pmatrix}\end{split}\]</div>
+<p>が得られる。この係数行列を<strong>ヴァンデルモンド行列</strong>（Vandermonde matrix）という。その行列式は <span class="math notranslate nohighlight">\(\prod_{i&lt;j}(x_j - x_i)\)</span> であり、節点が互いに異なれば 0 にならないので、解はただ 1 つに決まる。</p>
+<p>ただし、式 <a class="reference internal" href="#equation-eq-ch08-vandermonde">(8.1)</a> を数値的に解いて係数を求める方法は勧められない。ヴァンデルモンド行列は次数が上がると急速に悪条件になる（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>で条件数を実際に計算する）ため、係数 <span class="math notranslate nohighlight">\(a_j\)</span> に大きな誤差が入る。しかも、補間で欲しいのは係数ではなく多項式の値である。以下の節では、連立方程式を解かずに補間多項式を表す方法を順に見ていく。</p>
+</section>
+<section id="ch08-lagrange">
+<span id="id3"></span><h2><span class="section-number">8.2. </span>ラグランジュ補間と補間誤差の式<a class="headerlink" href="#ch08-lagrange" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">8.2.1. </span>ラグランジュの補間公式<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>補間多項式を直接書き下すには、節点 <span class="math notranslate nohighlight">\(x_k\)</span> でだけ 1 になり、他の節点では 0 になる <span class="math notranslate nohighlight">\(n\)</span> 次多項式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-lagrange-basis">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-eq-ch08-lagrange-basis" title="Link to this equation"></a></span>\[\ell_k(x) = \prod_{j \ne k} \frac{x - x_j}{x_k - x_j} \qquad (k = 0, 1, \ldots, n)\]</div>
+<p>を用意すればよい。これを<strong>ラグランジュの基底多項式</strong>という。<span class="math notranslate nohighlight">\(\ell_k(x_i)\)</span> は <span class="math notranslate nohighlight">\(i = k\)</span> のとき 1、<span class="math notranslate nohighlight">\(i \ne k\)</span> のとき 0 なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-lagrange">
+<span class="eqno">(8.3)<a class="headerlink" href="#equation-eq-ch08-lagrange" title="Link to this equation"></a></span>\[p(x) = \sum_{k=0}^{n} y_k \ell_k(x)\]</div>
+<p>は <span class="math notranslate nohighlight">\(p(x_i) = y_i\)</span> を満たす <span class="math notranslate nohighlight">\(n\)</span> 次以下の多項式であり、一意性から求める補間多項式そのものである。これを<strong>ラグランジュ補間</strong>（Lagrange interpolation）という。<a class="reference internal" href="#fig-ch08-lagrange-basis"><span class="std std-numref">図 8.2</span></a> は等間隔の 5 点での基底多項式である。各 <span class="math notranslate nohighlight">\(\ell_k\)</span> は自分の節点で 1、他の節点で 0 になっているが、節点の間では 1 を超えたり負になったりしている。この「はみ出し」が、後で見るルンゲ現象の原因の 1 つになる。</p>
+<figure class="align-default" id="fig-ch08-lagrange-basis">
+<a class="reference internal image-reference" href="_images/fig_ch08_lagrange_basis.svg"><img alt="_images/fig_ch08_lagrange_basis.svg" src="_images/fig_ch08_lagrange_basis.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.2 </span><span class="caption-text">等間隔の 5 点でのラグランジュの基底多項式</span><a class="headerlink" href="#fig-ch08-lagrange-basis" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>式 <a class="reference internal" href="#equation-eq-ch08-lagrange">(8.3)</a> をそのまま計算すると、1 点の値を求めるのに <span class="math notranslate nohighlight">\(O(n^2)\)</span> 回の演算がかかる。理論的な道具としては便利だが、計算の手順としては次に述べる重心形式のほうが優れている。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">8.2.2. </span>補間誤差の式<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>補間多項式が元の関数 <span class="math notranslate nohighlight">\(f\)</span> をどれだけよく表すかは、次の<strong>補間誤差の式</strong>で表される。<span class="math notranslate nohighlight">\(f\)</span> が <span class="math notranslate nohighlight">\(n + 1\)</span> 回連続微分可能で <span class="math notranslate nohighlight">\(p\)</span> が節点 <span class="math notranslate nohighlight">\(x_0, \ldots, x_n\)</span> での補間多項式のとき、区間内の任意の <span class="math notranslate nohighlight">\(x\)</span> に対して、節点と <span class="math notranslate nohighlight">\(x\)</span> を含む区間のある点 <span class="math notranslate nohighlight">\(\xi\)</span> が存在して</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-interp-error">
+<span class="eqno">(8.4)<a class="headerlink" href="#equation-eq-ch08-interp-error" title="Link to this equation"></a></span>\[f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} w(x), \qquad w(x) = \prod_{k=0}^{n} (x - x_k)\]</div>
+<p>が成り立つ。<span class="math notranslate nohighlight">\(w(x)\)</span> を<strong>節点多項式</strong>と呼ぶ。</p>
+<p>導出の要点を示す。<span class="math notranslate nohighlight">\(x\)</span> が節点と一致すれば両辺とも 0 なので、節点でない <span class="math notranslate nohighlight">\(x\)</span> を固定する。定数 <span class="math notranslate nohighlight">\(K\)</span> を <span class="math notranslate nohighlight">\(f(x) - p(x) = K w(x)\)</span> となるように選び、補助関数 <span class="math notranslate nohighlight">\(g(t) = f(t) - p(t) - K w(t)\)</span> を考える。<span class="math notranslate nohighlight">\(g\)</span> は <span class="math notranslate nohighlight">\(n + 1\)</span> 個の節点と <span class="math notranslate nohighlight">\(t = x\)</span> の合計 <span class="math notranslate nohighlight">\(n + 2\)</span> 点で 0 になる。ロルの定理を繰り返し使うと、<span class="math notranslate nohighlight">\(g'\)</span> は少なくとも <span class="math notranslate nohighlight">\(n + 1\)</span> 点で、<span class="math notranslate nohighlight">\(g''\)</span> は <span class="math notranslate nohighlight">\(n\)</span> 点で、…、<span class="math notranslate nohighlight">\(g^{(n+1)}\)</span> は少なくとも 1 点 <span class="math notranslate nohighlight">\(\xi\)</span> で 0 になる。<span class="math notranslate nohighlight">\(p\)</span> は <span class="math notranslate nohighlight">\(n\)</span> 次以下なので <span class="math notranslate nohighlight">\(p^{(n+1)} = 0\)</span>、<span class="math notranslate nohighlight">\(w\)</span> は最高次の係数が 1 の <span class="math notranslate nohighlight">\(n + 1\)</span> 次多項式なので <span class="math notranslate nohighlight">\(w^{(n+1)} = (n+1)!\)</span> である。よって <span class="math notranslate nohighlight">\(0 = g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - K (n+1)!\)</span> となり、<span class="math notranslate nohighlight">\(K = f^{(n+1)}(\xi) / (n+1)!\)</span> が得られる。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch08-interp-error">(8.4)</a> は、誤差が「関数の高階導関数の大きさ」と「節点の配置で決まる <span class="math notranslate nohighlight">\(w(x)\)</span> の大きさ」の積で決まることを示している。前者は関数の性質であり、後者は節点の選び方で制御できる。この見方は <a class="reference internal" href="#ch08-runge"><span class="std std-numref">8.4 節</span></a>で重要になる。</p>
+<p>例として、1 次の補間（区間 <span class="math notranslate nohighlight">\([x_0, x_1]\)</span> を直線で結ぶ、<span class="math notranslate nohighlight">\(h = x_1 - x_0\)</span>）を考える。<span class="math notranslate nohighlight">\(|w(x)| = |(x - x_0)(x - x_1)|\)</span> の区間内の最大値は中点での <span class="math notranslate nohighlight">\(h^2/4\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-linear-error">
+<span class="eqno">(8.5)<a class="headerlink" href="#equation-eq-ch08-linear-error" title="Link to this equation"></a></span>\[|f(x) - p(x)| \le \frac{h^2}{8} \max_{x_0 \le t \le x_1} |f''(t)|\]</div>
+<p>となる。区間の幅を半分にすれば誤差は約 1/4 になる。この評価は <a class="reference internal" href="#ch08-piecewise"><span class="std std-numref">8.5 節</span></a>の区分線形補間の誤差の次数 <span class="math notranslate nohighlight">\(O(h^2)\)</span> の根拠であり、<a class="reference internal" href="ch11_integration.html#ch11"><span class="std std-ref">11 章</span></a>の台形則の誤差の導出にも使われる。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">8.2.3. </span>重心形式<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>ラグランジュ補間を効率よく安定に計算する方法が<strong>重心形式</strong>（barycentric form）である。重み</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-bary-weights">
+<span class="eqno">(8.6)<a class="headerlink" href="#equation-eq-ch08-bary-weights" title="Link to this equation"></a></span>\[w_k = \frac{1}{\prod_{j \ne k} (x_k - x_j)}\]</div>
+<p>を使うと、基底多項式は <span class="math notranslate nohighlight">\(\ell_k(x) = w(x) \, w_k / (x - x_k)\)</span> と書ける。これを式 <a class="reference internal" href="#equation-eq-ch08-lagrange">(8.3)</a> に代入すると <span class="math notranslate nohighlight">\(p(x) = w(x) \sum_k w_k y_k / (x - x_k)\)</span> となる（第 1 形式）。さらに、定数関数 1 の補間は 1 そのものなので <span class="math notranslate nohighlight">\(1 = w(x) \sum_k w_k / (x - x_k)\)</span> が成り立つ。両者の比をとって <span class="math notranslate nohighlight">\(w(x)\)</span> を消すと</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-barycentric">
+<span class="eqno">(8.7)<a class="headerlink" href="#equation-eq-ch08-barycentric" title="Link to this equation"></a></span>\[p(x) = \frac{\displaystyle\sum_{k=0}^{n} \frac{w_k}{x - x_k} y_k}{\displaystyle\sum_{k=0}^{n} \frac{w_k}{x - x_k}}\]</div>
+<p>が得られる（第 2 形式、真の重心形式）。重み <span class="math notranslate nohighlight">\(w_k\)</span> はデータ <span class="math notranslate nohighlight">\(y_k\)</span> によらないので、節点を決めたら 1 回だけ <span class="math notranslate nohighlight">\(O(n^2)\)</span> の計算で求めておけばよく、以後は 1 点あたり <span class="math notranslate nohighlight">\(O(n)\)</span> で値が求まる。また、分子と分母に同じ誤差が入るため打ち消し合い、丸め誤差に強いことが知られている（Higham による解析）。<span class="math notranslate nohighlight">\(x\)</span> が節点に一致すると 0 除算になるので、その場合は <span class="math notranslate nohighlight">\(y_k\)</span> をそのまま返す。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 8.1 </span><span class="caption-text">lagrange.py（重心形式の重み）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">barycentric_weights</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;重心形式の重み w_k = 1 / prod_{j != k} (x_k - x_j) を計算する（O(n^2)）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        xn: 節点の配列。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        重み w_0, ..., w_n の配列。</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">diff</span> <span class="o">=</span> <span class="n">xn</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>  <span class="c1"># diff[k, j] = x_k - x_j</span>
+<span class="linenos">11</span>    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># j = k の項は積から除く</span>
+<span class="linenos">12</span>    <span class="n">w</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">w</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 8.2 </span><span class="caption-text">lagrange.py（重心形式による補間）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">barycentric_eval</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">yn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;重心形式（第 2 形式）で補間多項式の値を計算する（1 点あたり O(n)）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    p(x) = sum_k (w_k / (x - x_k)) y_k / sum_k (w_k / (x - x_k))</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        xn: 節点の配列。</span>
+<span class="linenos"> 8</span><span class="sd">        yn: 節点での関数値の配列。</span>
+<span class="linenos"> 9</span><span class="sd">        w: barycentric_weights で求めた重み。</span>
+<span class="linenos">10</span><span class="sd">        x: 値を求める点の配列。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        p(x) の配列。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">diff</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+<span class="linenos">16</span>    <span class="n">exact</span> <span class="o">=</span> <span class="n">diff</span> <span class="o">==</span> <span class="mf">0.0</span>  <span class="c1"># 節点と一致する点では 0 除算になるので別に扱う</span>
+<span class="linenos">17</span>    <span class="n">diff</span><span class="p">[</span><span class="n">exact</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="linenos">18</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">/</span> <span class="n">diff</span>
+<span class="linenos">19</span>    <span class="n">p</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">@</span> <span class="n">yn</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">exact</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="n">p</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">yn</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span>  <span class="c1"># 節点では y_k をそのまま返す</span>
+<span class="linenos">22</span>    <span class="k">return</span> <span class="n">p</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/315e3571b973d9ce5c82040fe5608f3a/lagrange.py"><code class="xref download docutils literal notranslate"><span class="pre">lagrange.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(\sin x\)</span> を区間 <span class="math notranslate nohighlight">\([0, \pi]\)</span> の等間隔の 6 点で補間し、素朴なラグランジュの公式、重心形式、SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.interpolate.BarycentricInterpolator</span></code> を比べた結果は次のとおりである。3 つの計算法の差は丸め誤差の程度であり、どれも同じ多項式を計算していることが分かる。補間誤差 <span class="math notranslate nohighlight">\(1.3 \times 10^{-3}\)</span> は、式 <a class="reference internal" href="#equation-eq-ch08-interp-error">(8.4)</a> で <span class="math notranslate nohighlight">\(|f^{(6)}| \le 1\)</span> としたときの上限 <span class="math notranslate nohighlight">\(\max|w(x)|/6!\)</span> の範囲に収まっている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sin(x) を [0, pi] の等間隔の 6 点で補間（5 次）
+重心形式の重み w_k: [-0.0851  0.4255 -0.851   0.851  -0.4255  0.0851]
+最大誤差 |p - sin|            : 1.313e-03
+素朴な形と重心形式の差        : 5.551e-16
+重心形式と SciPy の差         : 6.661e-16
+節点での値の誤差（重心形式）  : 0.000e+00
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ch08-newton">
+<span id="id7"></span><h2><span class="section-number">8.3. </span>ニュートン補間と差分商<a class="headerlink" href="#ch08-newton" title="Link to this heading"></a></h2>
+<p>ラグランジュ形式には、節点を 1 つ追加するとすべての基底多項式が変わってしまうという不便さがある。データを順に追加しながら次数を上げたい場合には、<strong>ニュートン補間</strong>（Newton interpolation）の形が便利である。</p>
+<section id="id8">
+<h3><span class="section-number">8.3.1. </span>差分商<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><strong>差分商</strong>（divided difference）を次のように再帰的に定義する。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-divided-difference">
+<span class="eqno">(8.8)<a class="headerlink" href="#equation-eq-ch08-divided-difference" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+f[x_i] &amp;= f(x_i), \\
+f[x_i, x_{i+1}, \ldots, x_{i+k}] &amp;= \frac{f[x_{i+1}, \ldots, x_{i+k}] - f[x_i, \ldots, x_{i+k-1}]}{x_{i+k} - x_i}.
+\end{aligned}\end{split}\]</div>
+<p>1 階の差分商 <span class="math notranslate nohighlight">\(f[x_0, x_1] = (f(x_1) - f(x_0))/(x_1 - x_0)\)</span> は 2 点を結ぶ直線の傾きであり、<span class="math notranslate nohighlight">\(k\)</span> 階の差分商は <span class="math notranslate nohighlight">\(k\)</span> 階導関数を差分で近似したものに相当する。実際、平均値の定理を一般化すると、<span class="math notranslate nohighlight">\(f[x_0, \ldots, x_k] = f^{(k)}(\xi)/k!\)</span> を満たす <span class="math notranslate nohighlight">\(\xi\)</span> が節点の間にあることが示せる。</p>
+</section>
+<section id="id9">
+<h3><span class="section-number">8.3.2. </span>ニュートン形式<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>差分商を係数とする</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-newton-form">
+<span class="eqno">(8.9)<a class="headerlink" href="#equation-eq-ch08-newton-form" title="Link to this equation"></a></span>\[p(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \cdots + f[x_0, \ldots, x_n] \prod_{k=0}^{n-1} (x - x_k)\]</div>
+<p>は、節点 <span class="math notranslate nohighlight">\(x_0, \ldots, x_n\)</span> での補間多項式に一致する。これを<strong>ニュートン形式</strong>という。<span class="math notranslate nohighlight">\(k\)</span> 番目の項は <span class="math notranslate nohighlight">\(x_0, \ldots, x_{k-1}\)</span> で 0 になるので、最初の <span class="math notranslate nohighlight">\(k\)</span> 項だけで <span class="math notranslate nohighlight">\(x_0, \ldots, x_{k-1}\)</span> の補間多項式になっている。したがって、節点 <span class="math notranslate nohighlight">\(x_{n+1}\)</span> を追加しても、それまでの係数は変わらず、項 <span class="math notranslate nohighlight">\(f[x_0, \ldots, x_{n+1}] \prod_{k=0}^{n} (x - x_k)\)</span> を 1 つ足すだけでよい。同じ考え方から、補間誤差の式 <a class="reference internal" href="#equation-eq-ch08-interp-error">(8.4)</a> は <span class="math notranslate nohighlight">\(f(x) - p(x) = f[x_0, \ldots, x_n, x] \, w(x)\)</span> とも書ける。</p>
+<p>係数は差分商の表を作って求める。表の各列は前の列から求まるので、配列を 1 本だけ用意して後ろから上書きしていけばよく、計算量は <span class="math notranslate nohighlight">\(O(n^2)\)</span> である。多項式の値は、ホーナー法（Horner's method）と同じ入れ子の形 <span class="math notranslate nohighlight">\(p(x) = c_0 + (x - x_0)(c_1 + (x - x_1)(c_2 + \cdots))\)</span> で、1 点あたり <span class="math notranslate nohighlight">\(O(n)\)</span> で計算できる。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 8.3 </span><span class="caption-text">newton_interp.py（差分商）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">divided_differences</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">yn</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;差分商 f[x_0], f[x_0, x_1], ..., f[x_0, ..., x_n] を計算する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    差分商の表を 1 列ずつ上書きしながら作る（計算量 O(n^2)）。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        xn: 節点の配列（互いに異なる）。</span>
+<span class="linenos"> 8</span><span class="sd">        yn: 節点での関数値の配列。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        ニュートン形式の係数 c_k = f[x_0, ..., x_k] の配列。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">yn</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">14</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">xn</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="c1"># c[i] (i &gt;= j) を j 階の差分商 f[x_{i-j}, ..., x_i] に置き換える</span>
+<span class="linenos">17</span>        <span class="n">c</span><span class="p">[</span><span class="n">j</span><span class="p">:]</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">j</span><span class="p">:]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">xn</span><span class="p">[</span><span class="n">j</span><span class="p">:]</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[:</span><span class="n">n</span> <span class="o">-</span> <span class="n">j</span><span class="p">])</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 8.4 </span><span class="caption-text">newton_interp.py（ニュートン形式の値）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">newton_eval</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ニュートン形式の補間多項式をホーナー法と同じ入れ子の形で計算する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    p(x) = c_0 + (x - x_0)(c_1 + (x - x_1)(c_2 + ...))</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        xn: 節点の配列。</span>
+<span class="linenos"> 8</span><span class="sd">        c: divided_differences で求めた係数。</span>
+<span class="linenos"> 9</span><span class="sd">        x: 値を求める点の配列。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        p(x) の配列。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">*</span> <span class="n">p</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">p</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/ffd05f6cb546150c30d2c9ca11191d5e/newton_interp.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_interp.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>4 点 <span class="math notranslate nohighlight">\((0, 1), (1, 3), (2, 2), (3, 5)\)</span> で係数を求め、さらに点 <span class="math notranslate nohighlight">\((4, 4)\)</span> を追加した結果は次のとおりである。追加後の係数の先頭 4 つは追加前と同じで、末尾に 1 つ増えただけである。単項式の係数（<code class="docutils literal notranslate"><span class="pre">numpy.polyfit</span></code> で求めたもの）との対応は、ニュートン形式を展開すれば確かめられる（<a class="reference internal" href="#ex-ch08-2"><span class="std std-ref">問 8.2</span></a>）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>節点 x_k : [0. 1. 2. 3.]
+関数値 y_k: [1. 3. 2. 5.]
+ニュートン形式の係数 c_k = f[x_0, ..., x_k]: [ 1.        2.       -1.5       1.166667]
+節点での p(x_k): [1. 3. 2. 5.]
+節点を追加した後の係数        : [ 1.        2.       -1.5       1.166667 -0.625   ]
+新しい節点での p(x_k): [1. 3. 2. 5. 4.]
+単項式の係数 a_0, ..., a_3 (numpy.polyfit): [ 1.        5.833333 -5.        1.166667]
+</pre></div>
+</div>
+<p>ラグランジュ形式（重心形式）とニュートン形式は同じ多項式の異なる表し方であり、どちらを使っても値は（丸め誤差を除いて）同じである。節点が固定でデータだけが変わるなら重心形式、節点を順に追加するならニュートン形式が向いている。ニュートン形式は節点の並べ方によって丸め誤差の大きさが変わるので、次数が高い場合は重心形式のほうが扱いやすい。</p>
+</section>
+</section>
+<section id="ch08-runge">
+<span id="id10"></span><h2><span class="section-number">8.4. </span>ルンゲ現象とチェビシェフ点<a class="headerlink" href="#ch08-runge" title="Link to this heading"></a></h2>
+<section id="id11">
+<h3><span class="section-number">8.4.1. </span>ルンゲ現象<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>節点を増やして補間多項式の次数を上げれば、補間の精度は上がるように思える。ところが、等間隔の節点では必ずしもそうならない。有名な例が、ルンゲ（Runge）が示した関数</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-runge">
+<span class="eqno">(8.10)<a class="headerlink" href="#equation-eq-ch08-runge" title="Link to this equation"></a></span>\[f(x) = \frac{1}{1 + 25 x^2} \qquad (-1 \le x \le 1)\]</div>
+<p>である。この関数は実数の範囲では何回でも微分でき、グラフも滑らかな山形をしている。しかし、<a class="reference internal" href="#fig-ch08-runge"><span class="std std-numref">図 8.3</span></a> の左のように等間隔の節点で補間すると、区間の両端の近くで補間多項式が大きく振動し、次数を 10 次から 16 次に上げると振動はかえって大きくなる。この現象を<strong>ルンゲ現象</strong>（Runge phenomenon）という。</p>
+<figure class="align-default" id="fig-ch08-runge">
+<a class="reference internal image-reference" href="_images/fig_ch08_runge.svg"><img alt="_images/fig_ch08_runge.svg" src="_images/fig_ch08_runge.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.3 </span><span class="caption-text">ルンゲ関数の補間。左: 等間隔の節点、右: チェビシェフ点（点は節点）</span><a class="headerlink" href="#fig-ch08-runge" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>原因は補間誤差の式 <a class="reference internal" href="#equation-eq-ch08-interp-error">(8.4)</a> の 2 つの因子から説明できる。第 1 に、ルンゲ関数は複素平面の <span class="math notranslate nohighlight">\(x = \pm i/5\)</span> に極を持つため、高階導関数が <span class="math notranslate nohighlight">\(|f^{(n+1)}| \sim (n+1)! \cdot 5^{n+1}\)</span> 程度の速さで大きくなり、<span class="math notranslate nohighlight">\(|f^{(n+1)}|/(n+1)!\)</span> は次数とともに指数関数的に増える。第 2 に、等間隔の節点では節点多項式 <span class="math notranslate nohighlight">\(|w(x)|\)</span> が区間の両端の近くで中央より桁違いに大きくなる（<a class="reference internal" href="#fig-ch08-runge-error"><span class="std std-numref">図 8.4</span></a> の左）。両端では「大きな導関数 × 大きな <span class="math notranslate nohighlight">\(w(x)\)</span>」となり、<span class="math notranslate nohighlight">\(w(x)\)</span> が次数とともに小さくなる速さを導関数の増え方が上回るため、誤差が発散する。</p>
+</section>
+<section id="id12">
+<h3><span class="section-number">8.4.2. </span>チェビシェフ点<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>節点の配置で制御できるのは <span class="math notranslate nohighlight">\(w(x)\)</span> のほうである。区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span> で <span class="math notranslate nohighlight">\(\max |w(x)|\)</span> を最小にする節点は、<strong>チェビシェフ多項式</strong> <span class="math notranslate nohighlight">\(T_{n+1}(x) = \cos((n+1)\arccos x)\)</span> の零点</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-chebyshev-nodes">
+<span class="eqno">(8.11)<a class="headerlink" href="#equation-eq-ch08-chebyshev-nodes" title="Link to this equation"></a></span>\[x_k = \cos\left(\frac{(2k+1)\pi}{2(n+1)}\right) \qquad (k = 0, 1, \ldots, n)\]</div>
+<p>であることが知られている。これを<strong>チェビシェフ点</strong>（Chebyshev nodes）という。このとき <span class="math notranslate nohighlight">\(w(x) = T_{n+1}(x)/2^n\)</span> となり、<span class="math notranslate nohighlight">\(|T_{n+1}(x)| \le 1\)</span> から <span class="math notranslate nohighlight">\(\max|w(x)| = 2^{-n}\)</span> が成り立つ。チェビシェフ点は区間の両端に近いほど密に並び、等間隔の節点で <span class="math notranslate nohighlight">\(w(x)\)</span> が大きくなっていた両端を押さえ込む。一般の区間 <span class="math notranslate nohighlight">\([a, b]\)</span> では、<span class="math notranslate nohighlight">\(x = (a+b)/2 + (b-a)t/2\)</span> で <span class="math notranslate nohighlight">\([-1, 1]\)</span> の点 <span class="math notranslate nohighlight">\(t\)</span> を写せばよい（チェビシェフ多項式の性質は <a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>で詳しく扱う）。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 8.5 </span><span class="caption-text">lagrange.py（チェビシェフ点）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">chebyshev_nodes</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;区間 [a, b] のチェビシェフ点（T_{n+1} の零点）n + 1 個を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        n: 補間多項式の次数（節点は n + 1 個）。</span>
+<span class="linenos"> 6</span><span class="sd">        a: 区間の左端。</span>
+<span class="linenos"> 7</span><span class="sd">        b: 区間の右端。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        昇順に並べた節点の配列。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">((</span><span class="mi">2</span> <span class="o">*</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># [-1, 1] の点</span>
+<span class="linenos">14</span>    <span class="n">x</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+<p>次数を上げたときの最大誤差と <span class="math notranslate nohighlight">\(\max|w(x)|\)</span> を、等間隔の節点とチェビシェフ点で比べた結果は次のとおりである。</p>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 8.6 </span><span class="caption-text">runge_phenomenon.py（最大誤差の計算）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">max_errors</span><span class="p">(</span><span class="n">degrees</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;次数ごとに等間隔の節点とチェビシェフ点での最大誤差を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        degrees: 補間多項式の次数のリスト。</span>
+<span class="linenos"> 6</span><span class="sd">        x: 誤差を評価する細かい点の配列。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        (等間隔の節点での最大誤差, チェビシェフ点での最大誤差)。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">err_eq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">degrees</span><span class="p">))</span>
+<span class="linenos">12</span>    <span class="n">err_ch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">degrees</span><span class="p">))</span>
+<span class="linenos">13</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">degrees</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="n">err_eq</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">interpolate</span><span class="p">(</span><span class="n">equispaced_nodes</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">runge</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="linenos">15</span>        <span class="n">err_ch</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">interpolate</span><span class="p">(</span><span class="n">chebyshev_nodes</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">runge</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="n">err_eq</span><span class="p">,</span> <span class="n">err_ch</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/75d4e7a0ba1961924826fec1908567ba/runge_phenomenon.py"><code class="xref download docutils literal notranslate"><span class="pre">runge_phenomenon.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ルンゲ関数 1/(1+25x^2) の補間の最大誤差と max|w(x)|
+  次数 n        誤差（等間隔）       誤差（チェビシェフ）      max|w|（等間隔）      max|w|（チェビ）
+     4      4.384e-01        4.020e-01        1.135e-01        6.250e-02
+     8      1.045e+00        1.708e-01        1.880e-02        3.906e-03
+    12      3.663e+00        6.922e-02        4.008e-03        2.441e-04
+    16      1.439e+01        3.261e-02        9.427e-04        1.526e-05
+    20      5.982e+01        1.533e-02        2.337e-04        9.537e-07
+    24      2.572e+02        6.948e-03        5.983e-05        5.960e-08
+    32      5.059e+03        1.402e-03        4.166e-06        2.328e-10
+    40      1.046e+05        2.895e-04        3.048e-07        9.095e-13
+    60      1.604e+08        5.417e-06        4.949e-10        8.674e-19
+    80      6.289e+14        1.023e-07        8.757e-13        8.272e-25
+参考: チェビシェフ点の max|w| の理論値 2^(-n) (n = 20): 9.537e-07
+</pre></div>
+</div>
+<p>等間隔の節点では 4 次の 0.44 から 80 次の <span class="math notranslate nohighlight">\(6 \times 10^{14}\)</span> まで誤差が増え続ける（高次では丸め誤差の拡大も加わっている）。チェビシェフ点の <span class="math notranslate nohighlight">\(\max|w|\)</span> は理論値 <span class="math notranslate nohighlight">\(2^{-n}\)</span> に一致しており、誤差は次数とともに減っていく。減り方は指数関数的で、20 次から 40 次で誤差は約 1/53 になっている。これは、極 <span class="math notranslate nohighlight">\(\pm i/5\)</span> の位置から決まる定数 <span class="math notranslate nohighlight">\(\rho = 1/5 + \sqrt{1 + 1/25} \approx 1.22\)</span> を使った理論的な見積もり「誤差 <span class="math notranslate nohighlight">\(\approx C \rho^{-n}\)</span>」の <span class="math notranslate nohighlight">\(\rho^{20} \approx 53\)</span> とよく合う。一般に、区間の近くに特異点を持たない滑らかな関数ほど <span class="math notranslate nohighlight">\(\rho\)</span> が大きく、チェビシェフ点での補間は速く収束する。</p>
+<figure class="align-default" id="fig-ch08-runge-error">
+<a class="reference internal image-reference" href="_images/fig_ch08_runge_error.svg"><img alt="_images/fig_ch08_runge_error.svg" src="_images/fig_ch08_runge_error.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.4 </span><span class="caption-text">左: 12 次の節点多項式 <span class="math notranslate nohighlight">\(|w(x)|\)</span>、右: ルンゲ関数の補間の最大誤差と次数</span><a class="headerlink" href="#fig-ch08-runge-error" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>誤差の伝わりやすさからも、等間隔の節点は不利である。データ <span class="math notranslate nohighlight">\(y_k\)</span> に誤差 <span class="math notranslate nohighlight">\(\delta_k\)</span> が入ると、補間多項式の誤差は <span class="math notranslate nohighlight">\(\sum_k \delta_k \ell_k(x)\)</span> となり、最大で <span class="math notranslate nohighlight">\(\Lambda_n = \max_x \sum_k |\ell_k(x)|\)</span> 倍に拡大される。この <span class="math notranslate nohighlight">\(\Lambda_n\)</span> を<strong>ルベーグ定数</strong>（Lebesgue constant）といい、補間という操作の条件数にあたる（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。チェビシェフ点では <span class="math notranslate nohighlight">\(\Lambda_n\)</span> が <span class="math notranslate nohighlight">\((2/\pi)\log n\)</span> 程度にしか増えないのに対し、等間隔の節点ではおよそ <span class="math notranslate nohighlight">\(2^{n+1}/(e\, n \log n)\)</span> の速さで指数関数的に増える。<a class="reference internal" href="#fig-ch08-lagrange-basis"><span class="std std-numref">図 8.2</span></a> で見た基底多項式のはみ出しが、次数とともに急速に大きくなるためである。</p>
+<p>実用上の結論は次のとおりである。</p>
+<ul class="simple">
+<li><p>節点を自由に選べるなら、チェビシェフ点で補間すれば高次の多項式補間も安全に使える（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>のチェビシェフ近似、<code class="docutils literal notranslate"><span class="pre">numpy.polynomial.Chebyshev.interpolate</span></code>）。</p></li>
+<li><p>等間隔のデータしか無いなら、高次の多項式で補間してはならない。区分的な補間（次節以降）を使うか、低次の多項式で近似する（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）。</p></li>
+</ul>
+</section>
+</section>
+<section id="ch08-piecewise">
+<span id="id13"></span><h2><span class="section-number">8.5. </span>区分線形補間とエルミート補間<a class="headerlink" href="#ch08-piecewise" title="Link to this heading"></a></h2>
+<section id="id14">
+<h3><span class="section-number">8.5.1. </span>区分線形補間<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>ルンゲ現象を避けるもう 1 つの方法は、次数を上げる代わりに区間を細かく分け、小区間ごとに低次の多項式を使うことである。もっとも簡単なのは、隣り合う節点を直線で結ぶ<strong>区分線形補間</strong>（piecewise linear interpolation）である。小区間 <span class="math notranslate nohighlight">\([x_i, x_{i+1}]\)</span> で <span class="math notranslate nohighlight">\(t = (x - x_i)/h_i\)</span>（<span class="math notranslate nohighlight">\(h_i = x_{i+1} - x_i\)</span>）とおけば、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-piecewise-linear">
+<span class="eqno">(8.12)<a class="headerlink" href="#equation-eq-ch08-piecewise-linear" title="Link to this equation"></a></span>\[p(x) = (1 - t) y_i + t \, y_{i+1}\]</div>
+<p>である。NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.interp</span></code> がこの計算を行う。各小区間で式 <a class="reference internal" href="#equation-eq-ch08-linear-error">(8.5)</a> が成り立つので、最大の刻み幅を <span class="math notranslate nohighlight">\(h\)</span> とすれば誤差は <span class="math notranslate nohighlight">\(h^2 \max|f''|/8\)</span> 以下であり、<span class="math notranslate nohighlight">\(O(h^2)\)</span> で減る。区分線形補間は値がデータの最小値と最大値の範囲からはみ出さず、振動もしないという利点がある。一方、節点で折れ曲がるので導関数が不連続であり、精度も 2 次にとどまる。</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">8.5.2. </span>エルミート補間<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>各節点で関数値 <span class="math notranslate nohighlight">\(y_i\)</span> に加えて導関数の値 <span class="math notranslate nohighlight">\(d_i = f'(x_i)\)</span> も分かっている場合は、小区間ごとに値と傾きの 4 つの条件を満たす 3 次式を使える。これを<strong>区分 3 次エルミート補間</strong>（piecewise cubic Hermite interpolation）という。<span class="math notranslate nohighlight">\(t = (x - x_i)/h_i\)</span> として、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-hermite">
+<span class="eqno">(8.13)<a class="headerlink" href="#equation-eq-ch08-hermite" title="Link to this equation"></a></span>\[p(x) = h_{00}(t) y_i + h_{10}(t) h_i d_i + h_{01}(t) y_{i+1} + h_{11}(t) h_i d_{i+1}\]</div>
+<p>と書ける。ここで <span class="math notranslate nohighlight">\(h_{00} = (1 + 2t)(1 - t)^2\)</span>、<span class="math notranslate nohighlight">\(h_{10} = t(1 - t)^2\)</span>、<span class="math notranslate nohighlight">\(h_{01} = t^2(3 - 2t)\)</span>、<span class="math notranslate nohighlight">\(h_{11} = t^2(t - 1)\)</span> はエルミートの基底関数で、たとえば <span class="math notranslate nohighlight">\(h_{00}\)</span> は <span class="math notranslate nohighlight">\(t = 0\)</span> で値 1、<span class="math notranslate nohighlight">\(t = 1\)</span> で値 0、両端で傾き 0 となる。<span class="math notranslate nohighlight">\(h_{10}\)</span> と <span class="math notranslate nohighlight">\(h_{11}\)</span> に <span class="math notranslate nohighlight">\(h_i\)</span> を掛けているのは、<span class="math notranslate nohighlight">\(t\)</span> についての微分を <span class="math notranslate nohighlight">\(x\)</span> についての微分に直すためである。節点で値と傾きの両方が一致するので、補間した関数は 1 階導関数まで連続になる。</p>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">リスト 8.7 </span><span class="caption-text">piecewise_hermite.py（区分 3 次エルミート補間）</span><a class="headerlink" href="#id31" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">hermite_cubic</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">yn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">dn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;区分 3 次エルミート補間（各節点で値と傾きの両方を合わせる）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    小区間 [x_i, x_{i+1}] で t = (x - x_i) / h_i とし、</span>
+<span class="linenos"> 5</span><span class="sd">    p = h00(t) y_i + h10(t) h_i d_i + h01(t) y_{i+1} + h11(t) h_i d_{i+1} とする。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        xn: 昇順の節点の配列。</span>
+<span class="linenos"> 9</span><span class="sd">        yn: 節点での関数値の配列。</span>
+<span class="linenos">10</span><span class="sd">        dn: 節点での導関数の値の配列。</span>
+<span class="linenos">11</span><span class="sd">        x: 値を求める点の配列。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        補間値の配列。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">i</span> <span class="o">=</span> <span class="n">find_interval</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">xn</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="linenos">18</span>    <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">xn</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">/</span> <span class="n">h</span>
+<span class="linenos">19</span>    <span class="c1"># エルミートの基底関数</span>
+<span class="linenos">20</span>    <span class="n">h00</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">21</span>    <span class="n">h10</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="linenos">22</span>    <span class="n">h01</span> <span class="o">=</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mf">3.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="n">h11</span> <span class="o">=</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="linenos">24</span>    <span class="n">p</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">h00</span> <span class="o">*</span> <span class="n">yn</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">h10</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dn</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">h01</span> <span class="o">*</span> <span class="n">yn</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">h11</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dn</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">25</span>    <span class="k">return</span> <span class="n">p</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/1bb0012fb0c16422f7bd0d60fecc08a3/piecewise_hermite.py"><code class="xref download docutils literal notranslate"><span class="pre">piecewise_hermite.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>エルミート補間の誤差は、各節点を 2 重の節点とみなした補間誤差の式から <span class="math notranslate nohighlight">\(|f(x) - p(x)| \le h^4 \max|f^{(4)}|/384\)</span> と評価でき、<span class="math notranslate nohighlight">\(O(h^4)\)</span> で減る。<span class="math notranslate nohighlight">\(f(x) = e^x \sin 3x\)</span> を区間 <span class="math notranslate nohighlight">\([0, 2]\)</span> で補間し、区間数を倍々にした結果は次のとおりである。表の「次数」は、区間数を 2 倍にしたときの誤差の比の <span class="math notranslate nohighlight">\(\log_2\)</span> で、収束次数の推定値である（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。区分線形補間は 2、エルミート補間は 4 に近づいており、理論どおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>f(x) = exp(x) sin(3x) を [0, 2] で補間したときの最大誤差
+   区間数          h        区分線形     次数       エルミート     次数
+     8    0.25000   4.850e-01      -   6.140e-03      -
+    16    0.12500   1.213e-01   2.00   4.329e-04   3.83
+    32    0.06250   3.069e-02   1.98   2.832e-05   3.93
+    64    0.03125   7.683e-03   2.00   1.804e-06   3.97
+   128    0.01562   1.921e-03   2.00   1.138e-07   3.99
+   256    0.00781   4.803e-04   2.00   7.140e-09   3.99
+numpy.interp との差: 8.882e-16
+</pre></div>
+</div>
+<p>エルミート補間は精度が高いが、各節点の導関数の値が必要である。実際のデータでは導関数が分からないことが多く、その場合は導関数をデータから推定する。推定のしかたによって、次節の 3 次スプラインや、<a class="reference internal" href="#ch08-scipy"><span class="std std-numref">8.8 節</span></a>で紹介する PCHIP・秋間（Akima）補間などの手法が生まれる。</p>
+</section>
+</section>
+<section id="ch08-spline">
+<span id="id16"></span><h2><span class="section-number">8.6. </span>3 次スプライン<a class="headerlink" href="#ch08-spline" title="Link to this heading"></a></h2>
+<section id="id17">
+<h3><span class="section-number">8.6.1. </span>スプラインの条件<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p><strong>3 次スプライン</strong>（cubic spline）は、各小区間で 3 次多項式であり、全体として 2 階導関数まで連続な関数 <span class="math notranslate nohighlight">\(S(x)\)</span> である。名前は、製図で滑らかな曲線を引くのに使った細長い弾性体の定規（spline）に由来する。実際、自然スプライン（後述）は、データを通る 2 階連続微分可能な関数の中で曲げのエネルギーに相当する <span class="math notranslate nohighlight">\(\int (S''(x))^2 \, dx\)</span> を最小にするという性質を持つ。</p>
+<p>条件を数えてみる。小区間が <span class="math notranslate nohighlight">\(n\)</span> 個あれば、各区間の 3 次式の係数は 4 個ずつ、合計 <span class="math notranslate nohighlight">\(4n\)</span> 個ある。課す条件は、各区間の両端でデータを通る条件が <span class="math notranslate nohighlight">\(2n\)</span> 個、内部の節点 <span class="math notranslate nohighlight">\(x_1, \ldots, x_{n-1}\)</span> で 1 階導関数と 2 階導関数が連続という条件が <span class="math notranslate nohighlight">\(2(n-1)\)</span> 個で、合計 <span class="math notranslate nohighlight">\(4n - 2\)</span> 個である。残りの 2 個の条件を両端の<strong>境界条件</strong>で与えると、スプラインが決まる。</p>
+</section>
+<section id="id18">
+<h3><span class="section-number">8.6.2. </span>連立方程式の導出<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>未知数として、各節点での 2 階導関数 <span class="math notranslate nohighlight">\(M_i = S''(x_i)\)</span>（モーメントと呼ばれる）を選ぶと見通しがよい。<span class="math notranslate nohighlight">\(S\)</span> は各区間で 3 次式なので <span class="math notranslate nohighlight">\(S''\)</span> は 1 次式であり、<span class="math notranslate nohighlight">\([x_i, x_{i+1}]\)</span> では <span class="math notranslate nohighlight">\(M_i\)</span> と <span class="math notranslate nohighlight">\(M_{i+1}\)</span> を直線で結んだものになる。これを 2 回積分し、積分定数を <span class="math notranslate nohighlight">\(S(x_i) = y_i\)</span>、<span class="math notranslate nohighlight">\(S(x_{i+1}) = y_{i+1}\)</span> から決めると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-spline-piece">
+<span class="eqno">(8.14)<a class="headerlink" href="#equation-eq-ch08-spline-piece" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+S(x) = {} &amp; M_i \frac{(x_{i+1} - x)^3}{6 h_i} + M_{i+1} \frac{(x - x_i)^3}{6 h_i} \\
+&amp; + \left(\frac{y_i}{h_i} - \frac{M_i h_i}{6}\right)(x_{i+1} - x) + \left(\frac{y_{i+1}}{h_i} - \frac{M_{i+1} h_i}{6}\right)(x - x_i)
+\end{aligned}\end{split}\]</div>
+<p>が得られる。この形では、値の連続性と 2 階導関数の連続性は自動的に満たされている。残るのは 1 階導関数の連続性 <span class="math notranslate nohighlight">\(S'(x_i^-) = S'(x_i^+)\)</span> で、式 <a class="reference internal" href="#equation-eq-ch08-spline-piece">(8.14)</a> を微分して隣り合う 2 区間で等しいとおくと、内部の節点 <span class="math notranslate nohighlight">\(i = 1, \ldots, n-1\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-spline-system">
+<span class="eqno">(8.15)<a class="headerlink" href="#equation-eq-ch08-spline-system" title="Link to this equation"></a></span>\[h_{i-1} M_{i-1} + 2(h_{i-1} + h_i) M_i + h_i M_{i+1} = 6 (d_i - d_{i-1}), \qquad d_i = \frac{y_{i+1} - y_i}{h_i}\]</div>
+<p>が得られる。各式は隣り合う 3 つの未知数しか含まないので、係数行列は<strong>三重対角行列</strong>になる。しかも対角成分 <span class="math notranslate nohighlight">\(2(h_{i-1} + h_i)\)</span> は非対角成分の和 <span class="math notranslate nohighlight">\(h_{i-1} + h_i\)</span> より大きい（優対角）ので、ピボット選択をしなくても安定に解ける。したがって <a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>のトーマス法（Thomas algorithm）を使えば、節点の数に比例する <span class="math notranslate nohighlight">\(O(n)\)</span> の計算量でスプラインが求まる。</p>
+</section>
+<section id="id19">
+<h3><span class="section-number">8.6.3. </span>境界条件<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>式 <a class="reference internal" href="#equation-eq-ch08-spline-system">(8.15)</a> は未知数 <span class="math notranslate nohighlight">\(M_0, \ldots, M_n\)</span> の <span class="math notranslate nohighlight">\(n + 1\)</span> 個に対して <span class="math notranslate nohighlight">\(n - 1\)</span> 本しかない。よく使う境界条件は次の 3 種類である。</p>
+<ul class="simple">
+<li><p><strong>自然スプライン</strong>（natural）: 両端で <span class="math notranslate nohighlight">\(M_0 = M_n = 0\)</span>（曲率 0）とする。導関数の情報が要らないので手軽だが、元の関数の 2 階導関数が端で 0 でなければ、端の近くの精度が落ちる。</p></li>
+<li><p><strong>クランプ</strong>（clamped、完全スプラインともいう）: 両端の傾き <span class="math notranslate nohighlight">\(S'(x_0) = s_0\)</span>、<span class="math notranslate nohighlight">\(S'(x_n) = s_n\)</span> を指定する。式 <a class="reference internal" href="#equation-eq-ch08-spline-piece">(8.14)</a> を微分して条件を書くと <span class="math notranslate nohighlight">\(2h_0 M_0 + h_0 M_1 = 6(d_0 - s_0)\)</span>、<span class="math notranslate nohighlight">\(h_{n-1} M_{n-1} + 2h_{n-1} M_n = 6(s_n - d_{n-1})\)</span> となり、三重対角の形を保つ。端の傾きが分かっている場合に最も精度が高い。</p></li>
+<li><p><strong>not-a-knot</strong>: 2 番目と最後から 2 番目の節点 <span class="math notranslate nohighlight">\(x_1\)</span>、<span class="math notranslate nohighlight">\(x_{n-1}\)</span> で 3 階導関数も連続とする。すると最初の 2 区間が 1 つの 3 次式になり、<span class="math notranslate nohighlight">\(x_1\)</span> が実質的に区間の境目（knot）でなくなるのでこの名がある。条件 <span class="math notranslate nohighlight">\((M_1 - M_0)/h_0 = (M_2 - M_1)/h_1\)</span> は 3 つの未知数を含むが、これで <span class="math notranslate nohighlight">\(M_0\)</span> を消去すれば <span class="math notranslate nohighlight">\(M_1, \ldots, M_{n-1}\)</span> の三重対角の連立方程式になる。導関数の情報なしに高い精度が得られるので、SciPy の <code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> の既定の境界条件になっている。</p></li>
+</ul>
+<p>この 3 つの境界条件を実装したのが次の関数である。三重対角の連立方程式は、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>のトーマス法と同じ手順の関数 <code class="docutils literal notranslate"><span class="pre">solve_tridiagonal</span></code> で解いている（サンプルを単独で動かせるように同じファイルに書いた）。SciPy を使うなら <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded</span></code> でもよい。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 8.8 </span><span class="caption-text">cubic_spline.py（スプラインの 2 階導関数を求める）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">spline_moments</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">yn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">bc</span><span class="p">:</span> <span class="n">Boundary</span> <span class="o">=</span> <span class="s2">&quot;not-a-knot&quot;</span><span class="p">,</span> <span class="n">slopes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;3 次スプラインの各節点での 2 階導関数 M_i = S&#39;&#39;(x_i) を求める.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    内部の節点 i = 1, ..., n-1 では 1 階導関数の連続性から</span>
+<span class="linenos"> 7</span><span class="sd">    h_{i-1} M_{i-1} + 2 (h_{i-1} + h_i) M_i + h_i M_{i+1} = 6 (d_i - d_{i-1})</span>
+<span class="linenos"> 8</span><span class="sd">    が成り立つ（d_i = (y_{i+1} - y_i) / h_i）。両端の 2 本は境界条件で決める。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Args:</span>
+<span class="linenos">11</span><span class="sd">        xn: 昇順の節点 x_0, ..., x_n。</span>
+<span class="linenos">12</span><span class="sd">        yn: 節点での関数値。</span>
+<span class="linenos">13</span><span class="sd">        bc: 境界条件。&quot;natural&quot;（自然）、&quot;clamped&quot;（両端の傾きを指定）、&quot;not-a-knot&quot;。</span>
+<span class="linenos">14</span><span class="sd">        slopes: bc = &quot;clamped&quot; のときの両端の傾き (S&#39;(x_0), S&#39;(x_n))。</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="sd">    Returns:</span>
+<span class="linenos">17</span><span class="sd">        M_0, ..., M_n の配列。</span>
+<span class="linenos">18</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">19</span>    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">xn</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">yn</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span>
+<span class="linenos">21</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>  <span class="c1"># 小区間の数</span>
+<span class="linenos">22</span>    <span class="c1"># 内部の節点 i = 1, ..., n-1 の方程式</span>
+<span class="linenos">23</span>    <span class="n">sub</span> <span class="o">=</span> <span class="n">h</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">24</span>    <span class="n">diag</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="linenos">25</span>    <span class="n">sup</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">26</span>    <span class="n">rhs</span> <span class="o">=</span> <span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">27</span>    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">28</span>    <span class="k">if</span> <span class="n">bc</span> <span class="o">==</span> <span class="s2">&quot;natural&quot;</span><span class="p">:</span>
+<span class="linenos">29</span>        <span class="c1"># M_0 = M_n = 0 として内部の n - 1 個を解く</span>
+<span class="linenos">30</span>        <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">solve_tridiagonal</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">diag</span><span class="p">,</span> <span class="n">sup</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
+<span class="linenos">31</span>    <span class="k">elif</span> <span class="n">bc</span> <span class="o">==</span> <span class="s2">&quot;clamped&quot;</span><span class="p">:</span>
+<span class="linenos">32</span>        <span class="c1"># 両端の傾きの条件を最初と最後の行に加え、n + 1 個を解く</span>
+<span class="linenos">33</span>        <span class="n">s0</span><span class="p">,</span> <span class="n">sn</span> <span class="o">=</span> <span class="n">slopes</span>
+<span class="linenos">34</span>        <span class="n">sub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">sub</span><span class="p">,</span> <span class="p">[</span><span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+<span class="linenos">35</span>        <span class="n">diag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">diag</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+<span class="linenos">36</span>        <span class="n">sup</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">sup</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]))</span>
+<span class="linenos">37</span>        <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">s0</span><span class="p">)],</span> <span class="n">rhs</span><span class="p">,</span> <span class="p">[</span><span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">sn</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])]))</span>
+<span class="linenos">38</span>        <span class="n">M</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">solve_tridiagonal</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">diag</span><span class="p">,</span> <span class="n">sup</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
+<span class="linenos">39</span>    <span class="k">elif</span> <span class="n">bc</span> <span class="o">==</span> <span class="s2">&quot;not-a-knot&quot;</span><span class="p">:</span>
+<span class="linenos">40</span>        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+<span class="linenos">41</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;not-a-knot には 4 個以上の節点が必要である。&quot;</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="c1"># x_1 と x_{n-1} で 3 階導関数が連続という条件から M_0, M_n を消去する</span>
+<span class="linenos">43</span>        <span class="n">diag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">44</span>        <span class="n">sup</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">45</span>        <span class="n">sub</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+<span class="linenos">46</span>        <span class="n">diag</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+<span class="linenos">47</span>        <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">solve_tridiagonal</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">diag</span><span class="p">,</span> <span class="n">sup</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
+<span class="linenos">48</span>        <span class="n">M</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="linenos">49</span>        <span class="n">M</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+<span class="linenos">50</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">51</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;未知の境界条件: </span><span class="si">{</span><span class="n">bc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">52</span>    <span class="k">return</span> <span class="n">M</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/184d08d238e697cbb4d81a97c60820fa/cubic_spline.py"><code class="xref download docutils literal notranslate"><span class="pre">cubic_spline.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>not-a-knot の場合の係数（43〜46 行目）は、<span class="math notranslate nohighlight">\(M_0 = M_1 + (h_0/h_1)(M_1 - M_2)\)</span> を <span class="math notranslate nohighlight">\(i = 1\)</span> の式に代入して整理したもので、右端も同様である。消去した <span class="math notranslate nohighlight">\(M_0\)</span> と <span class="math notranslate nohighlight">\(M_n\)</span> は、解を求めた後に 48〜49 行目で計算する。スプラインの値は式 <a class="reference internal" href="#equation-eq-ch08-spline-piece">(8.14)</a> で計算する（関数 <code class="docutils literal notranslate"><span class="pre">spline_eval</span></code>）。実行すると、まず不等間隔の 11 点で SciPy の <code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> と比べ、3 つの境界条件のどれでも丸め誤差の範囲で一致することを確かめている。続いて、等間隔の節点で区間数を倍々にしたときの最大誤差と収束次数を表示する。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SciPy の CubicSpline との差（不等間隔の 11 点）
+  natural    : 1.776e-15
+  clamped    : 1.776e-15
+  not-a-knot : 1.776e-15
+f(x) = exp(x) sin(3x) の最大誤差と収束次数（等間隔の節点）
+   区間数     natural    次数     clamped    次数  not-a-knot    次数
+     8   1.990e-01     -   7.494e-03     -   4.482e-02     -
+    16   4.645e-02  2.10   4.662e-04  4.01   4.145e-03  3.43
+    32   1.140e-02  2.03   2.917e-05  4.00   2.931e-04  3.82
+    64   2.837e-03  2.01   1.828e-06  4.00   1.919e-05  3.93
+   128   7.084e-04  2.00   1.144e-07  4.00   1.223e-06  3.97
+   256   1.770e-04  2.00   7.160e-09  4.00   7.713e-08  3.99
+</pre></div>
+</div>
+<p>clamped と not-a-knot は 4 次で収束し、自然スプラインは 2 次にとどまっている。<a class="reference internal" href="#fig-ch08-spline-bc"><span class="std std-numref">図 8.5</span></a> は区間数 16 のときの誤差の分布である。自然スプラインの誤差は両端の近くで大きく、内部ではほかの境界条件と同程度である。<span class="math notranslate nohighlight">\(f(x) = e^x \sin 3x\)</span> は <span class="math notranslate nohighlight">\(f''(0) = 6 \ne 0\)</span> なので、<span class="math notranslate nohighlight">\(M_0 = 0\)</span> という誤った条件が端の近くに <span class="math notranslate nohighlight">\(O(h^2)\)</span> の誤差を生み、それが内側に向かって速やかに減衰していく。区間の内側だけで測れば自然スプラインも 4 次で収束する（<a class="reference internal" href="#ex-ch08-5"><span class="std std-ref">問 8.5</span></a>）。</p>
+<figure class="align-default" id="fig-ch08-spline-bc">
+<a class="reference internal image-reference" href="_images/fig_ch08_spline_bc.svg"><img alt="_images/fig_ch08_spline_bc.svg" src="_images/fig_ch08_spline_bc.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.5 </span><span class="caption-text">区間数 16 の 3 次スプラインの誤差 <span class="math notranslate nohighlight">\(|S(x) - f(x)|\)</span>（境界条件による違い）</span><a class="headerlink" href="#fig-ch08-spline-bc" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch08-piecewise-order"><span class="std std-numref">図 8.6</span></a> は、本節と前節の手法の誤差を刻み幅 <span class="math notranslate nohighlight">\(h\)</span> に対して両対数でまとめたものである。傾き 2 の区分線形補間と自然スプライン、傾き 4 のエルミート補間・clamped・not-a-knot のスプラインに分かれる。エルミート補間はすべての節点の導関数を使うのに対し、clamped スプラインは両端の傾きの 2 つだけで同程度の精度を得ている。スプラインは、導関数の情報をほとんど使わずに滑らかで高精度な補間を作れる手法といえる。clamped スプラインの誤差は <span class="math notranslate nohighlight">\((5/384) h^4 \max|f^{(4)}|\)</span> 以下になることが知られている。</p>
+<figure class="align-default" id="fig-ch08-piecewise-order">
+<a class="reference internal image-reference" href="_images/fig_ch08_piecewise_order.svg"><img alt="_images/fig_ch08_piecewise_order.svg" src="_images/fig_ch08_piecewise_order.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.6 </span><span class="caption-text">区分的な補間の最大誤差と刻み幅 <span class="math notranslate nohighlight">\(h\)</span>（両対数。clamped とエルミートはほぼ重なっている）</span><a class="headerlink" href="#fig-ch08-piecewise-order" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch08-multidim">
+<span id="id20"></span><h2><span class="section-number">8.7. </span>多次元の補間<a class="headerlink" href="#ch08-multidim" title="Link to this heading"></a></h2>
+<section id="id21">
+<h3><span class="section-number">8.7.1. </span>格子上のデータ<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>2 次元以上のデータは、格子の上で与えられる場合と、ばらばらの位置（散布データ）で与えられる場合とで扱いが大きく異なる。格子上のデータでは、1 次元の補間を方向ごとに繰り返す<strong>テンソル積</strong>の補間が使える。たとえば 2 次元の<strong>双線形補間</strong>（bilinear interpolation）では、点 <span class="math notranslate nohighlight">\((x, y)\)</span> を囲む格子の四角形の 4 頂点の値から、まず <span class="math notranslate nohighlight">\(x\)</span> 方向に 2 回の線形補間を行い、その 2 つの結果を <span class="math notranslate nohighlight">\(y\)</span> 方向に線形補間する。誤差は 1 次元と同じく <span class="math notranslate nohighlight">\(O(h^2)\)</span> である。3 次スプラインも同様に方向ごとに組み合わせられる。</p>
+<p>SciPy では <code class="docutils literal notranslate"><span class="pre">scipy.interpolate.RegularGridInterpolator</span></code> が格子上の補間を行う。格子は各方向の座標の配列の組 <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> で与え、値の配列は <code class="docutils literal notranslate"><span class="pre">values[i,</span> <span class="pre">j]</span> <span class="pre">=</span> <span class="pre">f(x[i],</span> <span class="pre">y[j])</span></code> の順に並べる。<code class="docutils literal notranslate"><span class="pre">numpy.meshgrid</span></code> の既定（<code class="docutils literal notranslate"><span class="pre">indexing=&quot;xy&quot;</span></code>）では添字の順が逆になるので、<code class="docutils literal notranslate"><span class="pre">indexing=&quot;ij&quot;</span></code> を指定するのがよい。<code class="docutils literal notranslate"><span class="pre">method</span></code> には <code class="docutils literal notranslate"><span class="pre">&quot;nearest&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;cubic&quot;</span></code> などを指定できる。</p>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">リスト 8.9 </span><span class="caption-text">interp_multidim.py（格子上の補間）</span><a class="headerlink" href="#id33" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">grid_errors</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">methods</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">GridMethod</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]],</span> <span class="n">xq</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;[-1, 1]^2 の n x n の格子上の値から RegularGridInterpolator で補間した最大誤差を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    use_spsolve が True のときは、スプラインの係数を求める連立一次方程式を</span>
+<span class="linenos"> 5</span><span class="sd">    既定の反復法（gcrotmk）ではなく直接法（spsolve）で解く。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        n: 各方向の格子点の数。</span>
+<span class="linenos"> 9</span><span class="sd">        methods: (RegularGridInterpolator の method, use_spsolve) のリスト。</span>
+<span class="linenos">10</span><span class="sd">        xq: 誤差を評価する点（形状 (m, 2)）。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        method ごとの最大誤差のリスト。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s2">&quot;ij&quot;</span><span class="p">)</span>  <span class="c1"># 値の配列は Z[i, j] = f(g[i], g[j]) の順</span>
+<span class="linenos">17</span>    <span class="n">Z</span> <span class="o">=</span> <span class="n">surface</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">exact</span> <span class="o">=</span> <span class="n">surface</span><span class="p">(</span><span class="n">xq</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xq</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">19</span>    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">20</span>    <span class="k">for</span> <span class="n">method</span><span class="p">,</span> <span class="n">use_spsolve</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="k">if</span> <span class="n">use_spsolve</span><span class="p">:</span>
+<span class="linenos">22</span>            <span class="n">interp</span> <span class="o">=</span> <span class="n">RegularGridInterpolator</span><span class="p">((</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">),</span> <span class="n">Z</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="n">spsolve</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">24</span>            <span class="n">interp</span> <span class="o">=</span> <span class="n">RegularGridInterpolator</span><span class="p">((</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">),</span> <span class="n">Z</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+<span class="linenos">25</span>        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">interp</span><span class="p">(</span><span class="n">xq</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact</span><span class="p">))))</span>
+<span class="linenos">26</span>    <span class="k">return</span> <span class="n">errors</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7db05394f79b0c23ed59b3909a55e781/interp_multidim.py"><code class="xref download docutils literal notranslate"><span class="pre">interp_multidim.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id22">
+<h3><span class="section-number">8.7.2. </span>散布データの補間<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<p>散布データには、主に 2 つの方法がある。1 つは、点を頂点とする三角形（3 次元では四面体）に領域を分割し（ドロネー三角形分割、Delaunay triangulation）、三角形ごとに補間する方法である。<code class="docutils literal notranslate"><span class="pre">scipy.interpolate.griddata</span></code> の <code class="docutils literal notranslate"><span class="pre">method=&quot;linear&quot;</span></code> は三角形の中で 1 次式、<code class="docutils literal notranslate"><span class="pre">method=&quot;cubic&quot;</span></code>（2 次元のみ）は三角形ごとの 3 次式を滑らかにつないだもの（Clough-Tocher 法）、<code class="docutils literal notranslate"><span class="pre">method=&quot;nearest&quot;</span></code> は最も近い点の値を使う。三角形分割はデータ点の凸包の内側しか覆わないので、凸包の外の点では <code class="docutils literal notranslate"><span class="pre">nearest</span></code> 以外は <code class="docutils literal notranslate"><span class="pre">nan</span></code>（または <code class="docutils literal notranslate"><span class="pre">fill_value</span></code> に指定した値）を返す。</p>
+<p>もう 1 つは<strong>動径基底関数</strong>（radial basis function、RBF）による補間で、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch08-rbf">
+<span class="eqno">(8.16)<a class="headerlink" href="#equation-eq-ch08-rbf" title="Link to this equation"></a></span>\[s(\bm{x}) = \sum_{j=1}^{m} \lambda_j \, \phi(\|\bm{x} - \bm{x}_j\|) + (\text{low-degree polynomial})\]</div>
+<p>の形の関数をデータ点で値が一致するように決める。<span class="math notranslate nohighlight">\(\phi\)</span> には薄板スプライン（thin plate spline）<span class="math notranslate nohighlight">\(\phi(r) = r^2 \log r\)</span> などを使う。係数 <span class="math notranslate nohighlight">\(\lambda_j\)</span> は <span class="math notranslate nohighlight">\(m\)</span> 元の密な連立一次方程式で決まるので、計算量は <span class="math notranslate nohighlight">\(O(m^3)\)</span> であり、点の数が数千を超えると重くなる（<code class="docutils literal notranslate"><span class="pre">RBFInterpolator</span></code> の <code class="docutils literal notranslate"><span class="pre">neighbors</span></code> 引数で近くの点だけを使うようにできる）。三角形分割と違って凸包の外でも値を返すが、データから離れた場所の値は信頼できない。</p>
+<p>実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>格子上の補間（RegularGridInterpolator）の最大誤差
+    格子点数        nearest         linear          cubic  cubic+spsolve
+   11^2       3.408e-01      5.960e-02      2.652e-03      2.644e-03
+   21^2       1.615e-01      1.499e-02      8.921e-05      8.673e-05
+   41^2       8.532e-02      3.831e-03      5.499e-05      2.771e-06
+   81^2       4.008e-02      9.402e-04      2.095e-05      1.029e-07
+
+散布データの補間（評価点 5000 個）
+   点の数 手法                           最大誤差   NaN の数
+   100 griddata(nearest)       8.350e-01        0
+   100 griddata(linear)        2.197e-01      377
+   100 griddata(cubic)         5.924e-02      377
+   100 RBFInterpolator(TPS)    1.849e-01        0
+   400 griddata(nearest)       4.679e-01        0
+   400 griddata(linear)        5.298e-02      176
+   400 griddata(cubic)         1.319e-02      176
+   400 RBFInterpolator(TPS)    4.128e-02        0
+</pre></div>
+</div>
+<p>格子上の補間では、<code class="docutils literal notranslate"><span class="pre">nearest</span></code> は <span class="math notranslate nohighlight">\(O(h)\)</span>、<code class="docutils literal notranslate"><span class="pre">linear</span></code> は <span class="math notranslate nohighlight">\(O(h^2)\)</span> で誤差が減っている。<code class="docutils literal notranslate"><span class="pre">cubic</span></code> は 21 × 21 までは速く減るが、その先で減り方が鈍っている。これは、SciPy 1.13 以降の <code class="docutils literal notranslate"><span class="pre">RegularGridInterpolator</span></code> がスプラインの係数を求める連立一次方程式を、既定では反復法（<code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.gcrotmk</span></code>）で解いており、その停止条件で決まる誤差が補間誤差より大きくなったためである。引数 <code class="docutils literal notranslate"><span class="pre">solver=scipy.sparse.linalg.spsolve</span></code> で直接法を指定すると（表の <code class="docutils literal notranslate"><span class="pre">cubic+spsolve</span></code>）、81 × 81 で <span class="math notranslate nohighlight">\(10^{-7}\)</span> まで誤差が下がり、4 次の収束が回復する。反復法（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）を内部で使う関数では、その停止条件が結果の精度を決めることがある。ライブラリの既定値をそのまま信じず、収束を確かめることが大切である。</p>
+<p>散布データでは、100 点・400 点とも <code class="docutils literal notranslate"><span class="pre">griddata</span></code> の <code class="docutils literal notranslate"><span class="pre">linear</span></code>・<code class="docutils literal notranslate"><span class="pre">cubic</span></code> で評価点の一部が <code class="docutils literal notranslate"><span class="pre">nan</span></code> になっている（凸包の外の点）。表の誤差は <code class="docutils literal notranslate"><span class="pre">nan</span></code> を除いた点で測ったものである。凸包の内側では <code class="docutils literal notranslate"><span class="pre">cubic</span></code> が最も精度が高い。RBF は全域で値を返し、凸包の外での外挿を含んでも <code class="docutils literal notranslate"><span class="pre">linear</span></code> と同程度の誤差に収まっている。<a class="reference internal" href="#fig-ch08-scattered"><span class="std std-numref">図 8.7</span></a> は 100 点のデータからの補間の様子で、<code class="docutils literal notranslate"><span class="pre">griddata</span></code> の結果で色の無い部分が凸包の外である。</p>
+<figure class="align-default" id="fig-ch08-scattered">
+<a class="reference internal image-reference" href="_images/fig_ch08_scattered.png"><img alt="_images/fig_ch08_scattered.png" src="_images/fig_ch08_scattered.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.7 </span><span class="caption-text">100 点の散布データ（白い点）からの 2 次元の補間</span><a class="headerlink" href="#fig-ch08-scattered" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="scipy">
+<span id="ch08-scipy"></span><h2><span class="section-number">8.8. </span>SciPy による補間<a class="headerlink" href="#scipy" title="Link to this heading"></a></h2>
+<p>SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.interpolate</span></code> には多くの補間の道具があり、目的に合わせて選ぶ。主なものを<a class="reference internal" href="#tab-ch08-scipy"><span class="std std-numref">表 8.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch08-scipy">
+<caption><span class="caption-number">表 8.1 </span><span class="caption-text">主な補間の関数・クラス</span><a class="headerlink" href="#tab-ch08-scipy" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>関数・クラス</p></th>
+<th class="head"><p>内容と使いどころ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numpy.interp</span></code></p></td>
+<td><p>1 次元の区分線形補間。範囲外では端の値を返す。単調性が保たれ、振動しない。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code></p></td>
+<td><p>3 次スプライン。<code class="docutils literal notranslate"><span class="pre">bc_type</span></code> に <code class="docutils literal notranslate"><span class="pre">&quot;not-a-knot&quot;</span></code>（既定）、<code class="docutils literal notranslate"><span class="pre">&quot;natural&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;clamped&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;periodic&quot;</span></code>、または <code class="docutils literal notranslate"><span class="pre">((1,</span> <span class="pre">s0),</span> <span class="pre">(1,</span> <span class="pre">sn))</span></code> のような導関数の指定を与える。<code class="docutils literal notranslate"><span class="pre">derivative()</span></code>・<code class="docutils literal notranslate"><span class="pre">integrate()</span></code> で微分・積分もできる。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PchipInterpolator</span></code></p></td>
+<td><p>単調性を保つ区分 3 次エルミート補間（PCHIP）。導関数を、データが単調な区間で単調性を壊さないように推定する。振動させたくないデータに向く。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Akima1DInterpolator</span></code></p></td>
+<td><p>秋間の方法による区分 3 次補間。外れたデータの影響が局所的にとどまり、スプラインより振動が小さい。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_interp_spline</span></code></p></td>
+<td><p>任意の次数 <span class="math notranslate nohighlight">\(k\)</span> の補間 B スプライン。<code class="docutils literal notranslate"><span class="pre">k=3</span></code> の既定は not-a-knot の 3 次スプラインと同じ。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BarycentricInterpolator</span></code></p></td>
+<td><p>重心形式による多項式補間。チェビシェフ点などの節点と組み合わせて使う。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RegularGridInterpolator</span></code></p></td>
+<td><p>N 次元の格子上の補間（<code class="docutils literal notranslate"><span class="pre">nearest</span></code>・<code class="docutils literal notranslate"><span class="pre">linear</span></code>・<code class="docutils literal notranslate"><span class="pre">cubic</span></code> など）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">griddata</span></code></p></td>
+<td><p>N 次元の散布データの補間（三角形分割に基づく）。凸包の外は <code class="docutils literal notranslate"><span class="pre">nan</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RBFInterpolator</span></code></p></td>
+<td><p>動径基底関数による N 次元の散布データの補間。</p></td>
+</tr>
+</tbody>
+</table>
+<p>古くからある <code class="docutils literal notranslate"><span class="pre">scipy.interpolate.interp1d</span></code> は、SciPy の文書で「legacy」（新しいコードでの使用は勧めない）と位置づけられている。線形補間なら <code class="docutils literal notranslate"><span class="pre">numpy.interp</span></code>、3 次なら <code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> や <code class="docutils literal notranslate"><span class="pre">make_interp_spline</span></code> を使うとよい。<code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> を使う最小の例を示す。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos">2</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">CubicSpline</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+<span class="linenos">5</span><span class="n">s</span> <span class="o">=</span> <span class="n">CubicSpline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="n">x</span><span class="p">),</span> <span class="n">bc_type</span><span class="o">=</span><span class="s2">&quot;not-a-knot&quot;</span><span class="p">)</span>
+<span class="linenos">6</span><span class="n">xq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">xq</span><span class="p">))</span>                 <span class="c1"># 補間値</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="n">xq</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>              <span class="c1"># 1 階導関数の値</span>
+<span class="linenos">9</span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))</span>  <span class="c1"># 区間 [0, 2] の積分</span>
+</pre></div>
+</div>
+<p>手法を選ぶうえで注意したいのは、滑らかさと「はみ出し」（オーバーシュート）の兼ね合いである。段差のあるデータを補間した結果を<a class="reference internal" href="#fig-ch08-overshoot"><span class="std std-numref">図 8.8</span></a> と次の実行結果に示す。データの値は 0 から 1 の範囲にあるが、3 次スプラインと秋間補間は段差の前後で範囲を約 4 % はみ出し、10 次の多項式補間はさらに大きくはみ出している。濃度や確率のように負になってはならない量、単調に増えるべき量を補間するときは、このはみ出しが問題になる。PCHIP と区分線形補間は範囲を守っている。PCHIP は滑らかさを 1 階導関数の連続までに抑える代わりに、単調性を保証している。</p>
+<div class="literal-block-wrapper docutils container" id="id34">
+<div class="code-block-caption"><span class="caption-number">リスト 8.10 </span><span class="caption-text">interp_scipy_tools.py（各手法の補間）</span><a class="headerlink" href="#id34" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">interpolants</span><span class="p">(</span><span class="n">xn</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">yn</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;各手法で細かい点での補間値を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        xn: 節点。</span>
+<span class="linenos"> 6</span><span class="sd">        yn: 節点での値。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        {手法の名前: 補間値の配列}（評価点は linspace(x_0, x_n, 2001)）。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">xn</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">xn</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">2001</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="p">{</span>
+<span class="linenos">13</span>        <span class="s2">&quot;numpy.interp&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">),</span>
+<span class="linenos">14</span>        <span class="s2">&quot;CubicSpline&quot;</span><span class="p">:</span> <span class="n">CubicSpline</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">)(</span><span class="n">x</span><span class="p">),</span>
+<span class="linenos">15</span>        <span class="s2">&quot;PchipInterpolator&quot;</span><span class="p">:</span> <span class="n">PchipInterpolator</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">)(</span><span class="n">x</span><span class="p">),</span>
+<span class="linenos">16</span>        <span class="s2">&quot;Akima1DInterpolator&quot;</span><span class="p">:</span> <span class="n">Akima1DInterpolator</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">)(</span><span class="n">x</span><span class="p">),</span>
+<span class="linenos">17</span>        <span class="s2">&quot;Barycentric (10 次)&quot;</span><span class="p">:</span> <span class="n">BarycentricInterpolator</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">)(</span><span class="n">x</span><span class="p">),</span>
+<span class="linenos">18</span>    <span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/335d156e7c6f400de0d891ed2a167e66/interp_scipy_tools.py"><code class="xref download docutils literal notranslate"><span class="pre">interp_scipy_tools.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>段差のあるデータ（値は 0 から 1）の補間値の範囲
+手法                            最小値        最大値
+numpy.interp               0.0000     1.0000
+CubicSpline               -0.0395     1.0395
+PchipInterpolator          0.0000     1.0000
+Akima1DInterpolator       -0.0370     1.0370
+Barycentric (10 次)        -0.0795     1.0795
+make_interp_spline(k=3) と CubicSpline の差: 4.441e-16
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch08-overshoot">
+<a class="reference internal image-reference" href="_images/fig_ch08_overshoot.svg"><img alt="_images/fig_ch08_overshoot.svg" src="_images/fig_ch08_overshoot.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 8.8 </span><span class="caption-text">段差のあるデータの補間（3 次スプラインと秋間補間ははみ出し、PCHIP ははみ出さない）</span><a class="headerlink" href="#fig-ch08-overshoot" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>もう 1 つの注意は<strong>外挿</strong>（extrapolation）である。<code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> や <code class="docutils literal notranslate"><span class="pre">PchipInterpolator</span></code> は既定で範囲外の点でも端の区間の 3 次式をそのまま延長した値を返すが、データの範囲から離れるほど値は信頼できなくなる。<code class="docutils literal notranslate"><span class="pre">numpy.interp</span></code> は範囲外で端の値を返す。範囲外の点を誤って評価していないかを確かめたい場合は、<code class="docutils literal notranslate"><span class="pre">CubicSpline(...,</span> <span class="pre">extrapolate=False)</span></code> として範囲外で <code class="docutils literal notranslate"><span class="pre">nan</span></code> を返すようにするとよい。</p>
+</section>
+<section id="id23">
+<h2><span class="section-number">8.9. </span>まとめ<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>補間はデータ点をすべて通る関数を作ることであり、雑音のあるデータには近似（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）を使う。補間多項式は一意に決まるが、ヴァンデルモンド行列の連立方程式を解いて求めてはならない。</p></li>
+<li><p>ラグランジュ補間の誤差は <span class="math notranslate nohighlight">\(f^{(n+1)}(\xi) w(x)/(n+1)!\)</span> で表され、関数の高階導関数と節点多項式 <span class="math notranslate nohighlight">\(w(x)\)</span> の積で決まる。計算には重心形式（1 点あたり <span class="math notranslate nohighlight">\(O(n)\)</span>、丸め誤差に強い）を使う。ニュートン形式は差分商を係数とし、節点の追加が容易である。</p></li>
+<li><p>等間隔の節点で次数を上げるとルンゲ現象が起き、誤差が発散する。チェビシェフ点では <span class="math notranslate nohighlight">\(\max|w| = 2^{-n}\)</span> となり、滑らかな関数なら誤差は指数関数的に減る。</p></li>
+<li><p>区分線形補間は <span class="math notranslate nohighlight">\(O(h^2)\)</span>、区分 3 次エルミート補間は <span class="math notranslate nohighlight">\(O(h^4)\)</span> の精度を持つ。</p></li>
+<li><p>3 次スプラインは 2 階導関数まで連続な区分 3 次式で、三重対角の連立方程式（トーマス法で <span class="math notranslate nohighlight">\(O(n)\)</span>）で求まる。clamped と not-a-knot の境界条件では <span class="math notranslate nohighlight">\(O(h^4)\)</span>、自然スプラインは端の近くで <span class="math notranslate nohighlight">\(O(h^2)\)</span> に落ちる。</p></li>
+<li><p>多次元では、格子上のデータに <code class="docutils literal notranslate"><span class="pre">RegularGridInterpolator</span></code>、散布データに <code class="docutils literal notranslate"><span class="pre">griddata</span></code> や <code class="docutils literal notranslate"><span class="pre">RBFInterpolator</span></code> を使う。<code class="docutils literal notranslate"><span class="pre">griddata</span></code> は凸包の外で <code class="docutils literal notranslate"><span class="pre">nan</span></code> を返し、<code class="docutils literal notranslate"><span class="pre">RegularGridInterpolator</span></code> の <code class="docutils literal notranslate"><span class="pre">cubic</span></code> は既定の反復法の許容誤差で精度が頭打ちになることがある。</p></li>
+<li><p>はみ出しが許されないデータには PCHIP や区分線形補間を使い、外挿には注意する。</p></li>
+</ul>
+</section>
+<section id="id24">
+<h2><span class="section-number">8.10. </span>確認問題<a class="headerlink" href="#id24" title="Link to this heading"></a></h2>
+<p id="ex-ch08-1"><strong>問 8.1</strong>（計算・導出）式 <a class="reference internal" href="#equation-eq-ch08-linear-error">(8.5)</a> を使って、<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span> を区間 <span class="math notranslate nohighlight">\([0, \pi]\)</span> で等間隔の区分線形補間するとき、最大誤差を <span class="math notranslate nohighlight">\(10^{-6}\)</span> 以下にするには区間をいくつに分ければよいかを求めよ。また、同じ精度を区分 3 次エルミート補間（誤差 <span class="math notranslate nohighlight">\(h^4 \max|f^{(4)}|/384\)</span> 以下）で得るにはいくつに分ければよいか。<a class="reference internal" href="appendix_f_answers.html#ans-ch08-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch08-2"><strong>問 8.2</strong>（計算・導出）4 点 <span class="math notranslate nohighlight">\((0, 1), (1, 3), (2, 2), (3, 5)\)</span> の差分商の表を手で作り、ニュートン形式の補間多項式を求めよ。さらに、それを展開して単項式 <span class="math notranslate nohighlight">\(a_0 + a_1 x + a_2 x^2 + a_3 x^3\)</span> の形に直し、<a class="reference internal" href="#ch08-newton"><span class="std std-numref">8.3 節</span></a>の実行結果（<code class="docutils literal notranslate"><span class="pre">numpy.polyfit</span></code> の係数）と一致することを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch08-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch08-3"><strong>問 8.3</strong>（考察）ある装置の出力を 1 秒ごとに 30 点測定したデータ（雑音は十分小さい）がある。同僚が「30 点を全部通る 29 次の多項式を作れば、間の時刻の値が正確に分かる」と提案した。この提案の問題点を補間誤差の式とルベーグ定数の観点から説明し、代わりの方法を述べよ。測定時刻を自由に選べる場合はどうか。<a class="reference internal" href="appendix_f_answers.html#ans-ch08-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch08-4"><strong>問 8.4</strong>（実装）微分できない点を持つ関数 <span class="math notranslate nohighlight">\(f(x) = |x|\)</span> を区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span> のチェビシェフ点で補間し、次数 <span class="math notranslate nohighlight">\(n = 8, 16, \ldots, 256\)</span> での最大誤差を求めよ。誤差は次数に対してどのような速さで減るか。ルンゲ関数の場合（<a class="reference internal" href="#ch08-runge"><span class="std std-numref">8.4 節</span></a>）と比べ、違いの理由を述べよ。等間隔の節点の場合も調べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch08-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch08-5"><strong>問 8.5</strong>（実装）<a class="reference internal" href="#ch08-spline"><span class="std std-numref">8.6 節</span></a>の関数 <span class="math notranslate nohighlight">\(f(x) = e^x \sin 3x\)</span> を区間 <span class="math notranslate nohighlight">\([0, 2]\)</span> で自然スプラインにより補間し、区間全体での最大誤差と、内側の区間 <span class="math notranslate nohighlight">\([0.5, 1.5]\)</span> での最大誤差の収束次数をそれぞれ求めよ。結果から、自然スプラインの境界条件の影響について何が言えるか。<a class="reference internal" href="appendix_f_answers.html#ans-ch08-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch07_eigenvalues.html" class="btn btn-neutral float-left" title="7. 固有値問題" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch09_least_squares.html" class="btn btn-neutral float-right" title="9. 最小二乗法と関数近似" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

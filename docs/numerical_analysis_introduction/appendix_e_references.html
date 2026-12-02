@@ -1,0 +1,440 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 E 参考文献 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 F 確認問題の解答" href="appendix_f_answers.html" />
+    <link rel="prev" title="付録 D サンプル一覧" href="appendix_d_samples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 E 参考文献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">数値解析全般・誤差と安定性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">数値線形代数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">非線形方程式・最適化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">補間・近似</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">数値微分・数値積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">微分方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">モンテカルロ法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">ライブラリの文書</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 E 参考文献</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="e">
+<span id="app-e"></span><h1>付録 E 参考文献<a class="headerlink" href="#e" title="Link to this heading"></a></h1>
+<p>本書の執筆で参考にした文献と、さらに学ぶための文献を分野ごとに挙げる。各項目の末尾の括弧内は、主に関係する章である。Web ページの内容は版によって変わるので、使っているライブラリの版の文書を確認してほしい。</p>
+<section id="id1">
+<h2>数値解析全般・誤差と安定性<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="14">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Higham, <em>Accuracy and Stability of Numerical Algorithms</em>, 2nd ed., SIAM, 2002.（2 章・3 章・5 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="4">
+<li><p>Goldberg, &quot;What Every Computer Scientist Should Know About Floating-Point Arithmetic&quot;, <em>ACM Computing Surveys</em>, 23(1), 5–48, 1991.（2 章）</p></li>
+</ol>
+</li>
+<li><p>IEEE, <em>IEEE Standard for Floating-Point Arithmetic</em> (IEEE Std 754-2019), 2019.（2 章）</p></li>
+<li><ol class="upperalpha simple" start="23">
+<li><ol class="upperalpha simple" start="12">
+<li><p>Oberkampf, C. J. Roy, <em>Verification and Validation in Scientific Computing</em>, Cambridge University Press, 2010.（16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id2">
+<h2>数値線形代数<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="7">
+<li><ol class="upperalpha simple" start="8">
+<li><p>Golub, C. F. Van Loan, <em>Matrix Computations</em>, 4th ed., Johns Hopkins University Press, 2013.（5 章・6 章・7 章・9 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="12">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Trefethen, D. Bau III, <em>Numerical Linear Algebra</em>, SIAM, 1997.（3 章・5 章・7 章・9 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="25">
+<li><p>Saad, <em>Iterative Methods for Sparse Linear Systems</em>, 2nd ed., SIAM, 2003.（6 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="18">
+<li><p>Shewchuk, <em>An Introduction to the Conjugate Gradient Method Without the Agonizing Pain</em>, Carnegie Mellon University, 1994. <a class="reference external" href="https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf">https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf</a> （6 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="23">
+<li><ol class="upperalpha simple" start="12">
+<li><p>Briggs, V. E. Henson, S. F. McCormick, <em>A Multigrid Tutorial</em>, 2nd ed., SIAM, 2000.（16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="2">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Parlett, <em>The Symmetric Eigenvalue Problem</em>, SIAM (Classics in Applied Mathematics), 1998.（7 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="8">
+<li><p>Wilkinson, <em>Rounding Errors in Algebraic Processes</em>, Prentice-Hall, 1963.（4 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><p>Å. Björck, <em>Numerical Methods for Least Squares Problems</em>, SIAM, 1996.（9 章）</p></li>
+<li><ol class="upperalpha simple" start="16">
+<li><ol class="upperalpha simple" start="3">
+<li><p>Hansen, <em>Rank-Deficient and Discrete Ill-Posed Problems</em>, SIAM, 1998.（9 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h2>非線形方程式・最適化<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="16">
+<li><p>Brent, <em>Algorithms for Minimization without Derivatives</em>, Prentice-Hall, 1973（Dover 版 2002）.（4 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Nocedal, S. J. Wright, <em>Numerical Optimization</em>, 2nd ed., Springer, 2006.（9 章・15 章）</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id4">
+<h2>補間・近似<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="12">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Trefethen, <em>Approximation Theory and Approximation Practice</em>, SIAM, 2013（Extended Edition 2019）.（8 章・9 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><p>J.-P. Berrut, L. N. Trefethen, &quot;Barycentric Lagrange Interpolation&quot;, <em>SIAM Review</em>, 46(3), 501–517, 2004.（8 章）</p></li>
+<li><ol class="upperalpha simple" start="14">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Higham, &quot;The numerical stability of barycentric Lagrange interpolation&quot;, <em>IMA Journal of Numerical Analysis</em>, 24(4), 547–556, 2004.（8 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="3">
+<li><p>de Boor, <em>A Practical Guide to Splines</em>, Revised ed., Springer, 2001.（8 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="3">
+<li><ol class="upperalpha simple">
+<li><p>Hall, W. W. Meyer, &quot;Optimal error bounds for cubic spline interpolation&quot;, <em>Journal of Approximation Theory</em>, 16(2), 105–122, 1976.（8 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="6">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Fritsch, R. E. Carlson, &quot;Monotone Piecewise Cubic Interpolation&quot;, <em>SIAM Journal on Numerical Analysis</em>, 17(2), 238–246, 1980.（8 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="12">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Trefethen, <em>Spectral Methods in MATLAB</em>, SIAM, 2000.（16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id5">
+<h2>数値微分・数値積分<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="2">
+<li><p>Fornberg, &quot;Generation of Finite Difference Formulas on Arbitrarily Spaced Grids&quot;, <em>Mathematics of Computation</em>, 51(184), 699–706, 1988.（10 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="23">
+<li><p>Squire, G. Trapp, &quot;Using Complex Variables to Estimate Derivatives of Real Functions&quot;, <em>SIAM Review</em>, 40(1), 110–112, 1998.（10 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple">
+<li><p>Martins, P. Sturdza, J. J. Alonso, &quot;The Complex-Step Derivative Approximation&quot;, <em>ACM Transactions on Mathematical Software</em>, 29(3), 245–262, 2003.（10 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><p>Griewank, A. Walther, <em>Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation</em>, 2nd ed., SIAM, 2008.（10 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple">
+<li><p>Savitzky, M. J. E. Golay, &quot;Smoothing and Differentiation of Data by Simplified Least Squares Procedures&quot;, <em>Analytical Chemistry</em>, 36(8), 1627–1639, 1964.（10 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="16">
+<li><ol class="upperalpha simple" start="10">
+<li><p>Davis, P. Rabinowitz, <em>Methods of Numerical Integration</em>, 2nd ed., Academic Press, 1984.（11 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="8">
+<li><p>Takahasi, M. Mori, &quot;Double Exponential Formulas for Numerical Integration&quot;, <em>Publications of the Research Institute for Mathematical Sciences</em>, 9(3), 721–741, 1974.（11 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="12">
+<li><ol class="upperalpha simple" start="14">
+<li><p>Trefethen, J. A. C. Weideman, &quot;The Exponentially Convergent Trapezoidal Rule&quot;, <em>SIAM Review</em>, 56(3), 385–458, 2014.（11 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="7">
+<li><ol class="upperalpha simple" start="8">
+<li><p>Golub, J. H. Welsch, &quot;Calculation of Gauss Quadrature Rules&quot;, <em>Mathematics of Computation</em>, 23(106), 221–230, 1969.（11 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><p>Piessens, E. de Doncker-Kapenga, C. W. Überhuber, D. K. Kahaner, <em>QUADPACK: A Subroutine Package for Automatic Integration</em>, Springer, 1983.（11 章）</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h2>微分方程式<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple" start="5">
+<li><p>Hairer, S. P. Nørsett, G. Wanner, <em>Solving Ordinary Differential Equations I: Nonstiff Problems</em>, 2nd ed., Springer, 1993.（1 章・12 章・16 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="5">
+<li><p>Hairer, G. Wanner, <em>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems</em>, 2nd ed., Springer, 1996.（12 章・16 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="5">
+<li><p>Hairer, C. Lubich, G. Wanner, <em>Geometric Numerical Integration</em>, 2nd ed., Springer, 2006.（12 章・16 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="16">
+<li><p>Bogacki, L. F. Shampine, &quot;A 3(2) pair of Runge–Kutta formulas&quot;, <em>Applied Mathematics Letters</em>, 2(4), 321–325, 1989.（12 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="18">
+<li><p>Dormand, P. J. Prince, &quot;A family of embedded Runge–Kutta formulae&quot;, <em>Journal of Computational and Applied Mathematics</em>, 6(1), 19–26, 1980.（12 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="21">
+<li><ol class="upperalpha simple" start="13">
+<li><p>Ascher, R. M. M. Mattheij, R. D. Russell, <em>Numerical Solution of Boundary Value Problems for Ordinary Differential Equations</em>, SIAM, 1995.（13 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><p>Kierzenka, L. F. Shampine, &quot;A BVP solver based on residual control and the MATLAB PSE&quot;, <em>ACM Transactions on Mathematical Software</em>, 27(3), 299–316, 2001.（13 章）</p></li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="10">
+<li><p>LeVeque, <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>, SIAM, 2007.（13 章・14 章・16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="18">
+<li><ol class="upperalpha simple" start="10">
+<li><p>LeVeque, <em>Finite Volume Methods for Hyperbolic Problems</em>, Cambridge University Press, 2002.（14 章・16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="10">
+<li><ol class="upperalpha simple" start="3">
+<li><p>Strikwerda, <em>Finite Difference Schemes and Partial Differential Equations</em>, 2nd ed., SIAM, 2004.（14 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+<li><ol class="upperalpha simple" start="3">
+<li><p>Johnson, <em>Numerical Solution of Partial Differential Equations by the Finite Element Method</em>, Cambridge University Press, 1987（Dover 版 2009）.（14 章）</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id7">
+<h2>モンテカルロ法<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><ol class="upperalpha simple">
+<li><ol class="upperalpha simple" start="2">
+<li><p>Owen, <em>Monte Carlo theory, methods and examples</em>, 2013. <a class="reference external" href="https://artowen.su.domains/mc/">https://artowen.su.domains/mc/</a> （15 章・16 章）</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id8">
+<h2>ライブラリの文書<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Python: <a class="reference external" href="https://docs.python.org/3/library/math.html">math</a>（2 章）、<a class="reference external" href="https://docs.python.org/3/library/venv.html">venv</a>（1 章）、<a class="reference external" href="https://docs.python.org/3/library/profile.html">The Python Profilers</a>・<a class="reference external" href="https://docs.python.org/3/library/timeit.html">timeit</a>（16 章）、<a class="reference external" href="https://docs.python.org/3/whatsnew/3.12.html">What's New In Python 3.12</a>（2 章、<code class="docutils literal notranslate"><span class="pre">sum()</span></code> の補償付き総和）</p></li>
+<li><p>NumPy: <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.linalg.html">Linear algebra (numpy.linalg)</a>（5 章・7 章・9 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.finfo.html">numpy.finfo</a>（2 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.sum.html">numpy.sum</a>（2 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.roots.html">numpy.roots</a>（4 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.gradient.html">numpy.gradient</a>（10 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.polynomial.legendre.leggauss.html">numpy.polynomial.legendre.leggauss</a>（11 章）、<a class="reference external" href="https://numpy.org/doc/stable/reference/random/index.html">Random sampling (numpy.random)</a>（15 章）</p></li>
+<li><p>SciPy: <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/optimize.html">scipy.optimize</a>（4 章・9 章・15 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/linalg.html">scipy.linalg</a>（5 章・7 章・13 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/sparse.html">scipy.sparse</a>・<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/sparse.linalg.html">scipy.sparse.linalg</a>（6 章・7 章・14 章・16 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/interpolate.html">scipy.interpolate</a>（8 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/differentiate.html">scipy.differentiate</a>（10 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/integrate.html">scipy.integrate</a>（11 章・12 章・13 章・14 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/stats.qmc.html">scipy.stats.qmc</a>（15 章）、<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.ellipk.html">scipy.special.ellipk</a>（16 章）</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_d_samples.html" class="btn btn-neutral float-left" title="付録 D サンプル一覧" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_f_answers.html" class="btn btn-neutral float-right" title="付録 F 確認問題の解答" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

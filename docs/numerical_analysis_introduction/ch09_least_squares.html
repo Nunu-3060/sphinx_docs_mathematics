@@ -1,0 +1,725 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. 最小二乗法と関数近似 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="10. 数値微分" href="ch10_differentiation.html" />
+    <link rel="prev" title="8. 補間" href="ch08_interpolation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. 最小二乗法と関数近似</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-formulation">9.1. 最小二乗問題の定式化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-normal">9.2. 正規方程式とその問題点</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">9.2.1. 正規方程式の導出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">9.2.2. 条件数が 2 乗になる</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#qr">9.3. QR 分解による解法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-svd">9.4. 特異値分解と擬似逆行列、ランク落ち</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">9.4.1. 特異値分解による最小二乗解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">9.4.2. ランク落ちと最小ノルム解</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-polyfit">9.5. 多項式近似と過学習</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-ridge">9.6. 正則化（リッジ回帰）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-orthogonal">9.7. 直交多項式による近似</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">9.7.1. 関数の内積と直交多項式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">9.7.2. チェビシェフ多項式</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-nonlinear">9.8. 非線形最小二乗法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">9.8.1. ガウス・ニュートン法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scipy">9.8.2. レーベンバーグ・マーカート法と SciPy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id16">9.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">9.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>最小二乗法と関数近似</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch09">
+<span id="id1"></span><h1><span class="section-number">9. </span>最小二乗法と関数近似<a class="headerlink" href="#ch09" title="Link to this heading"></a></h1>
+<p>測定データにモデルを当てはめる、多数の観測から少数のパラメータを推定する、複雑な関数を扱いやすい多項式で置き換える、といった作業は、未知数より方程式の多い連立方程式を「最もよく」満たす解を求める問題に帰着する。本章では、その代表的な方法である<strong>最小二乗法</strong>（method of least squares）を扱う。まず問題を定式化し、教科書で最初に習う正規方程式が数値的には条件数を 2 乗してしまうことを確かめる。続いて、QR 分解と特異値分解（SVD）による安定な解法、ランク落ちへの対処を学ぶ。応用として、多項式近似の次数の選び方と過学習、正則化（リッジ回帰）、チェビシェフ多項式などの直交多項式による関数近似を扱い、最後にパラメータについて非線形なモデルをガウス・ニュートン法と SciPy の <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code>・<code class="docutils literal notranslate"><span class="pre">least_squares</span></code> で当てはめる。</p>
+<section id="ch09-formulation">
+<span id="id2"></span><h2><span class="section-number">9.1. </span>最小二乗問題の定式化<a class="headerlink" href="#ch09-formulation" title="Link to this heading"></a></h2>
+<p>データ <span class="math notranslate nohighlight">\((x_i, y_i)\)</span>（<span class="math notranslate nohighlight">\(i = 1, \ldots, m\)</span>）に、既知の関数 <span class="math notranslate nohighlight">\(\phi_1, \ldots, \phi_n\)</span> の 1 次結合</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-model">
+<span class="eqno">(9.1)<a class="headerlink" href="#equation-eq-ch09-model" title="Link to this equation"></a></span>\[y \approx c_1 \phi_1(x) + c_2 \phi_2(x) + \cdots + c_n \phi_n(x)\]</div>
+<p>を当てはめることを考える。たとえば <span class="math notranslate nohighlight">\(\phi_j(x) = x^{j-1}\)</span> とすれば <span class="math notranslate nohighlight">\(n - 1\)</span> 次の多項式による近似である。<span class="math notranslate nohighlight">\(A_{ij} = \phi_j(x_i)\)</span> を成分とする <span class="math notranslate nohighlight">\(m \times n\)</span> 行列 <span class="math notranslate nohighlight">\(A\)</span>、係数のベクトル <span class="math notranslate nohighlight">\(\bm{c} = (c_1, \ldots, c_n)^{\mathrm{T}}\)</span>、データのベクトル <span class="math notranslate nohighlight">\(\bm{b} = (y_1, \ldots, y_m)^{\mathrm{T}}\)</span> を使うと、当てはめの条件は <span class="math notranslate nohighlight">\(A\bm{c} \approx \bm{b}\)</span> と書ける。データの数 <span class="math notranslate nohighlight">\(m\)</span> が未知数の数 <span class="math notranslate nohighlight">\(n\)</span> より多い（<span class="math notranslate nohighlight">\(m &gt; n\)</span>）ので、一般にすべての式を同時に満たす <span class="math notranslate nohighlight">\(\bm{c}\)</span> は存在しない。そこで、残差 <span class="math notranslate nohighlight">\(\bm{r} = \bm{b} - A\bm{c}\)</span> の 2 乗和を最小にする</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-ls">
+<span class="eqno">(9.2)<a class="headerlink" href="#equation-eq-ch09-ls" title="Link to this equation"></a></span>\[\min_{\bm{c}} \|A\bm{c} - \bm{b}\|_2^2 = \min_{\bm{c}} \sum_{i=1}^{m} \left( \sum_{j=1}^{n} A_{ij} c_j - b_i \right)^2\]</div>
+<p>を<strong>線形最小二乗問題</strong>という。「線形」は、モデルが係数 <span class="math notranslate nohighlight">\(\bm{c}\)</span> について線形であることを指す。<span class="math notranslate nohighlight">\(\phi_j\)</span> 自体は <span class="math notranslate nohighlight">\(x\)</span> について非線形でもかまわない。</p>
+<p>2 乗和を使う理由はいくつかある。目的関数が <span class="math notranslate nohighlight">\(\bm{c}\)</span> について微分可能な 2 次関数になるので、解が連立一次方程式で求まる。また、データの誤差が互いに独立で同じ分散の正規分布に従うとき、最小二乗解は最尤推定量に一致する。一方で、2 乗するために大きく外れたデータ（外れ値）の影響を強く受けるという弱点もある。外れ値がある場合は、残差の絶対値の和を最小にする方法や、SciPy の <code class="docutils literal notranslate"><span class="pre">least_squares</span></code> の <code class="docutils literal notranslate"><span class="pre">loss</span></code> 引数で使えるロバストな損失関数を検討する。測定ごとに精度が異なる場合は、各式に重み（標準偏差の逆数）を掛けてから最小二乗問題を解く（重み付き最小二乗法）。</p>
+<p>本章を通して、<span class="math notranslate nohighlight">\(A\)</span> は<strong>列フルランク</strong>（列ベクトルが 1 次独立、<span class="math notranslate nohighlight">\(\operatorname{rank} A = n\)</span>）であると仮定する。そうでない場合（ランク落ち）は <a class="reference internal" href="#ch09-svd"><span class="std std-numref">9.4 節</span></a>で扱う。</p>
+</section>
+<section id="ch09-normal">
+<span id="id3"></span><h2><span class="section-number">9.2. </span>正規方程式とその問題点<a class="headerlink" href="#ch09-normal" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">9.2.1. </span>正規方程式の導出<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>目的関数 <span class="math notranslate nohighlight">\(F(\bm{c}) = \|A\bm{c} - \bm{b}\|_2^2 = \bm{c}^{\mathrm{T}} A^{\mathrm{T}} A \bm{c} - 2 \bm{c}^{\mathrm{T}} A^{\mathrm{T}} \bm{b} + \bm{b}^{\mathrm{T}} \bm{b}\)</span> の勾配を 0 とおくと、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-normal">
+<span class="eqno">(9.3)<a class="headerlink" href="#equation-eq-ch09-normal" title="Link to this equation"></a></span>\[A^{\mathrm{T}} A \, \bm{c} = A^{\mathrm{T}} \bm{b}\]</div>
+<p>が得られる。これを<strong>正規方程式</strong>（normal equations）という。<span class="math notranslate nohighlight">\(A\)</span> が列フルランクなら <span class="math notranslate nohighlight">\(A^{\mathrm{T}} A\)</span> は対称正定値なので、解はただ 1 つで、それが最小値を与える。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch09-normal">(9.3)</a> は <span class="math notranslate nohighlight">\(A^{\mathrm{T}}(\bm{b} - A\bm{c}) = \bm{0}\)</span>、つまり「残差 <span class="math notranslate nohighlight">\(\bm{r}\)</span> が <span class="math notranslate nohighlight">\(A\)</span> のすべての列と直交する」ことを表している。<a class="reference internal" href="#fig-ch09-projection"><span class="std std-numref">図 9.1</span></a> のように、<span class="math notranslate nohighlight">\(A\bm{c}\)</span> は <span class="math notranslate nohighlight">\(A\)</span> の列ベクトルが張る空間（列空間）の中で <span class="math notranslate nohighlight">\(\bm{b}\)</span> に最も近い点、すなわち <span class="math notranslate nohighlight">\(\bm{b}\)</span> の列空間への<strong>直交射影</strong>であり、残差はその空間に垂直である。この幾何学的な見方は、後で QR 分解による解法を理解する鍵になる。</p>
+<figure class="align-default" id="fig-ch09-projection">
+<a class="reference internal image-reference" href="_images/fig_ch09_projection.svg"><img alt="_images/fig_ch09_projection.svg" src="_images/fig_ch09_projection.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.1 </span><span class="caption-text">最小二乗解と直交射影（淡い青の平面が <span class="math notranslate nohighlight">\(A\)</span> の列空間。残差 <span class="math notranslate nohighlight">\(\bm{r}\)</span> は平面に垂直）</span><a class="headerlink" href="#fig-ch09-projection" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>正規方程式は、<span class="math notranslate nohighlight">\(A^{\mathrm{T}} A\)</span>（<span class="math notranslate nohighlight">\(n \times n\)</span>）を作るのに約 <span class="math notranslate nohighlight">\(mn^2\)</span> 回、コレスキー分解（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）で解くのに約 <span class="math notranslate nohighlight">\(n^3/3\)</span> 回の演算で済み、最も計算量の少ない解法である。<span class="math notranslate nohighlight">\(m \gg n\)</span> なら主な費用は <span class="math notranslate nohighlight">\(A^{\mathrm{T}} A\)</span> を作る部分である。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">9.2.2. </span>条件数が 2 乗になる<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>正規方程式の問題は精度にある。<span class="math notranslate nohighlight">\(A\)</span> の特異値（後述）を <span class="math notranslate nohighlight">\(\sigma_1 \ge \cdots \ge \sigma_n &gt; 0\)</span> とすると、2 ノルムの条件数（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）は <span class="math notranslate nohighlight">\(\cond(A) = \sigma_1/\sigma_n\)</span> である。一方、<span class="math notranslate nohighlight">\(A^{\mathrm{T}} A\)</span> の固有値は <span class="math notranslate nohighlight">\(\sigma_j^2\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-cond-squared">
+<span class="eqno">(9.4)<a class="headerlink" href="#equation-eq-ch09-cond-squared" title="Link to this equation"></a></span>\[\cond(A^{\mathrm{T}} A) = \frac{\sigma_1^2}{\sigma_n^2} = \cond(A)^2\]</div>
+<p>となる。連立一次方程式を後退安定な方法で解いたときの相対誤差は、おおよそ「条件数 × 計算機イプシロン」である（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。したがって、正規方程式を経由すると誤差は <span class="math notranslate nohighlight">\(\cond(A)^2 \eps\)</span> 程度になる。<span class="math notranslate nohighlight">\(\cond(A) = 10^8\)</span> なら <span class="math notranslate nohighlight">\(\cond(A)^2 = 10^{16}\)</span> となり、倍精度（<span class="math notranslate nohighlight">\(\eps \approx 2.2 \times 10^{-16}\)</span>）では有効数字がほとんど残らない。</p>
+<p>最小二乗問題そのものの感度（問題の条件数）は、残差が小さいときは <span class="math notranslate nohighlight">\(\cond(A)\)</span> 程度、残差が大きいときは <span class="math notranslate nohighlight">\(\cond(A)^2 \tan\theta\)</span> 程度の項が加わることが知られている（<span class="math notranslate nohighlight">\(\theta\)</span> は <span class="math notranslate nohighlight">\(\bm{b}\)</span> と列空間のなす角）。つまり、残差の大きい問題では、どの解法を使っても <span class="math notranslate nohighlight">\(\cond(A)^2\)</span> に比例する誤差は避けられない。正規方程式の問題は、残差が小さく問題自体は <span class="math notranslate nohighlight">\(\cond(A)\)</span> 程度の感度しか持たない場合にも、常に <span class="math notranslate nohighlight">\(\cond(A)^2\)</span> の誤差を生んでしまう点にある。これは <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>でいう「悪い問題」ではなく「悪い解き方」の典型例である。</p>
+<p>数値実験で確かめる。区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> の等間隔の 100 点で、多項式の係数行列（ヴァンデルモンド行列、<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>）<span class="math notranslate nohighlight">\(A_{ij} = x_i^{j}\)</span> を作り、係数の真値をすべて 1 として <span class="math notranslate nohighlight">\(\bm{b} = A\bm{c}_{\text{true}}\)</span> とする。残差 0 のデータなので、求めた係数の誤差はすべて計算の過程で生じたものである。3 つの解法は次のように書ける。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 9.1 </span><span class="caption-text">least_squares.py（正規方程式による解法）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">solve_normal</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;正規方程式 A^T A c = A^T b を解く（条件数が 2 乗になるので精度が落ちやすい）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: m x n の係数行列（m &gt;= n、列フルランク）。</span>
+<span class="linenos"> 6</span><span class="sd">        b: 長さ m の右辺。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        最小二乗解 c。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">G</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">A</span>  <span class="c1"># グラム行列（対称正定値）</span>
+<span class="linenos">12</span>    <span class="n">c</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7bef042f3dc23292467bc1ac6558b31a/least_squares.py"><code class="xref download docutils literal notranslate"><span class="pre">least_squares.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>区間 [0, 1] の 100 点で多項式の係数（真値はすべて 1）を求めたときの相対誤差
+  次数    cond(A) cond(A^T A)       正規方程式      QR 分解      lstsq
+   2   2.25e+01    5.05e+02   3.31e-14   2.57e-15   8.16e-16
+   4   6.65e+02    4.42e+05   5.49e-12   5.71e-14   3.64e-15
+   6   2.07e+04    4.27e+08   5.71e-09   1.01e-12   8.02e-13
+   8   6.56e+05    4.31e+11   5.16e-06   2.90e-11   4.56e-11
+  10   2.12e+07    4.46e+14   9.87e-04   6.01e-10   1.83e-10
+  12   6.90e+08    4.03e+17   2.09e+00   9.56e-09   8.14e-09
+  14   2.27e+10    8.32e+17   1.77e+00   5.80e-07   9.33e-07
+</pre></div>
+</div>
+<p>次数とともに <span class="math notranslate nohighlight">\(\cond(A)\)</span> は 1 次増えるごとに約 5.5 倍に増え、<span class="math notranslate nohighlight">\(\cond(A^{\mathrm{T}} A)\)</span> はその 2 乗で増えている（14 次で <span class="math notranslate nohighlight">\(\cond(A^{\mathrm{T}} A)\)</span> が <span class="math notranslate nohighlight">\(\cond(A)^2 \approx 5 \times 10^{20}\)</span> より小さく表示されるのは、計算した <span class="math notranslate nohighlight">\(A^{\mathrm{T}} A\)</span> 自体が丸め誤差で崩れ、<span class="math notranslate nohighlight">\(1/\eps\)</span> 程度で頭打ちになるためである）。正規方程式の誤差は <span class="math notranslate nohighlight">\(\cond(A)^2 \eps\)</span> を目安（上限）として同じ速さで増え、12 次で誤差が 100 % を超えて係数が 1 桁も合わなくなる。QR 分解と <code class="docutils literal notranslate"><span class="pre">lstsq</span></code>（SVD）の誤差は <span class="math notranslate nohighlight">\(\cond(A) \eps\)</span> 程度以下で、同じ 12 次でも <span class="math notranslate nohighlight">\(10^{-8}\)</span> 程度にとどまる。<a class="reference internal" href="#fig-ch09-cond-squared"><span class="std std-numref">図 9.2</span></a> は同じ実験を 16 次までグラフにしたものである。</p>
+<figure class="align-default" id="fig-ch09-cond-squared">
+<a class="reference internal image-reference" href="_images/fig_ch09_cond_squared.svg"><img alt="_images/fig_ch09_cond_squared.svg" src="_images/fig_ch09_cond_squared.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.2 </span><span class="caption-text">左: ヴァンデルモンド行列の条件数、右: 3 つの解法による係数の相対誤差</span><a class="headerlink" href="#fig-ch09-cond-squared" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>正規方程式は、<span class="math notranslate nohighlight">\(A\)</span> の条件数が小さいことが分かっている場合（列がほぼ直交している、直交多項式を基底に使っている、など）には速くて十分な方法である。条件数が分からない一般の場合は、次の QR 分解か SVD を使う。</p>
+</section>
+</section>
+<section id="qr">
+<span id="ch09-qr"></span><h2><span class="section-number">9.3. </span>QR 分解による解法<a class="headerlink" href="#qr" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(m \times n\)</span> 行列 <span class="math notranslate nohighlight">\(A\)</span>（<span class="math notranslate nohighlight">\(m \ge n\)</span>、列フルランク）は、列が正規直交な <span class="math notranslate nohighlight">\(m \times n\)</span> 行列 <span class="math notranslate nohighlight">\(Q\)</span>（<span class="math notranslate nohighlight">\(Q^{\mathrm{T}} Q = I\)</span>）と対角成分が 0 でない <span class="math notranslate nohighlight">\(n \times n\)</span> の上三角行列 <span class="math notranslate nohighlight">\(R\)</span> の積 <span class="math notranslate nohighlight">\(A = QR\)</span> に分解できる（縮約 QR 分解）。分解の計算法はハウスホルダー変換として <a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>で説明した。</p>
+<p><span class="math notranslate nohighlight">\(Q\)</span> の列は <span class="math notranslate nohighlight">\(A\)</span> の列空間の正規直交基底なので、<span class="math notranslate nohighlight">\(\bm{b}\)</span> を列空間の成分 <span class="math notranslate nohighlight">\(QQ^{\mathrm{T}}\bm{b}\)</span> とそれに垂直な成分 <span class="math notranslate nohighlight">\((I - QQ^{\mathrm{T}})\bm{b}\)</span> に分けると、三平方の定理から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-qr-split">
+<span class="eqno">(9.5)<a class="headerlink" href="#equation-eq-ch09-qr-split" title="Link to this equation"></a></span>\[\|A\bm{c} - \bm{b}\|_2^2 = \|R\bm{c} - Q^{\mathrm{T}}\bm{b}\|_2^2 + \|(I - QQ^{\mathrm{T}})\bm{b}\|_2^2\]</div>
+<p>となる。第 2 項は <span class="math notranslate nohighlight">\(\bm{c}\)</span> によらないので、最小値は第 1 項を 0 にする</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-qr">
+<span class="eqno">(9.6)<a class="headerlink" href="#equation-eq-ch09-qr" title="Link to this equation"></a></span>\[R\bm{c} = Q^{\mathrm{T}} \bm{b}\]</div>
+<p>で達成される。これは上三角の連立方程式なので後退代入で解ける。<span class="math notranslate nohighlight">\(\|(I - QQ^{\mathrm{T}})\bm{b}\|_2\)</span> は最小の残差ノルムである。式 <a class="reference internal" href="#equation-eq-ch09-qr">(9.6)</a> を正規方程式と比べると、<span class="math notranslate nohighlight">\(A^{\mathrm{T}}A = R^{\mathrm{T}}R\)</span>（<span class="math notranslate nohighlight">\(R\)</span> は <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\)</span> のコレスキー因子）でありながら、<span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\)</span> を作らずに直接 <span class="math notranslate nohighlight">\(R\)</span> を求めている点が違う。<span class="math notranslate nohighlight">\(\cond(R) = \cond(A)\)</span> なので、条件数は 2 乗されない。</p>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 9.2 </span><span class="caption-text">least_squares.py（QR 分解による解法）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">solve_qr</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;QR 分解 A = Q R を使い、R c = Q^T b を後退代入で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: m x n の係数行列（m &gt;= n、列フルランク）。</span>
+<span class="linenos"> 6</span><span class="sd">        b: 長さ m の右辺。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        最小二乗解 c。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">Q</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">qr</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># 既定の mode=&quot;reduced&quot; で Q は m x n、R は n x n</span>
+<span class="linenos">12</span>    <span class="n">c</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">solve_triangular</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Q</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">numpy.linalg.qr</span></code> の既定（<code class="docutils literal notranslate"><span class="pre">mode=&quot;reduced&quot;</span></code>）は縮約 QR 分解を返す。後退代入には <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_triangular</span></code> を使っている（<code class="docutils literal notranslate"><span class="pre">numpy.linalg.solve</span></code> でも解けるが、三角行列であることを使わないので無駄が多い）。ハウスホルダー変換による QR 分解の計算量は約 <span class="math notranslate nohighlight">\(2mn^2 - 2n^3/3\)</span> 回で、<span class="math notranslate nohighlight">\(m \gg n\)</span> なら正規方程式の約 2 倍である。精度の面では、ハウスホルダー変換による QR 分解は後退安定であり、前節の実験のとおり誤差は <span class="math notranslate nohighlight">\(\cond(A)\eps\)</span> 程度に収まる。</p>
+</section>
+<section id="ch09-svd">
+<span id="id6"></span><h2><span class="section-number">9.4. </span>特異値分解と擬似逆行列、ランク落ち<a class="headerlink" href="#ch09-svd" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3><span class="section-number">9.4.1. </span>特異値分解による最小二乗解<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>任意の <span class="math notranslate nohighlight">\(m \times n\)</span> 行列 <span class="math notranslate nohighlight">\(A\)</span> は、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-svd">
+<span class="eqno">(9.7)<a class="headerlink" href="#equation-eq-ch09-svd" title="Link to this equation"></a></span>\[A = U \Sigma V^{\mathrm{T}} = \sum_{k=1}^{r} \sigma_k \bm{u}_k \bm{v}_k^{\mathrm{T}}\]</div>
+<p>と分解できる。これを<strong>特異値分解</strong>（singular value decomposition、SVD）という。<span class="math notranslate nohighlight">\(U = (\bm{u}_1, \ldots)\)</span> と <span class="math notranslate nohighlight">\(V = (\bm{v}_1, \ldots)\)</span> は列が正規直交な行列、<span class="math notranslate nohighlight">\(\Sigma\)</span> は<strong>特異値</strong> <span class="math notranslate nohighlight">\(\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r &gt; 0\)</span> を対角に並べた行列で、<span class="math notranslate nohighlight">\(r\)</span> は <span class="math notranslate nohighlight">\(A\)</span> のランクである。<span class="math notranslate nohighlight">\(\sigma_k^2\)</span> は <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\)</span> の固有値、<span class="math notranslate nohighlight">\(\bm{v}_k\)</span> はその固有ベクトルである（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）。</p>
+<p><span class="math notranslate nohighlight">\(\bm{c} = \sum_k \gamma_k \bm{v}_k\)</span> と展開して式 <a class="reference internal" href="#equation-eq-ch09-ls">(9.2)</a> に代入すると、<span class="math notranslate nohighlight">\(\|A\bm{c} - \bm{b}\|^2 = \sum_{k \le r} (\sigma_k \gamma_k - \bm{u}_k^{\mathrm{T}}\bm{b})^2 + (\text{const})\)</span> となるので、最小二乗解は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-svd-solution">
+<span class="eqno">(9.8)<a class="headerlink" href="#equation-eq-ch09-svd-solution" title="Link to this equation"></a></span>\[\bm{c} = \sum_{k=1}^{r} \frac{\bm{u}_k^{\mathrm{T}} \bm{b}}{\sigma_k} \bm{v}_k = A^{+} \bm{b}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(A^{+} = V \Sigma^{+} U^{\mathrm{T}}\)</span>（<span class="math notranslate nohighlight">\(\Sigma^{+}\)</span> は 0 でない特異値の逆数を並べたもの）を<strong>擬似逆行列</strong>（ムーア・ペンローズ逆行列、Moore-Penrose pseudoinverse）という。<span class="math notranslate nohighlight">\(A\)</span> が列フルランクなら <span class="math notranslate nohighlight">\(A^{+} = (A^{\mathrm{T}}A)^{-1}A^{\mathrm{T}}\)</span> であり、式 <a class="reference internal" href="#equation-eq-ch09-svd-solution">(9.8)</a> は正規方程式の解と同じものを、条件数を 2 乗せずに求める。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">9.4.2. </span>ランク落ちと最小ノルム解<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(A\)</span> の列が 1 次従属（<strong>ランク落ち</strong>、rank deficiency）のとき、正規方程式の <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\)</span> は正則でなく、QR 分解の <span class="math notranslate nohighlight">\(R\)</span> の対角に 0 が現れるので、どちらの方法も破綻する。このとき最小二乗解は無数にあり、零空間 <span class="math notranslate nohighlight">\(\{\bm{z} : A\bm{z} = \bm{0}\}\)</span> の任意のベクトルを足しても残差は変わらない。式 <a class="reference internal" href="#equation-eq-ch09-svd-solution">(9.8)</a> は <span class="math notranslate nohighlight">\(\sigma_k &gt; 0\)</span> の成分だけを使うので、零空間の成分を含まない、ノルムが最小の解（<strong>最小ノルム解</strong>）を与える。NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.linalg.lstsq</span></code> と <code class="docutils literal notranslate"><span class="pre">numpy.linalg.pinv</span></code> は SVD に基づいており、ランク落ちの場合も最小ノルム解を返す。</p>
+<p>計算機の上では、特異値がちょうど 0 になることはまれで、「ほとんど 0」の特異値が現れる。<span class="math notranslate nohighlight">\(\sigma_k\)</span> が小さいと式 <a class="reference internal" href="#equation-eq-ch09-svd-solution">(9.8)</a> で <span class="math notranslate nohighlight">\(1/\sigma_k\)</span> 倍に拡大されるので、データのわずかな誤差が解を大きく乱す。そこで、<span class="math notranslate nohighlight">\(\sigma_k \le \tau \sigma_1\)</span> の特異値を 0 とみなして捨てる（<strong>打ち切り SVD</strong>）。このとき使った特異値の数を<strong>数値的なランク</strong>という。<code class="docutils literal notranslate"><span class="pre">lstsq</span></code> の <code class="docutils literal notranslate"><span class="pre">rcond</span></code> 引数と <code class="docutils literal notranslate"><span class="pre">pinv</span></code> の <code class="docutils literal notranslate"><span class="pre">rtol</span></code> 引数（NumPy 2.x）がこのしきい値 <span class="math notranslate nohighlight">\(\tau\)</span> であり、<code class="docutils literal notranslate"><span class="pre">lstsq</span></code> で <code class="docutils literal notranslate"><span class="pre">rcond=None</span></code> とすると計算機イプシロン × <span class="math notranslate nohighlight">\(\max(m, n)\)</span> が使われる。</p>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 9.3 </span><span class="caption-text">rank_deficiency.py（打ち切り SVD による最小二乗解）</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">truncated_svd_solve</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;特異値分解を使い、小さい特異値を切り捨てて最小二乗解を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    sigma_k &gt; rtol * sigma_max の成分だけを使い c = sum_k (u_k^T b / sigma_k) v_k とする。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        A: m x n の係数行列。</span>
+<span class="linenos"> 8</span><span class="sd">        b: 長さ m の右辺。</span>
+<span class="linenos"> 9</span><span class="sd">        rtol: 特異値を切り捨てる相対的なしきい値。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        (解 c, 使った特異値の数 = 数値的なランク)。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">r</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s</span> <span class="o">&gt;</span> <span class="n">rtol</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="linenos">16</span>    <span class="n">c</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">r</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">((</span><span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">r</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="n">s</span><span class="p">[:</span><span class="n">r</span><span class="p">])</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">c</span><span class="p">,</span> <span class="n">r</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/f50ae47cd0765bf96384c1bbf5e5dd37/rank_deficiency.py"><code class="xref download docutils literal notranslate"><span class="pre">rank_deficiency.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>次の実験では、列が <span class="math notranslate nohighlight">\((1, t, 1 + 2t)\)</span> の行列を使う。3 列目は 1 列目 + 2 × 2 列目なので、ちょうどランク 2 である。後半では 3 列目に <span class="math notranslate nohighlight">\(10^{-10}\)</span> 程度の揺らぎを加え、「ほぼランク落ち」の行列にしている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>特異値: [6.736e+00 9.522e-01 2.865e-16]
+lstsq のランク: 2
+lstsq の解      : [0.145543 0.351327 0.848197]
+pinv(A) @ b     : [0.145543 0.351327 0.848197]
+  解 [0.1455 0.3513 0.8482]           残差 0.065144  ノルム 0.9295
+  解 [ 1.1455  2.3513 -0.1518]        残差 0.065144  ノルム 2.6199
+
+ほぼランク落ちの行列の特異値: [6.736e+00 9.522e-01 7.922e-11]
+切り捨てなし（rcond=None, ランク 3）: [-1.4701e+08 -2.9403e+08  1.4701e+08]
+  残差 0.058565  ノルム 3.601e+08
+切り捨てあり（rtol=1e-8, ランク 2）: [0.1455 0.3513 0.8482]
+  残差 0.065144  ノルム 9.295e-01
+lstsq(rcond=1e-8) との差: 3.249e-16（ランク 2）
+</pre></div>
+</div>
+<p>ちょうどランク落ちの場合、最小の特異値は <span class="math notranslate nohighlight">\(3 \times 10^{-16}\)</span>（本来は 0 で、丸め誤差の程度）であり、<code class="docutils literal notranslate"><span class="pre">lstsq</span></code> はランクを 2 と判定して最小ノルム解を返している。<code class="docutils literal notranslate"><span class="pre">pinv</span></code> の結果も同じである。零空間の方向 <span class="math notranslate nohighlight">\((1, 2, -1)\)</span> を足した解も残差は同じだが、ノルムは大きい。ほぼランク落ちの場合、最小の特異値 <span class="math notranslate nohighlight">\(7.9 \times 10^{-11}\)</span> は既定のしきい値より大きいので <code class="docutils literal notranslate"><span class="pre">rcond=None</span></code> ではランク 3 と判定され、係数が <span class="math notranslate nohighlight">\(10^8\)</span> 程度の無意味な解になる。残差はわずかに小さくなっているが、これは <span class="math notranslate nohighlight">\(10^{-10}\)</span> の揺らぎを使って雑音に合わせ込んだ結果にすぎない。しきい値を <span class="math notranslate nohighlight">\(10^{-8}\)</span> にして小さい特異値を捨てると、ちょうどランク落ちの場合とほぼ同じ解が得られる。</p>
+<p>最小二乗問題の 3 つの解法の特徴を<a class="reference internal" href="#tab-ch09-methods"><span class="std std-numref">表 9.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch09-methods">
+<caption><span class="caption-number">表 9.1 </span><span class="caption-text">線形最小二乗問題の解法の比較</span><a class="headerlink" href="#tab-ch09-methods" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 27.0%" />
+<col style="width: 27.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>解法</p></th>
+<th class="head"><p>計算量（<span class="math notranslate nohighlight">\(m \gg n\)</span>）</p></th>
+<th class="head"><p>誤差の目安</p></th>
+<th class="head"><p>ランク落ち</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>正規方程式</p></td>
+<td><p><span class="math notranslate nohighlight">\(mn^2\)</span>（最も少ない）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\cond(A)^2 \eps\)</span></p></td>
+<td><p>破綻する</p></td>
+</tr>
+<tr class="row-odd"><td><p>QR 分解</p></td>
+<td><p><span class="math notranslate nohighlight">\(2mn^2\)</span>（約 2 倍）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\cond(A) \eps\)</span>（残差が小さいとき）</p></td>
+<td><p>破綻する（列の入れ替え付き QR なら対処できる）</p></td>
+</tr>
+<tr class="row-even"><td><p>SVD（<code class="docutils literal notranslate"><span class="pre">lstsq</span></code>）</p></td>
+<td><p>QR 分解の数倍</p></td>
+<td><p><span class="math notranslate nohighlight">\(\cond(A) \eps\)</span>（残差が小さいとき）</p></td>
+<td><p>最小ノルム解を返す。数値的なランクを判定できる</p></td>
+</tr>
+</tbody>
+</table>
+<p>実務では、まず <code class="docutils literal notranslate"><span class="pre">numpy.linalg.lstsq</span></code>（または <code class="docutils literal notranslate"><span class="pre">scipy.linalg.lstsq</span></code>）を使えばよい。行列が非常に大きく、計算量が問題になる場合に QR 分解や（条件数が小さいと分かっていれば）正規方程式を検討する。</p>
+</section>
+</section>
+<section id="ch09-polyfit">
+<span id="id9"></span><h2><span class="section-number">9.5. </span>多項式近似と過学習<a class="headerlink" href="#ch09-polyfit" title="Link to this heading"></a></h2>
+<p>最小二乗法の代表的な応用が、データへの多項式の当てはめである。ここでは、<span class="math notranslate nohighlight">\(f(x) = \sin 2\pi x\)</span> に標準偏差 0.15 の雑音を加えた 20 点の訓練データ（<span class="math notranslate nohighlight">\(x\)</span> は区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> の一様乱数）に、0 次から 15 次の多項式を当てはめる。精度の評価には、同じ方法で別に作った 200 点の<strong>検証データ</strong>を使う。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 9.4 </span><span class="caption-text">polynomial_fit.py（係数行列）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">design_matrix</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">degree</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;x を [-1, 1] に写した t = 2x - 1 の単項式 1, t, ..., t^degree を列に並べた行列を返す.</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="sd">    [0, 1] のままだと高次の列がほぼ平行になり条件数が大きくなるので、区間を [-1, 1] に写す。</span>
+<span class="linenos">5</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">6</span>    <span class="n">t</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mf">1.0</span>
+<span class="linenos">7</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vander</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">degree</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">increasing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 9.5 </span><span class="caption-text">polynomial_fit.py（多項式の当てはめ）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">fit_polynomial</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">degree</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;最小二乗法で degree 次の多項式を当てはめ、係数を返す（numpy.linalg.lstsq を使う）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">c</span><span class="p">,</span> <span class="n">_res</span><span class="p">,</span> <span class="n">_rank</span><span class="p">,</span> <span class="n">_sv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">design_matrix</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">degree</span><span class="p">),</span> <span class="n">y</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/513c2526880b19a0790d482f7245a131/polynomial_fit.py"><code class="xref download docutils literal notranslate"><span class="pre">polynomial_fit.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>係数行列を作る前に、<span class="math notranslate nohighlight">\(x \in [0, 1]\)</span> を <span class="math notranslate nohighlight">\(t = 2x - 1 \in [-1, 1]\)</span> に写している。<span class="math notranslate nohighlight">\([0, 1]\)</span> の単項式 <span class="math notranslate nohighlight">\(x^j\)</span> は次数が上がるとどれも <span class="math notranslate nohighlight">\(x = 1\)</span> の近くだけで大きくなる似た形になり、列がほとんど平行になって条件数が大きくなる（前節の実験）。区間を原点について対称にすると、偶数次と奇数次の列が直交に近くなり、条件数はかなり改善する。実行結果は次のとおりである（RMSE は二乗平均平方根誤差）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>訓練データ 20 点、検証データ 200 点、雑音の標準偏差 0.15
+  次数    訓練 RMSE    検証 RMSE       係数のノルム    cond(A)
+   0     0.6097     0.6995    1.193e-01   1.00e+00
+   1     0.4372     0.4934    7.392e-01   1.89e+00
+   2     0.3933     0.4924    1.169e+00   4.38e+00
+   3     0.1783     0.1646    4.022e+00   1.19e+01
+   4     0.1565     0.2160    4.969e+00   2.77e+01
+   5     0.1248     0.1703    8.559e+00   6.82e+01
+   6     0.1231     0.1762    8.263e+00   1.90e+02
+   7     0.1219     0.2124    8.648e+00   7.67e+02
+   8     0.1142     1.6368    9.962e+01   3.08e+03
+   9     0.1066     7.5191    3.911e+02   1.11e+04
+  10     0.1053    13.6924    5.713e+02   3.38e+04
+  11     0.0997     3.8900    1.793e+03   6.20e+04
+  12     0.0984    27.7617    3.425e+03   3.58e+05
+  13     0.0980    84.6110    9.861e+03   1.18e+06
+  14     0.0853  1928.5665    2.187e+05   6.42e+06
+  15     0.0838   268.8384    2.320e+05   1.77e+07
+検証 RMSE が最小の次数: 3（RMSE 0.1646）
+</pre></div>
+</div>
+<p>訓練データでの誤差（訓練 RMSE）は、次数を上げるほど単調に減っていく。自由度が増えれば、訓練データにはいくらでも近づけられるからである。ところが、検証データでの誤差（検証 RMSE）は 3 次で最小になり、4〜7 次では 0.17〜0.22 程度で推移した後、8 次以上で急激に悪化する。<a class="reference internal" href="#fig-ch09-overfit"><span class="std std-numref">図 9.3</span></a> の左を見ると、3 次の多項式は真の関数をよく再現しているが、12 次の多項式はデータ点の間や端で大きく振れている。このように、モデルが訓練データの雑音にまで合わせ込んでしまい、新しいデータでの予測が悪くなる現象を<strong>過学習</strong>（overfitting）という。逆に 1 次・2 次では、そもそもモデルが真の関数の形を表せないので、どちらの誤差も大きい。</p>
+<figure class="align-default" id="fig-ch09-overfit">
+<a class="reference internal image-reference" href="_images/fig_ch09_overfit.svg"><img alt="_images/fig_ch09_overfit.svg" src="_images/fig_ch09_overfit.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.3 </span><span class="caption-text">左: 次数 1・3・12 の多項式の当てはめ、右: 次数と訓練誤差・検証誤差</span><a class="headerlink" href="#fig-ch09-overfit" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>検証 RMSE は雑音の標準偏差 0.15 より小さくはならない。検証データ自体に雑音が含まれているためで、3 次の 0.165 はほぼこの下限に達している。高次の多項式の検証誤差が極端に大きくなるのは、訓練データが <span class="math notranslate nohighlight">\(x = 0.081\)</span> から <span class="math notranslate nohighlight">\(0.984\)</span> の範囲にしか無く、<span class="math notranslate nohighlight">\(x = 0\)</span> の近くの検証データでは実質的に外挿になっているためでもある。<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>のルンゲ現象と同様、高次の多項式は区間の端で暴れやすい。また、次数とともに係数のノルムが急激に大きくなっていることにも注目したい。大きな係数どうしが打ち消し合って訓練データに合わせているのが、過学習の典型的な兆候である。</p>
+<p>次数の選び方の基本は、このように<strong>訓練に使っていないデータ</strong>で誤差を測ることである。データが少なく検証用に分けられない場合は、データを <span class="math notranslate nohighlight">\(K\)</span> 個に分けて順に検証に回す <span class="math notranslate nohighlight">\(K\)</span> 分割交差検証（cross-validation）を使う。どの場合も、訓練誤差だけを見て次数を決めてはならない。</p>
+</section>
+<section id="ch09-ridge">
+<span id="id10"></span><h2><span class="section-number">9.6. </span>正則化（リッジ回帰）<a class="headerlink" href="#ch09-ridge" title="Link to this heading"></a></h2>
+<p>次数を下げる代わりに、係数が大きくなること自体に罰則を課して過学習を抑える方法がある。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-ridge">
+<span class="eqno">(9.9)<a class="headerlink" href="#equation-eq-ch09-ridge" title="Link to this equation"></a></span>\[\min_{\bm{c}} \left( \|A\bm{c} - \bm{b}\|_2^2 + \lambda \|\bm{c}\|_2^2 \right) \qquad (\lambda &gt; 0)\]</div>
+<p>をリッジ回帰（ridge regression）またはチホノフ正則化（Tikhonov regularization）という。<span class="math notranslate nohighlight">\(\lambda\)</span> を<strong>正則化パラメータ</strong>という。勾配を 0 とおくと <span class="math notranslate nohighlight">\((A^{\mathrm{T}}A + \lambda I)\bm{c} = A^{\mathrm{T}}\bm{b}\)</span> が得られる。<span class="math notranslate nohighlight">\(A^{\mathrm{T}}A + \lambda I\)</span> の固有値は <span class="math notranslate nohighlight">\(\sigma_k^2 + \lambda\)</span> なので、条件数は <span class="math notranslate nohighlight">\((\sigma_1^2 + \lambda)/(\sigma_n^2 + \lambda)\)</span> に下がり、ランク落ちしていても解が一意に決まる。</p>
+<p>SVD を使うと、正則化の働きがはっきり分かる。式 <a class="reference internal" href="#equation-eq-ch09-svd-solution">(9.8)</a> と同様に計算すると、リッジ回帰の解は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-ridge-svd">
+<span class="eqno">(9.10)<a class="headerlink" href="#equation-eq-ch09-ridge-svd" title="Link to this equation"></a></span>\[\bm{c}_\lambda = \sum_{k=1}^{n} f_k \frac{\bm{u}_k^{\mathrm{T}} \bm{b}}{\sigma_k} \bm{v}_k, \qquad f_k = \frac{\sigma_k^2}{\sigma_k^2 + \lambda}\]</div>
+<p>となる。<strong>フィルター係数</strong> <span class="math notranslate nohighlight">\(f_k\)</span> は、<span class="math notranslate nohighlight">\(\sigma_k^2 \gg \lambda\)</span> の成分ではほぼ 1、<span class="math notranslate nohighlight">\(\sigma_k^2 \ll \lambda\)</span> の成分ではほぼ 0 である。つまりリッジ回帰は、雑音を大きく拡大する小さい特異値の成分を滑らかに弱めている。打ち切り SVD が成分を 0 か 1 で切り捨てるのに対し、リッジ回帰は連続的に重みを付ける方法といえる（<a class="reference internal" href="#ex-ch09-4"><span class="std std-ref">問 9.4</span></a> で確かめる）。</p>
+<p>数値計算では、正規方程式の形を作ると条件数が 2 乗されるので、<span class="math notranslate nohighlight">\(\lambda\)</span> が小さいときに精度が落ちる。代わりに、式 <a class="reference internal" href="#equation-eq-ch09-ridge">(9.9)</a> が</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-ridge-aug">
+<span class="eqno">(9.11)<a class="headerlink" href="#equation-eq-ch09-ridge-aug" title="Link to this equation"></a></span>\[\begin{split}\min_{\bm{c}} \left\| \begin{pmatrix} A \\ \sqrt{\lambda} I \end{pmatrix} \bm{c} - \begin{pmatrix} \bm{b} \\ \bm{0} \end{pmatrix} \right\|_2^2\end{split}\]</div>
+<p>という通常の最小二乗問題と同じであることを使い、拡大した行列に <code class="docutils literal notranslate"><span class="pre">lstsq</span></code> を適用すればよい。</p>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 9.6 </span><span class="caption-text">ridge_regression.py（拡大行列によるリッジ回帰）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">ridge_solve</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">lam</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;min ||A c - b||^2 + lam ||c||^2 を解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    正規方程式 (A^T A + lam I) c = A^T b を作らず、</span>
+<span class="linenos"> 5</span><span class="sd">    拡大した行列 [A; sqrt(lam) I] の通常の最小二乗問題として解く（条件数を 2 乗しない）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        A: m x n の係数行列。</span>
+<span class="linenos"> 9</span><span class="sd">        b: 長さ m の右辺。</span>
+<span class="linenos">10</span><span class="sd">        lam: 正則化パラメータ（lam &gt;= 0）。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        リッジ回帰の解 c。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">16</span>    <span class="n">A_aug</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">A</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+<span class="linenos">17</span>    <span class="n">b_aug</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+<span class="linenos">18</span>    <span class="n">c</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">A_aug</span><span class="p">,</span> <span class="n">b_aug</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/e715b3c8bb0270bc9677267ba8aa6433/ridge_regression.py"><code class="xref download docutils literal notranslate"><span class="pre">ridge_regression.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>前節と同じデータで、15 次の多項式に正則化を加えた結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>15 次の多項式のリッジ回帰（データは polynomial_fit.py と同じ）
+  lambda    訓練 RMSE    検証 RMSE       係数のノルム
+   0e+00     0.0838   268.8384    2.320e+05
+   1e-10     0.0982    42.3244    2.961e+03
+   1e-09     0.0986     9.0137    7.615e+02
+   1e-08     0.0988     2.8861    5.432e+02
+   1e-07     0.1005     9.1381    3.639e+02
+   1e-06     0.1091     7.0226    1.245e+02
+   1e-05     0.1163     1.9507    2.423e+01
+   1e-04     0.1188     0.5260    9.058e+00
+   1e-03     0.1212     0.2419    6.305e+00
+   1e-02     0.1368     0.1661    4.428e+00
+   1e-01     0.2035     0.2336    2.562e+00
+   1e+00     0.3486     0.4024    1.009e+00
+   1e+01     0.4995     0.5854    3.021e-01
+検証 RMSE が最小の lambda: 1e-02（RMSE 0.1661）
+lambda = 1e-10: 正規方程式と拡大行列の解の相対差 2.97e-06
+lambda = 1e-04: 正規方程式と拡大行列の解の相対差 5.61e-12
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(\lambda = 0\)</span>（正則化なし）では検証 RMSE が 269 と破綻しているが、<span class="math notranslate nohighlight">\(\lambda\)</span> を大きくすると係数のノルムが小さくなり、<span class="math notranslate nohighlight">\(\lambda = 10^{-2}\)</span> で検証 RMSE は 0.166 まで下がる。これは前節で最もよかった 3 次の多項式（0.165）とほぼ同じである。さらに <span class="math notranslate nohighlight">\(\lambda\)</span> を大きくすると、今度はモデルが真の関数に合わせきれなくなり、訓練誤差・検証誤差とも増える。<a class="reference internal" href="#fig-ch09-ridge"><span class="std std-numref">図 9.4</span></a> のように、<span class="math notranslate nohighlight">\(\lambda\)</span> は「データへの当てはまり」と「解の滑らかさ（係数の小ささ）」の釣り合いを決めるつまみである。<span class="math notranslate nohighlight">\(\lambda\)</span> の選び方には、検証データや交差検証のほか、L 曲線法や一般化交差検証（GCV）などの方法がある。実行結果の末尾は、正規方程式で解いた場合との差である。<span class="math notranslate nohighlight">\(\lambda = 10^{-10}\)</span> では <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A + \lambda I\)</span> の条件数が大きいため、相対差が <span class="math notranslate nohighlight">\(3 \times 10^{-6}\)</span> と大きく、拡大行列による解法のほうが信頼できる。</p>
+<figure class="align-default" id="fig-ch09-ridge">
+<a class="reference internal image-reference" href="_images/fig_ch09_ridge.svg"><img alt="_images/fig_ch09_ridge.svg" src="_images/fig_ch09_ridge.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.4 </span><span class="caption-text">左: 15 次の多項式のリッジ回帰（<span class="math notranslate nohighlight">\(\lambda\)</span> ごと）、右: <span class="math notranslate nohighlight">\(\lambda\)</span> と訓練誤差・検証誤差</span><a class="headerlink" href="#fig-ch09-ridge" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>なお、ここでは簡単のため定数項 <span class="math notranslate nohighlight">\(c_0\)</span> も罰則に含めた。統計の回帰分析では、データの平均を引いてから定数項を除いて正則化するのが普通である。機械学習のライブラリ（scikit-learn など）のリッジ回帰もその流儀に従っている。</p>
+</section>
+<section id="ch09-orthogonal">
+<span id="id11"></span><h2><span class="section-number">9.7. </span>直交多項式による近似<a class="headerlink" href="#ch09-orthogonal" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3><span class="section-number">9.7.1. </span>関数の内積と直交多項式<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>これまでは離散的なデータへの当てはめを考えたが、関数 <span class="math notranslate nohighlight">\(f\)</span> そのものを区間 <span class="math notranslate nohighlight">\([a, b]\)</span> 全体で多項式に近似したい場合もある。このときは、データの 2 乗和の代わりに、重み関数 <span class="math notranslate nohighlight">\(w(x) &gt; 0\)</span> を使った関数の<strong>内積</strong>とノルム</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-inner-product">
+<span class="eqno">(9.12)<a class="headerlink" href="#equation-eq-ch09-inner-product" title="Link to this equation"></a></span>\[\langle f, g \rangle = \int_a^b f(x) g(x) w(x) \, dx, \qquad \|f\| = \sqrt{\langle f, f \rangle}\]</div>
+<p>を使って <span class="math notranslate nohighlight">\(\|f - p\|\)</span> を最小にする。<span class="math notranslate nohighlight">\(p = \sum_k c_k \phi_k\)</span> とおくと、正規方程式は <span class="math notranslate nohighlight">\(\sum_j \langle \phi_i, \phi_j \rangle c_j = \langle \phi_i, f \rangle\)</span> になる。基底に単項式 <span class="math notranslate nohighlight">\(1, x, x^2, \ldots\)</span> を使うと、係数行列 <span class="math notranslate nohighlight">\(\langle x^i, x^j \rangle\)</span> は（区間 <span class="math notranslate nohighlight">\([0, 1]\)</span>、<span class="math notranslate nohighlight">\(w = 1\)</span> なら）悪名高いヒルベルト行列（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）になり、極めて悪条件である。</p>
+<p>そこで、基底を互いに直交する多項式 <span class="math notranslate nohighlight">\(\langle \phi_i, \phi_j \rangle = 0\)</span>（<span class="math notranslate nohighlight">\(i \ne j\)</span>）に取り替える。これを<strong>直交多項式</strong>（orthogonal polynomials）という。直交多項式を使うと正規方程式の係数行列が対角になり、連立方程式を解かずに</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-orthogonal-coef">
+<span class="eqno">(9.13)<a class="headerlink" href="#equation-eq-ch09-orthogonal-coef" title="Link to this equation"></a></span>\[c_k = \frac{\langle f, \phi_k \rangle}{\langle \phi_k, \phi_k \rangle}\]</div>
+<p>で係数が求まる。しかも、次数を上げて項を追加しても、それまでの係数は変わらない。代表的な直交多項式は次の 2 つである。</p>
+<ul class="simple">
+<li><p><strong>ルジャンドル多項式</strong>（Legendre polynomials）<span class="math notranslate nohighlight">\(P_k(x)\)</span>: 区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span>、重み <span class="math notranslate nohighlight">\(w(x) = 1\)</span>。<span class="math notranslate nohighlight">\(P_0 = 1\)</span>、<span class="math notranslate nohighlight">\(P_1 = x\)</span>、<span class="math notranslate nohighlight">\((k+1)P_{k+1} = (2k+1)xP_k - kP_{k-1}\)</span>。</p></li>
+<li><p><strong>チェビシェフ多項式</strong>（Chebyshev polynomials）<span class="math notranslate nohighlight">\(T_k(x)\)</span>: 区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span>、重み <span class="math notranslate nohighlight">\(w(x) = 1/\sqrt{1 - x^2}\)</span>。<span class="math notranslate nohighlight">\(T_0 = 1\)</span>、<span class="math notranslate nohighlight">\(T_1 = x\)</span>、<span class="math notranslate nohighlight">\(T_{k+1} = 2xT_k - T_{k-1}\)</span>。</p></li>
+</ul>
+<p>どちらも 3 項の漸化式で次々に計算できる。これは直交多項式に共通の性質である。また、<span class="math notranslate nohighlight">\(k\)</span> 次の直交多項式は区間内に <span class="math notranslate nohighlight">\(k\)</span> 個の異なる実数の零点を持つ。ルジャンドル多項式の零点は <a class="reference internal" href="ch11_integration.html#ch11"><span class="std std-ref">11 章</span></a>のガウス求積（ガウス・ルジャンドル公式）の節点として使われる。</p>
+</section>
+<section id="id13">
+<h3><span class="section-number">9.7.2. </span>チェビシェフ多項式<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>チェビシェフ多項式は、<span class="math notranslate nohighlight">\(x = \cos\theta\)</span> とおくと</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-chebyshev">
+<span class="eqno">(9.14)<a class="headerlink" href="#equation-eq-ch09-chebyshev" title="Link to this equation"></a></span>\[T_k(\cos\theta) = \cos k\theta\]</div>
+<p>という簡単な形になる。漸化式は三角関数の加法定理 <span class="math notranslate nohighlight">\(\cos(k+1)\theta + \cos(k-1)\theta = 2\cos\theta\cos k\theta\)</span> そのものである。<a class="reference internal" href="#fig-ch09-chebyshev-polys"><span class="std std-numref">図 9.5</span></a> のように、<span class="math notranslate nohighlight">\(T_k\)</span> は区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span> で <span class="math notranslate nohighlight">\(-1\)</span> と <span class="math notranslate nohighlight">\(1\)</span> の間を振動し、<span class="math notranslate nohighlight">\(|T_k(x)| \le 1\)</span> を満たす。最高次の係数は <span class="math notranslate nohighlight">\(2^{k-1}\)</span>（<span class="math notranslate nohighlight">\(k \ge 1\)</span>）である。<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>でルンゲ現象を抑えたチェビシェフ点は <span class="math notranslate nohighlight">\(T_{n+1}\)</span> の零点であり、節点多項式が <span class="math notranslate nohighlight">\(T_{n+1}/2^n\)</span> になることが <span class="math notranslate nohighlight">\(\max|w| = 2^{-n}\)</span> の理由であった。</p>
+<figure class="align-default" id="fig-ch09-chebyshev-polys">
+<a class="reference internal image-reference" href="_images/fig_ch09_chebyshev_polys.svg"><img alt="_images/fig_ch09_chebyshev_polys.svg" src="_images/fig_ch09_chebyshev_polys.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.5 </span><span class="caption-text">チェビシェフ多項式 <span class="math notranslate nohighlight">\(T_0, \ldots, T_5\)</span></span><a class="headerlink" href="#fig-ch09-chebyshev-polys" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>関数 <span class="math notranslate nohighlight">\(f\)</span> を <span class="math notranslate nohighlight">\(f(x) = \sum_k c_k T_k(x)\)</span> とチェビシェフ多項式で展開したものを<strong>チェビシェフ級数</strong>という。<span class="math notranslate nohighlight">\(x = \cos\theta\)</span> と置換すれば、これは <span class="math notranslate nohighlight">\(f(\cos\theta)\)</span> のフーリエ余弦級数にほかならない。そのため、係数の減り方は <span class="math notranslate nohighlight">\(f\)</span> の滑らかさで決まる。区間の近くに特異点を持たない解析的な関数では係数が指数関数的に減り、<span class="math notranslate nohighlight">\(k\)</span> 回微分できる程度の関数では <span class="math notranslate nohighlight">\(k\)</span> に応じた多項式の速さで減る。</p>
+<p>係数を式 <a class="reference internal" href="#equation-eq-ch09-orthogonal-coef">(9.13)</a> の積分で求める代わりに、チェビシェフ点で補間しても、ほぼ同じ（最良の近似に近い）多項式が得られる。NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.polynomial.Chebyshev.interpolate</span></code> はこの方法で、関数を渡すとチェビシェフ点（第 1 種、<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>の式 <a class="reference internal" href="ch08_interpolation.html#equation-eq-ch08-chebyshev-nodes">(8.11)</a> と同じ）で補間したチェビシェフ級数を返す。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 9.7 </span><span class="caption-text">chebyshev_approx.py（チェビシェフ近似）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">chebyshev_approx</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Func</span><span class="p">,</span> <span class="n">degree</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Chebyshev</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;チェビシェフ点での補間により、区間 [-1, 1] で f を degree 次のチェビシェフ級数で近似する.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">return</span> <span class="n">Chebyshev</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">degree</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/861de4fb62904897d27d3009e4f9062f/chebyshev_approx.py"><code class="xref download docutils literal notranslate"><span class="pre">chebyshev_approx.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>性質の異なる 3 つの関数、解析的な <span class="math notranslate nohighlight">\(e^x\)</span>、極を区間の近く（<span class="math notranslate nohighlight">\(\pm i/5\)</span>）に持つルンゲ関数 <span class="math notranslate nohighlight">\(1/(1 + 25x^2)\)</span>、<span class="math notranslate nohighlight">\(x = 0\)</span> で微分できない <span class="math notranslate nohighlight">\(|x|\)</span> で調べた結果は次のとおりである。ルンゲ関数と <span class="math notranslate nohighlight">\(|x|\)</span> は偶関数なので、奇数番目の係数は 0 である。そこで表と図には偶数番目の係数を示した（<span class="math notranslate nohighlight">\(e^x\)</span> の奇数番目の係数も偶数番目と同様の速さで減る）。係数は 1024 次の補間の係数の先頭を使って求めた。補間の係数には高次の成分が折り返して加わる（エイリアシング）が、次数を十分高くすればその影響は小さく、チェビシェフ級数の係数のよい近似になる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>チェビシェフ係数の絶対値 |c_k|（1024 次の補間の係数から）
+   k       exp(x)  1/(1+25x^2)          |x|
+   0    1.266e+00    1.961e-01    6.366e-01
+   2    2.715e-01    2.636e-01    4.244e-01
+   4    5.474e-03    1.772e-01    8.488e-02
+   8    1.992e-07    8.002e-02    2.021e-02
+  16    3.333e-16    1.633e-02    4.994e-03
+  32    8.085e-16    6.796e-04    1.246e-03
+  64    1.337e-15    1.178e-06    3.119e-04
+
+次数ごとの最大誤差
+  次数       exp(x)  1/(1+25x^2)          |x|
+   4    6.397e-04    4.020e-01    1.232e-01
+   8    1.219e-08    1.708e-01    6.698e-02
+  16    2.798e-14    3.261e-02    3.521e-02
+  32    1.998e-14    1.402e-03    1.810e-02
+  64    1.439e-13    2.454e-06    9.185e-03
+ 128    5.138e-13    7.386e-12    4.628e-03
+
+[-1, 1] の 200 点での係数行列の条件数（単項式とチェビシェフ多項式）
+  次数        単項式       チェビシェフ
+   5   4.26e+01     2.76e+00
+  10   2.99e+03     3.24e+00
+  20   1.71e+07     3.47e+00
+  30   1.08e+11     3.83e+00
+  40   7.37e+14     6.39e+00
+Chebyshev.fit（雑音 1e-3 のデータ、6 次）の最大誤差: 2.423e-04
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch09-chebyshev-coef">
+<a class="reference internal image-reference" href="_images/fig_ch09_chebyshev_coef.svg"><img alt="_images/fig_ch09_chebyshev_coef.svg" src="_images/fig_ch09_chebyshev_coef.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.6 </span><span class="caption-text">左: チェビシェフ係数 <span class="math notranslate nohighlight">\(|c_k|\)</span>（偶数番目）、右: 次数と最大誤差</span><a class="headerlink" href="#fig-ch09-chebyshev-coef" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><span class="math notranslate nohighlight">\(e^x\)</span> の係数は非常に速く減り、16 次で計算機イプシロンの程度に達する。それ以上次数を上げても誤差は <span class="math notranslate nohighlight">\(10^{-14}\)</span> 程度から減らず、むしろ丸め誤差の蓄積でわずかに増えていく。ルンゲ関数の係数も指数関数的に減るが、極が区間に近いぶん減り方は遅い。誤差の値は <a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>のチェビシェフ点での補間の表と一致している（同じ節点で同じ多項式を作っているため）。<span class="math notranslate nohighlight">\(|x|\)</span> は微分できない点を持つので、係数は <span class="math notranslate nohighlight">\(O(k^{-2})\)</span> でしか減らず、最大誤差は <span class="math notranslate nohighlight">\(O(1/n)\)</span>（<a class="reference internal" href="#fig-ch09-chebyshev-coef"><span class="std std-numref">図 9.6</span></a> の右の傾き <span class="math notranslate nohighlight">\(-1\)</span>）でゆっくり減る。このように、係数の減り方を見れば、近似がどの程度の次数で十分か、関数に特異な点が無いかを判断できる。</p>
+<p>実行結果の後半は、区間 <span class="math notranslate nohighlight">\([-1, 1]\)</span> の 200 点での係数行列の条件数の比較である。単項式の基底では 40 次で <span class="math notranslate nohighlight">\(10^{14}\)</span> を超えるのに対し、チェビシェフ多項式の基底（<code class="docutils literal notranslate"><span class="pre">numpy.polynomial.chebyshev.chebvander</span></code>）では 40 次でも 10 未満である。直交多項式の基底は、離散的なデータの最小二乗法でも条件数をほとんど悪化させない。雑音のあるデータへの当てはめには <code class="docutils literal notranslate"><span class="pre">Chebyshev.fit(x,</span> <span class="pre">y,</span> <span class="pre">deg)</span></code> が使え、内部で区間を <span class="math notranslate nohighlight">\([-1, 1]\)</span> に写してからチェビシェフ多項式の基底で最小二乗問題を解いている。高次の多項式で近似するときは、単項式ではなく <code class="docutils literal notranslate"><span class="pre">numpy.polynomial</span></code> のチェビシェフ多項式やルジャンドル多項式（<code class="docutils literal notranslate"><span class="pre">Legendre</span></code>）の基底を使うのがよい。</p>
+</section>
+</section>
+<section id="ch09-nonlinear">
+<span id="id14"></span><h2><span class="section-number">9.8. </span>非線形最小二乗法<a class="headerlink" href="#ch09-nonlinear" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3><span class="section-number">9.8.1. </span>ガウス・ニュートン法<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>モデルがパラメータについて非線形な場合、たとえば減衰の過程を表す</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-decay-model">
+<span class="eqno">(9.15)<a class="headerlink" href="#equation-eq-ch09-decay-model" title="Link to this equation"></a></span>\[y = a e^{-bt} + c\]</div>
+<p>のパラメータ <span class="math notranslate nohighlight">\(\bm{p} = (a, b, c)\)</span> をデータ <span class="math notranslate nohighlight">\((t_i, y_i)\)</span> から推定する問題は、残差 <span class="math notranslate nohighlight">\(r_i(\bm{p}) = a e^{-bt_i} + c - y_i\)</span> の 2 乗和 <span class="math notranslate nohighlight">\(F(\bm{p}) = \|\bm{r}(\bm{p})\|_2^2\)</span> の最小化になる。これを<strong>非線形最小二乗問題</strong>という。<span class="math notranslate nohighlight">\(b\)</span> が指数の中にあるので、もはや連立一次方程式では解けず、反復法が必要になる。</p>
+<p><strong>ガウス・ニュートン法</strong>（Gauss-Newton method）は、現在の近似 <span class="math notranslate nohighlight">\(\bm{p}_k\)</span> のまわりで残差を 1 次まで展開し、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch09-gauss-newton">
+<span class="eqno">(9.16)<a class="headerlink" href="#equation-eq-ch09-gauss-newton" title="Link to this equation"></a></span>\[\bm{r}(\bm{p}_k + \bm{d}) \approx \bm{r}(\bm{p}_k) + J(\bm{p}_k) \bm{d}, \qquad \bm{d}_k = \arg\min_{\bm{d}} \|J(\bm{p}_k)\bm{d} + \bm{r}(\bm{p}_k)\|_2^2\]</div>
+<p>として線形最小二乗問題を解き、<span class="math notranslate nohighlight">\(\bm{p}_{k+1} = \bm{p}_k + \bm{d}_k\)</span> と更新する方法である。<span class="math notranslate nohighlight">\(J_{ij} = \partial r_i / \partial p_j\)</span> は残差の<strong>ヤコビ行列</strong>である。各反復は前節までの線形最小二乗問題そのものなので、正規方程式 <span class="math notranslate nohighlight">\(J^{\mathrm{T}}J\bm{d} = -J^{\mathrm{T}}\bm{r}\)</span> を作らずに <code class="docutils literal notranslate"><span class="pre">lstsq</span></code> で解くのがよい。</p>
+<p>ニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）との関係を見ておく。<span class="math notranslate nohighlight">\(F\)</span> の勾配は <span class="math notranslate nohighlight">\(2J^{\mathrm{T}}\bm{r}\)</span>、ヘッセ行列は <span class="math notranslate nohighlight">\(2(J^{\mathrm{T}}J + \sum_i r_i \nabla^2 r_i)\)</span> である。ガウス・ニュートン法は、ヘッセ行列の第 2 項（残差 × 残差の 2 階微分）を無視したニュートン法にあたる。2 階微分が要らないのが利点で、無視した項は残差が小さいほど小さい。そのため、解での残差が 0 の問題では 2 次収束し、残差が 0 でない問題では 1 次収束になる。1 次収束の速さは、残差と非線形性が小さいほど速い。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 9.8 </span><span class="caption-text">gauss_newton_fit.py（ガウス・ニュートン法）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">gauss_newton</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">r</span><span class="p">:</span> <span class="n">VectorFunc</span><span class="p">,</span> <span class="n">J</span><span class="p">:</span> <span class="n">VectorFunc</span><span class="p">,</span> <span class="n">p0</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ガウス・ニュートン法で min ||r(p)||^2 を解く.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    各反復で線形化した最小二乗問題 min ||J(p_k) d + r(p_k)|| を lstsq で解き、p_{k+1} = p_k + d とする</span>
+<span class="linenos"> 7</span><span class="sd">    （正規方程式 J^T J d = -J^T r を作らない）。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Args:</span>
+<span class="linenos">10</span><span class="sd">        r: 残差ベクトルを返す関数。</span>
+<span class="linenos">11</span><span class="sd">        J: ヤコビ行列を返す関数。</span>
+<span class="linenos">12</span><span class="sd">        p0: パラメータの初期値。</span>
+<span class="linenos">13</span><span class="sd">        tol: 更新量の相対的な大きさがこれ未満になったら停止する。</span>
+<span class="linenos">14</span><span class="sd">        max_iter: 反復回数の上限。</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="sd">    Returns:</span>
+<span class="linenos">17</span><span class="sd">        (推定したパラメータ, 各反復の (残差ノルム, 更新量のノルム) のリスト)。</span>
+<span class="linenos">18</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">19</span>    <span class="n">p</span> <span class="o">=</span> <span class="n">p0</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">20</span>    <span class="n">history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">21</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">22</span>        <span class="n">rk</span> <span class="o">=</span> <span class="n">r</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="n">d</span><span class="p">,</span> <span class="n">_res</span><span class="p">,</span> <span class="n">_rank</span><span class="p">,</span> <span class="n">_sv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">J</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="o">-</span><span class="n">rk</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="o">+</span> <span class="n">d</span>
+<span class="linenos">25</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">rk</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">d</span><span class="p">))))</span>
+<span class="linenos">26</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">p</span><span class="p">)):</span>
+<span class="linenos">27</span>            <span class="k">break</span>
+<span class="linenos">28</span>    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/77371f0b7f5bd4fc97c3eb28e2c9a30d/gauss_newton_fit.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_newton_fit.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>真のパラメータ <span class="math notranslate nohighlight">\((2, 1.3, 0.5)\)</span> のモデルに標準偏差 0.05 の雑音を加えた 30 点のデータに、初期値 <span class="math notranslate nohighlight">\((1, 0.5, 0)\)</span> から当てはめた結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>初期値 (a, b, c) = [1.  0.5 0. ]
+  反復   ||r(p_k)||    ||d_k||
+   0 3.042296e+00  1.837e+00
+   1 2.788613e+00  1.524e+00
+   2 1.654140e+00  5.640e-01
+   3 9.046440e-01  2.941e-01
+   4 2.185322e-01  1.099e-02
+   5 2.181347e-01  4.622e-04
+   6 2.181342e-01  1.685e-05
+   7 2.181342e-01  6.143e-07
+   8 2.181342e-01  2.240e-08
+   9 2.181342e-01  8.167e-10
+  10 2.181342e-01  2.978e-11
+推定値 (a, b, c) = [2.027163 1.323029 0.494777]
+真値   (a, b, c) = [2.  1.3 0.5]
+最終的な残差ノルム: 0.218134
+</pre></div>
+</div>
+<p>最初の 4 回ほどで残差ノルムが急に減り、その後は更新量 <span class="math notranslate nohighlight">\(\|\bm{d}_k\|\)</span> が毎回ほぼ一定の比（約 0.036 倍）で減っている（<a class="reference internal" href="#fig-ch09-gauss-newton"><span class="std std-numref">図 9.7</span></a>）。残差が 0 でない問題なので、理論どおり 1 次収束である。ただし比が小さいので、実用上は十分速い。推定値は真値に近く、ずれは雑音による推定の誤差である。</p>
+<figure class="align-default" id="fig-ch09-gauss-newton">
+<a class="reference internal image-reference" href="_images/fig_ch09_gauss_newton.svg"><img alt="_images/fig_ch09_gauss_newton.svg" src="_images/fig_ch09_gauss_newton.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9.7 </span><span class="caption-text">左: データと当てはめたモデル、右: ガウス・ニュートン法の更新量のノルム</span><a class="headerlink" href="#fig-ch09-gauss-newton" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="scipy">
+<h3><span class="section-number">9.8.2. </span>レーベンバーグ・マーカート法と SciPy<a class="headerlink" href="#scipy" title="Link to this heading"></a></h3>
+<p>ガウス・ニュートン法は、初期値が解から遠いと発散したり、意味の無い点に止まったりする（<a class="reference internal" href="#ex-ch09-5"><span class="std std-ref">問 9.5</span></a>）。線形化 <a class="reference internal" href="#equation-eq-ch09-gauss-newton">(9.16)</a> が成り立つのは <span class="math notranslate nohighlight">\(\bm{p}_k\)</span> の近くだけなのに、遠くまで一気に進もうとするためである。対策として、更新量を縮める直線探索や、<strong>レーベンバーグ・マーカート法</strong>（Levenberg-Marquardt method、LM 法）が使われる。LM 法は <span class="math notranslate nohighlight">\((J^{\mathrm{T}}J + \mu I)\bm{d} = -J^{\mathrm{T}}\bm{r}\)</span> を解く。<span class="math notranslate nohighlight">\(\mu\)</span> が小さければガウス・ニュートン法、大きければ短い最急降下法の歩みになり、反復がうまく進めば <span class="math notranslate nohighlight">\(\mu\)</span> を小さく、進まなければ大きくする。これは、線形化が信頼できる範囲（信頼領域）の中で更新量を決める<strong>信頼領域法</strong>の一種と見ることができる。リッジ回帰の式 <a class="reference internal" href="#equation-eq-ch09-ridge">(9.9)</a> と同じ形をしていることにも注意したい。</p>
+<p>SciPy では次の 2 つの関数を使う。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scipy.optimize.curve_fit(f,</span> <span class="pre">xdata,</span> <span class="pre">ydata,</span> <span class="pre">p0)</span></code>: モデル関数 <code class="docutils literal notranslate"><span class="pre">f(x,</span> <span class="pre">*params)</span></code> とデータを渡す。パラメータの範囲の制約（<code class="docutils literal notranslate"><span class="pre">bounds</span></code>）が無ければ既定で LM 法（MINPACK）を使う。戻り値は推定値と、推定値の共分散行列の推定 <code class="docutils literal notranslate"><span class="pre">pcov</span></code> である。<code class="docutils literal notranslate"><span class="pre">numpy.sqrt(numpy.diag(pcov))</span></code> がパラメータの標準誤差の目安になる。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scipy.optimize.least_squares(fun,</span> <span class="pre">x0,</span> <span class="pre">jac=...)</span></code>: 残差ベクトルを返す関数を渡す、より一般的な関数である。既定の手法は範囲の制約を扱える信頼領域法（<code class="docutils literal notranslate"><span class="pre">method=&quot;trf&quot;</span></code>）で、ロバストな損失関数（<code class="docutils literal notranslate"><span class="pre">loss</span></code>）も使える。ヤコビ行列を与えなければ差分で近似する（差分の誤差は <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>）。</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 9.9 </span><span class="caption-text">curve_fit_example.py（curve_fit と least_squares）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;3 つの方法の推定値と、curve_fit によるパラメータの標準誤差を表示する.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_data</span><span class="p">()</span>
+<span class="linenos"> 4</span>    <span class="n">p0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>    <span class="c1"># 自作のガウス・ニュートン法</span>
+<span class="linenos"> 7</span>    <span class="n">r</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">residual_and_jacobian</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">p_gn</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="n">gauss_newton</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="c1"># curve_fit: モデル関数 f(t, a, b, c) とデータを渡す（制約が無ければ既定はレーベンバーグ・マーカート法）</span>
+<span class="linenos">11</span>    <span class="n">p_cf</span><span class="p">,</span> <span class="n">pcov</span> <span class="o">=</span> <span class="n">curve_fit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">p0</span><span class="o">=</span><span class="n">p0</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">stderr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">pcov</span><span class="p">))</span>  <span class="c1"># パラメータの標準誤差の推定値</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span>    <span class="c1"># least_squares: 残差関数を渡す。ヤコビ行列を与えないと差分近似で求める</span>
+<span class="linenos">15</span>    <span class="n">sol</span> <span class="o">=</span> <span class="n">least_squares</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">jac</span><span class="o">=</span><span class="n">J</span><span class="p">)</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;方法&#39;</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;a&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;b&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;c&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;残差ノルム&#39;</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;ガウス・ニュートン法&quot;</span><span class="p">,</span> <span class="n">p_gn</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;curve_fit&quot;</span><span class="p">,</span> <span class="n">p_cf</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;least_squares&quot;</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">x</span><span class="p">)]:</span>
+<span class="linenos">19</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">r</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;標準誤差 (curve_fit)&#39;</span><span class="si">:</span><span class="s2">&lt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">stderr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">stderr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">stderr</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ガウス・ニュートン法の反復回数: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span><span class="si">}</span><span class="s2">、least_squares の関数評価回数: </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">nfev</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/fe366ea4e095f8b62b873f46db8cc117/curve_fit_example.py"><code class="xref download docutils literal notranslate"><span class="pre">curve_fit_example.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>方法                            a          b          c      残差ノルム
+ガウス・ニュートン法             2.027163   1.323029   0.494777   0.218134
+curve_fit              2.027163   1.323029   0.494777   0.218134
+least_squares          2.027163   1.323029   0.494777   0.218134
+標準誤差 (curve_fit)       0.030663   0.044035   0.013867
+ガウス・ニュートン法の反復回数: 11、least_squares の関数評価回数: 7
+</pre></div>
+</div>
+<p>3 つの方法は表示した桁まで同じ解に収束している。<code class="docutils literal notranslate"><span class="pre">curve_fit</span></code> の標準誤差は、たとえば <span class="math notranslate nohighlight">\(b\)</span> について 0.044 であり、真値 1.3 と推定値 1.323 の差はその範囲に収まっている。標準誤差は、残差から推定した雑音の大きさと、解での <span class="math notranslate nohighlight">\((J^{\mathrm{T}}J)^{-1}\)</span> から求めたもので、モデルが正しく雑音が独立な正規分布に従うという仮定のもとでの目安である。測定の誤差が既知なら <code class="docutils literal notranslate"><span class="pre">sigma</span></code> と <code class="docutils literal notranslate"><span class="pre">absolute_sigma=True</span></code> を指定する。</p>
+<p>非線形最小二乗法では、どの方法を使っても<strong>初期値の選び方</strong>が重要である。目的関数が複数の局所的な最小値を持つことがあり、反復法は初期値の近くの最小値にしか収束しない。モデルの物理的な意味（<span class="math notranslate nohighlight">\(c\)</span> は <span class="math notranslate nohighlight">\(t \to \infty\)</span> での値、<span class="math notranslate nohighlight">\(a + c\)</span> は <span class="math notranslate nohighlight">\(t = 0\)</span> での値、など）からおおよその値を見積もって初期値にするのがよい。</p>
+</section>
+</section>
+<section id="id16">
+<h2><span class="section-number">9.9. </span>まとめ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>線形最小二乗問題 <span class="math notranslate nohighlight">\(\min\|A\bm{c} - \bm{b}\|_2\)</span> の解では、残差が <span class="math notranslate nohighlight">\(A\)</span> の列空間に直交する（直交射影）。</p></li>
+<li><p>正規方程式 <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\bm{c} = A^{\mathrm{T}}\bm{b}\)</span> は計算量が最も少ないが、条件数が <span class="math notranslate nohighlight">\(\cond(A)^2\)</span> に 2 乗され、誤差は <span class="math notranslate nohighlight">\(\cond(A)^2\eps\)</span> 程度になる。ヴァンデルモンド行列では 12 次で係数がまったく合わなくなった。</p></li>
+<li><p>QR 分解（<span class="math notranslate nohighlight">\(R\bm{c} = Q^{\mathrm{T}}\bm{b}\)</span>）と SVD（<code class="docutils literal notranslate"><span class="pre">numpy.linalg.lstsq</span></code>）は条件数を 2 乗せず、残差が小さい問題では誤差 <span class="math notranslate nohighlight">\(\cond(A)\eps\)</span> 程度で解ける。ランク落ちには SVD を使い、小さい特異値を捨てて最小ノルム解を求める。</p></li>
+<li><p>多項式近似では、次数を上げると訓練誤差は減り続けるが、検証誤差はある次数から増える（過学習）。次数は訓練に使っていないデータで選ぶ。区間を <span class="math notranslate nohighlight">\([-1, 1]\)</span> に写すと条件数が改善する。</p></li>
+<li><p>リッジ回帰は係数のノルムに罰則を課し、小さい特異値の成分をフィルター係数 <span class="math notranslate nohighlight">\(\sigma_k^2/(\sigma_k^2 + \lambda)\)</span> で弱める。拡大行列の最小二乗問題として解く。</p></li>
+<li><p>直交多項式を基底にすると、係数が内積だけで求まり、条件数もほとんど悪化しない。チェビシェフ級数の係数の減り方は関数の滑らかさを反映し、解析的な関数では指数関数的に減る。</p></li>
+<li><p>非線形最小二乗問題にはガウス・ニュートン法（残差 0 なら 2 次収束、そうでなければ 1 次収束）や LM 法を使う。SciPy では <code class="docutils literal notranslate"><span class="pre">curve_fit</span></code> と <code class="docutils literal notranslate"><span class="pre">least_squares</span></code> を使い、初期値を物理的な考察から選ぶ。</p></li>
+</ul>
+</section>
+<section id="id17">
+<h2><span class="section-number">9.10. </span>確認問題<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<p id="ex-ch09-1"><strong>問 9.1</strong>（計算・導出）<span class="math notranslate nohighlight">\(F(\bm{c}) = \|A\bm{c} - \bm{b}\|_2^2\)</span> の勾配を計算して正規方程式（式 <a class="reference internal" href="#equation-eq-ch09-normal">(9.3)</a>）を導け。また、<span class="math notranslate nohighlight">\(A = U\Sigma V^{\mathrm{T}}\)</span> を使って <span class="math notranslate nohighlight">\(\cond(A^{\mathrm{T}}A) = \cond(A)^2\)</span> を示し、QR 分解 <span class="math notranslate nohighlight">\(A = QR\)</span> では <span class="math notranslate nohighlight">\(\cond(R) = \cond(A)\)</span> となることを示せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch09-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch09-2"><strong>問 9.2</strong>（計算・導出）4 点 <span class="math notranslate nohighlight">\((0, 1), (1, 2), (2, 2), (3, 4)\)</span> に直線 <span class="math notranslate nohighlight">\(y = c_0 + c_1 x\)</span> を最小二乗法で当てはめよ。正規方程式を手で作って解き、残差のベクトルが係数行列の 2 つの列と直交していることを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch09-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch09-3"><strong>問 9.3</strong>（考察）<a class="reference internal" href="#ch09-polyfit"><span class="std std-numref">9.5 節</span></a>の実験について、次の問いに答えよ。(1) 訓練 RMSE が次数とともに単調に減るのはなぜか。(2) 検証 RMSE が 0.15 程度より小さくならないのはなぜか。(3) 15 次の多項式の検証 RMSE が極端に大きくなる理由を、訓練データの <span class="math notranslate nohighlight">\(x\)</span> の範囲と <a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>のルンゲ現象に関連付けて説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch09-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch09-4"><strong>問 9.4</strong>（実装）リッジ回帰の解を、SVD とフィルター係数を使う式 <a class="reference internal" href="#equation-eq-ch09-ridge-svd">(9.10)</a> で計算する関数を作り、<a class="reference internal" href="#ch09-ridge"><span class="std std-numref">9.6 節</span></a>と同じデータ（20 点、15 次）で拡大行列による解と一致することを確かめよ。<span class="math notranslate nohighlight">\(\lambda = 10^{-8}, 10^{-2}, 1\)</span> のフィルター係数を表示し、どの成分が弱められているかを考察せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch09-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch09-5"><strong>問 9.5</strong>（実装）<a class="reference internal" href="#ch09-nonlinear"><span class="std std-numref">9.8 節</span></a>の問題で、初期値を <span class="math notranslate nohighlight">\((1, 3, 0)\)</span>、<span class="math notranslate nohighlight">\((1, 5, 0)\)</span>、<span class="math notranslate nohighlight">\((1, 0, 1)\)</span> に変えてガウス・ニュートン法を実行し、結果を調べよ。次に、残差の 2 乗和が減るまで更新量を半分ずつ縮める直線探索を加えた「減衰ガウス・ニュートン法」を実装し、<code class="docutils literal notranslate"><span class="pre">least_squares(method=&quot;lm&quot;)</span></code> と比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch09-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch08_interpolation.html" class="btn btn-neutral float-left" title="8. 補間" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch10_differentiation.html" class="btn btn-neutral float-right" title="10. 数値微分" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数値解析入門 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="1. はじめに" href="ch01_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">数値解析入門</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>数値解析入門<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本書は、数値解析とそれを使ったシミュレーションを体系的に学ぶための入門書である。Python の知識があるエンジニアを対象に、計算機で数学の問題を解くときに生じる誤差・安定性・計算量の問題を一貫した観点で説明し、各手法を NumPy で実装して確かめる。</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-what">1.1. 数値解析とは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-flow">1.2. シミュレーションの流れ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-structure">1.3. 本書の構成と読み方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-setup">1.4. 環境構築</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-notation">1.5. 本書の表記</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-summary">1.6. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch01_introduction.html#ch01-exercises">1.7. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-representation">2.1. 計算機での数の表現</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ieee-754">2.2. IEEE 754</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-epsilon">2.3. 計算機イプシロンと丸め</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-error-types">2.4. 誤差の種類</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-relative">2.5. 絶対誤差と相対誤差、有効桁数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-cancellation">2.6. 桁落ちと情報落ち</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-propagation">2.7. 誤差の伝播と総和の誤差</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-big-o">2.8. オーダー記法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-summary">2.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02_floating_point.html#ch02-exercises">2.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-condition">3.1. 問題の条件数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-stability">3.2. アルゴリズムの安定性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-problem-or-algorithm">3.3. 「悪い問題」と「悪い解き方」の区別</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-convergence">3.4. 収束と収束次数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-order-experiment">3.5. 誤差の次数を実験で確かめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-stopping">3.6. 停止条件の決め方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-summary">3.7. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03_conditioning.html#ch03-exercises">3.8. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-setting">4.1. 問題の設定と解の存在</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-bisection">4.2. 二分法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-fixed-point">4.3. 不動点反復</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-newton">4.4. ニュートン法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-secant-brent">4.5. 割線法とブレント法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-failure">4.6. 失敗例とニュートン法の吸引領域</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-polynomial">4.7. 多項式の根</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#ch04-newton-system">4.8. 多変数のニュートン法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#scipy">4.9. SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#id19">4.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04_nonlinear_equations.html#id20">4.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-setting">5.1. 問題の設定と計算量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-gauss">5.2. ガウスの消去法と後退代入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-pivot">5.3. ピボット選択</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#lu">5.4. LU 分解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-cholesky">5.5. コレスキー分解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-thomas">5.6. 三重対角行列とトーマス法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-condition">5.7. ノルムと条件数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#ch05-inverse">5.8. 逆行列を求めずに解く理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#numpyscipy">5.9. NumPy・SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#id23">5.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05_linear_direct.html#id24">5.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-motivation">6.1. 反復法が必要な理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-sparse">6.2. 疎行列の格納形式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-jacobi-gs">6.3. ヤコビ法とガウス・ザイデル法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-convergence">6.4. 収束条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#sor">6.5. SOR 法と最適な緩和係数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-cg">6.6. 最急降下法と共役勾配法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-cg-convergence">6.7. 共役勾配法の収束と条件数、前処理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#gmres">6.8. 非対称行列の解法（GMRES 法）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-choice">6.9. 直接法と反復法の使い分け</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-summary">6.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06_linear_iterative.html#ch06-exercises">6.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-applications">7.1. 固有値問題の応用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-power">7.2. べき乗法と収束の速さ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-inverse">7.3. 逆反復法とシフト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-rqi">7.4. レイリー商とレイリー商反復</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#qr">7.5. ハウスホルダー変換と QR 分解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-qr-algorithm">7.6. QR 法の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#numpy">7.7. 対称行列と非対称行列の固有値（NumPy）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-sparse">7.8. 大規模疎行列の固有値</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-vibration">7.9. 応用例：ばね・質点系の固有振動モード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-summary">7.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07_eigenvalues.html#ch07-exercises">7.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-interp-vs-approx">8.1. 補間と近似の違い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-lagrange">8.2. ラグランジュ補間と補間誤差の式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-newton">8.3. ニュートン補間と差分商</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-runge">8.4. ルンゲ現象とチェビシェフ点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-piecewise">8.5. 区分線形補間とエルミート補間</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-spline">8.6. 3 次スプライン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#ch08-multidim">8.7. 多次元の補間</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#scipy">8.8. SciPy による補間</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#id23">8.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08_interpolation.html#id24">8.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-formulation">9.1. 最小二乗問題の定式化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-normal">9.2. 正規方程式とその問題点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#qr">9.3. QR 分解による解法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-svd">9.4. 特異値分解と擬似逆行列、ランク落ち</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-polyfit">9.5. 多項式近似と過学習</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-ridge">9.6. 正則化（リッジ回帰）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-orthogonal">9.7. 直交多項式による近似</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#ch09-nonlinear">9.8. 非線形最小二乗法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#id16">9.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09_least_squares.html#id17">9.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-taylor">10.1. 差分商とテイラー展開による誤差解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-basic">10.2. 前進差分・後退差分・中心差分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-higher">10.3. 高階微分と高次の差分公式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-step">10.4. 刻み幅と誤差のトレードオフ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-richardson">10.5. リチャードソン補外</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-complex">10.6. 複素ステップ微分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-autodiff">10.7. 自動微分の考え方（前進モードと双対数）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#ch10-noisy">10.8. ノイズのあるデータの微分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#id21">10.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10_differentiation.html#id22">10.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-interp">11.1. 補間に基づく積分公式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-trap-simpson">11.2. 台形則とシンプソン則</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-composite">11.3. 複合公式と誤差の評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-newton-cotes">11.4. ニュートン・コーツ公式とその限界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-romberg">11.5. ロンバーグ積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-gauss">11.6. ガウス求積</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-adaptive">11.7. 適応型積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-singular">11.8. 特異点・無限区間・振動する被積分関数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#ch11-multiple">11.9. 多重積分と次元の呪い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#scipy">11.10. SciPy による積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#id19">11.11. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11_integration.html#id20">11.12. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-ivp">12.1. 初期値問題と高階方程式の 1 階化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-euler">12.2. オイラー法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-rk">12.3. ルンゲ・クッタ法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-adaptive">12.4. 誤差推定と刻み幅の自動制御</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-multistep">12.5. 線形多段法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-stability">12.6. 安定性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-stiff">12.7. 硬い問題と陰解法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#ch12-symplectic">12.8. 保存量とシンプレクティック積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#scipy">12.9. SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#id30">12.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12_ode_ivp.html#id31">12.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-examples">13.1. 境界値問題の例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-shooting">13.2. シューティング法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-fd">13.3. 差分法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-bc">13.4. 境界条件の扱い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-nonlinear">13.5. 非線形の境界値問題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#ch13-eigen">13.6. 固有値問題としての境界値問題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#scipy">13.7. SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#id20">13.8. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13_ode_bvp.html#id21">13.9. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-classification">14.1. 偏微分方程式の分類</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-grid">14.2. 格子と差分近似</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ftcs">14.3. 熱方程式の陽解法（FTCS）と安定条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-von-neumann">14.4. フォン・ノイマンの安定性解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-implicit">14.5. 陰解法とクランク・ニコルソン法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-advection">14.6. 移流方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-wave">14.7. 波動方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-poisson">14.8. ポアソン方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-lax">14.9. 適合性・安定性・収束</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-fvm-fem">14.10. 有限体積法と有限要素法の入口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#ch14-mol">14.11. 線の方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#id17">14.12. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14_pde.html#id18">14.13. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-rng">15.1. 疑似乱数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-sampling">15.2. 乱数の生成法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-mc-integration">15.3. モンテカルロ積分と誤差</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-variance-reduction">15.4. 分散減少法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-qmc">15.5. 準モンテカルロ法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-random-walk">15.6. ランダムウォークと拡散</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-optimization">15.7. 最適化問題の定式化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-golden">15.8. 1 次元の最適化（黄金分割探索）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-gradient">15.9. 勾配降下法と直線探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15-newton-bfgs">15.10. ニュートン法と準ニュートン法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#scipy">15.11. SciPy による最適化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#id17">15.12. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15_monte_carlo_optimization.html#id18">15.13. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-nondim">16.1. 無次元化とスケーリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-vv">16.2. 検証と妥当性確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-convergence">16.3. 収束試験と保存量の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-performance">16.4. 性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-case1">16.5. 総合演習 1: 振り子と惑星軌道</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-case2">16.6. 総合演習 2: 2 次元熱伝導</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-flowchart">16.7. 手法の選び方のまとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#ch16-further">16.8. さらに学ぶために</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#id25">16.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch16_practice.html#id26">16.10. 確認問題</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_introduction.html" class="btn btn-neutral float-right" title="1. はじめに" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,714 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13. 常微分方程式（境界値問題） &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="14. 偏微分方程式と差分法" href="ch14_pde.html" />
+    <link rel="prev" title="12. 常微分方程式（初期値問題）" href="ch12_ode_ivp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">13. 常微分方程式（境界値問題）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-examples">13.1. 境界値問題の例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-shooting">13.2. シューティング法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">13.2.1. 考え方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">13.2.2. 例題と実装</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">13.2.3. 利点と限界</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-fd">13.3. 差分法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">13.3.1. 離散化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">13.3.2. 三重対角行列の解法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">13.3.3. 誤差の次数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-bc">13.4. 境界条件の扱い</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">13.4.1. ディリクレ条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">13.4.2. ノイマン条件と仮想点</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-nonlinear">13.5. 非線形の境界値問題</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">13.5.1. ブラトゥ問題</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">13.5.2. ニュートン法との組み合わせ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-eigen">13.6. 固有値問題としての境界値問題</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id18">13.6.1. 弦の振動と固有値</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">13.6.2. 差分近似の固有値の精度</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scipy">13.7. SciPy による求解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">13.8. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">13.9. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">13. </span>常微分方程式（境界値問題）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch13">
+<span id="id1"></span><h1><span class="section-number">13. </span>常微分方程式（境界値問題）<a class="headerlink" href="#ch13" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の初期値問題では、ある時刻の状態をすべて与えて時間方向に解を進めた。しかし、梁のたわみや定常状態の温度分布のように、条件が区間の<strong>両端</strong>に分かれて与えられる問題も多い。これを<strong>境界値問題</strong>と呼ぶ。境界値問題は、片方の端から解を進めるだけでは解けず、解の存在や一意性も初期値問題ほど単純ではない。本章では、境界値問題を初期値問題と非線形方程式の組に帰着するシューティング法と、微分を差分で置き換えて三重対角行列の連立方程式に帰着する差分法を学ぶ。差分法については、ディリクレ条件とノイマン条件の扱い方による精度の違いを収束次数の実験で確かめる。さらに、ニュートン法と組み合わせた非線形の境界値問題、行列の固有値問題に帰着する弦の振動を扱い、最後に <code class="docutils literal notranslate"><span class="pre">scipy.integrate.solve_bvp</span></code> の使い方を示す。本章の差分法は、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>の偏微分方程式の差分法の 1 次元版でもある。</p>
+<section id="ch13-examples">
+<span id="id2"></span><h2><span class="section-number">13.1. </span>境界値問題の例<a class="headerlink" href="#ch13-examples" title="Link to this heading"></a></h2>
+<p>最も基本的な例は、断面が一様な棒の<strong>定常熱伝導</strong>である。棒の位置を <span class="math notranslate nohighlight">\(x \in [0, 1]\)</span>、温度を <span class="math notranslate nohighlight">\(u(x)\)</span>、熱伝導率を <span class="math notranslate nohighlight">\(k\)</span>、単位長さあたりの発熱を <span class="math notranslate nohighlight">\(q(x)\)</span> とすると、定常状態では <span class="math notranslate nohighlight">\(-ku'' = q\)</span> が成り立つ。棒の側面から周囲（温度 0）へ熱が逃げる冷却フィンでは、逃げる熱が温度に比例するとして</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-fin">
+<span class="eqno">(13.1)<a class="headerlink" href="#equation-eq-ch13-fin" title="Link to this equation"></a></span>\[-u'' + m^2 u = 0, \qquad 0 &lt; x &lt; 1\]</div>
+<p>となる（<span class="math notranslate nohighlight">\(m^2\)</span> は側面の熱伝達と熱伝導の比を表す定数）。根元の温度が <span class="math notranslate nohighlight">\(u(0) = 1\)</span> に保たれ、先端も温度 0 の壁に接していれば <span class="math notranslate nohighlight">\(u(1) = 0\)</span> である。このように解の値を指定する条件を<strong>ディリクレ条件</strong>（Dirichlet condition）と呼ぶ。先端が断熱されていれば熱の流れ <span class="math notranslate nohighlight">\(-ku'\)</span> が 0 なので <span class="math notranslate nohighlight">\(u'(1) = 0\)</span> となる。このように微分の値を指定する条件を<strong>ノイマン条件</strong>（Neumann condition）と呼ぶ。式 <a class="reference internal" href="#equation-eq-ch13-fin">(13.1)</a> の厳密解は、ディリクレ条件では <span class="math notranslate nohighlight">\(u = \sinh(m(1 - x))/\sinh m\)</span>、断熱条件では <span class="math notranslate nohighlight">\(u = \cosh(m(1 - x))/\cosh m\)</span> であり、本章ではこれを使って誤差を調べる。</p>
+<p>もう 1 つの代表例は<strong>梁のたわみ</strong>である。両端を単純支持した梁に分布荷重 <span class="math notranslate nohighlight">\(q(x)\)</span> がかかると、たわみ <span class="math notranslate nohighlight">\(w(x)\)</span> は <span class="math notranslate nohighlight">\(EIw'''' = q\)</span>（<span class="math notranslate nohighlight">\(EI\)</span> は曲げ剛性）を満たし、境界条件は両端で <span class="math notranslate nohighlight">\(w = 0\)</span>（変位が無い）と <span class="math notranslate nohighlight">\(w'' = 0\)</span>（曲げモーメントが無い）である。4 階の方程式に対して条件が両端に 2 つずつある。</p>
+<p>初期値問題では、右辺が滑らかなら解がただ 1 つ存在した。境界値問題ではそうとは限らない。例えば <span class="math notranslate nohighlight">\(u'' + \pi^2 u = 0\)</span>、<span class="math notranslate nohighlight">\(u(0) = u(1) = 0\)</span> は <span class="math notranslate nohighlight">\(u = C\sin(\pi x)\)</span> の形の解を無数に持ち、境界条件を <span class="math notranslate nohighlight">\(u(1) = 1\)</span> に変えると解が存在しない。非線形の問題では、解が複数あったりパラメータによって解が消えたりする（<a class="reference internal" href="#ch13-nonlinear"><span class="std std-numref">13.5 節</span></a>）。数値解法の結果を読むときには、この点を意識する必要がある。</p>
+<p>本章では、主に 2 階の方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-bvp">
+<span class="eqno">(13.2)<a class="headerlink" href="#equation-eq-ch13-bvp" title="Link to this equation"></a></span>\[u'' = g(x, u, u'), \qquad 0 &lt; x &lt; 1, \qquad \text{boundary conditions at } x = 0 \text{ and } x = 1\]</div>
+<p>を扱う。</p>
+</section>
+<section id="ch13-shooting">
+<span id="id3"></span><h2><span class="section-number">13.2. </span>シューティング法<a class="headerlink" href="#ch13-shooting" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3><span class="section-number">13.2.1. </span>考え方<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>境界値問題 <a class="reference internal" href="#equation-eq-ch13-bvp">(13.2)</a> で、左端の条件 <span class="math notranslate nohighlight">\(u(0) = \alpha\)</span> は与えられているが、<span class="math notranslate nohighlight">\(u'(0)\)</span> は分からないとする。<span class="math notranslate nohighlight">\(u'(0) = s\)</span> と仮に決めれば初期値問題になり、<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の方法で <span class="math notranslate nohighlight">\(x = 1\)</span> まで解ける。その解を <span class="math notranslate nohighlight">\(u(x; s)\)</span> と書き、右端の条件のずれ</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-shooting-function">
+<span class="eqno">(13.3)<a class="headerlink" href="#equation-eq-ch13-shooting-function" title="Link to this equation"></a></span>\[F(s) = u(1; s) - \beta\]</div>
+<p>を考える（<span class="math notranslate nohighlight">\(\beta\)</span> は右端で指定された値）。<span class="math notranslate nohighlight">\(F(s) = 0\)</span> となる <span class="math notranslate nohighlight">\(s\)</span> を見つければ、そのときの <span class="math notranslate nohighlight">\(u(x; s)\)</span> が境界値問題の解である。大砲の角度を調整して的に当てる様子に似ているので、この方法を<strong>シューティング法</strong>（shooting method）と呼ぶ。境界値問題が、「初期値問題を解く」関数 <span class="math notranslate nohighlight">\(F\)</span> の根を求める 1 変数の非線形方程式（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）に帰着される。<span class="math notranslate nohighlight">\(F\)</span> の微分は簡単には得られないので、割線法やブレント法（<code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code>）のように導関数を使わない方法が便利である。</p>
+</section>
+<section id="id5">
+<h3><span class="section-number">13.2.2. </span>例題と実装<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>非線形の例として</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-shooting-example">
+<span class="eqno">(13.4)<a class="headerlink" href="#equation-eq-ch13-shooting-example" title="Link to this equation"></a></span>\[u'' = \frac{3}{2}u^2, \qquad u(0) = 4, \quad u(1) = 1\]</div>
+<p>を解く。<span class="math notranslate nohighlight">\(u = 4/(1 + x)^2\)</span> が厳密解の 1 つであることは代入すれば確かめられる（<span class="math notranslate nohighlight">\(u'(0) = -8\)</span>）。初期値問題は <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> で精度よく解く。</p>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 13.1 </span><span class="caption-text">bvp_shooting.py（初期勾配 s を与えて初期値問題を解く）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">shoot</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x_eval</span><span class="p">:</span> <span class="n">Vector</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;初期勾配 u&#39;(0) = s として初期値問題を x = 1 まで解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        s: 未知の初期勾配の試行値。</span>
+<span class="linenos"> 6</span><span class="sd">        x_eval: 解を出力する点（None なら solve_ivp が選んだ点）。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        点の配列 x と、各点での [u, u&#39;] の配列（形状 (2, len(x))）。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">rhs</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">[</span><span class="n">U0</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">x_eval</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">sol</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 13.2 </span><span class="caption-text">bvp_shooting.py（割線法）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">secant</span><span class="p">(</span><span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">s0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">s1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="p">,</span>
+<span class="linenos"> 2</span>           <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;割線法で F(s) = 0 を解く.</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    Args:</span>
+<span class="linenos"> 6</span><span class="sd">        F: 根を求める関数。</span>
+<span class="linenos"> 7</span><span class="sd">        s0: 1 つ目の初期値。</span>
+<span class="linenos"> 8</span><span class="sd">        s1: 2 つ目の初期値。</span>
+<span class="linenos"> 9</span><span class="sd">        tol: |s_{k+1} - s_k| に対する許容誤差。</span>
+<span class="linenos">10</span><span class="sd">        max_iter: 最大の反復回数。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        根の近似値と、反復ごとの s の履歴。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">f0</span><span class="p">,</span> <span class="n">f1</span> <span class="o">=</span> <span class="n">F</span><span class="p">(</span><span class="n">s0</span><span class="p">),</span> <span class="n">F</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">s0</span><span class="p">,</span> <span class="n">s1</span><span class="p">]</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="n">s2</span> <span class="o">=</span> <span class="n">s1</span> <span class="o">-</span> <span class="n">f1</span> <span class="o">*</span> <span class="p">(</span><span class="n">s1</span> <span class="o">-</span> <span class="n">s0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">f1</span> <span class="o">-</span> <span class="n">f0</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">s2</span> <span class="o">-</span> <span class="n">s1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">s2</span><span class="p">)):</span>
+<span class="linenos">21</span>            <span class="k">return</span> <span class="n">s2</span><span class="p">,</span> <span class="n">history</span>
+<span class="linenos">22</span>        <span class="n">s0</span><span class="p">,</span> <span class="n">f0</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">f1</span> <span class="o">=</span> <span class="n">s1</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">s2</span><span class="p">,</span> <span class="n">F</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;割線法が収束しなかった。&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/5c23e087789c1694bcae15387627f3ee/bvp_shooting.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_shooting.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>u&#39;&#39; = 1.5 u^2, u(0) = 4, u(1) = 1
+
+シューティング関数 F(s) = u(1; s) - 1 の値
+  s =  -50.0: F(s) =     6.8121
+  s =  -40.0: F(s) =     1.8610
+  s =  -30.0: F(s) =    -2.4668
+  s =  -20.0: F(s) =    -5.8370
+  s =  -10.0: F(s) =    -3.4008
+  s =   -5.0: F(s) =    11.0576
+  s =    0.0: F(s) =    86.0801
+
+割線法（初期値 s0 = -1, s1 = -2）の反復
+  k =  0: s = -1.000000000000
+  k =  1: s = -2.000000000000
+  k =  2: s = -4.134943459541
+  k =  3: s = -5.673122156547
+  k =  4: s = -6.975283780525
+  k =  5: s = -7.695647340377
+  k =  6: s = -7.956282986480
+  k =  7: s = -7.998040065396
+  k =  8: s = -7.999987177278
+  k =  9: s = -7.999999996244
+  k = 10: s = -8.000000000013
+  k = 11: s = -8.000000000013
+
+brentq（区間 [-40, -30]）で求めたもう 1 つの解: s = -35.8585488251
+
+解 1（s = -8.0000000000）と厳密解 u = 4/(1+x)^2 の差の最大値: 3.914e-11
+解 2（s = -35.8585488251）の最小値: u = -10.536226（x = 0.5 付近）
+</pre></div>
+</div>
+<p><a class="reference internal" href="#fig-ch13-shooting"><span class="std std-numref">図 13.1</span></a> の左は試行の軌道、右はシューティング関数 <span class="math notranslate nohighlight">\(F(s)\)</span> である。<span class="math notranslate nohighlight">\(F\)</span> は 2 か所で 0 になり、この境界値問題には 2 つの解がある。割線法は <span class="math notranslate nohighlight">\(s_0 = -1\)</span>、<span class="math notranslate nohighlight">\(s_1 = -2\)</span> から 10 回ほどの反復で <span class="math notranslate nohighlight">\(s = -8\)</span> に収束し、最後の数回で正しい桁数が急に増える超 1 次収束（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）の様子が見える。もう 1 つの解 <span class="math notranslate nohighlight">\(s \approx -35.86\)</span> は、符号の変わる区間 <span class="math notranslate nohighlight">\([-40, -30]\)</span> を与えた <code class="docutils literal notranslate"><span class="pre">brentq</span></code> で求めた。この解は途中で <span class="math notranslate nohighlight">\(u \approx -10.5\)</span> まで下がる。どちらの解が得られるかは初期値や区間の選び方で決まるので、<span class="math notranslate nohighlight">\(F(s)\)</span> を粗く描いて根の位置の見当をつけるのがよい。</p>
+<figure class="align-default" id="fig-ch13-shooting">
+<a class="reference internal image-reference" href="_images/fig_ch13_shooting.svg"><img alt="_images/fig_ch13_shooting.svg" src="_images/fig_ch13_shooting.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.1 </span><span class="caption-text">シューティング法。左: 初期勾配 <span class="math notranslate nohighlight">\(s\)</span> を変えた試行の軌道、右: シューティング関数 <span class="math notranslate nohighlight">\(F(s)\)</span></span><a class="headerlink" href="#fig-ch13-shooting" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h3><span class="section-number">13.2.3. </span>利点と限界<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>シューティング法は、精度の高い初期値問題のソルバー（刻み幅の自動制御付き）をそのまま使えるのが利点である。方程式が線形なら <span class="math notranslate nohighlight">\(F(s)\)</span> は <span class="math notranslate nohighlight">\(s\)</span> の 1 次関数なので、2 回の試行の重ね合わせで解が直接求まる（確認問題）。</p>
+<p>一方、初期値問題が不安定な場合には破綻する。例えばフィンの方程式 <a class="reference internal" href="#equation-eq-ch13-fin">(13.1)</a> の一般解は <span class="math notranslate nohighlight">\(e^{mx}\)</span> と <span class="math notranslate nohighlight">\(e^{-mx}\)</span> の組み合わせであり、境界値問題の解は減衰する <span class="math notranslate nohighlight">\(e^{-mx}\)</span> が主である。しかし左端から積分すると、<span class="math notranslate nohighlight">\(s\)</span> のわずかな誤差が <span class="math notranslate nohighlight">\(e^{m}\)</span> 倍に増幅されて右端に届く。<span class="math notranslate nohighlight">\(m = 40\)</span> なら <span class="math notranslate nohighlight">\(e^{40} \approx 2 \times 10^{17}\)</span> であり、倍精度の丸め誤差（<span class="math notranslate nohighlight">\(\eps \approx 2 \times 10^{-16}\)</span>）でも結果がまったく信頼できなくなる。区間をいくつかに分け、各区間でシューティングして境目の連続条件を連立させる<strong>多重シューティング法</strong>はこの問題を緩和するが、本書では扱わない。次節の差分法は、区間全体の未知数を同時に解くのでこの問題が起きない。</p>
+</section>
+</section>
+<section id="ch13-fd">
+<span id="id7"></span><h2><span class="section-number">13.3. </span>差分法<a class="headerlink" href="#ch13-fd" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3><span class="section-number">13.3.1. </span>離散化<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>区間 <span class="math notranslate nohighlight">\([0, 1]\)</span> を <span class="math notranslate nohighlight">\(n\)</span> 等分し、格子点 <span class="math notranslate nohighlight">\(x_i = ih\)</span>（<span class="math notranslate nohighlight">\(h = 1/n\)</span>、<span class="math notranslate nohighlight">\(i = 0, \dots, n\)</span>）での近似値を <span class="math notranslate nohighlight">\(u_i \approx u(x_i)\)</span> とする。2 階微分を <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>の中心差分で置き換えると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-central">
+<span class="eqno">(13.5)<a class="headerlink" href="#equation-eq-ch13-central" title="Link to this equation"></a></span>\[u''(x_i) = \frac{u(x_{i-1}) - 2u(x_i) + u(x_{i+1})}{h^2} - \frac{h^2}{12}u''''(x_i) + O(h^4)\]</div>
+<p>であり、打ち切り誤差は <span class="math notranslate nohighlight">\(O(h^2)\)</span> である。線形の方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-linear-bvp">
+<span class="eqno">(13.6)<a class="headerlink" href="#equation-eq-ch13-linear-bvp" title="Link to this equation"></a></span>\[-u'' + c(x)u = f(x), \qquad u(0) = \alpha, \quad u(1) = \beta\]</div>
+<p>に適用し、各内部点 <span class="math notranslate nohighlight">\(i = 1, \dots, n - 1\)</span> で式を立てると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-fd-equation">
+<span class="eqno">(13.7)<a class="headerlink" href="#equation-eq-ch13-fd-equation" title="Link to this equation"></a></span>\[\frac{-u_{i-1} + 2u_i - u_{i+1}}{h^2} + c_i u_i = f_i\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(i = 1\)</span> の式の <span class="math notranslate nohighlight">\(u_0 = \alpha\)</span> と <span class="math notranslate nohighlight">\(i = n - 1\)</span> の式の <span class="math notranslate nohighlight">\(u_n = \beta\)</span> は既知なので右辺へ移す。未知数 <span class="math notranslate nohighlight">\(\bm{u} = (u_1, \dots, u_{n-1})^{\mathsf{T}}\)</span> についての連立一次方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-fd-matrix">
+<span class="eqno">(13.8)<a class="headerlink" href="#equation-eq-ch13-fd-matrix" title="Link to this equation"></a></span>\[\begin{split}\frac{1}{h^2}\begin{pmatrix}
+2 + c_1h^2 &amp; -1 &amp; &amp; \\
+-1 &amp; 2 + c_2h^2 &amp; \ddots &amp; \\
+&amp; \ddots &amp; \ddots &amp; -1 \\
+&amp; &amp; -1 &amp; 2 + c_{n-1}h^2
+\end{pmatrix}\bm{u}
+= \begin{pmatrix} f_1 + \alpha/h^2 \\ f_2 \\ \vdots \\ f_{n-1} + \beta/h^2 \end{pmatrix}\end{split}\]</div>
+<p>が得られる。各式は隣り合う 3 点しか含まないので、行列は<strong>三重対角行列</strong>になる。</p>
+</section>
+<section id="id9">
+<h3><span class="section-number">13.3.2. </span>三重対角行列の解法<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>三重対角の連立方程式は、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>のトーマス法（三重対角行列に特化したガウスの消去法）で <span class="math notranslate nohighlight">\(O(n)\)</span> の計算量で解ける。<span class="math notranslate nohighlight">\(c(x) \ge 0\)</span> なら行列は対称で対角優位（かつ正定値）なので、ピボット選択なしでも安定に解ける。本章のサンプルは章のフォルダだけで動くように、トーマス法を次のように実装している。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 13.3 </span><span class="caption-text">bvp_finite_difference.py（トーマス法）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">thomas</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;三重対角行列の連立方程式をトーマス法（O(n) の消去法）で解く.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        a: 下側の副対角成分（長さ n、a[0] は使わない）。</span>
+<span class="linenos"> 6</span><span class="sd">        b: 対角成分（長さ n）。</span>
+<span class="linenos"> 7</span><span class="sd">        c: 上側の副対角成分（長さ n、c[n-1] は使わない）。</span>
+<span class="linenos"> 8</span><span class="sd">        d: 右辺（長さ n）。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        解 x（長さ n）。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">cp</span><span class="p">,</span> <span class="n">dp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">cp</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>  <span class="c1"># 前進消去</span>
+<span class="linenos">17</span>        <span class="n">den</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">cp</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">18</span>        <span class="n">cp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">den</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span>
+<span class="linenos">19</span>        <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">den</span>
+<span class="linenos">20</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">22</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>  <span class="c1"># 後退代入</span>
+<span class="linenos">23</span>        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">cp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">24</span>    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/725a16f4e32f841904fd24845d16d80d/bvp_finite_difference.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_finite_difference.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実務では <code class="docutils literal notranslate"><span class="pre">scipy.linalg.solve_banded</span></code> を使えばよい。サンプルの実行結果の最後の行のとおり、両者の解は丸め誤差の範囲で一致する。格子点が 100 万点でも計算はすぐに終わる。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">13.3.3. </span>誤差の次数<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>差分方程式の打ち切り誤差が <span class="math notranslate nohighlight">\(O(h^2)\)</span> であることから、解の誤差も <span class="math notranslate nohighlight">\(O(h^2)\)</span> になると期待される。厳密には、打ち切り誤差 <span class="math notranslate nohighlight">\(\bm{\tau}\)</span> と誤差 <span class="math notranslate nohighlight">\(\bm{e} = \bm{u} - \bm{u}_{\mathrm{exact}}\)</span> の間に <span class="math notranslate nohighlight">\(A_h\bm{e} = -\bm{\tau}\)</span>（<span class="math notranslate nohighlight">\(A_h\)</span> は式 <a class="reference internal" href="#equation-eq-ch13-fd-matrix">(13.8)</a> の行列）が成り立つので、<span class="math notranslate nohighlight">\(\|\bm{e}\| \le \|A_h^{-1}\|\,\|\bm{\tau}\|\)</span> である。<span class="math notranslate nohighlight">\(\|A_h^{-1}\|\)</span> が <span class="math notranslate nohighlight">\(h\)</span> によらず有界（安定）であれば、誤差は打ち切り誤差と同じ <span class="math notranslate nohighlight">\(O(h^2)\)</span> になる。<span class="math notranslate nohighlight">\(c \ge 0\)</span> の場合、対称行列 <span class="math notranslate nohighlight">\(A_h\)</span> の最小固有値は <span class="math notranslate nohighlight">\(c = 0\)</span> のときの値 <span class="math notranslate nohighlight">\((4/h^2)\sin^2(\pi h/2)\)</span>（<a class="reference internal" href="#ch13-eigen"><span class="std std-numref">13.6 節</span></a>）以上であり、これは <span class="math notranslate nohighlight">\(h \le 1/2\)</span> で 8 以上（<span class="math notranslate nohighlight">\(h       o 0\)</span> で <span class="math notranslate nohighlight">\(\pi^2\)</span>）なので、<span class="math notranslate nohighlight">\(\|A_h^{-1}\|_2 \le 1/8\)</span> となり安定である。「打ち切り誤差が小さい（適合性）+ 安定性 = 収束」という関係は、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>でラックスの同等定理として再び現れる。</p>
+</section>
+</section>
+<section id="ch13-bc">
+<span id="id11"></span><h2><span class="section-number">13.4. </span>境界条件の扱い<a class="headerlink" href="#ch13-bc" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3><span class="section-number">13.4.1. </span>ディリクレ条件<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>ディリクレ条件は、上で見たように既知の境界値を右辺に移すだけでよい。境界での近似誤差は無いので、全体の誤差は内部の差分の <span class="math notranslate nohighlight">\(O(h^2)\)</span> で決まる。</p>
+</section>
+<section id="id13">
+<h3><span class="section-number">13.4.2. </span>ノイマン条件と仮想点<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>右端がノイマン条件 <span class="math notranslate nohighlight">\(u'(1) = g\)</span> の場合、<span class="math notranslate nohighlight">\(u_n\)</span> も未知数になり、そのための式が 1 本必要になる。素朴な方法は片側差分 <span class="math notranslate nohighlight">\((u_n - u_{n-1})/h = g\)</span> を使うことだが、この近似の打ち切り誤差は <span class="math notranslate nohighlight">\(O(h)\)</span> であり、境界の 1 か所の誤差が解全体の精度を 1 次に落としてしまう。</p>
+<p>2 次の精度を保つには、<a class="reference internal" href="#fig-ch13-grid"><span class="std std-numref">図 13.2</span></a> のように区間の外に<strong>仮想点</strong>（ghost point）<span class="math notranslate nohighlight">\(x_{n+1} = 1 + h\)</span> を考え、中心差分</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-ghost">
+<span class="eqno">(13.9)<a class="headerlink" href="#equation-eq-ch13-ghost" title="Link to this equation"></a></span>\[\frac{u_{n+1} - u_{n-1}}{2h} = g \quad\Longrightarrow\quad u_{n+1} = u_{n-1} + 2hg\]</div>
+<p>で境界条件を近似する。この近似の誤差は <span class="math notranslate nohighlight">\(O(h^2)\)</span> である。<span class="math notranslate nohighlight">\(x_n\)</span> でも内部と同じ差分方程式 <a class="reference internal" href="#equation-eq-ch13-fd-equation">(13.7)</a> を立て、仮想点の値を代入して消去すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-ghost-row">
+<span class="eqno">(13.10)<a class="headerlink" href="#equation-eq-ch13-ghost-row" title="Link to this equation"></a></span>\[\frac{-2u_{n-1} + 2u_n}{h^2} + c_n u_n = f_n + \frac{2g}{h}\]</div>
+<p>となる。行列の大きさは 1 つ増えるが、三重対角のままである。</p>
+<figure class="align-default" id="fig-ch13-grid">
+<a class="reference internal image-reference" href="_images/fig_ch13_grid.svg"><img alt="_images/fig_ch13_grid.svg" src="_images/fig_ch13_grid.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.2 </span><span class="caption-text">差分法の格子と、右端のノイマン条件のための仮想点 <span class="math notranslate nohighlight">\(x_{n+1}\)</span></span><a class="headerlink" href="#fig-ch13-grid" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の関数は、フィンの方程式 <a class="reference internal" href="#equation-eq-ch13-fin">(13.1)</a> を 3 種類の右端の条件（ディリクレ条件、仮想点によるノイマン条件、片側差分によるノイマン条件）で解くものである。行列を組み立てる部分で、右端の行だけを条件に応じて書き換えている。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 13.4 </span><span class="caption-text">bvp_finite_difference.py（フィンの問題を差分法で解く）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">solve_fin</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">right</span><span class="p">:</span> <span class="n">RightBC</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">M</span> <span class="o">*</span> <span class="n">M</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;-u&#39;&#39; + c u = 0, u(0) = 1 と右端の条件を差分法で解く（区間 [0, 1] を n 等分）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    右端の条件は right で選ぶ。</span>
+<span class="linenos"> 5</span><span class="sd">    &quot;dirichlet&quot;: u(1) = 0、&quot;neumann_ghost&quot;: u&#39;(1) = 0 を仮想点で 2 次精度に、</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;neumann_onesided&quot;: u&#39;(1) = 0 を片側差分（1 次精度）で近似する。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Args:</span>
+<span class="linenos"> 9</span><span class="sd">        n: 区間の分割数。</span>
+<span class="linenos">10</span><span class="sd">        right: 右端の境界条件の種類。</span>
+<span class="linenos">11</span><span class="sd">        c: 係数 c（&gt; 0）。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        格子点 x（長さ n + 1）と近似解 u（長さ n + 1、境界の値を含む）。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">h</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">17</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">alpha</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># 左端 u(0) の値</span>
+<span class="linenos">19</span>    <span class="n">m</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">right</span> <span class="o">==</span> <span class="s2">&quot;dirichlet&quot;</span> <span class="k">else</span> <span class="n">n</span>  <span class="c1"># 未知数の個数（u_1, ..., u_m）</span>
+<span class="linenos">20</span>    <span class="c1"># 内部の点の式 (-u_{i-1} + 2 u_i - u_{i+1}) / h^2 + c u_i = f_i（ここでは f = 0）</span>
+<span class="linenos">21</span>    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">22</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="n">cc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">24</span>    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="linenos">25</span>    <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">alpha</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span>  <span class="c1"># 既知の u_0 = alpha を右辺へ移す</span>
+<span class="linenos">26</span>    <span class="k">if</span> <span class="n">right</span> <span class="o">==</span> <span class="s2">&quot;neumann_ghost&quot;</span><span class="p">:</span>
+<span class="linenos">27</span>        <span class="c1"># 仮想点 u_{n+1} = u_{n-1} + 2h g（g = u&#39;(1) = 0）を代入する</span>
+<span class="linenos">28</span>        <span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">29</span>    <span class="k">elif</span> <span class="n">right</span> <span class="o">==</span> <span class="s2">&quot;neumann_onesided&quot;</span><span class="p">:</span>
+<span class="linenos">30</span>        <span class="c1"># (u_n - u_{n-1}) / h = g（g = 0）を、他の行と大きさをそろえるため 1/h 倍して使う</span>
+<span class="linenos">31</span>        <span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">32</span>    <span class="n">u_inner</span> <span class="o">=</span> <span class="n">thomas</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">cc</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="linenos">33</span>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">34</span>    <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">alpha</span>
+<span class="linenos">35</span>    <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">u_inner</span>
+<span class="linenos">36</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span>
+</pre></div>
+</div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-u&#39;&#39; + 4 u = 0, u(0) = 1（フィンの定常温度分布）
+
+右端: ディリクレ u(1)=0
+     n          h         最大誤差     観測次数
+    10  1.000e-01   4.3867e-04        -
+    20  5.000e-02   1.1032e-04    1.991
+    40  2.500e-02   2.7647e-05    1.996
+    80  1.250e-02   6.9131e-06    2.000
+   160  6.250e-03   1.7286e-06    2.000
+   320  3.125e-03   4.3217e-07    2.000
+
+右端: ノイマン（仮想点）
+     n          h         最大誤差     観測次数
+    10  1.000e-01   8.5157e-04        -
+    20  5.000e-02   2.1337e-04    1.997
+    40  2.500e-02   5.3373e-05    1.999
+    80  1.250e-02   1.3345e-05    2.000
+   160  6.250e-03   3.3364e-06    2.000
+   320  3.125e-03   8.3411e-07    2.000
+
+右端: ノイマン（片側差分）
+     n          h         最大誤差     観測次数
+    10  1.000e-01   2.9136e-02        -
+    20  5.000e-02   1.3667e-02    1.092
+    40  2.500e-02   6.6167e-03    1.046
+    80  1.250e-02   3.2553e-03    1.023
+   160  6.250e-03   1.6145e-03    1.012
+   320  3.125e-03   8.0400e-04    1.006
+
+トーマス法と scipy.linalg.solve_banded の解の差（n = 1000）: 5.551e-17
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch13-fd-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch13_fd_convergence.svg"><img alt="_images/fig_ch13_fd_convergence.svg" src="_images/fig_ch13_fd_convergence.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.3 </span><span class="caption-text">フィンの問題（<span class="math notranslate nohighlight">\(m = 2\)</span>）。左: 粗い格子（<span class="math notranslate nohighlight">\(n = 5\)</span>）での差分解と厳密解、右: 刻み幅に対する最大誤差</span><a class="headerlink" href="#fig-ch13-fd-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ディリクレ条件と仮想点によるノイマン条件は 2 次、片側差分によるノイマン条件は 1 次で収束する。<a class="reference internal" href="#fig-ch13-fd-convergence"><span class="std std-numref">図 13.3</span></a> の左を見ると、片側差分では <span class="math notranslate nohighlight">\(n = 5\)</span> の粗い格子で先端付近の値が明らかにずれている。<span class="math notranslate nohighlight">\(n = 320\)</span> で比べると、片側差分の誤差は仮想点の約 1000 倍である。境界条件の近似は 1 か所だけなので軽く見られがちだが、<strong>全体の精度は最も精度の低い部分で決まる</strong>ことに注意する。</p>
+<p>なお、両端ともノイマン条件で <span class="math notranslate nohighlight">\(c = 0\)</span>（<span class="math notranslate nohighlight">\(-u'' = f\)</span>）の場合は、解に任意の定数を加えても方程式と境界条件を満たすので、解は一意に決まらず、行列は特異になる。さらに、解が存在するには <span class="math notranslate nohighlight">\(\int_0^1 f\,dx = u'(0) - u'(1)\)</span>（発熱の総量と境界から出る熱が釣り合う）という条件が必要である。熱伝導の問題では「温度の基準をどこかで決める」必要がある、と考えれば自然である。</p>
+</section>
+</section>
+<section id="ch13-nonlinear">
+<span id="id14"></span><h2><span class="section-number">13.5. </span>非線形の境界値問題<a class="headerlink" href="#ch13-nonlinear" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3><span class="section-number">13.5.1. </span>ブラトゥ問題<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>方程式が非線形なら、差分化すると非線形の連立方程式になる。燃焼の理論に現れる<strong>ブラトゥ問題</strong>（Bratu problem）</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-bratu">
+<span class="eqno">(13.11)<a class="headerlink" href="#equation-eq-ch13-bratu" title="Link to this equation"></a></span>\[u'' + \lambda e^u = 0, \qquad u(0) = u(1) = 0\]</div>
+<p>を例にとる（<span class="math notranslate nohighlight">\(\lambda &gt; 0\)</span> は発熱の強さを表すパラメータ）。厳密解は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-bratu-exact">
+<span class="eqno">(13.12)<a class="headerlink" href="#equation-eq-ch13-bratu-exact" title="Link to this equation"></a></span>\[u(x) = -2\ln\left[\frac{\cosh\bigl((x - \tfrac{1}{2})\theta/2\bigr)}{\cosh(\theta/4)}\right], \qquad \theta = \sqrt{2\lambda}\,\cosh(\theta/4)\]</div>
+<p>で与えられる。<span class="math notranslate nohighlight">\(\theta\)</span> の方程式は <span class="math notranslate nohighlight">\(\lambda &lt; \lambda_c \approx 3.5138\)</span> では 2 つの解、<span class="math notranslate nohighlight">\(\lambda &gt; \lambda_c\)</span> では解を持たない。すなわち、境界値問題の解は 2 つあるか、まったく無いかである。</p>
+</section>
+<section id="id16">
+<h3><span class="section-number">13.5.2. </span>ニュートン法との組み合わせ<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>内部点 <span class="math notranslate nohighlight">\(i = 1, \dots, n - 1\)</span> で差分化した方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-bratu-discrete">
+<span class="eqno">(13.13)<a class="headerlink" href="#equation-eq-ch13-bratu-discrete" title="Link to this equation"></a></span>\[G_i(\bm{u}) = \frac{u_{i-1} - 2u_i + u_{i+1}}{h^2} + \lambda e^{u_i} = 0\]</div>
+<p>を、多変数のニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）で解く。<span class="math notranslate nohighlight">\(G_i\)</span> は <span class="math notranslate nohighlight">\(u_{i-1}, u_i, u_{i+1}\)</span> だけに依存するので、ヤコビ行列 <span class="math notranslate nohighlight">\(J = \partial\bm{G}/\partial\bm{u}\)</span> は対角成分 <span class="math notranslate nohighlight">\(-2/h^2 + \lambda e^{u_i}\)</span>、副対角成分 <span class="math notranslate nohighlight">\(1/h^2\)</span> の三重対角行列になる。したがって、ニュートン法の各反復 <span class="math notranslate nohighlight">\(J\Delta\bm{u} = -\bm{G}\)</span> はトーマス法により <span class="math notranslate nohighlight">\(O(n)\)</span> で解ける。差分法は非線形の問題でも疎な構造を保つ点が強みである。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 13.5 </span><span class="caption-text">bvp_bratu.py（ブラトゥ問題をニュートン法で解く）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">bratu_newton</span><span class="p">(</span><span class="n">lam</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">u_init</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span>
+<span class="linenos"> 2</span>                 <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;差分化したブラトゥ問題をニュートン法で解く（u(0) = u(1) = 0、区間を n 等分）.</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    Args:</span>
+<span class="linenos"> 6</span><span class="sd">        lam: パラメータ λ。</span>
+<span class="linenos"> 7</span><span class="sd">        n: 区間の分割数。</span>
+<span class="linenos"> 8</span><span class="sd">        u_init: 内部の点 u_1, ..., u_{n-1} の初期値（長さ n - 1）。</span>
+<span class="linenos"> 9</span><span class="sd">        tol: 修正量の最大値ノルムに対する許容誤差。</span>
+<span class="linenos">10</span><span class="sd">        max_iter: 最大の反復回数。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        格子点 x（長さ n + 1）、近似解 u（境界の 0 を含む）、反復ごとの残差の最大値ノルムの履歴。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">h</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">16</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">u_init</span>
+<span class="linenos">19</span>    <span class="n">history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">20</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="c1"># 残差 G_i = (u_{i-1} - 2 u_i + u_{i+1}) / h^2 + λ exp(u_i)</span>
+<span class="linenos">22</span>        <span class="n">G</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">23</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">G</span><span class="p">))))</span>
+<span class="linenos">24</span>        <span class="c1"># ヤコビ行列は三重対角: 対角 -2/h^2 + λ exp(u_i)、副対角 1/h^2</span>
+<span class="linenos">25</span>        <span class="n">m</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="linenos">26</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">27</span>        <span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">28</span>        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="n">du</span> <span class="o">=</span> <span class="n">thomas</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="o">-</span><span class="n">G</span><span class="p">)</span>
+<span class="linenos">30</span>        <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">du</span>
+<span class="linenos">31</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">u</span><span class="p">)):</span>
+<span class="linenos">32</span>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;ニュートン法が発散した。&quot;</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">du</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+<span class="linenos">34</span>            <span class="n">G</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">35</span>            <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">G</span><span class="p">))))</span>
+<span class="linenos">36</span>            <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">history</span>
+<span class="linenos">37</span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;ニュートン法が収束しなかった。&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/ef95d4da2a7cbffb9603c5c9a08a945a/bvp_bratu.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_bratu.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>解が存在する λ の上限（折り返し点）: λc = 3.51383072
+
+λ = 1.0, n = 40, 下側の解（初期値 0）: 反復ごとの残差の最大値ノルム
+  k = 0: 1.000e+00
+  k = 1: 1.020e-02
+  k = 2: 6.292e-07
+  k = 3: 7.083e-14
+  k = 4: 5.462e-14
+  max u = 0.140548（厳密解 0.140539）
+
+λ = 1.0, n = 40, 上側の解（初期値 4 sin(πx)）: 反復ごとの残差の最大値ノルム
+  k = 0: 1.514e+01
+  k = 1: 3.520e-01
+  k = 2: 2.848e-03
+  k = 3: 5.880e-08
+  k = 4: 1.258e-12
+  k = 5: 1.208e-12
+  max u = 4.091255（厳密解 4.091467）
+
+格子を細かくしたときの誤差（λ = 1）
+     n        下側の解の誤差     次数        上側の解の誤差     次数
+    10     1.4275e-04      -     2.7982e-02      -
+    20     3.5604e-05   2.00     6.8358e-03   2.03
+    40     8.8956e-06   2.00     1.7012e-03   2.01
+    80     2.2236e-06   2.00     4.2517e-04   2.00
+   160     5.5588e-07   2.00     1.0623e-04   2.00
+   320     1.3897e-07   2.00     2.6561e-05   2.00
+
+λ = 3.6（&gt; λc）で初期値 0 から反復した場合:
+  ニュートン法が収束しなかった。
+</pre></div>
+</div>
+<p>初期値 <span class="math notranslate nohighlight">\(\bm{u} = \bm{0}\)</span> からは下側の解（<span class="math notranslate nohighlight">\(\max u \approx 0.14\)</span>）に、初期値 <span class="math notranslate nohighlight">\(4\sin(\pi x)\)</span> からは上側の解（<span class="math notranslate nohighlight">\(\max u \approx 4.09\)</span>）に収束する。残差は 1 回の反復ごとに桁数がほぼ 2 倍になっており、ニュートン法の 2 次収束が見える（残差が <span class="math notranslate nohighlight">\(10^{-13}\)</span> 程度で止まるのは、<span class="math notranslate nohighlight">\(1/h^2\)</span> 倍された丸め誤差のためである）。どちらの解も格子を細かくすると 2 次で収束する。<span class="math notranslate nohighlight">\(\lambda = 3.6 &gt; \lambda_c\)</span> では解が存在しないので、ニュートン法は収束しない。</p>
+<figure class="align-default" id="fig-ch13-bratu">
+<a class="reference internal image-reference" href="_images/fig_ch13_bratu.svg"><img alt="_images/fig_ch13_bratu.svg" src="_images/fig_ch13_bratu.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.4 </span><span class="caption-text">ブラトゥ問題。左: <span class="math notranslate nohighlight">\(\lambda = 1\)</span> の 2 つの解、右: <span class="math notranslate nohighlight">\(\lambda\)</span> と <span class="math notranslate nohighlight">\(\max u\)</span> の関係（解の分岐）</span><a class="headerlink" href="#fig-ch13-bratu" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch13-bratu"><span class="std std-numref">図 13.4</span></a> の右は、厳密解の <span class="math notranslate nohighlight">\(\theta\)</span> を動かして描いた <span class="math notranslate nohighlight">\(\lambda\)</span> と <span class="math notranslate nohighlight">\(\max u = u(1/2)\)</span> の関係である。曲線は <span class="math notranslate nohighlight">\(\lambda_c\)</span> で折り返しており、この点ではヤコビ行列が特異になる。折り返し点の近くでは、ニュートン法の収束が遅くなったり初期値の選び方が難しくなったりする。パラメータを少しずつ変えながら、前の解を次の初期値に使う<strong>パラメータ継続法</strong>を使うと、解の枝を順にたどることができる（折り返し点を越えるには弧長をパラメータにする工夫が必要になる）。</p>
+</section>
+</section>
+<section id="ch13-eigen">
+<span id="id17"></span><h2><span class="section-number">13.6. </span>固有値問題としての境界値問題<a class="headerlink" href="#ch13-eigen" title="Link to this heading"></a></h2>
+<section id="id18">
+<h3><span class="section-number">13.6.1. </span>弦の振動と固有値<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>両端を固定した弦の振動 <span class="math notranslate nohighlight">\(\partial^2 w/\partial t^2 = c^2\,\partial^2 w/\partial x^2\)</span> で、時間について単振動する解 <span class="math notranslate nohighlight">\(w(x, t) = u(x)\cos(\omega t)\)</span> を探すと、<span class="math notranslate nohighlight">\(u\)</span> は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-eigen">
+<span class="eqno">(13.14)<a class="headerlink" href="#equation-eq-ch13-eigen" title="Link to this equation"></a></span>\[-u'' = \lambda u, \qquad u(0) = u(1) = 0, \qquad \lambda = \omega^2/c^2\]</div>
+<p>を満たす。<span class="math notranslate nohighlight">\(u = 0\)</span> は常に解だが、<span class="math notranslate nohighlight">\(u \neq 0\)</span> の解は特定の <span class="math notranslate nohighlight">\(\lambda\)</span> でしか存在しない。これは微分作用素 <span class="math notranslate nohighlight">\(-d^2/dx^2\)</span> の<strong>固有値問題</strong>であり、厳密な固有値は <span class="math notranslate nohighlight">\(\lambda_k = (k\pi)^2\)</span>、固有関数は <span class="math notranslate nohighlight">\(u_k = \sin(k\pi x)\)</span>（<span class="math notranslate nohighlight">\(k = 1, 2, \dots\)</span>）である。固有値は弦の固有振動数、固有関数は振動モードの形を表す。</p>
+<p>差分法で離散化すると、式 <a class="reference internal" href="#equation-eq-ch13-fd-matrix">(13.8)</a> で <span class="math notranslate nohighlight">\(c = 0\)</span> とした対称三重対角行列 <span class="math notranslate nohighlight">\(A_h = h^{-2}\,\mathrm{tridiag}(-1, 2, -1)\)</span>（大きさ <span class="math notranslate nohighlight">\(n - 1\)</span>）の固有値問題 <span class="math notranslate nohighlight">\(A_h\bm{u} = \lambda\bm{u}\)</span> になる（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）。対称三重対角行列の固有値は <code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh_tridiagonal</span></code> で効率よく求められる。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 13.6 </span><span class="caption-text">bvp_string_eigen.py（弦の振動の固有値問題）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">string_eigen</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">Vector</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;区間 [0, 1] を n 等分した差分近似の固有値と固有ベクトルを求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    行列は (1/h^2) tridiag(-1, 2, -1)（大きさ n - 1 の対称三重対角行列）。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        n: 区間の分割数。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        内部の格子点 x（長さ n - 1）、固有値（小さい順）、固有ベクトル（列ごと）。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">h</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">13</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">14</span>    <span class="n">diag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">off</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">lam</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">eigh_tridiagonal</span><span class="p">(</span><span class="n">diag</span><span class="p">,</span> <span class="n">off</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">V</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/dc3b8c60a3b68f34558f487ac3454250/bvp_string_eigen.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_string_eigen.py</span> <span class="pre">をダウンロード</span></code></a></p>
+</section>
+<section id="id19">
+<h3><span class="section-number">13.6.2. </span>差分近似の固有値の精度<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>この行列の固有値と固有ベクトルは厳密に求まる。固有ベクトルの第 <span class="math notranslate nohighlight">\(j\)</span> 成分を <span class="math notranslate nohighlight">\(\sin(k\pi x_j)\)</span> とおいて代入すると、三角関数の加法定理から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch13-discrete-eigen">
+<span class="eqno">(13.15)<a class="headerlink" href="#equation-eq-ch13-discrete-eigen" title="Link to this equation"></a></span>\[\lambda_k^{(h)} = \frac{4}{h^2}\sin^2\left(\frac{k\pi h}{2}\right) = (k\pi)^2\left(1 - \frac{(k\pi h)^2}{12} + O(h^4)\right)\]</div>
+<p>を得る（確認問題）。固有ベクトルは厳密な固有関数を格子点で標本化したものそのものであり、固有値の相対誤差は <span class="math notranslate nohighlight">\(-(k\pi h)^2/12\)</span> である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-u&#39;&#39; = λu, u(0) = u(1) = 0 を n = 50 分割の差分法で解いた固有値
+   k           差分近似      厳密 (kπ)^2       相対誤差  -(kπh)^2/12
+   1         9.8664         9.8696  -3.29e-04    -3.29e-04
+   2        39.4265        39.4784  -1.32e-03    -1.32e-03
+   3        88.5637        88.8264  -2.96e-03    -2.96e-03
+   5       244.7174       246.7401  -8.20e-03    -8.22e-03
+  10       954.9150       986.9604  -3.25e-02    -3.29e-02
+  20      3454.9150      3947.8418  -1.25e-01    -1.32e-01
+  30      6545.0850      8882.6440  -2.63e-01    -2.96e-01
+  40      9045.0850     15791.3670  -4.27e-01    -5.26e-01
+  49      9990.1336     23696.9202  -5.78e-01    -7.90e-01
+
+数値計算の固有値と式 (4/h^2) sin^2(kπh/2) の差の最大値: 3.638e-12
+第 1 モードの固有ベクトルと sin(1πx) の差の最大値: 1.721e-14
+第 2 モードの固有ベクトルと sin(2πx) の差の最大値: 2.176e-14
+第 3 モードの固有ベクトルと sin(3πx) の差の最大値: 1.099e-14
+
+第 1 固有値の誤差と格子の細かさ
+     n         相対誤差     次数
+    10   8.1977e-03      -
+    20   2.0545e-03   2.00
+    40   5.1394e-04   2.00
+    80   1.2850e-04   2.00
+   160   3.2127e-05   2.00
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch13-string">
+<a class="reference internal image-reference" href="_images/fig_ch13_string.svg"><img alt="_images/fig_ch13_string.svg" src="_images/fig_ch13_string.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13.5 </span><span class="caption-text">弦の振動の固有値問題（<span class="math notranslate nohighlight">\(n = 50\)</span>）。左: 固有値の差分近似と厳密値、右: 低次のモードの固有ベクトル</span><a class="headerlink" href="#fig-ch13-string" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>実行結果と<a class="reference internal" href="#fig-ch13-string"><span class="std std-numref">図 13.5</span></a> から、低次のモードの固有値は 2 次の精度で正確だが、番号 <span class="math notranslate nohighlight">\(k\)</span> が大きくなると誤差が急に増えることが分かる。<span class="math notranslate nohighlight">\(k = 49\)</span>（<span class="math notranslate nohighlight">\(n = 50\)</span> での最大）では、差分近似の固有値は厳密値の半分以下である。差分近似の固有値はすべて上限 <span class="math notranslate nohighlight">\(4/h^2\)</span> 以下に収まる。<span class="math notranslate nohighlight">\(k\)</span> が大きいモードは 1 波長あたりの格子点が少なく、差分で正しく表せないからである。したがって、格子は<strong>関心のあるモードの波長を十分な点数で分解できる</strong>細かさにする必要がある。目安として、相対誤差を 1 % 以下にするには <span class="math notranslate nohighlight">\(k\pi h \le 0.35\)</span> 程度、すなわち 1 波長（<span class="math notranslate nohighlight">\(2/k\)</span>）に約 18 点以上が必要である。</p>
+<p>この結果は <a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>でも重要になる。熱方程式 <span class="math notranslate nohighlight">\(u_t = u_{xx}\)</span> を空間だけ差分化すると <span class="math notranslate nohighlight">\(\bm{u}' = -A_h\bm{u}\)</span> という常微分方程式の連立系になり（線の方法）、その固有値は <span class="math notranslate nohighlight">\(-\lambda_k^{(h)}\)</span> である。最大の固有値の大きさ <span class="math notranslate nohighlight">\(4/h^2\)</span> が <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の前進オイラー法の安定条件 <span class="math notranslate nohighlight">\(\Delta t\,|\lambda| \le 2\)</span> に入るので、<span class="math notranslate nohighlight">\(\Delta t \le h^2/2\)</span> という厳しい制限が生じる。格子を細かくするほど問題が硬くなるのである。</p>
+</section>
+</section>
+<section id="scipy">
+<span id="ch13-solve-bvp"></span><h2><span class="section-number">13.7. </span>SciPy による求解<a class="headerlink" href="#scipy" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scipy.integrate.solve_bvp</span></code> は、1 階の連立方程式 <span class="math notranslate nohighlight">\(\bm{y}' = \bm{f}(x, \bm{y}, \bm{p})\)</span> と境界条件 <span class="math notranslate nohighlight">\(\bm{b}(\bm{y}(a), \bm{y}(b), \bm{p}) = \bm{0}\)</span> の形の境界値問題を解く。内部では、区間を小区間に分け、各小区間で解を 3 次多項式で近似して、両端と中点で微分方程式を満たすように決める（選点法、4 次の精度）。得られた非線形の連立方程式をニュートン法で解き、残差が大きい小区間に格子点を追加することを繰り返す。差分法とシューティング法の中間のような方法であり、格子の自動調整を備えている。</p>
+<p>使い方の要点は次のとおりである。</p>
+<ul class="simple">
+<li><p>高階の方程式は <a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>と同じく 1 階化する。右辺 <code class="docutils literal notranslate"><span class="pre">fun(x,</span> <span class="pre">y)</span></code> は、<code class="docutils literal notranslate"><span class="pre">x</span></code> が形状 <code class="docutils literal notranslate"><span class="pre">(m,)</span></code> の配列、<code class="docutils literal notranslate"><span class="pre">y</span></code> が形状 <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">m)</span></code> の配列（各列が 1 つの点）で呼ばれ、同じ形状の配列を返す。<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> と違い、すべての点をまとめて計算するように書く。</p></li>
+<li><p>境界条件 <code class="docutils literal notranslate"><span class="pre">bc(ya,</span> <span class="pre">yb)</span></code> は、両端の値から残差の配列を返す。</p></li>
+<li><p>初期の格子 <code class="docutils literal notranslate"><span class="pre">x</span></code> と、各点での解の初期推定 <code class="docutils literal notranslate"><span class="pre">y</span></code> を与える。非線形の問題では、初期推定によってどの解に収束するかが決まる。</p></li>
+<li><p>未知のパラメータ <code class="docutils literal notranslate"><span class="pre">p</span></code> を含めることができる。その場合は、パラメータの個数だけ境界条件を増やす。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tol</span></code> は残差の許容誤差、<code class="docutils literal notranslate"><span class="pre">max_nodes</span></code> は格子点数の上限である。<code class="docutils literal notranslate"><span class="pre">sol.success</span></code> で収束したかを必ず確かめる。</p></li>
+</ul>
+<p>次のサンプルでは、ブラトゥ問題（<span class="math notranslate nohighlight">\(\lambda = 1\)</span>）を 2 つの初期推定から解き、さらに固有値問題 <a class="reference internal" href="#equation-eq-ch13-eigen">(13.14)</a> を、固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> を未知のパラメータとして解く。固有値問題では <span class="math notranslate nohighlight">\(u\)</span> の定数倍も解になるので、大きさを決める正規化条件 <span class="math notranslate nohighlight">\(u'(0) = 1\)</span> を 3 つ目の境界条件として加える。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 13.7 </span><span class="caption-text">bvp_solve_bvp_demo.py（右辺と境界条件）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">bratu_rhs</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ブラトゥ問題を 1 階化した右辺（y = [u, u&#39;]、各列が 1 つの点）.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="o">-</span><span class="n">LAM</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="k">def</span><span class="w"> </span><span class="nf">bratu_bc</span><span class="p">(</span><span class="n">ya</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">yb</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;境界条件の残差 u(0) = 0, u(1) = 0.&quot;&quot;&quot;</span>
+<span class="linenos"> 8</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">ya</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">yb</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">def</span><span class="w"> </span><span class="nf">string_rhs</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">12</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;-u&#39;&#39; = λu を 1 階化した右辺。未知のパラメータ p[0] が固有値 λ.&quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="o">-</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="k">def</span><span class="w"> </span><span class="nf">string_bc</span><span class="p">(</span><span class="n">ya</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">yb</span><span class="p">:</span> <span class="n">Vector</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Vector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vector</span><span class="p">:</span>
+<span class="linenos">17</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;境界条件 u(0) = 0, u(1) = 0 と、解の大きさを決める正規化 u&#39;(0) = 1.&quot;&quot;&quot;</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">ya</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">yb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ya</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/fb73846fa6ec156c92a4018f58d9417e/bvp_solve_bvp_demo.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_solve_bvp_demo.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ブラトゥ問題 u&#39;&#39; + 1.0 e^u = 0, u(0) = u(1) = 0 を solve_bvp で解く（tol = 1e-6）
+  初期推定 u = 0.1 sin(πx): 成功 = True, 反復 = 2, 最終の格子点数 = 21, u(0.5) = 0.14053921, 厳密解との差の最大値 = 2.82e-08
+  初期推定 u = 4 sin(πx): 成功 = True, 反復 = 5, 最終の格子点数 = 193, u(0.5) = 4.09146725, 厳密解との差の最大値 = 1.99e-08
+
+固有値問題 -u&#39;&#39; = λu, u(0) = u(1) = 0, u&#39;(0) = 1（λ を未知のパラメータとして解く）
+  初期推定 λ =   8.0, sin(1πx): λ = 9.8696044012, (kπ)^2 = 9.8696044011, 差 = 1.53e-10
+  初期推定 λ =  30.0, sin(2πx): λ = 39.4784176056, (kπ)^2 = 39.4784176044, 差 = 1.24e-09
+  初期推定 λ = 100.0, sin(3πx): λ = 88.8264396311, (kπ)^2 = 88.8264396098, 差 = 2.13e-08
+</pre></div>
+</div>
+<p>ブラトゥ問題では、小さい初期推定から下側の解、大きい初期推定から上側の解が得られ、どちらも厳密解との差は <span class="math notranslate nohighlight">\(10^{-8}\)</span> 程度である。上側の解は変化が大きいので、格子点が自動的に 193 点まで増やされている。固有値問題では、初期推定の形（<span class="math notranslate nohighlight">\(\sin(k\pi x)\)</span>）に応じて <span class="math notranslate nohighlight">\(k\)</span> 番目の固有値 <span class="math notranslate nohighlight">\((k\pi)^2\)</span> が求まる。<span class="math notranslate nohighlight">\(k = 3\)</span> では初期推定の値 100 から 88.83 に収束しており、固有値の初期推定が多少ずれていても関数の形が合っていれば正しい固有値に収束する。</p>
+</section>
+<section id="id20">
+<h2><span class="section-number">13.8. </span>まとめ<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>境界値問題は条件が区間の両端に分かれた問題であり、解が存在しない場合や複数ある場合がある。</p></li>
+<li><p>シューティング法は、未知の初期値 <span class="math notranslate nohighlight">\(s\)</span> に対する右端のずれ <span class="math notranslate nohighlight">\(F(s)\)</span> の根を求める問題に帰着する。初期値問題のソルバーをそのまま使えるが、初期値問題が不安定（増大する解を含む）だと破綻する。</p></li>
+<li><p>差分法は 2 階微分を中心差分で置き換え、三重対角行列の連立方程式に帰着する。トーマス法（<code class="docutils literal notranslate"><span class="pre">solve_banded</span></code>）で <span class="math notranslate nohighlight">\(O(n)\)</span> で解け、誤差は <span class="math notranslate nohighlight">\(O(h^2)\)</span> である。</p></li>
+<li><p>ノイマン条件は仮想点と中心差分で近似すると 2 次の精度を保てる。片側差分では全体の精度が 1 次に落ちる。</p></li>
+<li><p>非線形の境界値問題は、差分化した方程式をニュートン法で解く。ヤコビ行列も三重対角になる。解の個数や折り返し点に注意し、初期値を工夫する。</p></li>
+<li><p>弦の振動のような固有値問題は、対称三重対角行列の固有値問題になる。低次のモードは 2 次の精度で求まるが、高次のモードの誤差は大きい。</p></li>
+<li><p>実務では <code class="docutils literal notranslate"><span class="pre">solve_bvp</span></code> を使い、初期推定と <code class="docutils literal notranslate"><span class="pre">sol.success</span></code> に注意する。未知のパラメータ（固有値など）も扱える。</p></li>
+</ul>
+</section>
+<section id="id21">
+<h2><span class="section-number">13.9. </span>確認問題<a class="headerlink" href="#id21" title="Link to this heading"></a></h2>
+<p id="ex-ch13-1"><strong>問 13.1</strong>（計算・導出）右端のノイマン条件 <span class="math notranslate nohighlight">\(u'(1) = g\)</span> を仮想点で扱うとき、境界の近似 <a class="reference internal" href="#equation-eq-ch13-ghost">(13.9)</a> の打ち切り誤差が <span class="math notranslate nohighlight">\(O(h^2)\)</span> であることを示し、式 <a class="reference internal" href="#equation-eq-ch13-ghost-row">(13.10)</a> を導け。また、この最後の行を 2 で割ると行列全体が対称になることを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch13-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch13-2"><strong>問 13.2</strong>（計算・導出）行列 <span class="math notranslate nohighlight">\(A_h = h^{-2}\,\mathrm{tridiag}(-1, 2, -1)\)</span>（大きさ <span class="math notranslate nohighlight">\(n - 1\)</span>、<span class="math notranslate nohighlight">\(h = 1/n\)</span>）について、第 <span class="math notranslate nohighlight">\(j\)</span> 成分が <span class="math notranslate nohighlight">\(\sin(k\pi jh)\)</span> のベクトルが固有ベクトルであることを示し、固有値の式 <a class="reference internal" href="#equation-eq-ch13-discrete-eigen">(13.15)</a> とその相対誤差の主要項を導け。<a class="reference internal" href="appendix_f_answers.html#ans-ch13-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch13-3"><strong>問 13.3</strong>（実装）線形の境界値問題 <span class="math notranslate nohighlight">\(u'' = m^2u\)</span>、<span class="math notranslate nohighlight">\(u(0) = 1\)</span>、<span class="math notranslate nohighlight">\(u(1) = 0\)</span> を、<span class="math notranslate nohighlight">\(s = 0\)</span> と <span class="math notranslate nohighlight">\(s = 1\)</span> の 2 回の試行の重ね合わせによるシューティング法で解け。<span class="math notranslate nohighlight">\(m = 2, 10, 20, 30, 40\)</span> について、厳密解 <span class="math notranslate nohighlight">\(\sinh(m(1 - x))/\sinh m\)</span> との誤差を差分法と比べ、結果を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch13-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch13-4"><strong>問 13.4</strong>（考察）ブラトゥ問題で、<span class="math notranslate nohighlight">\(\lambda\)</span> を 0 から少しずつ大きくしながら、前の解を初期値にしてニュートン法で解いていく（パラメータ継続法）。<span class="math notranslate nohighlight">\(\lambda\)</span> が <span class="math notranslate nohighlight">\(\lambda_c\)</span> に近づくと何が起こるかを、ヤコビ行列の性質と<a class="reference internal" href="#fig-ch13-bratu"><span class="std std-numref">図 13.4</span></a> の右の図を使って説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch13-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch13-5"><strong>問 13.5</strong>（実装）フィンの先端から周囲へ熱が逃げる場合、右端の条件はロバン条件 <span class="math notranslate nohighlight">\(u'(1) + \beta u(1) = 0\)</span> になる。<span class="math notranslate nohighlight">\(m = 2\)</span>、<span class="math notranslate nohighlight">\(\beta = 1.5\)</span>、<span class="math notranslate nohighlight">\(u(0) = 1\)</span> として、この条件を仮想点で扱う差分法を実装し、厳密解との誤差が 2 次で収束することを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch13-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch12_ode_ivp.html" class="btn btn-neutral float-left" title="12. 常微分方程式（初期値問題）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch14_pde.html" class="btn btn-neutral float-right" title="14. 偏微分方程式と差分法" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

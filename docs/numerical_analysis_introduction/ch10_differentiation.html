@@ -1,0 +1,881 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. 数値微分 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="11. 数値積分" href="ch11_integration.html" />
+    <link rel="prev" title="9. 最小二乗法と関数近似" href="ch09_least_squares.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. 数値微分</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-taylor">10.1. 差分商とテイラー展開による誤差解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-basic">10.2. 前進差分・後退差分・中心差分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-higher">10.3. 高階微分と高次の差分公式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">10.3.1. 2 階微分の中心差分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">10.3.2. 片側の差分公式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">10.3.3. 高次の中心差分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">10.3.4. 未定係数法</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-step">10.4. 刻み幅と誤差のトレードオフ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">10.4.1. 丸め誤差のモデル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">10.4.2. 最適な刻み幅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">10.4.3. 実用上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-richardson">10.5. リチャードソン補外</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-complex">10.6. 複素ステップ微分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-autodiff">10.7. 自動微分の考え方（前進モードと双対数）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id16">10.7.1. 双対数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">10.7.2. 前進モードと後退モード</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-noisy">10.8. ノイズのあるデータの微分</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id19">10.8.1. 差分はノイズを増幅する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">10.8.2. 平滑化してから微分する</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">10.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id22">10.10. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>数値微分</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch10">
+<span id="id1"></span><h1><span class="section-number">10. </span>数値微分<a class="headerlink" href="#ch10" title="Link to this heading"></a></h1>
+<p>関数 <span class="math notranslate nohighlight">\(f\)</span> の導関数を数値で求めることを数値微分（numerical differentiation）という。導関数の定義そのものは極限であり、計算機では極限をとれないので、有限の刻み幅 <span class="math notranslate nohighlight">\(h\)</span> で差分商を作って近似する。この近似には、<span class="math notranslate nohighlight">\(h\)</span> を小さくすると減る打ち切り誤差と、<span class="math notranslate nohighlight">\(h\)</span> を小さくすると増える丸め誤差がある。数値微分は、2 つの誤差がせめぎ合う様子をもっとも分かりやすく観察できる題材である。</p>
+<p>本章では、テイラー展開による差分公式の導出と打ち切り誤差の評価から始め、刻み幅と誤差の V 字型の関係と最適な刻み幅を導く。続いて、精度を上げる方法としてリチャードソン補外、桁落ちを根本から避ける方法として複素ステップ微分と自動微分を扱い、最後に測定データのようにノイズを含むデータの微分を考える。ここで導く差分公式（特に 2 階微分の中心差分）は、<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>、<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>で微分方程式を離散化するときにそのまま使う。</p>
+<section id="ch10-taylor">
+<span id="id2"></span><h2><span class="section-number">10.1. </span>差分商とテイラー展開による誤差解析<a class="headerlink" href="#ch10-taylor" title="Link to this heading"></a></h2>
+<p>導関数は差分商の極限として定義される。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-def">
+<span class="eqno">(10.1)<a class="headerlink" href="#equation-eq-ch10-def" title="Link to this equation"></a></span>\[f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\]</div>
+<p>計算機では <span class="math notranslate nohighlight">\(h \to 0\)</span> の極限をとれないので、小さいが有限の <span class="math notranslate nohighlight">\(h\)</span> で右辺の差分商を計算し、それを <span class="math notranslate nohighlight">\(f'(x)\)</span> の近似値とする。これが数値微分のもっとも素朴な考え方である。近似の良し悪しを調べるには、差分商と <span class="math notranslate nohighlight">\(f'(x)\)</span> の差を <span class="math notranslate nohighlight">\(h\)</span> の式で表せばよい。その道具がテイラー展開である。</p>
+<p><span class="math notranslate nohighlight">\(f\)</span> が十分に滑らかであれば、<span class="math notranslate nohighlight">\(x\)</span> のまわりで次のように展開できる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-taylor">
+<span class="eqno">(10.2)<a class="headerlink" href="#equation-eq-ch10-taylor" title="Link to this equation"></a></span>\[f(x \pm h) = f(x) \pm h f'(x) + \frac{h^2}{2} f''(x) \pm \frac{h^3}{6} f'''(x) + \frac{h^4}{24} f^{(4)}(x) \pm \frac{h^5}{120} f^{(5)}(x) + \cdots\]</div>
+<p>差分公式は、<span class="math notranslate nohighlight">\(f(x)\)</span>、<span class="math notranslate nohighlight">\(f(x \pm h)\)</span>、<span class="math notranslate nohighlight">\(f(x \pm 2h)\)</span> などの関数値の線形結合である。それぞれを式 <a class="reference internal" href="#equation-eq-ch10-taylor">(10.2)</a> で展開して整理すると、求めたい導関数の項と、<span class="math notranslate nohighlight">\(h\)</span> のべきが掛かった余りの項に分かれる。余りの項の先頭が <span class="math notranslate nohighlight">\(C h^p\)</span> であるとき、その公式の<strong>打ち切り誤差</strong>（truncation error）は <span class="math notranslate nohighlight">\(O(h^p)\)</span> であり、公式は <span class="math notranslate nohighlight">\(p\)</span> 次精度であるという。<span class="math notranslate nohighlight">\(O(h^p)\)</span> の意味は <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で、誤差の次数を両対数グラフで読み取る方法は <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>で説明した。<span class="math notranslate nohighlight">\(p\)</span> 次精度の公式では、<span class="math notranslate nohighlight">\(h\)</span> を <span class="math notranslate nohighlight">\(1/10\)</span> にすると打ち切り誤差がおよそ <span class="math notranslate nohighlight">\(10^{-p}\)</span> 倍になる。</p>
+<p>ただし、テイラー展開による評価は「<span class="math notranslate nohighlight">\(f\)</span> が十分に滑らかである」ことを前提にしている。導関数が不連続な点や、高階の導関数が非常に大きい点の近くでは、<span class="math notranslate nohighlight">\(h\)</span> が十分に小さくなるまで次数どおりの減り方は観察できない。また、計算機の上では <span class="math notranslate nohighlight">\(f\)</span> の値そのものに丸め誤差が含まれる。この影響は <a class="reference internal" href="#ch10-step"><span class="std std-numref">10.4 節</span></a>で扱う。</p>
+</section>
+<section id="ch10-basic">
+<span id="id3"></span><h2><span class="section-number">10.2. </span>前進差分・後退差分・中心差分<a class="headerlink" href="#ch10-basic" title="Link to this heading"></a></h2>
+<p>式 <a class="reference internal" href="#equation-eq-ch10-def">(10.1)</a> の極限をとらずに有限の <span class="math notranslate nohighlight">\(h\)</span> で止めたものが<strong>前進差分</strong>（forward difference）である。<span class="math notranslate nohighlight">\(x\)</span> から左側の点を使えば<strong>後退差分</strong>（backward difference）になる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-forward">
+<span class="eqno">(10.3)<a class="headerlink" href="#equation-eq-ch10-forward" title="Link to this equation"></a></span>\[D_+ f(x) = \frac{f(x+h) - f(x)}{h} = f'(x) + \frac{h}{2} f''(x) + \frac{h^2}{6} f'''(x) + \cdots\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-backward">
+<span class="eqno">(10.4)<a class="headerlink" href="#equation-eq-ch10-backward" title="Link to this equation"></a></span>\[D_- f(x) = \frac{f(x) - f(x-h)}{h} = f'(x) - \frac{h}{2} f''(x) + \frac{h^2}{6} f'''(x) - \cdots\]</div>
+<p>右辺の展開は、式 <a class="reference internal" href="#equation-eq-ch10-taylor">(10.2)</a> を代入して <span class="math notranslate nohighlight">\(h\)</span> で割れば得られる。どちらも誤差の先頭の項は <span class="math notranslate nohighlight">\(\pm (h/2) f''(x)\)</span> であり、1 次精度である。</p>
+<p>2 つの展開を比べると、<span class="math notranslate nohighlight">\(h f''(x)/2\)</span> の項の符号だけが逆になっている。そこで 2 つの平均をとると、この項が打ち消し合う。これが<strong>中心差分</strong>（central difference）である。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-central">
+<span class="eqno">(10.5)<a class="headerlink" href="#equation-eq-ch10-central" title="Link to this equation"></a></span>\[D_0 f(x) = \frac{f(x+h) - f(x-h)}{2h} = f'(x) + \frac{h^2}{6} f'''(x) + \frac{h^4}{120} f^{(5)}(x) + \cdots\]</div>
+<p><span class="math notranslate nohighlight">\(f(x+h)\)</span> と <span class="math notranslate nohighlight">\(f(x-h)\)</span> の展開の差をとると、偶数次の項（<span class="math notranslate nohighlight">\(f(x)\)</span>、<span class="math notranslate nohighlight">\(f''\)</span>、<span class="math notranslate nohighlight">\(f^{(4)}\)</span>、…）がすべて消えて奇数次の項だけが残る。そのため中心差分の誤差は <span class="math notranslate nohighlight">\(h^2, h^4, \ldots\)</span> という偶数乗だけの級数になり、2 次精度である。関数の評価回数は前進差分と同じ 2 回なので、同じ手間で次数が 1 つ上がる。誤差が偶数乗だけの級数になる性質は、<a class="reference internal" href="#ch10-richardson"><span class="std std-numref">10.5 節</span></a>で精度をさらに上げるときにも役に立つ。</p>
+<p><a class="reference internal" href="#fig-ch10-secant-lines"><span class="std std-numref">図 10.1</span></a> は、<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span> について、接線と、各差分公式が表す割線を比べたものである。前進差分の割線は <span class="math notranslate nohighlight">\(x\)</span> と <span class="math notranslate nohighlight">\(x+h\)</span> を結ぶので、曲線が曲がっている分だけ傾きがずれる。中心差分の割線は <span class="math notranslate nohighlight">\(x\)</span> を挟んで対称な 2 点を結ぶので、曲がりの影響が左右で打ち消し合い、接線にほぼ平行になる。</p>
+<figure class="align-default" id="fig-ch10-secant-lines">
+<a class="reference internal image-reference" href="_images/fig_ch10_secant_lines.svg"><img alt="_images/fig_ch10_secant_lines.svg" src="_images/fig_ch10_secant_lines.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.1 </span><span class="caption-text">接線と差分公式の割線（<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 0.9\)</span>、<span class="math notranslate nohighlight">\(h = 0.6\)</span>）</span><a class="headerlink" href="#fig-ch10-secant-lines" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>これらの公式は 1 行で書ける。</p>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 10.1 </span><span class="caption-text">finite_difference.py（前進差分）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">forward_diff</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Func</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;前進差分で f&#39;(x) を近似する（打ち切り誤差 O(h)）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 微分する関数。</span>
+<span class="linenos"> 6</span><span class="sd">        x: 微分する点。</span>
+<span class="linenos"> 7</span><span class="sd">        h: 刻み幅（正）。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        f&#39;(x) の近似値。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">h</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 10.2 </span><span class="caption-text">finite_difference.py（中心差分）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">central_diff</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Func</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;中心差分で f&#39;(x) を近似する（打ち切り誤差 O(h^2)）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/3f4408fe1e764fa05f67f5a1647ae10e/finite_difference.py"><code class="xref download docutils literal notranslate"><span class="pre">finite_difference.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(f(x) = \sin x\)</span> の <span class="math notranslate nohighlight">\(x = 1\)</span> での微分（厳密値 <span class="math notranslate nohighlight">\(\cos 1\)</span>）を、刻み幅を <span class="math notranslate nohighlight">\(10^{-1}\)</span> から <span class="math notranslate nohighlight">\(10^{-12}\)</span> まで変えながら計算した結果を次に示す。表の「4 次」と「2 階」の列は、次の節で導く 4 次の中心差分と 2 階微分の中心差分である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>f(x) = sin x, x = 1 での絶対誤差
+       h         前進         後退         中心        4 次        2 階
+   1e-01   4.29e-02   4.11e-02   9.00e-04   1.80e-06   7.01e-04
+   1e-02   4.22e-03   4.20e-03   9.00e-06   1.80e-10   7.01e-06
+   1e-03   4.21e-04   4.21e-04   9.01e-08   7.56e-14   7.01e-08
+   1e-04   4.21e-05   4.21e-05   9.00e-10   4.24e-13   3.03e-09
+   1e-05   4.21e-06   4.21e-06   1.11e-11   3.87e-14   7.58e-07
+   1e-06   4.21e-07   4.21e-07   2.77e-11   9.21e-12   7.81e-05
+   1e-07   4.18e-08   4.14e-08   1.94e-10   2.87e-10   8.80e-03
+   1e-08   2.97e-09   8.13e-09   2.58e-09   2.58e-09   2.69e-01
+   1e-09   5.25e-08   5.85e-08   2.97e-09   2.48e-08   1.12e+02
+   1e-10   5.85e-08   5.85e-08   5.85e-08   5.85e-08   8.41e-01
+   1e-11   1.17e-06   1.17e-06   1.17e-06   6.82e-07   8.41e-01
+   1e-12   4.32e-05   6.78e-05   1.23e-05   1.55e-05   1.11e+08
+
+h = 0.1 -&gt; 0.01 での誤差の比から見積もった次数
+  前進: 1.01
+  後退: 0.99
+  中心: 2.00
+  4 次: 4.00
+  2 階: 2.00
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(h = 0.1\)</span> から <span class="math notranslate nohighlight">\(h = 0.01\)</span> の範囲では、前進差分・後退差分の誤差は <span class="math notranslate nohighlight">\(h\)</span> に比例して 1 桁ずつ、中心差分の誤差は <span class="math notranslate nohighlight">\(h^2\)</span> に比例して 2 桁ずつ減っている。誤差の比から見積もった次数も、それぞれ 1.01、0.99、2.00 であり、テイラー展開による予想と一致する。ところが <span class="math notranslate nohighlight">\(h\)</span> をさらに小さくしていくと、前進差分では <span class="math notranslate nohighlight">\(h = 10^{-8}\)</span> 付近、中心差分では <span class="math notranslate nohighlight">\(h = 10^{-5}\)</span> 付近を境に誤差が逆に増え始める。<span class="math notranslate nohighlight">\(h = 10^{-12}\)</span> では、前進差分の誤差は <span class="math notranslate nohighlight">\(h = 0.1\)</span> のときと 3 桁しか違わない。この現象の原因は丸め誤差であり、<a class="reference internal" href="#ch10-step"><span class="std std-numref">10.4 節</span></a>で詳しく調べる。</p>
+<p>前進差分と後退差分は中心差分より精度が低いが、使われる場面がある。区間の端の点では片側の値しか無いこと、1 回の関数の評価が非常に高価で、すでに計算してある <span class="math notranslate nohighlight">\(f(x)\)</span> を再利用したいこと（前進差分は追加の評価が 1 回で済む）、時間発展の問題で未来の値を使えないこと、などである。12 章のオイラー法は、微分方程式 <span class="math notranslate nohighlight">\(y' = f(t, y)\)</span> の左辺を前進差分で置き換えたものと見なせる。</p>
+</section>
+<section id="ch10-higher">
+<span id="id4"></span><h2><span class="section-number">10.3. </span>高階微分と高次の差分公式<a class="headerlink" href="#ch10-higher" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3><span class="section-number">10.3.1. </span>2 階微分の中心差分<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>微分方程式の離散化でもっともよく使う公式は、2 階微分の中心差分である。式 <a class="reference internal" href="#equation-eq-ch10-taylor">(10.2)</a> の <span class="math notranslate nohighlight">\(f(x+h)\)</span> と <span class="math notranslate nohighlight">\(f(x-h)\)</span> を足すと、今度は奇数次の項が消える。</p>
+<div class="math notranslate nohighlight">
+\[f(x+h) + f(x-h) = 2 f(x) + h^2 f''(x) + \frac{h^4}{12} f^{(4)}(x) + \frac{h^6}{360} f^{(6)}(x) + \cdots\]</div>
+<p><span class="math notranslate nohighlight">\(2 f(x)\)</span> を移項して <span class="math notranslate nohighlight">\(h^2\)</span> で割ると、次の公式が得られる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-second">
+<span class="eqno">(10.6)<a class="headerlink" href="#equation-eq-ch10-second" title="Link to this equation"></a></span>\[D^2 f(x) = \frac{f(x+h) - 2 f(x) + f(x-h)}{h^2} = f''(x) + \frac{h^2}{12} f^{(4)}(x) + O(h^4)\]</div>
+<p>この公式は 2 次精度であり、誤差は中心差分と同様に <span class="math notranslate nohighlight">\(h\)</span> の偶数乗だけの級数になる。係数 <span class="math notranslate nohighlight">\((1, -2, 1)\)</span> は覚えておくとよい。区間 <span class="math notranslate nohighlight">\([a, b]\)</span> を等間隔に <span class="math notranslate nohighlight">\(n\)</span> 等分した格子点 <span class="math notranslate nohighlight">\(x_i = a + i h\)</span> での値を並べたベクトル <span class="math notranslate nohighlight">\(\bm{u} = (u_1, \ldots, u_{n-1})^{\mathsf{T}}\)</span> に式 <a class="reference internal" href="#equation-eq-ch10-second">(10.6)</a> を適用する操作は、対角成分が <span class="math notranslate nohighlight">\(-2/h^2\)</span>、その両隣が <span class="math notranslate nohighlight">\(1/h^2\)</span> の三重対角行列を掛けることと同じである。13 章の境界値問題の差分法と 14 章の熱方程式・ポアソン方程式は、この行列から出発する。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">10.3.2. </span>片側の差分公式<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>境界条件に導関数が含まれる場合（ノイマン条件）や、データの端の点で微分したい場合は、片側の点だけを使う公式が必要になる。前進差分は 1 次精度だが、3 点を使えば片側でも 2 次精度にできる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-onesided">
+<span class="eqno">(10.7)<a class="headerlink" href="#equation-eq-ch10-onesided" title="Link to this equation"></a></span>\[\frac{-3 f(x) + 4 f(x+h) - f(x+2h)}{2h} = f'(x) - \frac{h^2}{3} f'''(x) + O(h^3)\]</div>
+<p><span class="math notranslate nohighlight">\(f(x+h)\)</span> と <span class="math notranslate nohighlight">\(f(x+2h)\)</span> を展開して代入すると、<span class="math notranslate nohighlight">\(f''\)</span> の項の係数が <span class="math notranslate nohighlight">\(4 \cdot \tfrac{1}{2} - \tfrac{4}{2} = 0\)</span> となって消え、<span class="math notranslate nohighlight">\(f'''\)</span> の係数は <span class="math notranslate nohighlight">\((4 \cdot \tfrac{1}{6} - \tfrac{8}{6}) / 2 = -\tfrac{1}{3}\)</span> となる。誤差の係数は中心差分の <span class="math notranslate nohighlight">\(1/6\)</span> より大きいが、次数は同じ 2 次である。NumPy の <code class="docutils literal notranslate"><span class="pre">numpy.gradient</span></code> は、配列の内部の点では中心差分を、両端では <code class="docutils literal notranslate"><span class="pre">edge_order=1</span></code> なら 1 次の片側差分を、<code class="docutils literal notranslate"><span class="pre">edge_order=2</span></code> なら式 <a class="reference internal" href="#equation-eq-ch10-onesided">(10.7)</a> の形の 2 次の片側差分を使う。</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">10.3.3. </span>高次の中心差分<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>使う点を増やせば、さらに高い次数の公式が作れる。<span class="math notranslate nohighlight">\(x \pm h\)</span> と <span class="math notranslate nohighlight">\(x \pm 2h\)</span> の 4 点を使う 1 階微分の公式（5 点公式と呼ぶことが多い。中央の点の係数は 0 である）は次のとおりである。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-central4">
+<span class="eqno">(10.8)<a class="headerlink" href="#equation-eq-ch10-central4" title="Link to this equation"></a></span>\[\frac{-f(x+2h) + 8 f(x+h) - 8 f(x-h) + f(x-2h)}{12 h} = f'(x) - \frac{h^4}{30} f^{(5)}(x) + O(h^6)\]</div>
+<p>この公式は 4 次精度である。導出は <a class="reference internal" href="#ch10-richardson"><span class="std std-numref">10.5 節</span></a>で、中心差分にリチャードソン補外を適用した結果として示す。</p>
+</section>
+<section id="id8">
+<h3><span class="section-number">10.3.4. </span>未定係数法<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>ここまでの公式は、すべて次の手順で機械的に導ける。使う点を <span class="math notranslate nohighlight">\(x + s_k h\)</span>（<span class="math notranslate nohighlight">\(s_k\)</span> は整数）とし、<span class="math notranslate nohighlight">\(d\)</span> 階微分を</p>
+<div class="math notranslate nohighlight">
+\[f^{(d)}(x) \approx \frac{1}{h^d} \sum_k c_k f(x + s_k h)\]</div>
+<p>で近似する。右辺の各項をテイラー展開して <span class="math notranslate nohighlight">\(h^m f^{(m)}(x)\)</span> の係数を比べると、<span class="math notranslate nohighlight">\(m = 0, 1, \ldots\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-undetermined">
+<span class="eqno">(10.9)<a class="headerlink" href="#equation-eq-ch10-undetermined" title="Link to this equation"></a></span>\[\begin{split}\sum_k c_k \frac{s_k^m}{m!} = \begin{cases} 1 &amp; (m = d) \\ 0 &amp; (m \neq d) \end{cases}\end{split}\]</div>
+<p>が成り立てばよい。点が <span class="math notranslate nohighlight">\(N\)</span> 個なら <span class="math notranslate nohighlight">\(m = 0, \ldots, N-1\)</span> の <span class="math notranslate nohighlight">\(N\)</span> 本の条件で <span class="math notranslate nohighlight">\(N\)</span> 個の係数が決まる。これは <span class="math notranslate nohighlight">\(s_k^m\)</span> を成分に持つバンデルモンド行列を係数行列とする連立一次方程式であり、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>の方法で解ける。この方法を<strong>未定係数法</strong>（method of undetermined coefficients）という。<a class="reference internal" href="ch08_interpolation.html#ch08"><span class="std std-ref">8 章</span></a>の言葉で言えば、点 <span class="math notranslate nohighlight">\(x + s_k h\)</span> を通るラグランジュ補間多項式を作り、それを <span class="math notranslate nohighlight">\(d\)</span> 回微分して <span class="math notranslate nohighlight">\(x\)</span> で評価したものと同じである。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 10.3 </span><span class="caption-text">finite_difference.py（未定係数法）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">fd_weights</span><span class="p">(</span><span class="n">offsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;未定係数法で差分公式の係数を求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    f^(order)(x) ≈ (1 / h^order) * sum_k c_k f(x + offsets[k] h) となる係数 c_k を、</span>
+<span class="linenos"> 5</span><span class="sd">    テイラー展開の h^m の係数を比べた条件 sum_k c_k s_k^m / m! = (m == order) から求める。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        offsets: 関数を評価する点の位置（h を単位とする整数。例: [-1, 0, 1]）。</span>
+<span class="linenos"> 9</span><span class="sd">        order: 求める導関数の階数。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        係数 c_k の配列。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">offsets</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">offsets</span><span class="p">))</span>
+<span class="linenos">16</span>    <span class="n">a</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span> <span class="o">**</span> <span class="n">m</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>  <span class="c1"># (m, k) 成分が s_k^m</span>
+<span class="linenos">17</span>    <span class="n">rhs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">offsets</span><span class="p">))</span>
+<span class="linenos">18</span>    <span class="n">rhs</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">rhs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>先の実行結果の続きに、この関数で求めた係数を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>未定係数法で求めた差分公式の係数
+  1 階微分、点 [-1, 0, 1]: -0.500000 +0.000000 +0.500000
+  2 階微分、点 [-1, 0, 1]: +1.000000 -2.000000 +1.000000
+  1 階微分、点 [0, 1, 2]: -1.500000 +2.000000 -0.500000
+  1 階微分、点 [-2, -1, 0, 1, 2]: +0.083333 -0.666667 +0.000000 +0.666667 -0.083333
+</pre></div>
+</div>
+<p>中心差分の <span class="math notranslate nohighlight">\((-1/2, 0, 1/2)\)</span>、2 階微分の <span class="math notranslate nohighlight">\((1, -2, 1)\)</span>、式 <a class="reference internal" href="#equation-eq-ch10-onesided">(10.7)</a> の <span class="math notranslate nohighlight">\((-3/2, 2, -1/2)\)</span>、式 <a class="reference internal" href="#equation-eq-ch10-central4">(10.8)</a> の <span class="math notranslate nohighlight">\((1/12, -2/3, 0, 2/3, -1/12)\)</span> が再現されている。点の数が多いとバンデルモンド行列の条件数が大きくなるので、不等間隔の点で高次の公式を作るときはフォルンベルグ（Fornberg）の漸化式による方法が使われる。主な公式を<a class="reference internal" href="#tab-ch10-formulas"><span class="std std-numref">表 10.1</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch10-formulas">
+<caption><span class="caption-number">表 10.1 </span><span class="caption-text">主な差分公式と打ち切り誤差の先頭の項</span><a class="headerlink" href="#tab-ch10-formulas" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 48.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>公式</p></th>
+<th class="head"><p>打ち切り誤差</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>前進差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{f(x+h) - f(x)}{h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h}{2} f''\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>後退差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{f(x) - f(x-h)}{h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\dfrac{h}{2} f''\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>中心差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{f(x+h) - f(x-h)}{2h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h^2}{6} f'''\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2 次の片側差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{-3 f(x) + 4 f(x+h) - f(x+2h)}{2h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\dfrac{h^2}{3} f'''\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>4 次の中心差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{-f(x+2h) + 8 f(x+h) - 8 f(x-h) + f(x-2h)}{12h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\dfrac{h^4}{30} f^{(5)}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2 階微分の中心差分</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{f(x+h) - 2 f(x) + f(x-h)}{h^2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h^2}{12} f^{(4)}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ch10-step">
+<span id="id9"></span><h2><span class="section-number">10.4. </span>刻み幅と誤差のトレードオフ<a class="headerlink" href="#ch10-step" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#ch10-basic"><span class="std std-numref">10.2 節</span></a>の実験では、<span class="math notranslate nohighlight">\(h\)</span> を小さくしすぎると誤差が増えた。原因は差分商の分子の引き算である。<span class="math notranslate nohighlight">\(h\)</span> が小さいと <span class="math notranslate nohighlight">\(f(x+h)\)</span> と <span class="math notranslate nohighlight">\(f(x)\)</span> はほぼ等しく、その差をとると有効数字の多くが失われる。これは 2 章で説明した桁落ちそのものである。</p>
+<section id="id10">
+<h3><span class="section-number">10.4.1. </span>丸め誤差のモデル<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>計算機が返す関数値 <span class="math notranslate nohighlight">\(\hat{f}(x)\)</span> は、真の値に相対誤差 <span class="math notranslate nohighlight">\(\delta\)</span> が加わった <span class="math notranslate nohighlight">\(\hat{f}(x) = f(x)(1 + \delta)\)</span> であり、<span class="math notranslate nohighlight">\(|\delta|\)</span> は計算機イプシロン <span class="math notranslate nohighlight">\(\eps\)</span> 程度（よく作られた初等関数なら <span class="math notranslate nohighlight">\(\eps\)</span> 以下）であると仮定する。<span class="math notranslate nohighlight">\(\eps \approx 2.2 \times 10^{-16}\)</span> である。前進差分の分子の 2 つの関数値がそれぞれ独立にこの誤差を持つとすると、<span class="math notranslate nohighlight">\(h\)</span> が小さいとき <span class="math notranslate nohighlight">\(f(x+h) \approx f(x)\)</span> なので、差分商の丸め誤差は</p>
+<div class="math notranslate nohighlight">
+\[\left| \frac{f(x+h)\delta_1 - f(x)\delta_2}{h} \right| \le \frac{2 \eps |f(x)|}{h}\]</div>
+<p>で抑えられる。打ち切り誤差は <span class="math notranslate nohighlight">\(h\)</span> に比例して減り、丸め誤差は <span class="math notranslate nohighlight">\(1/h\)</span> に比例して増える。両者の和を全体の誤差の見積もりとすると、<span class="math notranslate nohighlight">\(M_k = |f^{(k)}(x)|\)</span> と書いて</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-forward-total">
+<span class="eqno">(10.10)<a class="headerlink" href="#equation-eq-ch10-forward-total" title="Link to this equation"></a></span>\[E_+(h) = \frac{h}{2} M_2 + \frac{2 \eps M_0}{h}\]</div>
+<p>となる。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">10.4.2. </span>最適な刻み幅<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>式 <a class="reference internal" href="#equation-eq-ch10-forward-total">(10.10)</a> を <span class="math notranslate nohighlight">\(h\)</span> で微分して 0 とおくと、<span class="math notranslate nohighlight">\(M_2/2 = 2 \eps M_0 / h^2\)</span> から誤差を最小にする刻み幅と、そのときの誤差が得られる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-forward-opt">
+<span class="eqno">(10.11)<a class="headerlink" href="#equation-eq-ch10-forward-opt" title="Link to this equation"></a></span>\[h^*_+ = 2 \sqrt{\frac{\eps M_0}{M_2}}, \qquad E_+(h^*_+) = 2 \sqrt{\eps M_0 M_2}\]</div>
+<p><span class="math notranslate nohighlight">\(M_0\)</span> と <span class="math notranslate nohighlight">\(M_2\)</span> が 1 程度なら、<span class="math notranslate nohighlight">\(h^* \approx \sqrt{\eps} \approx 10^{-8}\)</span> であり、そのときの誤差も <span class="math notranslate nohighlight">\(\sqrt{\eps} \approx 10^{-8}\)</span> 程度である。つまり前進差分では、倍精度の 16 桁のうち約半分の 8 桁しか正しい値が得られない。</p>
+<p>中心差分についても同様に考える。丸め誤差は <span class="math notranslate nohighlight">\(2 \eps M_0 / (2h) = \eps M_0 / h\)</span>、打ち切り誤差は <span class="math notranslate nohighlight">\(h^2 M_3 / 6\)</span> なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-central-opt">
+<span class="eqno">(10.12)<a class="headerlink" href="#equation-eq-ch10-central-opt" title="Link to this equation"></a></span>\[\begin{split}\begin{aligned}
+E_0(h) &amp;= \frac{h^2}{6} M_3 + \frac{\eps M_0}{h} \\
+h^*_0 &amp;= \left( \frac{3 \eps M_0}{M_3} \right)^{1/3}, \qquad E_0(h^*_0) = \frac{1}{2} M_3^{1/3} (3 \eps M_0)^{2/3}
+\end{aligned}\end{split}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(h^* \approx \eps^{1/3} \approx 6 \times 10^{-6}\)</span>、最小の誤差は <span class="math notranslate nohighlight">\(\eps^{2/3} \approx 4 \times 10^{-11}\)</span> 程度であり、約 10 桁が正しい。一般に、打ち切り誤差が <span class="math notranslate nohighlight">\(O(h^p)\)</span> で、分子の引き算による丸め誤差が <span class="math notranslate nohighlight">\(O(\eps/h^d)\)</span> の公式（<span class="math notranslate nohighlight">\(d\)</span> は微分の階数）では、両者が釣り合う <span class="math notranslate nohighlight">\(h^* \propto \eps^{1/(p+d)}\)</span> で誤差が最小になり、最小の誤差は <span class="math notranslate nohighlight">\(O(\eps^{p/(p+d)})\)</span> である。<a class="reference internal" href="#tab-ch10-opt"><span class="std std-numref">表 10.2</span></a> にまとめる。</p>
+<table class="docutils align-default" id="tab-ch10-opt">
+<caption><span class="caption-number">表 10.2 </span><span class="caption-text">差分公式の最適な刻み幅と最小の誤差（<span class="math notranslate nohighlight">\(M_k\)</span> が 1 程度の場合の目安）</span><a class="headerlink" href="#tab-ch10-opt" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 32.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>公式</p></th>
+<th class="head"><p>誤差の見積もり</p></th>
+<th class="head"><p>最適な刻み幅 <span class="math notranslate nohighlight">\(h^*\)</span></p></th>
+<th class="head"><p>最小の誤差</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>前進差分（<span class="math notranslate nohighlight">\(p = 1\)</span>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h}{2} M_2 + \dfrac{2\eps M_0}{h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/2} \approx 10^{-8}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/2} \approx 10^{-8}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>中心差分（<span class="math notranslate nohighlight">\(p = 2\)</span>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h^2}{6} M_3 + \dfrac{\eps M_0}{h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/3} \approx 10^{-5}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{2/3} \approx 10^{-11}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>4 次の中心差分（<span class="math notranslate nohighlight">\(p = 4\)</span>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h^4}{30} M_5 + \dfrac{3\eps M_0}{2h}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/5} \approx 10^{-3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{4/5} \approx 10^{-13}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2 階微分の中心差分（<span class="math notranslate nohighlight">\(p = 2\)</span>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{h^2}{12} M_4 + \dfrac{4\eps M_0}{h^2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/4} \approx 10^{-4}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\eps^{1/2} \approx 10^{-8}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#fig-ch10-error-model"><span class="std std-numref">図 10.2</span></a> は、<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span> の <span class="math notranslate nohighlight">\(x = 1\)</span> での前進差分と中心差分の誤差を、式 <a class="reference internal" href="#equation-eq-ch10-forward-total">(10.10)</a> と式 <a class="reference internal" href="#equation-eq-ch10-central-opt">(10.12)</a> の 2 つの項と重ねて描いたものである。<span class="math notranslate nohighlight">\(h\)</span> が大きい側では打ち切り誤差の直線（傾き 1 と 2）に、小さい側では丸め誤差の直線（傾き <span class="math notranslate nohighlight">\(-1\)</span>）に実測値が沿っている。丸め誤差の側で点がばらつくのは、<span class="math notranslate nohighlight">\(\delta_1, \delta_2\)</span> が <span class="math notranslate nohighlight">\(h\)</span> によって不規則に変わるためであり、見積もりはその上限を表している。</p>
+<figure class="align-default" id="fig-ch10-error-model">
+<a class="reference internal image-reference" href="_images/fig_ch10_error_model.svg"><img alt="_images/fig_ch10_error_model.svg" src="_images/fig_ch10_error_model.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.2 </span><span class="caption-text">刻み幅と誤差の関係（<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 1\)</span>）。縦線は式 <a class="reference internal" href="#equation-eq-ch10-forward-opt">(10.11)</a>、式 <a class="reference internal" href="#equation-eq-ch10-central-opt">(10.12)</a> の最適な刻み幅</span><a class="headerlink" href="#fig-ch10-error-model" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>理論の最適な刻み幅と、そこでの誤差の見積もり、実際の誤差は次のとおりである。いずれの公式でも、実際の誤差は見積もり以下に収まっている。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>最適な刻み幅 h* とそこでの誤差
+       h*     E(h*)     実際の誤差  公式
+  3.0e-08   2.5e-08        1.4e-08  前進差分
+  1.0e-05   2.8e-11        8.9e-12  中心差分
+  1.3e-03   2.7e-13        4.5e-14  4 次の中心差分
+  3.2e-04   1.4e-08        6.3e-09  2 階微分の中心差分
+</pre></div>
+</div>
+<p>各公式の誤差をまとめて描いたものが<a class="reference internal" href="#fig-ch10-v-shape"><span class="std std-numref">図 10.3</span></a> である。どの差分公式でも誤差は V 字型になり、次数の高い公式ほど V 字の谷が深く、谷の位置が右（大きい <span class="math notranslate nohighlight">\(h\)</span>）にずれる。高次の公式を使う利点は、打ち切り誤差の減りが速いことに加えて、丸め誤差が問題にならない大きな刻み幅で高い精度が得られることにある。<span class="math notranslate nohighlight">\(h\)</span> が <span class="math notranslate nohighlight">\(10^{-16}\)</span> に近づくと、<span class="math notranslate nohighlight">\(x + h\)</span> が <span class="math notranslate nohighlight">\(x\)</span> と区別できなくなり、どの公式も意味のある値を返さなくなる。図中の複素ステップ微分（<a class="reference internal" href="#ch10-complex"><span class="std std-numref">10.6 節</span></a>）だけは V 字にならない。</p>
+<figure class="align-default" id="fig-ch10-v-shape">
+<a class="reference internal image-reference" href="_images/fig_ch10_v_shape.svg"><img alt="_images/fig_ch10_v_shape.svg" src="_images/fig_ch10_v_shape.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.3 </span><span class="caption-text">各差分公式と複素ステップ微分の誤差（<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 1\)</span>）。<span class="math notranslate nohighlight">\(h \gtrsim 10^{-5}\)</span> では中心差分と複素ステップ微分の曲線が重なっている</span><a class="headerlink" href="#fig-ch10-v-shape" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>2 階微分の中心差分では、分母が <span class="math notranslate nohighlight">\(h^2\)</span> なので丸め誤差が <span class="math notranslate nohighlight">\(1/h^2\)</span> で増え、V 字の左側の傾きが <span class="math notranslate nohighlight">\(-2\)</span> になる（<a class="reference internal" href="#fig-ch10-second-derivative"><span class="std std-numref">図 10.4</span></a>）。最適な刻み幅は <span class="math notranslate nohighlight">\(\eps^{1/4} \approx 10^{-4}\)</span> と大きく、最小の誤差は <span class="math notranslate nohighlight">\(\sqrt{\eps} \approx 10^{-8}\)</span> 程度にとどまる。微分方程式の差分法では <span class="math notranslate nohighlight">\(h\)</span> が <span class="math notranslate nohighlight">\(10^{-4}\)</span> より小さくなることはまれなので通常は問題にならないが、格子を極端に細かくした収束試験では、誤差がある所から減らなくなる原因になる。</p>
+<figure class="align-default" id="fig-ch10-second-derivative">
+<a class="reference internal image-reference" href="_images/fig_ch10_second_derivative.svg"><img alt="_images/fig_ch10_second_derivative.svg" src="_images/fig_ch10_second_derivative.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.4 </span><span class="caption-text">2 階微分の中心差分の誤差（<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 1\)</span>）</span><a class="headerlink" href="#fig-ch10-second-derivative" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id12">
+<h3><span class="section-number">10.4.3. </span>実用上の注意<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>最適な刻み幅の式は <span class="math notranslate nohighlight">\(M_k\)</span> を含むので、厳密には使えない（導関数が分からないから数値微分をしている）。実用上は、<span class="math notranslate nohighlight">\(x\)</span> の大きさに合わせて <span class="math notranslate nohighlight">\(h = \sqrt{\eps} \max(|x|, 1)\)</span>（前進差分）や <span class="math notranslate nohighlight">\(h = \eps^{1/3} \max(|x|, 1)\)</span>（中心差分）とする経験則がよく使われる。<span class="math notranslate nohighlight">\(x\)</span> が大きいときに <span class="math notranslate nohighlight">\(h\)</span> を <span class="math notranslate nohighlight">\(|x|\)</span> に比例させるのは、<span class="math notranslate nohighlight">\(x + h\)</span> の計算の丸め誤差が <span class="math notranslate nohighlight">\(|x|\)</span> に比例するためである。</p>
+<p>もう 1 つの細かい注意として、<span class="math notranslate nohighlight">\(x + h\)</span> を計算した時点で丸めが起き、実際の刻み幅は指定した <span class="math notranslate nohighlight">\(h\)</span> とわずかに異なる。たとえば <span class="math notranslate nohighlight">\(x = 1\)</span>、<span class="math notranslate nohighlight">\(h = 10^{-8}\)</span> では、<span class="math notranslate nohighlight">\((x + h) - x\)</span> は <span class="math notranslate nohighlight">\(h\)</span> と相対的に <span class="math notranslate nohighlight">\(10^{-8}\)</span> 程度ずれる。これを避けるには、<code class="docutils literal notranslate"><span class="pre">xh</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">h</span></code> を計算したあとに <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">xh</span> <span class="pre">-</span> <span class="pre">x</span></code> として、実際に表現できた刻み幅で割ればよい。<span class="math notranslate nohighlight">\(h\)</span> を 2 のべき乗にとるのも同じ効果がある。</p>
+<p>SciPy には <code class="docutils literal notranslate"><span class="pre">scipy.differentiate.derivative</span></code> があり、高次の中心差分（既定は 8 次）を刻み幅を縮めながら繰り返し計算し、誤差の推定値とともに返す。格子上のデータの微分には <code class="docutils literal notranslate"><span class="pre">numpy.gradient</span></code> を使う。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 10.4 </span><span class="caption-text">scipy_derivative.py（NumPy・SciPy の数値微分）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;関数の微分と、格子上のデータの微分の例を表示する.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="c1"># 関数として与えられている場合: 高次の差分公式と刻み幅の自動調整</span>
+<span class="linenos"> 4</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="linenos"> 5</span>    <span class="n">res</span> <span class="o">=</span> <span class="n">derivative</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;scipy.differentiate.derivative で sin x を微分する&quot;</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="k">for</span> <span class="n">xi</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="n">nfev</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">df</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">error</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">nfev</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  x = </span><span class="si">{</span><span class="n">xi</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">: f&#39;(x) = </span><span class="si">{</span><span class="n">df</span><span class="si">:</span><span class="s2">+.15f</span><span class="si">}</span><span class="s2">  誤差 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">df</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">xi</span><span class="p">))</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos"> 9</span>              <span class="sa">f</span><span class="s2">&quot;  誤差の推定値 </span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  評価回数 </span><span class="si">{</span><span class="n">nfev</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="c1"># 格子上のデータとして与えられている場合: numpy.gradient</span>
+<span class="linenos">12</span>    <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">ys</span> <span class="o">=</span> <span class="n">xs</span><span class="o">**</span><span class="mi">3</span>
+<span class="linenos">14</span>    <span class="n">exact</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">xs</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">edge_order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">ys</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="n">edge_order</span><span class="o">=</span><span class="n">edge_order</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;numpy.gradient（edge_order=</span><span class="si">{</span><span class="n">edge_order</span><span class="si">}</span><span class="s2">）で x^3 を微分した誤差: &quot;</span>
+<span class="linenos">18</span>              <span class="sa">f</span><span class="s2">&quot;内部の点の最大 </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">g</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">、左端 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">、&quot;</span>
+<span class="linenos">19</span>              <span class="sa">f</span><span class="s2">&quot;右端 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">exact</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/ced80c6a01d3be8311fcefa3aca374bf/scipy_derivative.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_derivative.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scipy.differentiate.derivative で sin x を微分する
+  x = 0.0: f&#39;(x) = +0.999999999999988  誤差 1.2e-14  誤差の推定値 2.6e-12  評価回数 11
+  x = 1.0: f&#39;(x) = +0.540302305868136  誤差 4.2e-15  誤差の推定値 1.4e-12  評価回数 11
+  x = 2.0: f&#39;(x) = -0.416146836547134  誤差 8.7e-15  誤差の推定値 1.1e-12  評価回数 11
+numpy.gradient（edge_order=1）で x^3 を微分した誤差: 内部の点の最大 1.0e-02、左端 1.0e-02、右端 2.9e-01
+numpy.gradient（edge_order=2）で x^3 を微分した誤差: 内部の点の最大 1.0e-02、左端 2.0e-02、右端 2.0e-02
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">scipy.differentiate.derivative</span></code> は 11 回の評価で <span class="math notranslate nohighlight">\(10^{-14}\)</span> 程度の誤差を達成しており、<a class="reference internal" href="#tab-ch10-opt"><span class="std std-numref">表 10.2</span></a> の 4 次の中心差分よりもさらに精度が高い。<code class="docutils literal notranslate"><span class="pre">numpy.gradient</span></code> で <span class="math notranslate nohighlight">\(x^3\)</span> を微分した結果では、内部の点の誤差は中心差分の打ち切り誤差 <span class="math notranslate nohighlight">\(h^2 f'''/6 = h^2 = 0.01\)</span> に一致し、右端の誤差は <code class="docutils literal notranslate"><span class="pre">edge_order=1</span></code>（1 次の片側差分）で 0.29 と大きく、<code class="docutils literal notranslate"><span class="pre">edge_order=2</span></code> では式 <a class="reference internal" href="#equation-eq-ch10-onesided">(10.7)</a> の誤差 <span class="math notranslate nohighlight">\(h^2 f'''/3 = 0.02\)</span> に下がる。</p>
+</section>
+</section>
+<section id="ch10-richardson">
+<span id="id13"></span><h2><span class="section-number">10.5. </span>リチャードソン補外<a class="headerlink" href="#ch10-richardson" title="Link to this heading"></a></h2>
+<p>中心差分の誤差は <span class="math notranslate nohighlight">\(h^2\)</span> に比例する。<span class="math notranslate nohighlight">\(h\)</span> を半分にすれば誤差は約 <span class="math notranslate nohighlight">\(1/4\)</span> になる。誤差の「形」が分かっているなら、異なる <span class="math notranslate nohighlight">\(h\)</span> での計算結果を組み合わせて、誤差の先頭の項を消去できるはずである。この考え方を<strong>リチャードソン補外</strong>（Richardson extrapolation）という。</p>
+<p>一般に、ある量 <span class="math notranslate nohighlight">\(A\)</span> を刻み幅 <span class="math notranslate nohighlight">\(h\)</span> で近似した値 <span class="math notranslate nohighlight">\(A(h)\)</span> が</p>
+<div class="math notranslate nohighlight">
+\[A(h) = A + c\, h^p + O(h^q) \qquad (q &gt; p)\]</div>
+<p>と書けるとする。<span class="math notranslate nohighlight">\(c\)</span> は <span class="math notranslate nohighlight">\(h\)</span> によらない（未知の）定数である。<span class="math notranslate nohighlight">\(h\)</span> と <span class="math notranslate nohighlight">\(h/2\)</span> での値を並べると</p>
+<div class="math notranslate nohighlight">
+\[A(h) = A + c\, h^p + O(h^q), \qquad A(h/2) = A + c\, \frac{h^p}{2^p} + O(h^q)\]</div>
+<p>なので、2 番目の式を <span class="math notranslate nohighlight">\(2^p\)</span> 倍して 1 番目の式を引けば <span class="math notranslate nohighlight">\(c\)</span> の項が消える。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-richardson">
+<span class="eqno">(10.13)<a class="headerlink" href="#equation-eq-ch10-richardson" title="Link to this equation"></a></span>\[R(h) = \frac{2^p A(h/2) - A(h)}{2^p - 1} = A + O(h^q)\]</div>
+<p>同じ 2 つの式から、<span class="math notranslate nohighlight">\(A(h/2)\)</span> の誤差の推定値も得られる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-richardson-est">
+<span class="eqno">(10.14)<a class="headerlink" href="#equation-eq-ch10-richardson-est" title="Link to this equation"></a></span>\[A(h/2) - A \approx \frac{A(h/2) - A(h)}{2^p - 1}\]</div>
+<p>式 <a class="reference internal" href="#equation-eq-ch10-richardson-est">(10.14)</a> は、真の値 <span class="math notranslate nohighlight">\(A\)</span> を知らなくても、2 つの近似値の差から誤差を見積もれることを示している。この見積もりは 11 章の適応型積分や、12 章の刻み幅の自動制御の基礎になる考え方である。</p>
+<p>中心差分 <span class="math notranslate nohighlight">\(D_0(h)\)</span> に <span class="math notranslate nohighlight">\(p = 2\)</span> で適用すると、</p>
+<div class="math notranslate nohighlight">
+\[\frac{4 D_0(h/2) - D_0(h)}{3} = \frac{-f(x+h) + 8 f(x+h/2) - 8 f(x-h/2) + f(x-h)}{6h}\]</div>
+<p>となり、これは刻み幅 <span class="math notranslate nohighlight">\(h/2\)</span> の 4 次の中心差分（式 <a class="reference internal" href="#equation-eq-ch10-central4">(10.8)</a>）そのものである。中心差分の誤差は <span class="math notranslate nohighlight">\(h^2, h^4, h^6, \ldots\)</span> の偶数乗の級数なので、補外を繰り返せば <span class="math notranslate nohighlight">\(h^4\)</span> の項、<span class="math notranslate nohighlight">\(h^6\)</span> の項、… と順に消せる。<span class="math notranslate nohighlight">\(T_{i,0} = D_0(h_0/2^i)\)</span> として、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-richardson-table">
+<span class="eqno">(10.15)<a class="headerlink" href="#equation-eq-ch10-richardson-table" title="Link to this equation"></a></span>\[T_{i,j} = T_{i,j-1} + \frac{T_{i,j-1} - T_{i-1,j-1}}{4^j - 1} \qquad (j = 1, \ldots, i)\]</div>
+<p>で表を作ると、<span class="math notranslate nohighlight">\(T_{i,j}\)</span> の誤差は <span class="math notranslate nohighlight">\(O(h^{2j+2})\)</span> になる。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 10.5 </span><span class="caption-text">richardson.py（リチャードソン補外の表）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">richardson_table</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Func</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">levels</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;中心差分にリチャードソン補外を繰り返し適用した表（下三角）を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    T[i, 0] は刻み幅 h0 / 2^i の中心差分、T[i, j] は h^2, h^4, ..., h^(2j) の項を消した値。</span>
+<span class="linenos"> 5</span><span class="sd">    T[i, j] の誤差は O(h^(2j+2)) である。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        f: 微分する関数。</span>
+<span class="linenos"> 9</span><span class="sd">        x: 微分する点。</span>
+<span class="linenos">10</span><span class="sd">        h0: 最初の刻み幅。</span>
+<span class="linenos">11</span><span class="sd">        levels: 表の行数。</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    Returns:</span>
+<span class="linenos">14</span><span class="sd">        形状 (levels, levels) の配列（上三角部分は NaN）。</span>
+<span class="linenos">15</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">16</span>    <span class="n">table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">levels</span><span class="p">,</span> <span class="n">levels</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">levels</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">central_diff</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">h0</span> <span class="o">/</span> <span class="mi">2</span><span class="o">**</span><span class="n">i</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">20</span>            <span class="c1"># 中心差分の誤差は h^2, h^4, ... の級数なので、j 列目では h^(2j) の項を消す</span>
+<span class="linenos">21</span>            <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">richardson_step</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">j</span><span class="p">)</span>
+<span class="linenos">22</span>    <span class="k">return</span> <span class="n">table</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/99809886753efc2651216054e6e69bae/richardson.py"><code class="xref download docutils literal notranslate"><span class="pre">richardson.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 1\)</span>、<span class="math notranslate nohighlight">\(h_0 = 0.4\)</span> での表の誤差は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>リチャードソン補外の表の誤差 |T[i, j] - f&#39;(1)|（f(x) = sin x）
+       h       j=0       j=1       j=2       j=3       j=4
+  0.4000   1.4e-02
+  0.2000   3.6e-03   2.9e-05
+  0.1000   9.0e-04   1.8e-06   6.8e-09
+  0.0500   2.3e-04   1.1e-07   1.1e-10   2.4e-13
+  0.0250   5.6e-05   7.0e-09   1.7e-12   2.3e-15   1.4e-15
+
+補外の最終値の誤差: 1.4e-15（関数の評価は 10 回）
+中心差分で到達できる最小の誤差は h ≈ 1e-5 での約 1e-11 である
+</pre></div>
+</div>
+<p>左の列（中心差分）では誤差が 1 行ごとに約 <span class="math notranslate nohighlight">\(1/4\)</span> になるのに対し、補外した列では 1/16、1/64 と速く減る。最後の値の誤差は <span class="math notranslate nohighlight">\(10^{-15}\)</span> 程度で、関数の評価は 10 回しか使っていない。中心差分を単独で使う場合は、<a class="reference internal" href="#ch10-step"><span class="std std-numref">10.4 節</span></a>で見たとおり <span class="math notranslate nohighlight">\(10^{-11}\)</span> 程度が限界である。補外では <span class="math notranslate nohighlight">\(h\)</span> を小さくしないので、丸め誤差がほとんど増えないことが効いている。<a class="reference internal" href="#fig-ch10-richardson"><span class="std std-numref">図 10.5</span></a> に表の各列の誤差を示す。</p>
+<figure class="align-default" id="fig-ch10-richardson">
+<a class="reference internal image-reference" href="_images/fig_ch10_richardson.svg"><img alt="_images/fig_ch10_richardson.svg" src="_images/fig_ch10_richardson.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.5 </span><span class="caption-text">リチャードソン補外の表の各列の誤差（<span class="math notranslate nohighlight">\(f(x) = \sin x\)</span>、<span class="math notranslate nohighlight">\(x = 1\)</span>、<span class="math notranslate nohighlight">\(h_0 = 0.8\)</span>）</span><a class="headerlink" href="#fig-ch10-richardson" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>リチャードソン補外が効くためには、<span class="math notranslate nohighlight">\(h\)</span> が「漸近的な範囲」にあること、つまり誤差の展開の先頭の項が実際に支配的であることが必要である。<span class="math notranslate nohighlight">\(h\)</span> が大きすぎると高次の項が無視できず、補外でかえって誤差が増えることがある。また、<span class="math notranslate nohighlight">\(f\)</span> の滑らかさが足りず誤差の展開が仮定した形にならない場合（たとえば <span class="math notranslate nohighlight">\(f\)</span> の高階の導関数が存在しない場合）は、補外しても次数は上がらない。補外の各段は誤差の推定を含むので、上の表のように隣り合う値の差を見て、補外が効いているかを確かめるとよい。</p>
+</section>
+<section id="ch10-complex">
+<span id="id14"></span><h2><span class="section-number">10.6. </span>複素ステップ微分<a class="headerlink" href="#ch10-complex" title="Link to this heading"></a></h2>
+<p>差分公式の限界は引き算による桁落ちにあった。引き算をせずに微分を求める方法の 1 つが<strong>複素ステップ微分</strong>（complex-step derivative）である。</p>
+<p><span class="math notranslate nohighlight">\(f\)</span> が実数の <span class="math notranslate nohighlight">\(x\)</span> で実数値をとる解析的な関数（複素数の引数でも計算でき、テイラー展開できる関数）であるとする。式 <a class="reference internal" href="#equation-eq-ch10-taylor">(10.2)</a> の <span class="math notranslate nohighlight">\(h\)</span> を純虚数 <span class="math notranslate nohighlight">\(ih\)</span> に置き換えると、</p>
+<div class="math notranslate nohighlight">
+\[f(x + ih) = f(x) + ih f'(x) - \frac{h^2}{2} f''(x) - i \frac{h^3}{6} f'''(x) + \cdots\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(f(x), f'(x), \ldots\)</span> はすべて実数なので、虚部をとると <span class="math notranslate nohighlight">\(f\)</span> の奇数階の項だけが残る。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-complex-step">
+<span class="eqno">(10.16)<a class="headerlink" href="#equation-eq-ch10-complex-step" title="Link to this equation"></a></span>\[f'(x) = \frac{\operatorname{Im} f(x + ih)}{h} + \frac{h^2}{6} f'''(x) + O(h^4)\]</div>
+<p>右辺の第 1 項が複素ステップ微分である。打ち切り誤差は中心差分と同じ <span class="math notranslate nohighlight">\(O(h^2)\)</span> だが、引き算を含まないので桁落ちが起きない。<span class="math notranslate nohighlight">\(\operatorname{Im} f(x + ih)\)</span> は <span class="math notranslate nohighlight">\(h f'(x)\)</span> 程度の大きさの量として、それ自体が相対精度 <span class="math notranslate nohighlight">\(\eps\)</span> 程度で計算される。したがって <span class="math notranslate nohighlight">\(h\)</span> をいくらでも小さくでき、<span class="math notranslate nohighlight">\(h = 10^{-20}\)</span> のように打ち切り誤差 <span class="math notranslate nohighlight">\(h^2\)</span> が <span class="math notranslate nohighlight">\(\eps\)</span> よりはるかに小さくなる刻み幅をとれば、導関数が計算機イプシロン程度の誤差で得られる。<a class="reference internal" href="#fig-ch10-v-shape"><span class="std std-numref">図 10.3</span></a> で複素ステップ微分の曲線が V 字にならず、<span class="math notranslate nohighlight">\(h &lt; 10^{-8}\)</span> で誤差が 0（または <span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度）になっているのはこのためである。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 10.6 </span><span class="caption-text">complex_step.py（複素ステップ微分）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">complex_step</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">ComplexFunc</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;複素ステップ微分 f&#39;(x) ≈ Im f(x + ih) / h を計算する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    f は実数の x で実数値をとり、複素数の引数に対しても計算できる解析的な関数でなければならない。</span>
+<span class="linenos"> 5</span><span class="sd">    差を取らないので桁落ちが起きず、h をいくらでも小さくできる。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        f: 微分する関数（複素数を受け付ける）。</span>
+<span class="linenos"> 9</span><span class="sd">        x: 微分する点（実数）。</span>
+<span class="linenos">10</span><span class="sd">        h: 虚数方向の刻み幅。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        f&#39;(x) の近似値。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span><span class="o">.</span><span class="n">imag</span> <span class="o">/</span> <span class="n">h</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/0e2ae64f027bdb6847a3643f55a00f88/complex_step.py"><code class="xref download docutils literal notranslate"><span class="pre">complex_step.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>スクワイア（Squire）とトラップ（Trapp）が用いた例 <span class="math notranslate nohighlight">\(g(x) = e^x / \sqrt{\sin^3 x + \cos^3 x}\)</span> の <span class="math notranslate nohighlight">\(x = 1.5\)</span> での微分で、中心差分と比較した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>g&#39;(1.5) の厳密値 = 4.0534278938986201
+       h        中心差分の誤差        複素ステップの誤差
+   1e-01       5.41e-02         5.31e-02
+   1e-02       5.36e-04         5.36e-04
+   1e-04       5.36e-08         5.36e-08
+   1e-06       5.63e-10         5.36e-12
+   1e-08       3.39e-08         0.00e+00
+   1e-10       8.10e-07         0.00e+00
+   1e-12       2.18e-04         0.00e+00
+   1e-16       4.05e+00         0.00e+00
+   1e-20       4.05e+00         8.88e-16
+  1e-100       4.05e+00         8.88e-16
+  1e-300       4.05e+00         0.00e+00
+</pre></div>
+</div>
+<p>中心差分は <span class="math notranslate nohighlight">\(h = 10^{-6}\)</span> 付近で誤差が最小になり、<span class="math notranslate nohighlight">\(h \le 10^{-16}\)</span> では <span class="math notranslate nohighlight">\(x \pm h\)</span> が <span class="math notranslate nohighlight">\(x\)</span> と区別できず導関数が 0 になってしまう（誤差が <span class="math notranslate nohighlight">\(g'(1.5)\)</span> そのものになる）。複素ステップ微分は <span class="math notranslate nohighlight">\(h = 10^{-8}\)</span> 以下で誤差がほぼ 0 になり、<span class="math notranslate nohighlight">\(h = 10^{-300}\)</span> でも正しい値を返す。</p>
+<p>複素ステップ微分を使うには、次の条件を満たす必要がある。</p>
+<ul class="simple">
+<li><p>関数のコードが複素数の引数を受け付けること。Python の <code class="docutils literal notranslate"><span class="pre">math</span></code> モジュールの関数は複素数を受け付けないので、<code class="docutils literal notranslate"><span class="pre">cmath</span></code> や NumPy の関数を使う。</p></li>
+<li><p>計算の途中で複素数を実数に変える操作をしないこと。<code class="docutils literal notranslate"><span class="pre">abs</span></code>（複素数では絶対値 <span class="math notranslate nohighlight">\(|z|\)</span> になり解析的でない）、複素共役、実部だけを取り出す操作、大小比較による場合分けなどは、虚部に乗っている微分の情報を壊す。たとえば <span class="math notranslate nohighlight">\(|x|\)</span> は <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">if</span> <span class="pre">x.real</span> <span class="pre">&gt;=</span> <span class="pre">0</span> <span class="pre">else</span> <span class="pre">-x</span></code> のように書き直す必要がある。</p></li>
+<li><p>関数が解析的であること。区分的に定義された関数でも、評価点を含む区間で解析的であればよい。</p></li>
+</ul>
+<p>計算量の面では、複素数の演算は実数の演算の数倍の手間がかかるが、関数の評価は 1 回で済む。1 回の評価で 1 つの方向の微分が求まる点は、次の節の前進モードの自動微分と同じである。実際、複素ステップ微分は <span class="math notranslate nohighlight">\(\varepsilon^2 = 0\)</span> を <span class="math notranslate nohighlight">\(i^2 h^2 = -h^2 \approx 0\)</span> で近似した自動微分と見なすことができる。</p>
+</section>
+<section id="ch10-autodiff">
+<span id="id15"></span><h2><span class="section-number">10.7. </span>自動微分の考え方（前進モードと双対数）<a class="headerlink" href="#ch10-autodiff" title="Link to this heading"></a></h2>
+<p>これまでの方法は、関数を「中身の分からない箱」として扱い、関数値だけから微分を推定した。これに対し<strong>自動微分</strong>（automatic differentiation）は、関数を計算するプログラムが四則演算と初等関数（<span class="math notranslate nohighlight">\(\sin\)</span>、<span class="math notranslate nohighlight">\(\exp\)</span> など）の組み合わせでできていることを利用し、各演算に微分の規則（和・積・商の微分と連鎖律）を適用しながら、関数値と同時に微分係数を計算する。微分の規則は厳密なので、打ち切り誤差は無く、誤差は関数値の計算と同程度の丸め誤差だけである。記号微分（数式処理で導関数の式を作る方法）とも異なり、式を組み立てるのではなく、数値を流しながら計算する。</p>
+<section id="id16">
+<h3><span class="section-number">10.7.1. </span>双対数<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>自動微分の前進モード（forward mode）は、<strong>双対数</strong>（dual number）を使うと簡潔に実装できる。双対数は <span class="math notranslate nohighlight">\(a + b\varepsilon\)</span> の形の数で、<span class="math notranslate nohighlight">\(\varepsilon\)</span> は <span class="math notranslate nohighlight">\(\varepsilon \neq 0\)</span> かつ <span class="math notranslate nohighlight">\(\varepsilon^2 = 0\)</span> を満たす記号である（<span class="math notranslate nohighlight">\(\varepsilon\)</span> は計算機イプシロン <span class="math notranslate nohighlight">\(\eps\)</span> とは無関係である）。双対数どうしの演算は次のようになる。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(a + b\varepsilon) + (c + d\varepsilon) &amp;= (a + c) + (b + d)\varepsilon \\
+(a + b\varepsilon)(c + d\varepsilon) &amp;= ac + (ad + bc)\varepsilon \\
+\frac{a + b\varepsilon}{c + d\varepsilon} &amp;= \frac{a}{c} + \frac{bc - ad}{c^2}\varepsilon
+\end{aligned}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\varepsilon\)</span> の係数の部分は、和・積・商の微分の規則とまったく同じ形をしている。また、テイラー展開で <span class="math notranslate nohighlight">\(\varepsilon^2\)</span> 以降の項が消えることから、解析的な関数 <span class="math notranslate nohighlight">\(f\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-dual">
+<span class="eqno">(10.17)<a class="headerlink" href="#equation-eq-ch10-dual" title="Link to this equation"></a></span>\[f(a + b\varepsilon) = f(a) + f'(a)\, b\, \varepsilon\]</div>
+<p>が成り立つ。<span class="math notranslate nohighlight">\(b = 1\)</span> として <span class="math notranslate nohighlight">\(x + \varepsilon\)</span> を関数に入れると、結果の実部が <span class="math notranslate nohighlight">\(f(x)\)</span>、<span class="math notranslate nohighlight">\(\varepsilon\)</span> の係数が <span class="math notranslate nohighlight">\(f'(x)\)</span> になる。関数が合成関数 <span class="math notranslate nohighlight">\(f(g(x))\)</span> なら、<span class="math notranslate nohighlight">\(g(x + \varepsilon) = g(x) + g'(x)\varepsilon\)</span> を <span class="math notranslate nohighlight">\(f\)</span> に入れて <span class="math notranslate nohighlight">\(f(g(x)) + f'(g(x)) g'(x) \varepsilon\)</span> となり、連鎖律が自動的に適用される。</p>
+<p>Python では、演算子を定義したクラスで双対数を表せる。<code class="docutils literal notranslate"><span class="pre">val</span></code> が値、<code class="docutils literal notranslate"><span class="pre">der</span></code> が <span class="math notranslate nohighlight">\(\varepsilon\)</span> の係数（微分係数）である。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 10.7 </span><span class="caption-text">dual_number.py（双対数のクラス）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="k">class</span><span class="w"> </span><span class="nc">Dual</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;双対数 a + b ε（ε^2 = 0）. val が関数値、der が微分係数を表す.&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>    <span class="n">val</span><span class="p">:</span> <span class="nb">float</span>
+<span class="linenos"> 6</span>    <span class="n">der</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="c1"># ---- 四則演算: 微分の規則（和・積・商の微分）をそのまま書く ----</span>
+<span class="linenos"> 9</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Dual</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">10</span>        <span class="n">o</span> <span class="o">=</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__radd__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">14</span>        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="n">other</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Dual</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">17</span>        <span class="n">o</span> <span class="o">=</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">-</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">-</span> <span class="n">o</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__rsub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Dual</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">24</span>        <span class="n">o</span> <span class="o">=</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+<span class="linenos">25</span>        <span class="c1"># (a + b ε)(c + d ε) = ac + (ad + bc) ε  （積の微分）</span>
+<span class="linenos">26</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">der</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__rmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">29</span>        <span class="k">return</span> <span class="bp">self</span> <span class="o">*</span> <span class="n">other</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Dual</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">32</span>        <span class="n">o</span> <span class="o">=</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="c1"># (a + b ε) / (c + d ε) = a/c + (bc - ad)/c^2 ε  （商の微分）</span>
+<span class="linenos">34</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">/</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">der</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">val</span><span class="p">))</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__rtruediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">37</span>        <span class="k">return</span> <span class="n">to_dual</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">40</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">43</span>        <span class="c1"># 指数が定数の場合: (u^p)&#39; = p u^(p-1) u&#39;</span>
+<span class="linenos">44</span>        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="o">**</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">**</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>初等関数は式 <a class="reference internal" href="#equation-eq-ch10-dual">(10.17)</a> に従って定義し、微分したい点で微分係数 1 の双対数を作って関数に渡す。</p>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 10.8 </span><span class="caption-text">dual_number.py（初等関数の例）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># ---- 初等関数: f(a + b ε) = f(a) + f&#39;(a) b ε （連鎖律）----</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;双対数の sin.&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>    <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">val</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">val</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="k">def</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;双対数の cos.&quot;&quot;&quot;</span>
+<span class="linenos"> 9</span>    <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">val</span><span class="p">),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">val</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
+<span class="linenos">13</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;双対数の exp.&quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">e</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">der</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">リスト 10.9 </span><span class="caption-text">dual_number.py（自動微分）</span><a class="headerlink" href="#id31" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">derivative</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Dual</span><span class="p">],</span> <span class="n">Dual</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;前進モードの自動微分で f(x) と f&#39;(x) を同時に求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        f: 双対数を受け取り双対数を返す関数（このモジュールの演算・関数で書かれたもの）。</span>
+<span class="linenos"> 6</span><span class="sd">        x: 微分する点。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        (f(x), f&#39;(x)) の組。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">Dual</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>  <span class="c1"># 入力の微分係数を 1 にして（dx/dx = 1）計算を流す</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">y</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">der</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/3706be5198f13054b2dd55fc8de46916/dual_number.py"><code class="xref download docutils literal notranslate"><span class="pre">dual_number.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(h(x) = x^2 \sin x / (1 + e^{-x}) + \log(1 + x^2)\)</span> の微分と、反復で平方根を求めるプログラム（バビロニア法 <span class="math notranslate nohighlight">\(x_{k+1} = (x_k + a/x_k)/2\)</span> を 6 回反復する関数）の <span class="math notranslate nohighlight">\(a\)</span> についての微分を計算した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>h(0.7)  = 0.6097007267584416
+h&#39;(0.7) = 1.8626449294599197（自動微分）
+h&#39;(0.7) = 1.8626449294599194（手で求めた導関数）
+差 = 2.2e-16
+
+反復で平方根を求めるプログラムの微分（a = 2）
+  値   = 1.4142135623730949（sqrt(2) = 1.4142135623730951）
+  微分 = 0.3535533905932737（1 / (2 sqrt(2)) = 0.3535533905932737）
+</pre></div>
+</div>
+<p>自動微分の結果は、手で微分した導関数と最後の桁まで一致する（差は <span class="math notranslate nohighlight">\(\eps\)</span> 程度）。反復を含むプログラムでも、ループの各回の演算に微分の規則が適用されるので、微分係数が求まる。ここでは反復が収束しているので、得られた微分は <span class="math notranslate nohighlight">\(\sqrt{a}\)</span> の導関数 <span class="math notranslate nohighlight">\(1/(2\sqrt{a})\)</span> と一致している。ただし、自動微分が微分するのは「プログラム」であって「数学的な関数」ではない点に注意する。反復が収束していない場合や、<code class="docutils literal notranslate"><span class="pre">if</span></code> 文で分岐する点の近くでは、プログラムの微分が意図した関数の微分と一致するとは限らない。</p>
+</section>
+<section id="id17">
+<h3><span class="section-number">10.7.2. </span>前進モードと後退モード<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>前進モードでは、1 回の計算で 1 つの入力変数（または 1 つの方向）についての微分が求まる。入力が <span class="math notranslate nohighlight">\(n\)</span> 個の関数 <span class="math notranslate nohighlight">\(f: \mathbb{R}^n \to \mathbb{R}\)</span> の勾配を求めるには、<span class="math notranslate nohighlight">\(n\)</span> 回の計算が必要になり、これは差分公式で勾配を求める場合と同じ回数である。入力が多く出力が 1 つの関数（機械学習の損失関数や最適化の目的関数）では、計算を記録しておき出力から入力に向かって連鎖律を逆にたどる<strong>後退モード</strong>（reverse mode）が使われる。後退モードでは、<span class="math notranslate nohighlight">\(n\)</span> によらず関数の計算の定数倍の手間で勾配全体が求まる。深層学習の誤差逆伝播法は後退モードの自動微分である。実務では、JAX や PyTorch などのライブラリが両方のモードを提供している。<a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>の最適化では勾配を使うので、勾配が手で求められないときは自動微分が有力な選択肢になる。</p>
+<table class="docutils align-default" id="tab-ch10-methods">
+<caption><span class="caption-number">表 10.3 </span><span class="caption-text">微分を求める方法の比較</span><a class="headerlink" href="#tab-ch10-methods" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>精度</p></th>
+<th class="head"><p>必要なもの</p></th>
+<th class="head"><p>注意点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>差分公式</p></td>
+<td><p>中心差分で約 10 桁</p></td>
+<td><p>関数値だけ</p></td>
+<td><p>刻み幅の選択が必要</p></td>
+</tr>
+<tr class="row-odd"><td><p>リチャードソン補外</p></td>
+<td><p>13〜15 桁</p></td>
+<td><p>関数値だけ</p></td>
+<td><p>関数が十分に滑らかであること</p></td>
+</tr>
+<tr class="row-even"><td><p>複素ステップ微分</p></td>
+<td><p>約 16 桁</p></td>
+<td><p>複素数で計算できるコード</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">abs</span></code> などを書き換える必要がある</p></td>
+</tr>
+<tr class="row-odd"><td><p>自動微分</p></td>
+<td><p>約 16 桁</p></td>
+<td><p>演算を追跡できるコード（ライブラリ）</p></td>
+<td><p>プログラムの微分であり、分岐に注意</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ch10-noisy">
+<span id="id18"></span><h2><span class="section-number">10.8. </span>ノイズのあるデータの微分<a class="headerlink" href="#ch10-noisy" title="Link to this heading"></a></h2>
+<p>これまでは、関数を任意の点で精度よく評価できると仮定してきた。実験や観測で得たデータを微分する場合は事情が異なる。データ <span class="math notranslate nohighlight">\(y_i = f(x_i) + e_i\)</span> には測定のノイズ <span class="math notranslate nohighlight">\(e_i\)</span> が含まれ、その大きさ（標準偏差 <span class="math notranslate nohighlight">\(\sigma\)</span>）は計算機イプシロンよりはるかに大きい。また、データの間隔 <span class="math notranslate nohighlight">\(\Delta x\)</span> は測定で決まっており、自由に小さくはできない。</p>
+<section id="id19">
+<h3><span class="section-number">10.8.1. </span>差分はノイズを増幅する<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>間隔 <span class="math notranslate nohighlight">\(h\)</span> の中心差分を <span class="math notranslate nohighlight">\(y_i\)</span> に適用すると、</p>
+<div class="math notranslate nohighlight">
+\[\frac{y_{i+1} - y_{i-1}}{2h} = \frac{f(x_{i+1}) - f(x_{i-1})}{2h} + \frac{e_{i+1} - e_{i-1}}{2h}\]</div>
+<p>となる。第 2 項がノイズの寄与であり、<span class="math notranslate nohighlight">\(e_i\)</span> が互いに独立で標準偏差 <span class="math notranslate nohighlight">\(\sigma\)</span> なら、その標準偏差は <span class="math notranslate nohighlight">\(\sqrt{2}\sigma/(2h) = \sigma/(\sqrt{2} h)\)</span> である。ノイズは <span class="math notranslate nohighlight">\(1/h\)</span> 倍に増幅される。<a class="reference internal" href="#ch10-step"><span class="std std-numref">10.4 節</span></a>の丸め誤差と同じ構造であり、<span class="math notranslate nohighlight">\(\eps |f|\)</span> が <span class="math notranslate nohighlight">\(\sigma\)</span> に置き換わったと考えればよい。したがって、打ち切り誤差 <span class="math notranslate nohighlight">\(h^2 |f'''| / 6\)</span> との和を最小にする最適な間隔は <span class="math notranslate nohighlight">\(h^* \propto \sigma^{1/3}\)</span> であり、<span class="math notranslate nohighlight">\(\sigma\)</span> が大きいほど <span class="math notranslate nohighlight">\(h\)</span> を大きくとらなければならない。微分は「高い周波数の成分を強調する」演算であり、ノイズの多くは高い周波数の成分なので、増幅されるのは避けられない。</p>
+<p><span class="math notranslate nohighlight">\(y = \sin x + e\)</span>（<span class="math notranslate nohighlight">\(\sigma = 0.01\)</span>、<span class="math notranslate nohighlight">\([0, 2\pi]\)</span> に 201 点）のデータで実験した結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>データ: y = sin x + ノイズ（標準偏差 0.01）、点数 201、間隔 0.0314
+導関数の誤差 (RMS)  方法
+            0.2043  中心差分（h = 0.031）
+            0.0729  中心差分（h = 0.094）
+            0.0243  中心差分（h = 0.314）
+            0.2043  numpy.gradient
+            0.0202  サビツキー・ゴレイ法（31 点、3 次）
+            0.0168  平滑化スプライン
+
+h = 0.031 でのノイズ成分の理論値 sigma/(sqrt(2) h) = 0.2251
+h = 0.094 でのノイズ成分の理論値 sigma/(sqrt(2) h) = 0.0750
+h = 0.314 でのノイズ成分の理論値 sigma/(sqrt(2) h) = 0.0225
+</pre></div>
+</div>
+<p>データの値の誤差は <span class="math notranslate nohighlight">\(0.01\)</span>（1 % 程度）にすぎないのに、隣の点との中心差分（<code class="docutils literal notranslate"><span class="pre">numpy.gradient</span></code> と同じ）で求めた導関数の誤差は 0.2 であり、導関数の振幅 1 の 20 % に達する。実測の誤差は理論値 <span class="math notranslate nohighlight">\(\sigma/(\sqrt{2}h)\)</span> とよく一致している。差を取る間隔を 10 倍の <span class="math notranslate nohighlight">\(h = 0.314\)</span> に広げると、ノイズの寄与は 1/10 になり、誤差は 0.024 まで下がる。ただし、<span class="math notranslate nohighlight">\(h\)</span> を広げすぎると今度は打ち切り誤差が増える。</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">10.8.2. </span>平滑化してから微分する<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>より良い方法は、ノイズを取り除く（平滑化する）操作と微分を組み合わせることである。代表的な方法を挙げる。</p>
+<ul class="simple">
+<li><p><strong>サビツキー・ゴレイ法</strong>（Savitzky–Golay filter）: 各点のまわりの窓（例えば 31 点）のデータに低次の多項式を最小二乗法で当てはめ（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）、その多項式の微分を中心の点での値とする。窓の中の点の重み付きの和として計算でき、<code class="docutils literal notranslate"><span class="pre">scipy.signal.savgol_filter</span></code> に <code class="docutils literal notranslate"><span class="pre">deriv=1</span></code> を指定すれば導関数が得られる。</p></li>
+<li><p><strong>平滑化スプライン</strong>（smoothing spline）: データへの当てはまりの良さと、曲線の滑らかさ（2 階微分の 2 乗の積分）の重み付きの和を最小にするスプラインを求め、それを微分する。<code class="docutils literal notranslate"><span class="pre">scipy.interpolate.make_smoothing_spline</span></code> は、2 つの重みの比を一般化交差検証で自動的に選ぶ。8 章の補間スプラインはデータ点を必ず通るのでノイズまで再現してしまうが、平滑化スプラインはデータ点を通らない。</p></li>
+<li><p><strong>モデルの当てはめ</strong>: データが従う関数の形（物理法則など）が分かっているなら、<code class="docutils literal notranslate"><span class="pre">scipy.optimize.curve_fit</span></code> などでパラメータを推定し、当てはめた関数を解析的に微分するのがもっとも精度がよい。</p></li>
+</ul>
+<p>上の結果では、サビツキー・ゴレイ法と平滑化スプラインの誤差はそれぞれ 0.020 と 0.017 であり、隣の点との中心差分より 1 桁小さい。<a class="reference internal" href="#fig-ch10-noisy"><span class="std std-numref">図 10.6</span></a> に、データと各方法で求めた導関数を示す。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 10.10 </span><span class="caption-text">noisy_derivative.py（サビツキー・ゴレイ法による微分）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">savgol_derivative</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">31</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;サビツキー・ゴレイ法（局所的な多項式の最小二乗近似）で導関数を求める.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">savgol_filter</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">window_length</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">polyorder</span><span class="o">=</span><span class="n">order</span><span class="p">,</span> <span class="n">deriv</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="n">dx</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id33">
+<div class="code-block-caption"><span class="caption-number">リスト 10.11 </span><span class="caption-text">noisy_derivative.py（平滑化スプラインによる微分）</span><a class="headerlink" href="#id33" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">spline_derivative</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;平滑化スプライン（平滑化の強さは一般化交差検証で自動選択）を当てはめてから微分する.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">spline</span> <span class="o">=</span> <span class="n">make_smoothing_spline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">spline</span><span class="o">.</span><span class="n">derivative</span><span class="p">()(</span><span class="n">x</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/53f16205b5781e28bdceb35f4c724c9c/noisy_derivative.py"><code class="xref download docutils literal notranslate"><span class="pre">noisy_derivative.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<figure class="align-default" id="fig-ch10-noisy">
+<a class="reference internal image-reference" href="_images/fig_ch10_noisy.svg"><img alt="_images/fig_ch10_noisy.svg" src="_images/fig_ch10_noisy.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.6 </span><span class="caption-text">ノイズを含むデータ（上）と、各方法で求めた導関数（下）。灰色の線は隣の点との中心差分</span><a class="headerlink" href="#fig-ch10-noisy" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>平滑化の強さ（窓の幅や多項式の次数、スプラインの滑らかさの重み）は、ノイズの除去と信号の保存のトレードオフを決める。強く平滑化しすぎると、本来の鋭い変化まで丸められて導関数が小さく見積もられる。差分の刻み幅の選び方と同じく、「誤差を減らす操作が別の誤差を増やす」構造である。データの両端では窓が片側に寄るため誤差が大きくなりやすい点にも注意する。</p>
+</section>
+</section>
+<section id="id21">
+<h2><span class="section-number">10.9. </span>まとめ<a class="headerlink" href="#id21" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>差分公式の打ち切り誤差はテイラー展開で求まる。前進差分・後退差分は <span class="math notranslate nohighlight">\(O(h)\)</span>、中心差分と 2 階微分の中心差分 <span class="math notranslate nohighlight">\((f(x+h) - 2f(x) + f(x-h))/h^2\)</span> は <span class="math notranslate nohighlight">\(O(h^2)\)</span> である。一般の公式は未定係数法で導ける。</p></li>
+<li><p>差分商の分子の引き算は桁落ちを起こし、丸め誤差は <span class="math notranslate nohighlight">\(\eps/h^d\)</span> に比例して増える。打ち切り誤差との和は V 字型になり、最適な刻み幅は前進差分で <span class="math notranslate nohighlight">\(\sqrt{\eps}\)</span>、中心差分で <span class="math notranslate nohighlight">\(\eps^{1/3}\)</span> 程度、到達できる精度はそれぞれ約 8 桁、約 10 桁である。</p></li>
+<li><p>リチャードソン補外は、誤差の形 <span class="math notranslate nohighlight">\(c h^p\)</span> を利用して異なる刻み幅の結果を組み合わせ、誤差の先頭の項を消す。2 つの近似値の差から誤差を推定する手段にもなる。</p></li>
+<li><p>複素ステップ微分は引き算を含まないので桁落ちが無く、<span class="math notranslate nohighlight">\(h\)</span> を極端に小さくして計算機イプシロン程度の精度で 1 階微分が求まる。関数のコードが複素数を扱える必要がある。</p></li>
+<li><p>自動微分は、プログラムの各演算に微分の規則を適用して微分係数を厳密に（丸め誤差の範囲で）計算する。前進モードは双対数で実装でき、勾配が必要な場面では後退モードが使われる。</p></li>
+<li><p>ノイズを含むデータを差分すると、ノイズが <span class="math notranslate nohighlight">\(1/h\)</span> 倍に増幅される。平滑化（サビツキー・ゴレイ法、平滑化スプライン）やモデルの当てはめをしてから微分する。</p></li>
+</ul>
+</section>
+<section id="id22">
+<h2><span class="section-number">10.10. </span>確認問題<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
+<p id="ex-ch10-1"><strong>問 10.1</strong>（計算・導出）片側の 3 点 <span class="math notranslate nohighlight">\(x, x+h, x+2h\)</span> での関数値を使う式 <a class="reference internal" href="#equation-eq-ch10-onesided">(10.7)</a> を、未定係数法（式 <a class="reference internal" href="#equation-eq-ch10-undetermined">(10.9)</a>）で導け。また、打ち切り誤差の先頭の項が <span class="math notranslate nohighlight">\(-(h^2/3) f'''(x)\)</span> であることを示せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch10-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch10-2"><strong>問 10.2</strong>（計算・導出）中心差分の誤差の見積もり <span class="math notranslate nohighlight">\(E_0(h) = h^2 M_3 / 6 + \eps M_0 / h\)</span> から、最適な刻み幅 <span class="math notranslate nohighlight">\(h^*_0\)</span> と最小の誤差 <span class="math notranslate nohighlight">\(E_0(h^*_0)\)</span>（式 <a class="reference internal" href="#equation-eq-ch10-central-opt">(10.12)</a>）を導け。また、<span class="math notranslate nohighlight">\(f(x) = e^x\)</span>、<span class="math notranslate nohighlight">\(x = 0\)</span> の場合の <span class="math notranslate nohighlight">\(h^*_0\)</span> の値を求めよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch10-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch10-3"><strong>問 10.3</strong>（考察）関数 <span class="math notranslate nohighlight">\(f(x) = |x| x\)</span> のコードを <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">f(x):</span> <span class="pre">return</span> <span class="pre">abs(x)</span> <span class="pre">*</span> <span class="pre">x</span></code> と書いて、<span class="math notranslate nohighlight">\(x = 1\)</span> で複素ステップ微分を計算すると、正しい値 2 が得られない。理由を説明し、正しく計算できるようにコードを直せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch10-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch10-4"><strong>問 10.4</strong>（実装）双対数による自動微分を使って、導関数を手で求めずにニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）を実行するプログラムを作れ。方程式 <span class="math notranslate nohighlight">\(x \cos x - e^{-x} = 0\)</span> を初期値 <span class="math notranslate nohighlight">\(x_0 = 0.5\)</span> から解き、2 次収束していることを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch10-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch10-5"><strong>問 10.5</strong>（実装）<span class="math notranslate nohighlight">\(y = \sin x + e\)</span>（<span class="math notranslate nohighlight">\(\sigma = 0.01\)</span>、<span class="math notranslate nohighlight">\([0, 2\pi]\)</span> に 2001 点）のデータについて、差を取る点の間隔 <span class="math notranslate nohighlight">\(h = k \Delta x\)</span> を変えながら中心差分の誤差（二乗平均平方根）を計算し、誤差が最小になる <span class="math notranslate nohighlight">\(h\)</span> を求めよ。それを、打ち切り誤差とノイズの寄与から求めた理論上の最適な <span class="math notranslate nohighlight">\(h\)</span> と比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch10-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch09_least_squares.html" class="btn btn-neutral float-left" title="9. 最小二乗法と関数近似" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch11_integration.html" class="btn btn-neutral float-right" title="11. 数値積分" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

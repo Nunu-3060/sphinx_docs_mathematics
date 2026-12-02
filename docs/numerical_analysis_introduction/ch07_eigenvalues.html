@@ -1,0 +1,804 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. 固有値問題 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="8. 補間" href="ch08_interpolation.html" />
+    <link rel="prev" title="6. 連立一次方程式（反復法）" href="ch06_linear_iterative.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. 固有値問題</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-applications">7.1. 固有値問題の応用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-power">7.2. べき乗法と収束の速さ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-inverse">7.3. 逆反復法とシフト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-rqi">7.4. レイリー商とレイリー商反復</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qr">7.5. ハウスホルダー変換と QR 分解</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">7.5.1. ハウスホルダー変換</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">7.5.2. ハウスホルダー変換による QR 分解</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-qr-algorithm">7.6. QR 法の考え方</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">7.6.1. 相似変換と QR 法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">7.6.2. ヘッセンベルグ化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">7.6.3. シフトと減次</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#numpy">7.7. 対称行列と非対称行列の固有値（NumPy）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-sparse">7.8. 大規模疎行列の固有値</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-vibration">7.9. 応用例：ばね・質点系の固有振動モード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-summary">7.10. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-exercises">7.11. 確認問題</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>固有値問題</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch07">
+<span id="id1"></span><h1><span class="section-number">7. </span>固有値問題<a class="headerlink" href="#ch07" title="Link to this heading"></a></h1>
+<p>この章では、正方行列 <span class="math notranslate nohighlight">\(A\)</span> の固有値と固有ベクトル、すなわち <span class="math notranslate nohighlight">\(A\bm{v} = \lambda\bm{v}\)</span>（<span class="math notranslate nohighlight">\(\bm{v} \ne \bm{0}\)</span>）を満たす <span class="math notranslate nohighlight">\(\lambda\)</span> と <span class="math notranslate nohighlight">\(\bm{v}\)</span> を数値的に求める方法を学ぶ。線形代数の講義では、固有多項式 <span class="math notranslate nohighlight">\(\det(\lambda I - A) = 0\)</span> を解いて固有値を求めたが、5 次以上の代数方程式の解は一般に根号で書けない（アーベル・ルフィニの定理）ので、固有値の計算は本質的に反復法になる。しかも、固有多項式の係数を経由すると、<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>で見たように多項式の根は係数のわずかな誤差で大きく動くので、精度が失われる。本章では、最も単純なべき乗法から始め、逆反復法とシフト、レイリー商反復へと進んで「1 つの固有値を速く求める」方法を説明する。次に、ハウスホルダー変換による QR 分解を導入し、それを使って「すべての固有値をまとめて求める」QR 法の考え方（ヘッセンベルグ化とシフト）を、小さな対称行列で実際に動かして確かめる。最後に、NumPy・SciPy の関数（<code class="docutils literal notranslate"><span class="pre">eigh</span></code>・<code class="docutils literal notranslate"><span class="pre">eig</span></code>・<code class="docutils literal notranslate"><span class="pre">eigsh</span></code>）の使い分けと、ばね・質点系の固有振動モードの計算を扱う。</p>
+<section id="ch07-applications">
+<span id="id2"></span><h2><span class="section-number">7.1. </span>固有値問題の応用<a class="headerlink" href="#ch07-applications" title="Link to this heading"></a></h2>
+<p>固有値問題は、工学のさまざまな場面に現れる。代表的な 3 つを挙げる。</p>
+<p><strong>振動</strong>：質点とばねからなる系や、構造物を有限要素法で離散化した系の運動方程式は <span class="math notranslate nohighlight">\(M\ddot{\bm{x}} + K\bm{x} = \bm{0}\)</span> の形になる（<span class="math notranslate nohighlight">\(M\)</span> は質量行列、<span class="math notranslate nohighlight">\(K\)</span> は剛性行列）。<span class="math notranslate nohighlight">\(\bm{x}(t) = \bm{v}\cos\omega t\)</span> とおくと <span class="math notranslate nohighlight">\(K\bm{v} = \omega^2 M\bm{v}\)</span> という<strong>一般化固有値問題</strong>になり、固有値から固有角振動数 <span class="math notranslate nohighlight">\(\omega\)</span>、固有ベクトルから振動の形（固有モード）が分かる。共振を避ける設計では、低いほうから数個の固有振動数が重要になる。本章の最後でこの計算を行う。弦や膜の振動のように連続体の固有値問題を差分法で離散化した場合も、同じ形の行列の固有値問題になる（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>）。</p>
+<p><strong>安定性解析</strong>：線形の常微分方程式 <span class="math notranslate nohighlight">\(\dot{\bm{y}} = A\bm{y}\)</span> の解は、<span class="math notranslate nohighlight">\(A\)</span> が対角化できれば <span class="math notranslate nohighlight">\(e^{\lambda_i t}\)</span> の 1 次結合になる。したがって、すべての固有値の実部が負なら解は 0 に減衰し、実部が正の固有値が 1 つでもあれば発散する。非線形の系でも、平衡点のまわりで線形化したヤコビ行列の固有値で安定性を判定できる。常微分方程式の数値解法の安定性も、固有値 <span class="math notranslate nohighlight">\(\lambda\)</span> と刻み幅 <span class="math notranslate nohighlight">\(h\)</span> の積 <span class="math notranslate nohighlight">\(h\lambda\)</span> で議論する（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）。</p>
+<p><strong>主成分分析</strong>：<span class="math notranslate nohighlight">\(m\)</span> 個のデータ点（<span class="math notranslate nohighlight">\(d\)</span> 次元）を行に並べ、平均を引いた行列を <span class="math notranslate nohighlight">\(X\)</span> とすると、共分散行列 <span class="math notranslate nohighlight">\(C = X^{\mathrm{T}}X/(m-1)\)</span> は対称半正定値である。その固有ベクトルはデータのばらつきが大きい方向（主軸）、固有値はその方向の分散を表す。大きい固有値に対応する少数の方向だけを残せば、データの次元を減らせる。実際の計算では、<span class="math notranslate nohighlight">\(C\)</span> を作らずに <span class="math notranslate nohighlight">\(X\)</span> の特異値分解（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）を使うほうが精度がよい。</p>
+<p>このほか、反復法の収束の速さ（反復行列のスペクトル半径、<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）や、行列の 2 ノルムと条件数（<span class="math notranslate nohighlight">\(\|A\|_2^2\)</span> は <span class="math notranslate nohighlight">\(A^{\mathrm{T}}A\)</span> の最大固有値、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）も固有値で決まる。本章では主に<strong>実対称行列</strong>を扱う。実対称行列の固有値はすべて実数で、固有ベクトルは正規直交系に選べる（<span class="math notranslate nohighlight">\(A = V\Lambda V^{\mathrm{T}}\)</span>、<span class="math notranslate nohighlight">\(V^{\mathrm{T}}V = I\)</span>）。また、対称行列の固有値は良条件で、<span class="math notranslate nohighlight">\(A\)</span> に誤差 <span class="math notranslate nohighlight">\(E\)</span>（対称）が加わっても、各固有値の変化は <span class="math notranslate nohighlight">\(\|E\|_2\)</span> 以下である。非対称行列の固有値は複素数になることがあり、固有値が行列の誤差に非常に敏感な場合もある（<a class="reference internal" href="#ch07-library"><span class="std std-numref">7.7 節</span></a>で述べる）。</p>
+</section>
+<section id="ch07-power">
+<span id="id3"></span><h2><span class="section-number">7.2. </span>べき乗法と収束の速さ<a class="headerlink" href="#ch07-power" title="Link to this heading"></a></h2>
+<p>固有値を 1 つ求める最も単純な方法は、ベクトルに <span class="math notranslate nohighlight">\(A\)</span> を繰り返しかける<strong>べき乗法</strong>（power method）である。<span class="math notranslate nohighlight">\(A\)</span> の固有値を絶対値の大きい順に <span class="math notranslate nohighlight">\(|\lambda_1| &gt; |\lambda_2| \ge \cdots \ge |\lambda_n|\)</span>、対応する固有ベクトルを <span class="math notranslate nohighlight">\(\bm{v}_i\)</span> とし、初期ベクトルを <span class="math notranslate nohighlight">\(\bm{x}_0 = \sum_i c_i\bm{v}_i\)</span>（<span class="math notranslate nohighlight">\(c_1 \ne 0\)</span>）と展開すると、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-power">
+<span class="eqno">(7.1)<a class="headerlink" href="#equation-eq-ch07-power" title="Link to this equation"></a></span>\[A^k\bm{x}_0 = \sum_{i=1}^{n} c_i\lambda_i^k\bm{v}_i = c_1\lambda_1^k\left(\bm{v}_1 + \sum_{i=2}^{n}\frac{c_i}{c_1}\left(\frac{\lambda_i}{\lambda_1}\right)^k\bm{v}_i\right)\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(|\lambda_i/\lambda_1| &lt; 1\)</span> なので括弧の中の第 2 項は 0 に近づき、<span class="math notranslate nohighlight">\(A^k\bm{x}_0\)</span> の向きは <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> に近づく。その速さは <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1|^k\)</span> で決まる 1 次収束である。<span class="math notranslate nohighlight">\(\lambda_1^k\)</span> は <span class="math notranslate nohighlight">\(k\)</span> とともに桁あふれやアンダーフローを起こすので、実際には毎回ベクトルを正規化する。固有値の近似には<strong>レイリー商</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-rayleigh">
+<span class="eqno">(7.2)<a class="headerlink" href="#equation-eq-ch07-rayleigh" title="Link to this equation"></a></span>\[\rho(\bm{x}) = \frac{\bm{x}^{\mathrm{T}}A\bm{x}}{\bm{x}^{\mathrm{T}}\bm{x}}\]</div>
+<p>を使う。<span class="math notranslate nohighlight">\(\bm{x}\)</span> が固有ベクトルなら <span class="math notranslate nohighlight">\(\rho(\bm{x})\)</span> はちょうど固有値になる。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 7.1 </span><span class="caption-text">power_method.py（べき乗法）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">power_method</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">x0</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">maxiter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EigenIteration</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;べき乗法で絶対値が最大の固有値と固有ベクトルを求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 正方行列。</span>
+<span class="linenos"> 6</span><span class="sd">        x0: 初期ベクトル（求めたい固有ベクトルの成分を含むこと）。</span>
+<span class="linenos"> 7</span><span class="sd">        maxiter: 反復回数の上限。</span>
+<span class="linenos"> 8</span><span class="sd">        tol: 相対残差 ||A x - λ x|| / |λ| がこれ未満になったら止める。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        固有値・固有ベクトルの近似と履歴。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">lam</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">lam</span><span class="p">]</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">maxiter</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="n">y</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">x</span>  <span class="c1"># 行列をかけると、絶対値の大きい固有値の成分ほど大きく増える</span>
+<span class="linenos">18</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># 桁あふれを防ぐため毎回正規化する</span>
+<span class="linenos">19</span>        <span class="n">lam</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span>
+<span class="linenos">21</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span> <span class="o">-</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lam</span><span class="p">):</span>  <span class="c1"># 残差で収束を判定する</span>
+<span class="linenos">22</span>            <span class="k">break</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">EigenIteration</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/999f7584cded4055adee749e065f1c4e/power_method.py"><code class="xref download docutils literal notranslate"><span class="pre">power_method.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>停止条件には、固有値の近似の変化量ではなく残差 <span class="math notranslate nohighlight">\(\|A\bm{x} - \lambda\bm{x}\|\)</span> を使った。収束が遅いときは、変化量が小さくても誤差は大きいことがあるからである（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。</p>
+<p><span class="math notranslate nohighlight">\(A\)</span> が対称なら、固有ベクトルの誤差が <span class="math notranslate nohighlight">\(\varepsilon\)</span> のときレイリー商の誤差は <span class="math notranslate nohighlight">\(O(\varepsilon^2)\)</span> になる。<span class="math notranslate nohighlight">\(\bm{x} = \bm{v}_1 + \varepsilon\bm{d}\)</span>（<span class="math notranslate nohighlight">\(\bm{d} \perp \bm{v}_1\)</span>、<span class="math notranslate nohighlight">\(\|\bm{v}_1\| = \|\bm{d}\| = 1\)</span>）とすると、固有ベクトルの直交性から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-rq-error">
+<span class="eqno">(7.3)<a class="headerlink" href="#equation-eq-ch07-rq-error" title="Link to this equation"></a></span>\[\rho(\bm{x}) - \lambda_1 = \frac{\lambda_1 + \varepsilon^2\bm{d}^{\mathrm{T}}A\bm{d}}{1 + \varepsilon^2} - \lambda_1 = \frac{\varepsilon^2(\bm{d}^{\mathrm{T}}A\bm{d} - \lambda_1)}{1 + \varepsilon^2}\]</div>
+<p>となり、1 次の項が消えるためである（<a class="reference internal" href="#ex-ch07-5"><span class="std std-ref">問 7.5</span></a>）。したがって、対称行列のべき乗法では、固有値の誤差は <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1|^{2k}\)</span> で減る。<a class="reference internal" href="#fig-ch07-power-convergence"><span class="std std-numref">図 7.1</span></a> は、<span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1| = 0.5, 0.8, 0.95\)</span> の対称行列でこれを確かめたものである。</p>
+<figure class="align-default" id="fig-ch07-power-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch07_power_convergence.svg"><img alt="_images/fig_ch07_power_convergence.svg" src="_images/fig_ch07_power_convergence.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.1 </span><span class="caption-text">べき乗法の固有値の誤差の推移（実線）と <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1|^{2k}\)</span> の目安（破線）</span><a class="headerlink" href="#fig-ch07-power-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>最初の数回は他の固有ベクトルの成分も含めて速く減るが、その後は破線と同じ傾きで減っている。<span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1| = 0.95\)</span> では 120 回反復しても誤差は約 <span class="math notranslate nohighlight">\(10^{-8}\)</span> にとどまる。べき乗法は、絶対値が最大の固有値が他から十分離れていなければ実用にならない。また、<span class="math notranslate nohighlight">\(|\lambda_1| = |\lambda_2|\)</span>（例えば <span class="math notranslate nohighlight">\(\lambda_2 = -\lambda_1\)</span> や複素共役の対）の場合は収束しない。初期ベクトルが偶然 <span class="math notranslate nohighlight">\(c_1 = 0\)</span> を満たすと理論上は <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> に収束しないが、実際には丸め誤差で <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> の成分が生じるので、乱数の初期ベクトルを使えば問題になることはまずない。</p>
+<p>べき乗法は、行列とベクトルの積しか使わないので、大規模な疎行列にも使える。ウェブページの重要度を評価する PageRank の計算が、巨大な疎行列へのべき乗法の有名な例である。</p>
+</section>
+<section id="ch07-inverse">
+<span id="id4"></span><h2><span class="section-number">7.3. </span>逆反復法とシフト<a class="headerlink" href="#ch07-inverse" title="Link to this heading"></a></h2>
+<p>べき乗法で求まるのは絶対値が最大の固有値だけである。そこで、<span class="math notranslate nohighlight">\(A\)</span> の代わりに別の行列にべき乗法を適用する。<span class="math notranslate nohighlight">\(A\bm{v} = \lambda\bm{v}\)</span> ならば、任意の数 <span class="math notranslate nohighlight">\(\sigma\)</span> について</p>
+<div class="math notranslate nohighlight">
+\[(A - \sigma I)^{-1}\bm{v} = \frac{1}{\lambda - \sigma}\bm{v}\]</div>
+<p>が成り立つ。つまり <span class="math notranslate nohighlight">\((A - \sigma I)^{-1}\)</span> は <span class="math notranslate nohighlight">\(A\)</span> と同じ固有ベクトルを持ち、固有値は <span class="math notranslate nohighlight">\(1/(\lambda_i - \sigma)\)</span> である。<span class="math notranslate nohighlight">\(\sigma\)</span> に最も近い固有値 <span class="math notranslate nohighlight">\(\lambda_J\)</span> に対して <span class="math notranslate nohighlight">\(1/|\lambda_J - \sigma|\)</span> が最大になるので、<span class="math notranslate nohighlight">\((A - \sigma I)^{-1}\)</span> にべき乗法を適用すれば <span class="math notranslate nohighlight">\(\lambda_J\)</span> とその固有ベクトルが求まる。これを<strong>シフト付き逆反復法</strong>（inverse iteration）、<span class="math notranslate nohighlight">\(\sigma\)</span> を<strong>シフト</strong>という。収束率は、<span class="math notranslate nohighlight">\(\sigma\)</span> に 2 番目に近い固有値を <span class="math notranslate nohighlight">\(\lambda_K\)</span> として</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-inverse-rate">
+<span class="eqno">(7.4)<a class="headerlink" href="#equation-eq-ch07-inverse-rate" title="Link to this equation"></a></span>\[\frac{|\lambda_J - \sigma|}{|\lambda_K - \sigma|}\]</div>
+<p>である。<span class="math notranslate nohighlight">\(\sigma\)</span> を <span class="math notranslate nohighlight">\(\lambda_J\)</span> に近く選ぶほど収束は速くなり、<span class="math notranslate nohighlight">\(\sigma = 0\)</span> なら絶対値が最小の固有値が求まる。逆行列は計算せず、<span class="math notranslate nohighlight">\((A - \sigma I)\bm{y} = \bm{x}_k\)</span> を解く。<span class="math notranslate nohighlight">\(\sigma\)</span> が一定なら LU 分解（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）を最初に 1 回だけ行い（<span class="math notranslate nohighlight">\(O(n^3)\)</span>）、各反復では前進・後退代入（<span class="math notranslate nohighlight">\(O(n^2)\)</span>）だけを行えばよい。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 7.2 </span><span class="caption-text">power_method.py（シフト付き逆反復法）</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">inverse_iteration</span><span class="p">(</span>
+<span class="linenos"> 2</span>    <span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x0</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">maxiter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span>
+<span class="linenos"> 3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EigenIteration</span><span class="p">:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;シフト付き逆反復法で σ に最も近い固有値と固有ベクトルを求める.</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    A - σI の LU 分解を最初に 1 回だけ計算し、各反復では前進・後退代入だけを行う。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Args:</span>
+<span class="linenos"> 9</span><span class="sd">        A: 正方行列。</span>
+<span class="linenos">10</span><span class="sd">        sigma: シフト（求めたい固有値の近くの値）。</span>
+<span class="linenos">11</span><span class="sd">        x0: 初期ベクトル。</span>
+<span class="linenos">12</span><span class="sd">        maxiter: 反復回数の上限。</span>
+<span class="linenos">13</span><span class="sd">        tol: 相対残差 ||A x - λ x|| / |λ| がこれ未満になったら止める。</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="sd">    Returns:</span>
+<span class="linenos">16</span><span class="sd">        固有値・固有ベクトルの近似と履歴。</span>
+<span class="linenos">17</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">18</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">19</span>    <span class="n">lu_piv</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">lu_factor</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">sigma</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<span class="linenos">20</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="n">lam</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">22</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">lam</span><span class="p">]</span>
+<span class="linenos">23</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">maxiter</span><span class="p">):</span>
+<span class="linenos">24</span>        <span class="n">y</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">lu_solve</span><span class="p">(</span><span class="n">lu_piv</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># (A - σI) y = x を解く = (A - σI)^{-1} をかける</span>
+<span class="linenos">25</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="n">lam</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">27</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span>
+<span class="linenos">28</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span> <span class="o">-</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lam</span><span class="p">):</span>  <span class="c1"># 残差で収束を判定する</span>
+<span class="linenos">29</span>            <span class="k">break</span>
+<span class="linenos">30</span>    <span class="k">return</span> <span class="n">EigenIteration</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\sigma\)</span> が固有値に非常に近いと <span class="math notranslate nohighlight">\(A - \sigma I\)</span> は特異に近く、連立方程式の解 <span class="math notranslate nohighlight">\(\bm{y}\)</span> は大きな誤差を含む。しかし、その誤差はほとんど求めたい固有ベクトルの方向を向いているので、正規化した後の方向はむしろ正確になる。逆反復法では、悪条件な連立方程式が害にならず、かえって役に立つ。</p>
+</section>
+<section id="ch07-rqi">
+<span id="id5"></span><h2><span class="section-number">7.4. </span>レイリー商とレイリー商反復<a class="headerlink" href="#ch07-rqi" title="Link to this heading"></a></h2>
+<p>逆反復法の収束率 <a class="reference internal" href="#equation-eq-ch07-inverse-rate">(7.4)</a> から、シフトを固有値に近づけるほど速く収束する。そこで、反復のたびに、その時点で最良の固有値の近似であるレイリー商をシフトに使う方法が考えられる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-rqi">
+<span class="eqno">(7.5)<a class="headerlink" href="#equation-eq-ch07-rqi" title="Link to this equation"></a></span>\[\mu_k = \rho(\bm{x}_k), \quad (A - \mu_k I)\bm{y} = \bm{x}_k, \quad \bm{x}_{k+1} = \frac{\bm{y}}{\|\bm{y}\|}\]</div>
+<p>これを<strong>レイリー商反復</strong>（Rayleigh quotient iteration）という。固有ベクトルの誤差を <span class="math notranslate nohighlight">\(\varepsilon_k\)</span> とすると、対称行列ではレイリー商の誤差が <span class="math notranslate nohighlight">\(O(\varepsilon_k^2)\)</span>（式 <a class="reference internal" href="#equation-eq-ch07-rq-error">(7.3)</a>）なので、収束率 <a class="reference internal" href="#equation-eq-ch07-inverse-rate">(7.4)</a> の分子が <span class="math notranslate nohighlight">\(O(\varepsilon_k^2)\)</span> になり、<span class="math notranslate nohighlight">\(\varepsilon_{k+1} = O(\varepsilon_k^3)\)</span> となる。つまり <strong>3 次収束</strong>する（非対称行列では 2 次収束）。その代わり、シフトが毎回変わるので LU 分解を毎回やり直す必要があり、1 回の手間は <span class="math notranslate nohighlight">\(O(n^3)\)</span>（密行列の場合）になる。また、どの固有値に収束するかは初期ベクトルで決まり、事前には指定できない。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 7.3 </span><span class="caption-text">power_method.py（レイリー商反復）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">rayleigh_quotient_iteration</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">x0</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">maxiter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-14</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EigenIteration</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;レイリー商反復: シフトを毎回レイリー商に取り替える逆反復法.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 対称行列。</span>
+<span class="linenos"> 6</span><span class="sd">        x0: 初期ベクトル。</span>
+<span class="linenos"> 7</span><span class="sd">        maxiter: 反復回数の上限。</span>
+<span class="linenos"> 8</span><span class="sd">        tol: 相対残差 ||A x - μ x|| / |μ| がこれ未満になったら止める。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        固有値・固有ベクトルの近似と履歴。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">14</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">mu</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">mu</span><span class="p">]</span>
+<span class="linenos">17</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">maxiter</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">mu</span><span class="p">):</span>
+<span class="linenos">19</span>            <span class="k">break</span>
+<span class="linenos">20</span>        <span class="c1"># A - μI は解に近づくほど特異に近づくが、解ける限り方向は正しく求まる</span>
+<span class="linenos">21</span>        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">22</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="n">mu</span> <span class="o">=</span> <span class="n">rayleigh_quotient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+<span class="linenos">25</span>    <span class="k">return</span> <span class="n">EigenIteration</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">history</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>固有値が 10, 9, 5, 3, 2, 1 の対称行列で 3 つの方法を比べた結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>固有値: [10.  9.  5.  3.  2.  1.]
+
+べき乗法: λ ≈ 10.000000000000000、反復 216 回（|λ2/λ1| = 0.90）
+逆反復法（σ = 9.8）: λ ≈ 9.999999999999998、反復 17 回（|λ1 - σ| / |λ2 - σ| = 0.25）
+逆反復法（σ = 4.6）: λ ≈ 5.000000000000001、反復 14 回（|λ3 - σ| / |λ4 - σ| = 0.25）
+レイリー商反復: λ ≈ 5.000000000000000、反復 5 回
+
+レイリー商反復の固有値の近似と、収束先の固有値 5 との差:
+  k = 0: μ = 4.343852763428370、誤差 6.561e-01
+  k = 1: μ = 4.288638183679910、誤差 7.114e-01
+  k = 2: μ = 4.899839264104550、誤差 1.002e-01
+  k = 3: μ = 4.999882363348297、誤差 1.176e-04
+  k = 4: μ = 4.999999999999823、誤差 1.767e-13
+  k = 5: μ = 5.000000000000000、誤差 0.000e+00
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch07-methods">
+<a class="reference internal image-reference" href="_images/fig_ch07_methods.svg"><img alt="_images/fig_ch07_methods.svg" src="_images/fig_ch07_methods.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.2 </span><span class="caption-text">べき乗法・逆反復法・レイリー商反復の固有値の誤差の推移</span><a class="headerlink" href="#fig-ch07-methods" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>べき乗法は <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1| = 0.9\)</span> のため 216 回かかる。シフト <span class="math notranslate nohighlight">\(\sigma = 9.8\)</span> の逆反復法では収束率が <span class="math notranslate nohighlight">\(0.2/0.8 = 0.25\)</span> に改善され、17 回で済む。<span class="math notranslate nohighlight">\(\sigma = 4.6\)</span> とすると、べき乗法では求められない内側の固有値 5 が 14 回で求まる。レイリー商反復は、初期ベクトル <span class="math notranslate nohighlight">\((1, 1, \dots, 1)\)</span> から出発して固有値 5 に収束した。誤差は <span class="math notranslate nohighlight">\(10^{-1} \to 10^{-4} \to 10^{-13}\)</span> と、桁数がほぼ 3 倍ずつ増えており、3 次収束の様子がはっきり分かる（<a class="reference internal" href="#fig-ch07-methods"><span class="std std-numref">図 7.2</span></a> の赤線）。</p>
+</section>
+<section id="qr">
+<span id="ch07-householder"></span><h2><span class="section-number">7.5. </span>ハウスホルダー変換と QR 分解<a class="headerlink" href="#qr" title="Link to this heading"></a></h2>
+<p>ここまでの方法は固有値を 1 つずつ求めるものだった。すべての固有値をまとめて求める標準的な方法が次節の QR 法であり、その部品が <strong>QR 分解</strong> <span class="math notranslate nohighlight">\(A = QR\)</span>（<span class="math notranslate nohighlight">\(Q\)</span> は直交行列、<span class="math notranslate nohighlight">\(R\)</span> は上三角行列）である。QR 分解は最小二乗法（<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）でも中心的な役割を果たす。QR 分解の計算法として、列ベクトルを順に直交化するグラム・シュミット法がよく知られているが、数値計算では丸め誤差で直交性が失われやすい。そこで、直交行列を左から次々にかけて <span class="math notranslate nohighlight">\(A\)</span> を上三角行列に変形する方法を使う。</p>
+<section id="id6">
+<h3><span class="section-number">7.5.1. </span>ハウスホルダー変換<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>零でないベクトル <span class="math notranslate nohighlight">\(\bm{v}\)</span> に対して</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-householder">
+<span class="eqno">(7.6)<a class="headerlink" href="#equation-eq-ch07-householder" title="Link to this equation"></a></span>\[H = I - \frac{2\bm{v}\bm{v}^{\mathrm{T}}}{\bm{v}^{\mathrm{T}}\bm{v}}\]</div>
+<p>で定まる行列を<strong>ハウスホルダー変換</strong>（Householder transformation、ハウスホルダー行列）という。<span class="math notranslate nohighlight">\(H\)</span> は対称（<span class="math notranslate nohighlight">\(H^{\mathrm{T}} = H\)</span>）で直交（<span class="math notranslate nohighlight">\(H^{\mathrm{T}}H = I\)</span>）である。幾何学的には、<span class="math notranslate nohighlight">\(\bm{v}\)</span> に垂直な超平面を鏡とする<strong>鏡映</strong>を表す。実際、<span class="math notranslate nohighlight">\(\bm{v}\)</span> 方向の成分は符号が反転し（<span class="math notranslate nohighlight">\(H\bm{v} = -\bm{v}\)</span>）、<span class="math notranslate nohighlight">\(\bm{v}\)</span> に垂直な成分はそのまま残る。</p>
+<p>QR 分解に使うのは、与えられたベクトル <span class="math notranslate nohighlight">\(\bm{x}\)</span> を第 1 座標軸 <span class="math notranslate nohighlight">\(\bm{e}_1\)</span> の方向に移す鏡映である。鏡映は長さを保つので、行き先は <span class="math notranslate nohighlight">\(\pm\|\bm{x}\|\bm{e}_1\)</span> のどちらかである。<span class="math notranslate nohighlight">\(\bm{x}\)</span> を <span class="math notranslate nohighlight">\(\bm{y}\)</span> に移す鏡の法線は <span class="math notranslate nohighlight">\(\bm{x} - \bm{y}\)</span> の方向なので、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-householder-v">
+<span class="eqno">(7.7)<a class="headerlink" href="#equation-eq-ch07-householder-v" title="Link to this equation"></a></span>\[\bm{v} = \bm{x} + \sign(x_1)\|\bm{x}\|\bm{e}_1 \quad \Longrightarrow \quad H\bm{x} = -\sign(x_1)\|\bm{x}\|\bm{e}_1\]</div>
+<p>とする（<span class="math notranslate nohighlight">\(\sign(0) = 1\)</span> とする）。<a class="reference internal" href="#fig-ch07-householder"><span class="std std-numref">図 7.3</span></a> は 2 次元でのこの様子である。</p>
+<figure class="align-default" id="fig-ch07-householder">
+<a class="reference internal image-reference" href="_images/fig_ch07_householder.svg"><img alt="_images/fig_ch07_householder.svg" src="_images/fig_ch07_householder.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.3 </span><span class="caption-text">ハウスホルダー変換：<span class="math notranslate nohighlight">\(\bm{v}\)</span> に垂直な直線を鏡として <span class="math notranslate nohighlight">\(\bm{x}\)</span> を <span class="math notranslate nohighlight">\(-\|\bm{x}\|\bm{e}_1\)</span> に移す</span><a class="headerlink" href="#fig-ch07-householder" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>符号を <span class="math notranslate nohighlight">\(x_1\)</span> と同じに選ぶのは、<span class="math notranslate nohighlight">\(\bm{v}\)</span> の第 1 成分 <span class="math notranslate nohighlight">\(x_1 + \sign(x_1)\|\bm{x}\|\)</span> で同符号の数の足し算にするためである。逆の符号を選ぶと、<span class="math notranslate nohighlight">\(\bm{x}\)</span> がもともと <span class="math notranslate nohighlight">\(\bm{e}_1\)</span> 方向に近い場合に <span class="math notranslate nohighlight">\(x_1 - \|\bm{x}\|\)</span> が桁落ち（<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）を起こし、<span class="math notranslate nohighlight">\(\bm{v}\)</span> の向きが不正確になる（<a class="reference internal" href="#ex-ch07-2"><span class="std std-ref">問 7.2</span></a>）。</p>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 7.4 </span><span class="caption-text">householder_qr.py（ハウスホルダーベクトル）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">householder_vector</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;H x = -sign(x_1) ||x|| e_1 となるハウスホルダー変換 H = I - 2 v v^T / (v^T v) の v を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    v = x + sign(x_1) ||x|| e_1 とする。符号を x_1 と同じにするのは、v_1 の計算で桁落ちを避けるため。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        x: 零でないベクトル。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        ハウスホルダーベクトル v（正規化はしない）。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">13</span>    <span class="n">s</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+<span class="linenos">14</span>    <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">s</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">v</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id7">
+<h3><span class="section-number">7.5.2. </span>ハウスホルダー変換による QR 分解<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(m \times n\)</span> 行列 <span class="math notranslate nohighlight">\(A\)</span>（<span class="math notranslate nohighlight">\(m \ge n\)</span>）の第 1 列に <span class="math notranslate nohighlight">\(H_1\)</span> をかけると、第 1 列の対角より下が 0 になる。次に、第 2 行以下・第 2 列以降の部分行列の第 1 列に同じ操作を行う <span class="math notranslate nohighlight">\(H_2\)</span>（左上の 1 行 1 列は単位行列）をかける。これを繰り返すと</p>
+<div class="math notranslate nohighlight">
+\[H_n \cdots H_2 H_1 A = R \quad \Longrightarrow \quad A = QR, \quad Q = H_1 H_2 \cdots H_n\]</div>
+<p>となる（各 <span class="math notranslate nohighlight">\(H_k\)</span> は対称な直交行列なので逆行列は自分自身）。実装では <span class="math notranslate nohighlight">\(H_k\)</span> を行列として作らず、<span class="math notranslate nohighlight">\(H\bm{y} = \bm{y} - \bm{v}(2\bm{v}^{\mathrm{T}}\bm{y}/\bm{v}^{\mathrm{T}}\bm{v})\)</span> の形で部分行列に作用させる。こうすると 1 段あたりの手間は部分行列の大きさに比例し、全体の計算量は約 <span class="math notranslate nohighlight">\(2mn^2 - 2n^3/3\)</span> 回の浮動小数点演算になる。</p>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 7.5 </span><span class="caption-text">householder_qr.py（ハウスホルダー変換による QR 分解）</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">householder_qr</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ハウスホルダー変換を左から順にかけて A = QR と分解する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: m x n 行列（m &gt;= n）。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Returns:</span>
+<span class="linenos"> 8</span><span class="sd">        直交行列 Q（m x m）と上三角行列 R（m x n）の組。</span>
+<span class="linenos"> 9</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span>
+<span class="linenos">11</span>    <span class="n">R</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">12</span>    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)):</span>
+<span class="linenos">14</span>        <span class="n">v</span> <span class="o">=</span> <span class="n">householder_vector</span><span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">])</span>
+<span class="linenos">15</span>        <span class="n">vv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span> <span class="o">@</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">16</span>        <span class="k">if</span> <span class="n">vv</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">17</span>            <span class="k">continue</span>  <span class="c1"># 列がすでに零なら変換は不要</span>
+<span class="linenos">18</span>        <span class="c1"># H を行列として作らずに、R の右下の部分 R[k:, k:] へ H = I - 2 v v^T / (v^T v) をかける</span>
+<span class="linenos">19</span>        <span class="n">R</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">v</span> <span class="o">/</span> <span class="n">vv</span><span class="p">,</span> <span class="n">v</span> <span class="o">@</span> <span class="n">R</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">:])</span>
+<span class="linenos">20</span>        <span class="n">R</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># 丸め誤差で残る小さな値を零にする</span>
+<span class="linenos">21</span>        <span class="c1"># Q = H_1 H_2 ... H_k を右からかけて累積する</span>
+<span class="linenos">22</span>        <span class="n">Q</span><span class="p">[:,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">Q</span><span class="p">[:,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">@</span> <span class="n">v</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">v</span> <span class="o">/</span> <span class="n">vv</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">Q</span><span class="p">,</span> <span class="n">R</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7c292133ef5332976c7901201593ef90/householder_qr.py"><code class="xref download docutils literal notranslate"><span class="pre">householder_qr.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x = [3. 1. 5. 1.]、||x|| = 6.0
+H x = [-6.  0.  0.  0.]
+
+6 x 4 の乱数行列の QR 分解:
+  ||A - QR||_2 / ||A||_2 = 4.033e-16
+  ||Q^T Q - I||_2       = 7.370e-16
+  R の対角成分: [-1.271228  0.803767  1.707698 -1.592635]
+  numpy.linalg.qr の R の対角成分: [-1.271228  0.803767  1.707698 -1.592635]
+
+ヒルベルト行列での直交性 ||Q^T Q - I||_2 の比較:
+   n        条件数        ハウスホルダー          グラム・シュミット
+   4   1.55e+04       4.79e-16           1.91e-11
+   6   1.50e+07       7.91e-16           2.66e-04
+   8   1.53e+10       7.85e-16           1.03e+00
+  10   1.60e+13       1.16e-15           3.00e+00
+  12   1.62e+16       1.16e-15           5.00e+00
+</pre></div>
+</div>
+<p>最初の例では <span class="math notranslate nohighlight">\(\bm{x} = (3, 1, 5, 1)\)</span>（<span class="math notranslate nohighlight">\(\|\bm{x}\| = 6\)</span>）が <span class="math notranslate nohighlight">\((-6, 0, 0, 0)\)</span> に移っている。乱数行列の QR 分解では、<span class="math notranslate nohighlight">\(A - QR\)</span> も <span class="math notranslate nohighlight">\(Q^{\mathrm{T}}Q - I\)</span> も計算機イプシロン程度で、<code class="docutils literal notranslate"><span class="pre">numpy.linalg.qr</span></code> の <span class="math notranslate nohighlight">\(R\)</span> の対角成分と一致した（一般には QR 分解は行の符号の選び方の分だけ一意でないので、符号が異なることもある）。最後の表は、悪条件なヒルベルト行列で直交性を比べたものである。古典的グラム・シュミット法では、条件数が大きくなるにつれて <span class="math notranslate nohighlight">\(\|Q^{\mathrm{T}}Q - I\|_2\)</span> が増え、<span class="math notranslate nohighlight">\(n \ge 8\)</span> では <span class="math notranslate nohighlight">\(Q\)</span> の列はもはや直交していない（誤差が 1 以上）。ハウスホルダー変換では、条件数が <span class="math notranslate nohighlight">\(10^{16}\)</span> に達しても直交性は計算機イプシロンの数倍に保たれる。ハウスホルダー変換は直交行列をかけるだけなので、誤差が拡大されない。これが、固有値計算や最小二乗法でハウスホルダー変換が使われる理由である。</p>
+</section>
+</section>
+<section id="ch07-qr-algorithm">
+<span id="id8"></span><h2><span class="section-number">7.6. </span>QR 法の考え方<a class="headerlink" href="#ch07-qr-algorithm" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3><span class="section-number">7.6.1. </span>相似変換と QR 法<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>正則な行列 <span class="math notranslate nohighlight">\(S\)</span> による<strong>相似変換</strong> <span class="math notranslate nohighlight">\(S^{-1}AS\)</span> は固有値を変えない。固有値が読み取れる形（三角行列や対角行列）まで相似変換で <span class="math notranslate nohighlight">\(A\)</span> を変形できれば、固有値が求まる。直交行列 <span class="math notranslate nohighlight">\(Q\)</span> による相似変換 <span class="math notranslate nohighlight">\(Q^{\mathrm{T}}AQ\)</span> は、対称性を保ち、誤差を拡大しないので数値計算に適している。<strong>QR 法</strong>（QR algorithm）は、次の操作を繰り返す。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-qr">
+<span class="eqno">(7.8)<a class="headerlink" href="#equation-eq-ch07-qr" title="Link to this equation"></a></span>\[A_0 = A, \quad A_k = Q_k R_k \ (\text{QR decomposition}), \quad A_{k+1} = R_k Q_k\]</div>
+<p><span class="math notranslate nohighlight">\(R_k = Q_k^{\mathrm{T}}A_k\)</span> なので <span class="math notranslate nohighlight">\(A_{k+1} = Q_k^{\mathrm{T}}A_kQ_k\)</span> であり、<span class="math notranslate nohighlight">\(A_k\)</span> はすべて <span class="math notranslate nohighlight">\(A\)</span> と相似である。固有値の絶対値がすべて異なる対称行列なら、<span class="math notranslate nohighlight">\(A_k\)</span> は対角行列に収束し、対角成分に固有値が絶対値の大きい順に並ぶ。副対角成分 <span class="math notranslate nohighlight">\(a^{(k)}_{i+1,i}\)</span> は <span class="math notranslate nohighlight">\(|\lambda_{i+1}/\lambda_i|^k\)</span> に比例して 0 に近づく。この収束の仕方はべき乗法とよく似ている。実際、<span class="math notranslate nohighlight">\(Q_0Q_1\cdots Q_{k-1}\)</span> の列は、<span class="math notranslate nohighlight">\(n\)</span> 本のベクトルに同時にべき乗法を適用し、毎回グラム・シュミット法で互いに直交化したもの（同時反復法）と一致する。第 1 列はべき乗法で <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> に、第 2 列は <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> と直交する空間でのべき乗法で <span class="math notranslate nohighlight">\(\bm{v}_2\)</span> に、という具合に収束していく。</p>
+<p>固有値 6, 5, 4, 3, 2, 1 の <span class="math notranslate nohighlight">\(6 \times 6\)</span> 対称行列で確かめる。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 7.6 </span><span class="caption-text">qr_algorithm.py（シフトなし QR 法）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">qr_unshifted</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;シフトなしの QR 法: A_k = Q_k R_k, A_{k+1} = R_k Q_k を決まった回数だけ繰り返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 正方行列。</span>
+<span class="linenos"> 6</span><span class="sd">        iterations: 反復回数。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        最後の A_k と、各反復の副対角成分の絶対値 |a_{i+1,i}| の履歴の組。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">Ak</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">12</span>    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Ak</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))]</span>
+<span class="linenos">13</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="n">Q</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">householder_qr</span><span class="p">(</span><span class="n">Ak</span><span class="p">)</span>
+<span class="linenos">15</span>        <span class="n">Ak</span> <span class="o">=</span> <span class="n">R</span> <span class="o">@</span> <span class="n">Q</span>  <span class="c1"># = Q^T A_k Q（相似変換なので固有値は変わらない）</span>
+<span class="linenos">16</span>        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">Ak</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">Ak</span><span class="p">,</span> <span class="n">history</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-default" id="fig-ch07-qr-matrix">
+<a class="reference internal image-reference" href="_images/fig_ch07_qr_matrix.png"><img alt="_images/fig_ch07_qr_matrix.png" src="_images/fig_ch07_qr_matrix.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.4 </span><span class="caption-text">QR 法による行列の変化（成分の絶対値、対数目盛）。左から元の行列、三重対角化後、QR 法 10 回後、50 回後</span><a class="headerlink" href="#fig-ch07-qr-matrix" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch07-qr-matrix"><span class="std std-numref">図 7.4</span></a> の右の 2 つが QR 法の途中の行列である（ここでは次に述べる三重対角化をした行列から始めている）。50 回後には副対角成分がほぼ消え、対角成分が固有値になっている。<a class="reference internal" href="#fig-ch07-qr-convergence"><span class="std std-numref">図 7.5</span></a> の左は副対角成分の推移で、破線の <span class="math notranslate nohighlight">\(|\lambda_{i+1}/\lambda_i|^k\)</span> とよく合っている。比が <span class="math notranslate nohighlight">\(5/6\)</span> の <span class="math notranslate nohighlight">\(a_{21}\)</span> が最も遅く、計算機イプシロン程度になるまでに約 200 回かかる。シフトなしの QR 法は、べき乗法と同じく、近い固有値があると非常に遅い。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">7.6.2. </span>ヘッセンベルグ化<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>QR 法を密行列にそのまま適用すると、1 回の QR 分解に <span class="math notranslate nohighlight">\(O(n^3)\)</span> の手間がかかり、それを多数回繰り返すことになる。そこで、まず相似変換で<strong>上ヘッセンベルグ行列</strong>（副対角より下が 0、つまり <span class="math notranslate nohighlight">\(i &gt; j + 1\)</span> で <span class="math notranslate nohighlight">\(a_{ij} = 0\)</span>）に変形しておく。ハウスホルダー変換を左から <span class="math notranslate nohighlight">\(P_k\)</span> として、右から同じ <span class="math notranslate nohighlight">\(P_k\)</span> としてかける（<span class="math notranslate nohighlight">\(P_kAP_k\)</span>、<span class="math notranslate nohighlight">\(P_k^{-1} = P_k\)</span>）と、第 <span class="math notranslate nohighlight">\(k\)</span> 列の副対角より下を 0 にできる。<span class="math notranslate nohighlight">\(P_k\)</span> は第 <span class="math notranslate nohighlight">\(k+1\)</span> 行以降にしか作用しないように選ぶので、右からかけても第 <span class="math notranslate nohighlight">\(k\)</span> 列の 0 は壊れない（三角行列まで消そうとすると、右からかけたときに壊れてしまう。上三角行列への相似変換が有限回でできないのは、固有値を有限回の演算で求められないことと整合する）。</p>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 7.7 </span><span class="caption-text">qr_algorithm.py（ハウスホルダー変換によるヘッセンベルグ化）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">hessenberg_reduction</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ハウスホルダー変換による相似変換で上ヘッセンベルグ行列 H = Q^T A Q を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    対称行列なら H は三重対角行列になる。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        A: 正方行列。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        上ヘッセンベルグ行列 H と直交行列 Q の組（A = Q H Q^T）。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">13</span>    <span class="n">H</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">14</span>    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="n">v</span> <span class="o">=</span> <span class="n">householder_vector</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="p">])</span>  <span class="c1"># 第 k 列の対角より 2 つ以上下を零にする</span>
+<span class="linenos">17</span>        <span class="n">vv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span> <span class="o">@</span> <span class="n">v</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="k">if</span> <span class="n">vv</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">19</span>            <span class="k">continue</span>
+<span class="linenos">20</span>        <span class="n">w</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">v</span> <span class="o">/</span> <span class="n">vv</span>
+<span class="linenos">21</span>        <span class="c1"># 相似変換 H &lt;- P H P（P = I - 2 v v^T / v^T v は対称な直交行列）</span>
+<span class="linenos">22</span>        <span class="n">H</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="o">@</span> <span class="n">H</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:])</span>  <span class="c1"># 左から P をかける</span>
+<span class="linenos">23</span>        <span class="n">H</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">H</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">@</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>  <span class="c1"># 右から P をかける</span>
+<span class="linenos">24</span>        <span class="n">H</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos">25</span>        <span class="n">Q</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">Q</span><span class="p">[:,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">@</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+<span class="linenos">26</span>    <span class="k">return</span> <span class="n">H</span><span class="p">,</span> <span class="n">Q</span>
+</pre></div>
+</div>
+</div>
+<p>ヘッセンベルグ化の手間は <span class="math notranslate nohighlight">\(O(n^3)\)</span> だが、1 回だけでよい。上ヘッセンベルグ行列は QR 法の 1 回の操作で形が保たれ、そのうえ QR 分解をギブンス回転（2 行だけに作用する回転）で <span class="math notranslate nohighlight">\(O(n^2)\)</span> の手間で計算できる。さらに、<strong>対称行列をヘッセンベルグ化すると三重対角行列になり</strong>、QR 法の 1 回の手間は <span class="math notranslate nohighlight">\(O(n)\)</span> まで下がる。サンプルの実行結果の先頭に、三重対角化した行列を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>三重対角化した行列 H = Q^T A Q:
+[[ 5.2117  0.9567  0.      0.      0.      0.    ]
+ [ 0.9567  3.2248  1.6338  0.      0.      0.    ]
+ [ 0.      1.6338  4.0643  0.9361  0.      0.    ]
+ [ 0.      0.      0.9361  2.2768 -1.3088  0.    ]
+ [ 0.      0.      0.     -1.3088  3.2213  0.0537]
+ [ 0.      0.      0.      0.      0.0537  3.0012]]
+||A - Q H Q^T||_2 = 1.965e-15
+
+シフトなし QR 法  10 回: 対角成分 [5.9698 5.03   3.9919 3.0082 2.     1.    ]、副対角成分の最大値 1.71e-01
+シフトなし QR 法  50 回: 対角成分 [6. 5. 4. 3. 2. 1.]、副対角成分の最大値 1.20e-04
+シフトなし QR 法 200 回: 対角成分 [6. 5. 4. 3. 2. 1.]、副対角成分の最大値 1.59e-16
+
+ウィルキンソンのシフト付き QR 法（求まった順）:
+  λ = 3.000000000000002（反復 3 回）
+  λ = 4.000000000000000（反復 2 回）
+  λ = 1.999999999999999（反復 3 回）
+  λ = 1.000000000000002（反復 2 回）
+  λ = 4.999999999999997（反復 1 回）
+  λ = 5.999999999999992（反復 0 回）
+  反復回数の合計: 11
+  numpy.linalg.eigvalsh との差の最大値: 3.331e-15
+
+B = [[0, 1], [1, 0]]:
+  右下の成分をシフト: 副対角成分 1.000（20 回で収束せず）
+  ウィルキンソンのシフト: 反復 1 回で λ = [-1.0, 0.9999999999999993]
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3><span class="section-number">7.6.3. </span>シフトと減次<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>収束を速めるには、逆反復法と同じくシフトを使う。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-shifted-qr">
+<span class="eqno">(7.9)<a class="headerlink" href="#equation-eq-ch07-shifted-qr" title="Link to this equation"></a></span>\[A_k - \mu_k I = Q_kR_k, \quad A_{k+1} = R_kQ_k + \mu_k I\]</div>
+<p>これも <span class="math notranslate nohighlight">\(A_{k+1} = Q_k^{\mathrm{T}}A_kQ_k\)</span> を満たす相似変換である。シフトを使うと、右下の副対角成分 <span class="math notranslate nohighlight">\(a^{(k)}_{n,n-1}\)</span> は 1 回あたりおよそ <span class="math notranslate nohighlight">\(|\lambda_n - \mu|/|\lambda_{n-1} - \mu|\)</span> 倍になる（<span class="math notranslate nohighlight">\(\lambda_n\)</span> は <span class="math notranslate nohighlight">\(\mu\)</span> に最も近い固有値）。対称行列では、<span class="math notranslate nohighlight">\((A_k - \mu I)^{-1} = R_k^{-1}Q_k^{\mathrm{T}} = Q_kR_k^{-\mathrm{T}}\)</span> で <span class="math notranslate nohighlight">\(R_k^{-\mathrm{T}}\)</span> が下三角行列であることから、<span class="math notranslate nohighlight">\((A_k - \mu I)^{-1}\bm{e}_n\)</span> は <span class="math notranslate nohighlight">\(Q_k\)</span> の最後の列に比例する。つまり、シフト付き QR 法の 1 回は、最後の座標について見るとシフト <span class="math notranslate nohighlight">\(\mu\)</span> の逆反復法を 1 回行ったことに相当する。したがって、シフトをうまく選べば逆反復法やレイリー商反復と同じ速い収束が得られる。</p>
+<p>シフトとして右下の対角成分 <span class="math notranslate nohighlight">\(\mu_k = a^{(k)}_{nn}\)</span> を使うと、対称行列では 3 次収束する（レイリー商反復に対応する）。ただし、これは失敗することがある。例えば <span class="math notranslate nohighlight">\(B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> では <span class="math notranslate nohighlight">\(\mu = 0\)</span> となり、<span class="math notranslate nohighlight">\(B\)</span> 自身が直交行列なので <span class="math notranslate nohighlight">\(Q = B\)</span>、<span class="math notranslate nohighlight">\(R = I\)</span>、<span class="math notranslate nohighlight">\(RQ = B\)</span> と何も変わらない（実行結果の最後の 3 行）。そこで、右下の <span class="math notranslate nohighlight">\(2 \times 2\)</span> の部分行列の固有値のうち <span class="math notranslate nohighlight">\(a_{nn}\)</span> に近いほうをシフトにする<strong>ウィルキンソンのシフト</strong>（Wilkinson shift）を使う。対称な三重対角行列では、ウィルキンソンのシフトの QR 法は必ず収束し、通常は 3 次収束することが知られている。</p>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 7.8 </span><span class="caption-text">qr_algorithm.py（ウィルキンソンのシフト）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">wilkinson_shift</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;2 x 2 の対称行列 [[a, b], [b, c]] の固有値のうち c に近いほう（ウィルキンソンのシフト）.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        a: 左上の成分。</span>
+<span class="linenos"> 6</span><span class="sd">        b: 非対角成分。</span>
+<span class="linenos"> 7</span><span class="sd">        c: 右下の成分。</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="sd">    Returns:</span>
+<span class="linenos">10</span><span class="sd">        シフトの値。</span>
+<span class="linenos">11</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">12</span>    <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+<span class="linenos">13</span>    <span class="n">s</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">s</span> <span class="o">*</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">b</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<p>右下の副対角成分が十分小さくなったら 0 とみなし、<span class="math notranslate nohighlight">\(a_{nn}\)</span> を固有値として取り出して、最後の行と列を除いた <span class="math notranslate nohighlight">\((n-1) \times (n-1)\)</span> の行列で続ける。これを<strong>減次</strong>（デフレーション、deflation）という。</p>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 7.9 </span><span class="caption-text">qr_algorithm.py（シフト付き QR 法と減次）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">qr_shifted_symmetric</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">shift</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;wilkinson&quot;</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-14</span><span class="p">,</span>
+<span class="linenos"> 2</span>                         <span class="n">maxiter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShiftedQRResult</span><span class="p">:</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;三重対角化してからシフト付き QR 法と減次（デフレーション）で対称行列の固有値を求める.</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    Args:</span>
+<span class="linenos"> 6</span><span class="sd">        A: 対称行列。</span>
+<span class="linenos"> 7</span><span class="sd">        shift: &quot;wilkinson&quot;（ウィルキンソンのシフト）または &quot;rayleigh&quot;（右下の対角成分をシフトにする）。</span>
+<span class="linenos"> 8</span><span class="sd">        tol: 副対角成分がこの相対値未満になったら零とみなして減次する。</span>
+<span class="linenos"> 9</span><span class="sd">        maxiter: 固有値 1 つあたりの反復回数の上限。</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        固有値・反復回数・副対角成分の履歴。</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">H</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">hessenberg_reduction</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">ShiftedQRResult</span><span class="p">()</span>
+<span class="linenos">16</span>    <span class="n">m</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">17</span>    <span class="k">while</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">18</span>        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">19</span>        <span class="k">while</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="n">maxiter</span><span class="p">:</span>
+<span class="linenos">20</span>            <span class="n">sub</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">])</span>
+<span class="linenos">21</span>            <span class="n">result</span><span class="o">.</span><span class="n">last_subdiag</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sub</span><span class="p">))</span>
+<span class="linenos">22</span>            <span class="k">if</span> <span class="n">sub</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">])):</span>
+<span class="linenos">23</span>                <span class="k">break</span>
+<span class="linenos">24</span>            <span class="k">if</span> <span class="n">shift</span> <span class="o">==</span> <span class="s2">&quot;wilkinson&quot;</span><span class="p">:</span>
+<span class="linenos">25</span>                <span class="n">mu</span> <span class="o">=</span> <span class="n">wilkinson_shift</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">],</span> <span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">2</span><span class="p">],</span> <span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">26</span>            <span class="k">else</span><span class="p">:</span>
+<span class="linenos">27</span>                <span class="n">mu</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="linenos">28</span>            <span class="n">Im</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="linenos">29</span>            <span class="n">Q</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">householder_qr</span><span class="p">(</span><span class="n">H</span><span class="p">[:</span><span class="n">m</span><span class="p">,</span> <span class="p">:</span><span class="n">m</span><span class="p">]</span> <span class="o">-</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">Im</span><span class="p">)</span>
+<span class="linenos">30</span>            <span class="n">H</span><span class="p">[:</span><span class="n">m</span><span class="p">,</span> <span class="p">:</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">R</span> <span class="o">@</span> <span class="n">Q</span> <span class="o">+</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">Im</span>
+<span class="linenos">31</span>            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">32</span>        <span class="n">result</span><span class="o">.</span><span class="n">eigenvalues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]))</span>  <span class="c1"># 右下の成分が固有値に収束した</span>
+<span class="linenos">33</span>        <span class="n">result</span><span class="o">.</span><span class="n">iterations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="n">m</span> <span class="o">-=</span> <span class="mi">1</span>  <span class="c1"># 最後の行と列を取り除いて小さな行列で続ける</span>
+<span class="linenos">35</span>    <span class="n">result</span><span class="o">.</span><span class="n">eigenvalues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]))</span>
+<span class="linenos">36</span>    <span class="n">result</span><span class="o">.</span><span class="n">iterations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">37</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/eda819c307362f760e9423a9e0b9ae28/qr_algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">qr_algorithm.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<figure class="align-default" id="fig-ch07-qr-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch07_qr_convergence.svg"><img alt="_images/fig_ch07_qr_convergence.svg" src="_images/fig_ch07_qr_convergence.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.5 </span><span class="caption-text">シフトなし QR 法の副対角成分（左）と、ウィルキンソンのシフト付き QR 法の右下の副対角成分（右、縦線は減次した位置）</span><a class="headerlink" href="#fig-ch07-qr-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>実行結果のとおり、ウィルキンソンのシフト付き QR 法は、6 個の固有値を合計 11 回の反復で求めた。シフトなしで約 200 回かかったのと比べると劇的な改善である。<a class="reference internal" href="#fig-ch07-qr-convergence"><span class="std std-numref">図 7.5</span></a> の右では、右下の副対角成分が <span class="math notranslate nohighlight">\(10^{-1} \to 10^{-3} \to 10^{-10}\)</span> のように急速に（3 次収束で）減り、減次のたびにまた大きな値から始まっている。固有値は大きさの順ではなく、シフトに近いものから求まる。結果は <code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigvalsh</span></code> と <span class="math notranslate nohighlight">\(3 \times 10^{-15}\)</span> 以内で一致した。</p>
+<p>実用の QR 法では、1 つの固有値あたり平均 2〜3 回程度の反復で済むので、全体の計算量は最初のヘッセンベルグ化（三重対角化）の <span class="math notranslate nohighlight">\(O(n^3)\)</span> が支配的になる。固有ベクトルも必要な場合は、各段の直交行列を累積するので手間がさらに増える。非対称の実行列では、複素共役な固有値の対を実数演算のまま扱うために、2 つのシフトを組み合わせるフランシスの二重シフト QR 法が使われ、最終的に <span class="math notranslate nohighlight">\(2 \times 2\)</span> のブロックを含む準上三角行列（実シューア形式）に収束する。本章のサンプルは QR 分解を毎回 <span class="math notranslate nohighlight">\(O(n^3)\)</span> で計算する教育用の実装であり、ギブンス回転や陰的シフトといった実用上の工夫は省いている。</p>
+</section>
+</section>
+<section id="numpy">
+<span id="ch07-library"></span><h2><span class="section-number">7.7. </span>対称行列と非対称行列の固有値（NumPy）<a class="headerlink" href="#numpy" title="Link to this heading"></a></h2>
+<p>実務では、LAPACK を呼び出す NumPy・SciPy の関数を使う。密行列の固有値問題では、行列が対称かどうかで関数を使い分ける。</p>
+<table class="docutils align-default" id="tab-ch07-functions">
+<caption><span class="caption-number">表 7.1 </span><span class="caption-text">密行列の固有値計算の関数</span><a class="headerlink" href="#tab-ch07-functions" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>関数</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigh(A)</span></code></p></td>
+<td><p>対称（エルミート）行列。固有値は実数で昇順、固有ベクトルは正規直交。下三角部分だけを参照する（<code class="docutils literal notranslate"><span class="pre">UPLO</span></code> 引数）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigvalsh(A)</span></code></p></td>
+<td><p>対称行列の固有値だけ（固有ベクトルを計算しない分速い）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numpy.linalg.eig(A)</span></code></p></td>
+<td><p>一般の正方行列。固有値は一般に複素数で、順序は決まっていない。固有ベクトルは正規直交とは限らない</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh(A,</span> <span class="pre">B)</span></code></p></td>
+<td><p>一般化固有値問題 <span class="math notranslate nohighlight">\(A\bm{v} = \lambda B\bm{v}\)</span>（<span class="math notranslate nohighlight">\(A\)</span> 対称、<span class="math notranslate nohighlight">\(B\)</span> 対称正定値）。<code class="docutils literal notranslate"><span class="pre">subset_by_index</span></code> で一部の固有値だけを求められる</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scipy.linalg.eig(A,</span> <span class="pre">B)</span></code></p></td>
+<td><p>一般の一般化固有値問題</p></td>
+</tr>
+</tbody>
+</table>
+<p>対称行列には必ず <code class="docutils literal notranslate"><span class="pre">eigh</span></code> を使う。<code class="docutils literal notranslate"><span class="pre">eig</span></code> でも計算はできるが、遅いうえに、丸め誤差で固有値にわずかな虚部が付いたり、固有ベクトルの直交性が保証されなかったりする。<code class="docutils literal notranslate"><span class="pre">eigh</span></code> は三重対角化の後、QR 法や分割統治法などの対称行列専用の方法を使い、すべての固有値と固有ベクトルを <span class="math notranslate nohighlight">\(O(n^3)\)</span> で求める。</p>
+<p>非対称行列では、固有値の条件にも注意が必要である。対称行列では、行列の誤差 <span class="math notranslate nohighlight">\(E\)</span> による固有値の変化は <span class="math notranslate nohighlight">\(\|E\|_2\)</span> 以下だった。非対称行列でも <span class="math notranslate nohighlight">\(A = V\Lambda V^{-1}\)</span> と対角化できるなら、固有値の変化は <span class="math notranslate nohighlight">\(\cond_2(V)\|E\|_2\)</span> 以下になる（バウアー・ファイクの定理）。固有ベクトルが平行に近い（<span class="math notranslate nohighlight">\(\cond_2(V)\)</span> が大きい）行列では、固有値は行列の小さな誤差で大きく動く。極端な例として、対角成分が 0 で、すぐ上の副対角が 1 の <span class="math notranslate nohighlight">\(n \times n\)</span> のジョルダン細胞 <span class="math notranslate nohighlight">\(J\)</span> の左下に <span class="math notranslate nohighlight">\(\delta\)</span> を加えると、固有値は 0 から <span class="math notranslate nohighlight">\(|\delta|^{1/n}\)</span> 程度まで動く（<span class="math notranslate nohighlight">\(n = 10\)</span>、<span class="math notranslate nohighlight">\(\delta = 10^{-10}\)</span> なら 0.1）。これは <a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>の重根の条件数と同じ現象である。非対称行列の固有値を計算したら、その固有値が問題の誤差に対してどの程度信頼できるかを意識する必要がある。</p>
+</section>
+<section id="ch07-sparse">
+<span id="id12"></span><h2><span class="section-number">7.8. </span>大規模疎行列の固有値<a class="headerlink" href="#ch07-sparse" title="Link to this heading"></a></h2>
+<p>偏微分方程式の離散化で得られる大規模な疎行列では、すべての固有値を求めることは不可能だし、必要もない。必要なのは、最も低い数個の固有振動数のように、一部の固有値だけである。<code class="docutils literal notranslate"><span class="pre">eigh</span></code> のように密行列として扱うと、記憶容量が <span class="math notranslate nohighlight">\(O(N^2)\)</span>、計算量が <span class="math notranslate nohighlight">\(O(N^3)\)</span> になってしまう。</p>
+<p>疎行列向けの <code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh</span></code>（対称行列用、非対称行列には <code class="docutils literal notranslate"><span class="pre">eigs</span></code>）は、ARPACK というライブラリを使い、行列とベクトルの積だけで一部の固有値を求める。その中身はランチョス法（非対称行列ではアーノルディ法）と呼ばれる方法で、<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>の共役勾配法や GMRES 法と同じクリロフ部分空間 <span class="math notranslate nohighlight">\(\mathcal{K}_k(A, \bm{x}_0)\)</span> の中で固有値の近似を求める。べき乗法が最後のベクトル <span class="math notranslate nohighlight">\(A^{k}\bm{x}_0\)</span> だけを使うのに対し、クリロフ部分空間全体を使うので、ずっと速く端の固有値に収束する。</p>
+<p><code class="docutils literal notranslate"><span class="pre">eigsh</span></code> で求める固有値は引数 <code class="docutils literal notranslate"><span class="pre">which</span></code> で指定する。既定の <code class="docutils literal notranslate"><span class="pre">&quot;LM&quot;</span></code> は絶対値が最大のもの、<code class="docutils literal notranslate"><span class="pre">&quot;LA&quot;</span></code> と <code class="docutils literal notranslate"><span class="pre">&quot;SA&quot;</span></code> は代数的に最大・最小のものである。クリロフ部分空間の方法は固有値の分布の端にある、ほかから離れた固有値ほど速く求まる。ラプラシアンの差分行列のように、最小固有値の近くに固有値が密集している場合、<code class="docutils literal notranslate"><span class="pre">which=&quot;SA&quot;</span></code> では収束が遅い。そこで、逆反復法と同じ考え方で、<span class="math notranslate nohighlight">\((A - \sigma I)^{-1}\)</span> の絶対値が最大の固有値を求める<strong>シフト・インバート法</strong>を使う。<code class="docutils literal notranslate"><span class="pre">sigma</span></code> を指定すると <code class="docutils literal notranslate"><span class="pre">eigsh</span></code> は <span class="math notranslate nohighlight">\(A - \sigma I\)</span> を内部で疎行列の LU 分解し、<span class="math notranslate nohighlight">\(\sigma\)</span> に近い固有値を求める（<code class="docutils literal notranslate"><span class="pre">which=&quot;LM&quot;</span></code> のまま、変換後の行列での指定になる）。</p>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 7.10 </span><span class="caption-text">sparse_eigsh.py（シフト・インバート法で 0 に近い固有値を求める）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">lowest_modes</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;シフト・インバート（sigma=0）で 0 に近い固有値と固有ベクトルを求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        A: 対称正定値な疎行列。</span>
+<span class="linenos"> 6</span><span class="sd">        count: 求める固有値の数。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        小さい順の固有値と、列が固有ベクトルの行列の組。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">lam</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">spla</span><span class="o">.</span><span class="n">eigsh</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">count</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;LM&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">V</span><span class="p">[:,</span> <span class="n">order</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/369b20d1a15255f4c5a46d7a5e77d39c/sparse_eigsh.py"><code class="xref download docutils literal notranslate"><span class="pre">sparse_eigsh.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>サンプルでは、長方形 <span class="math notranslate nohighlight">\((0, 1) \times (0, 2/3)\)</span> の膜の振動 <span class="math notranslate nohighlight">\(-\Delta u = \lambda u\)</span>（境界で <span class="math notranslate nohighlight">\(u = 0\)</span>）を、<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>と同じ 5 点差分（<span class="math notranslate nohighlight">\(h = 1/60\)</span>、未知数 2301）で離散化し、小さいほうから 6 個の固有値を求めた。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>未知数 2301、非零要素 11309
+  番号          eigsh           行列の固有値（公式）          微分方程式の固有値
+   1    32.06254689          32.06254689        32.07621430
+   2    61.63755047          61.63755047        61.68502751
+   3    98.51129748          98.51129748        98.69604401
+   4   110.83914484         110.83914484       111.03304951
+   5   128.08630106         128.08630106       128.30485721
+   6   177.28789543         177.28789543       177.65287922
+eigsh と公式の差の最大値: 5.12e-13
+最大固有値: eigsh 28767.93745311、公式 28767.93745311
+条件数 κ(A) = 897.2
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">eigsh</span></code> の結果は、差分行列の固有値の公式（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>の式 <a class="reference internal" href="ch06_linear_iterative.html#equation-eq-ch06-eigs">(6.4)</a> を長方形に拡張したもの）と <span class="math notranslate nohighlight">\(10^{-13}\)</span> 程度で一致している。微分方程式の固有値 <span class="math notranslate nohighlight">\(\pi^2(j^2 + (3k/2)^2)\)</span> との差は離散化の誤差で、高い固有値ほど大きい。高い振動モードほど格子で表しにくいので、差分法で信頼できるのは低いほうの固有値である。<a class="reference internal" href="#fig-ch07-membrane-modes"><span class="std std-numref">図 7.6</span></a> は、求めた固有ベクトルを膜の形として描いたものである。モードの番号が上がるにつれて節（白い線）が増えていく。</p>
+<figure class="align-default" id="fig-ch07-membrane-modes">
+<a class="reference internal image-reference" href="_images/fig_ch07_membrane_modes.png"><img alt="_images/fig_ch07_membrane_modes.png" src="_images/fig_ch07_membrane_modes.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.6 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">eigsh</span></code> で求めた長方形の膜の低い固有モード</span><a class="headerlink" href="#fig-ch07-membrane-modes" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch07-vibration">
+<span id="id13"></span><h2><span class="section-number">7.9. </span>応用例：ばね・質点系の固有振動モード<a class="headerlink" href="#ch07-vibration" title="Link to this heading"></a></h2>
+<p>最後に、両端を壁に固定した 1 次元のばね・質点系の固有振動を求める。質点 <span class="math notranslate nohighlight">\(i\)</span>（質量 <span class="math notranslate nohighlight">\(m_i\)</span>、変位 <span class="math notranslate nohighlight">\(x_i\)</span>）は左右のばね（ばね定数 <span class="math notranslate nohighlight">\(k_i, k_{i+1}\)</span>）から力を受けるので、運動方程式は</p>
+<div class="math notranslate nohighlight">
+\[m_i\ddot{x}_i = -k_i(x_i - x_{i-1}) + k_{i+1}(x_{i+1} - x_i), \quad x_0 = x_{N+1} = 0\]</div>
+<p>となる。行列で書くと <span class="math notranslate nohighlight">\(M\ddot{\bm{x}} + K\bm{x} = \bm{0}\)</span> で、<span class="math notranslate nohighlight">\(M = \diag(m_1, \dots, m_N)\)</span>、<span class="math notranslate nohighlight">\(K\)</span> は対角成分 <span class="math notranslate nohighlight">\(k_i + k_{i+1}\)</span>、非対角成分 <span class="math notranslate nohighlight">\(-k_{i+1}\)</span> の対称な三重対角行列（正定値）である。<span class="math notranslate nohighlight">\(\bm{x}(t) = \bm{v}\cos(\omega t)\)</span> を代入すると、一般化固有値問題</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch07-generalized">
+<span class="eqno">(7.10)<a class="headerlink" href="#equation-eq-ch07-generalized" title="Link to this equation"></a></span>\[K\bm{v} = \omega^2 M\bm{v}\]</div>
+<p>が得られる。<span class="math notranslate nohighlight">\(M\)</span> は対称正定値なので、コレスキー分解 <span class="math notranslate nohighlight">\(M = LL^{\mathrm{T}}\)</span>（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）を使って <span class="math notranslate nohighlight">\(\bm{w} = L^{\mathrm{T}}\bm{v}\)</span> とおけば、対称行列の標準的な固有値問題 <span class="math notranslate nohighlight">\((L^{-1}KL^{-\mathrm{T}})\bm{w} = \omega^2\bm{w}\)</span> に変換できる。<span class="math notranslate nohighlight">\(M^{-1}K\)</span> を作ると対称性が失われるので、この変換を使う。<code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh(K,</span> <span class="pre">M)</span></code> は内部でこの変換を行い、固有値 <span class="math notranslate nohighlight">\(\omega^2\)</span> を昇順に、固有ベクトルを <span class="math notranslate nohighlight">\(V^{\mathrm{T}}MV = I\)</span>（<span class="math notranslate nohighlight">\(M\)</span> に関して正規直交）となるように正規化して返す。</p>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-number">リスト 7.11 </span><span class="caption-text">vibration_modes.py（剛性行列と質量行列）</span><a class="headerlink" href="#id26" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">chain_matrices</span><span class="p">(</span><span class="n">masses</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">springs</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;両端を壁に固定した 1 次元のばね・質点系の剛性行列 K と質量行列 M を作る.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    壁 - k_0 - m_0 - k_1 - m_1 - ... - m_{N-1} - k_N - 壁 のようにつながっている。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        masses: 質量 m_0, ..., m_{N-1}（長さ N）。</span>
+<span class="linenos"> 8</span><span class="sd">        springs: ばね定数 k_0, ..., k_N（長さ N + 1）。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        剛性行列 K（N x N の三重対角行列）と質量行列 M（対角行列）の組。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">masses</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
+<span class="linenos">15</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">springs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">springs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># 質点 i の両側のばね</span>
+<span class="linenos">17</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">N</span><span class="p">:</span>
+<span class="linenos">18</span>            <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">springs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># 質点 i と i+1 をつなぐばね</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">K</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">masses</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 7.12 </span><span class="caption-text">vibration_modes.py（一般化固有値問題の求解）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">natural_modes</span><span class="p">(</span><span class="n">K</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">M</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;一般化固有値問題 K v = λ M v を解き、固有角振動数 ω = sqrt(λ) と固有モードを返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        K: 対称な剛性行列。</span>
+<span class="linenos"> 6</span><span class="sd">        M: 対称正定値な質量行列。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        昇順の固有角振動数と、列が固有モード（V^T M V = I に正規化）の行列の組。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">lam</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">sla</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">lam</span><span class="p">),</span> <span class="n">V</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/656899210d2ae75f82cb653d9e39c46e/vibration_modes.py"><code class="xref download docutils literal notranslate"><span class="pre">vibration_modes.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>質量とばね定数がすべて等しい（<span class="math notranslate nohighlight">\(m_i = m\)</span>、<span class="math notranslate nohighlight">\(k_i = k\)</span>）場合、固有角振動数は <span class="math notranslate nohighlight">\(\omega_j = 2\sqrt{k/m}\,\sin\left(j\pi/(2(N+1))\right)\)</span> と厳密に分かっている。<span class="math notranslate nohighlight">\(K\)</span> は <a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>の 1 次元の差分行列 <span class="math notranslate nohighlight">\(T\)</span> の <span class="math notranslate nohighlight">\(k\)</span> 倍で、固有ベクトルは <span class="math notranslate nohighlight">\(\sin\)</span> の形をしている。実行結果の前半はこれとの比較で、<span class="math notranslate nohighlight">\(10^{-16}\)</span> 程度で一致する。後半は、中央の質点だけが 4 倍重い 5 質点の系である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>一様な系（N = 10、m = 1.0、k = 1.0）の固有角振動数:
+  j                計算値                理論値          差
+  1  0.284629676546570  0.284629676546570   0.00e+00
+  2  0.563465113682859  0.563465113682859   1.11e-16
+  3  0.830830026003773  0.830830026003773   1.11e-16
+  4  1.081281634911195  1.081281634911195   2.22e-16
+  5  1.309721467890570  1.309721467890570   2.22e-16
+  6  1.511499148708517  1.511499148708517   0.00e+00
+  7  1.682507065662362  1.682507065662362   2.22e-16
+  8  1.819263990709037  1.819263990709037   2.22e-16
+  9  1.918985947228995  1.918985947228995   0.00e+00
+ 10  1.979642883761866  1.979642883761865   2.22e-16
+
+一様でない系（質量 [1. 1. 4. 1. 1.]、ばね定数 [1. 2. 2. 2. 2. 1.]）:
+  ω_1 = 0.414214  モード [0.586 0.828 1.    0.828 0.586]
+  ω_2 = 1.199353  モード [ 1.     0.781  0.    -0.781 -1.   ]
+  ω_3 = 1.414214  モード [ 1.   0.5 -0.5  0.5  1. ]
+  ω_4 = 2.358294  モード [ 0.781 -1.     0.     1.    -0.781]
+  ω_5 = 2.414214  モード [ 0.707 -1.     0.207 -1.     0.707]
+  ||V^T M V - I||_2 = 6.18e-16（M に関して正規直交）
+  ||V^T K V - diag(ω^2)||_2 = 3.96e-15
+  subset_by_index=[0, 1] で求めた最も低い 2 つ: ω = [0.41421356 1.19935282]
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch07-spring-modes">
+<a class="reference internal image-reference" href="_images/fig_ch07_spring_modes.svg"><img alt="_images/fig_ch07_spring_modes.svg" src="_images/fig_ch07_spring_modes.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 7.7 </span><span class="caption-text">一様な系の固有角振動数と理論値（左）、中央の質点が重い系の固有モード（右）</span><a class="headerlink" href="#fig-ch07-spring-modes" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch07-spring-modes"><span class="std std-numref">図 7.7</span></a> の右に固有モードを示す。最も低いモード（<span class="math notranslate nohighlight">\(\omega_1\)</span>）では全体が同じ向きに動き、モードの番号が上がるにつれて向きの反転（節）が増える。系が左右対称なので、モードは左右対称なもの（1, 3, 5 番目）と反対称なもの（2, 4 番目）に分かれる。反対称なモードでは中央の重い質点が動かない（変位 0）ので、その質量はモードの振動数に影響しない。一方、対称なモードでは重い質点が動き、振動数が下がる。固有ベクトルの符号は任意（<span class="math notranslate nohighlight">\(\bm{v}\)</span> も <span class="math notranslate nohighlight">\(-\bm{v}\)</span> も固有ベクトル）なので、表示では左端の質点の変位が正になるようにそろえた。<span class="math notranslate nohighlight">\(V^{\mathrm{T}}MV = I\)</span> と <span class="math notranslate nohighlight">\(V^{\mathrm{T}}KV = \diag(\omega^2)\)</span> が丸め誤差の範囲で成り立つことも確かめた。これらは、任意の運動が固有モードの重ね合わせに分解でき、各モードが独立に振動すること（モード解析）の基礎になっている。</p>
+<p>大規模な構造物の振動解析では、有限要素法で離散化した <span class="math notranslate nohighlight">\(K, M\)</span> は大規模な疎行列になり、必要なのは低いほうの数個から数十個の固有振動数だけである。その場合は <code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh(K,</span> <span class="pre">k=6,</span> <span class="pre">M=M,</span> <span class="pre">sigma=0)</span></code> のように、一般化固有値問題に対してもシフト・インバート法を使える。密行列で一部だけ欲しい場合は、<code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh(K,</span> <span class="pre">M,</span> <span class="pre">subset_by_index=[0,</span> <span class="pre">1])</span></code> のように番号の範囲を指定できる（実行結果の最後の行）。</p>
+</section>
+<section id="ch07-summary">
+<span id="id14"></span><h2><span class="section-number">7.10. </span>まとめ<a class="headerlink" href="#ch07-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>固有値は固有多項式の根として求めるのではなく、反復法で求める。対称行列の固有値は良条件だが、非対称行列の固有値は行列の誤差に敏感なことがある。</p></li>
+<li><p>べき乗法は絶対値が最大の固有値を求め、収束率は <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1|\)</span>（対称行列のレイリー商では <span class="math notranslate nohighlight">\(|\lambda_2/\lambda_1|^2\)</span>）である。逆反復法は <span class="math notranslate nohighlight">\((A - \sigma I)^{-1}\)</span> にべき乗法を適用して <span class="math notranslate nohighlight">\(\sigma\)</span> に近い固有値を求め、レイリー商反復はシフトを毎回更新して対称行列で 3 次収束する。</p></li>
+<li><p>ハウスホルダー変換は鏡映を表す対称な直交行列で、これを順にかけて QR 分解を計算する。直交行列だけを使うので誤差が拡大されず、グラム・シュミット法よりも直交性がよく保たれる。符号は桁落ちを避けるように選ぶ。</p></li>
+<li><p>QR 法は <span class="math notranslate nohighlight">\(A_k = Q_kR_k\)</span>、<span class="math notranslate nohighlight">\(A_{k+1} = R_kQ_k\)</span> の相似変換を繰り返す。実用上は、ヘッセンベルグ化（対称なら三重対角化）で 1 回の手間を下げ、ウィルキンソンのシフトと減次で 1 固有値あたり数回の反復に抑える。</p></li>
+<li><p>密行列では、対称行列に <code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigh</span></code>、一般の行列に <code class="docutils literal notranslate"><span class="pre">eig</span></code>、一般化固有値問題に <code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh(K,</span> <span class="pre">M)</span></code> を使う。大規模疎行列の一部の固有値は <code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh</span></code> で求め、小さい固有値はシフト・インバート法（<code class="docutils literal notranslate"><span class="pre">sigma</span></code>）で求める。</p></li>
+<li><p>ばね・質点系の振動は一般化固有値問題 <span class="math notranslate nohighlight">\(K\bm{v} = \omega^2M\bm{v}\)</span> になり、固有ベクトルは <span class="math notranslate nohighlight">\(M\)</span> に関して直交する。</p></li>
+</ul>
+</section>
+<section id="ch07-exercises">
+<span id="id15"></span><h2><span class="section-number">7.11. </span>確認問題<a class="headerlink" href="#ch07-exercises" title="Link to this heading"></a></h2>
+<p id="ex-ch07-1"><strong>問 7.1</strong>（計算・導出）固有値が 10, 9, 5, 3, 2, 1 の対称行列に、<span class="math notranslate nohighlight">\(A - \sigma I\)</span> へのべき乗法（シフト付きべき乗法）を適用して固有値 10 を求めたい。収束率を <span class="math notranslate nohighlight">\(\sigma\)</span> の関数として求め、収束率を最小にする <span class="math notranslate nohighlight">\(\sigma\)</span> とそのときの収束率を求めよ。また、逆反復法と比べてこの方法の限界を述べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch07-2"><strong>問 7.2</strong>（計算・導出）ハウスホルダー行列 <span class="math notranslate nohighlight">\(H = I - 2\bm{v}\bm{v}^{\mathrm{T}}/\bm{v}^{\mathrm{T}}\bm{v}\)</span> が対称な直交行列であることを示せ。また、<span class="math notranslate nohighlight">\(\bm{v} = \bm{x} + \sign(x_1)\|\bm{x}\|\bm{e}_1\)</span> のとき <span class="math notranslate nohighlight">\(H\bm{x} = -\sign(x_1)\|\bm{x}\|\bm{e}_1\)</span> となることを示し、符号を逆に選んだ場合に <span class="math notranslate nohighlight">\(\bm{x} = (1, 10^{-9})\)</span> で何が起こるかを説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch07-3"><strong>問 7.3</strong>（考察）QR 法の前にヘッセンベルグ化を行う理由を、計算量の観点から説明せよ。また、上ヘッセンベルグ行列 <span class="math notranslate nohighlight">\(A_k\)</span> に QR 法の操作を 1 回行った <span class="math notranslate nohighlight">\(A_{k+1} = R_kQ_k\)</span> も上ヘッセンベルグ行列であることを説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch07-4"><strong>問 7.4</strong>（考察）行列 <span class="math notranslate nohighlight">\(B = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> に、右下の対角成分をシフトとする QR 法を適用すると、行列がまったく変化しない。その理由を説明せよ。また、ウィルキンソンのシフトを使うと 1 回で収束する理由を説明せよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch07-5"><strong>問 7.5</strong>（実装）対称行列の固有ベクトル <span class="math notranslate nohighlight">\(\bm{v}_1\)</span> に、それと直交する方向の大きさ <span class="math notranslate nohighlight">\(\varepsilon\)</span> の摂動を加えたベクトルのレイリー商を計算し、固有値との差が <span class="math notranslate nohighlight">\(\varepsilon^2\)</span> に比例することを確かめよ。また、非対称行列の右固有ベクトルで同じ実験を行い、差が <span class="math notranslate nohighlight">\(\varepsilon\)</span> に比例することを確かめよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-5"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch07-6"><strong>問 7.6</strong>（実装）壁につながっていない（両端が自由な）ばね・質点系（質量 1, 2, 1, 3、ばね定数 1, 2, 1）の固有角振動数と固有モードを <code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh(K,</span> <span class="pre">M)</span></code> で求めよ。固有値 0 のモードが何を表すかを説明し、ほかのモードが満たす性質を調べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch07-6"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch06_linear_iterative.html" class="btn btn-neutral float-left" title="6. 連立一次方程式（反復法）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch08_interpolation.html" class="btn btn-neutral float-right" title="8. 補間" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

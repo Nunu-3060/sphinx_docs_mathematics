@@ -1,0 +1,683 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16. シミュレーションの実践とまとめ &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 A 前提知識の確認" href="appendix_a_prerequisites.html" />
+    <link rel="prev" title="15. モンテカルロ法と最適化" href="ch15_monte_carlo_optimization.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">16. シミュレーションの実践とまとめ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-nondim">16.1. 無次元化とスケーリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-vv">16.2. 検証と妥当性確認</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">16.2.1. 製造解の方法</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-convergence">16.3. 収束試験と保存量の確認</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">16.3.1. 収束試験</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">16.3.2. 保存量の確認</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-performance">16.4. 性能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">16.4.1. 計算量の見積もり</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">16.4.2. ベクトル化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">16.4.3. プロファイリング</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-case1">16.5. 総合演習 1: 振り子と惑星軌道</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">16.5.1. 非線形振り子の周期</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">16.5.2. ケプラー問題</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">16.5.3. 参照解と収束試験</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">16.5.4. 刻み幅の制御</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-case2">16.6. 総合演習 2: 2 次元熱伝導</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id18">16.6.1. 問題の設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">16.6.2. 陽解法と安定条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">16.6.3. 陰解法と疎行列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">16.6.4. 収束試験</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">16.6.5. 定常状態とラプラス方程式</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-flowchart">16.7. 手法の選び方のまとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch16-further">16.8. さらに学ぶために</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id25">16.9. まとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id26">16.10. 確認問題</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">16. </span>シミュレーションの実践とまとめ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch16">
+<span id="id1"></span><h1><span class="section-number">16. </span>シミュレーションの実践とまとめ<a class="headerlink" href="#ch16" title="Link to this heading"></a></h1>
+<p>最後の章では、これまでの章で学んだ手法を組み合わせて、実際にシミュレーションを行うときの作法をまとめる。前半では、方程式を扱いやすい形に直す無次元化、プログラムが正しく方程式を解いているかを確かめる検証（製造解の方法）、収束試験と保存量の確認、計算時間の見積もりと改善を説明する。後半では 2 つの総合演習を行う。1 つめは常微分方程式の例として振り子と惑星軌道（ケプラー問題）を取り上げ、積分法による保存量の振る舞いの違いを調べる。2 つめは偏微分方程式の例として 2 次元の熱伝導を取り上げ、陽解法と陰解法の安定性・計算量・収束を比べる。最後に、本書全体の手法の選び方をフローチャートにまとめ、さらに学ぶための道しるべを示す。個々の手法の導出は前の章に任せ、ここではそれらを<strong>どう使い、どう確かめるか</strong>に重点を置く。</p>
+<section id="ch16-nondim">
+<span id="id2"></span><h2><span class="section-number">16.1. </span>無次元化とスケーリング<a class="headerlink" href="#ch16-nondim" title="Link to this heading"></a></h2>
+<p>物理の方程式をそのまま数値計算すると、多くの物理定数を持ち回ることになり、変数の大きさも問題ごとに大きく異なる。そこで、代表的な長さ・時間・温度などの尺度で変数を割って、単位を持たない量（無次元量）に直すのが普通である。これを<strong>無次元化</strong>（nondimensionalization）という。</p>
+<p>振り子の例で説明する。長さ <span class="math notranslate nohighlight">\(L\)</span> の糸につるした質点の振れ角 <span class="math notranslate nohighlight">\(\theta(t)\)</span> は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-pendulum-dim">
+<span class="eqno">(16.1)<a class="headerlink" href="#equation-eq-ch16-pendulum-dim" title="Link to this equation"></a></span>\[\frac{d^2 \theta}{dt^2} = -\frac{g}{L} \sin\theta\]</div>
+<p>に従う。時間の尺度を <span class="math notranslate nohighlight">\(t_0 = \sqrt{L/g}\)</span> として <span class="math notranslate nohighlight">\(\tau = t/t_0\)</span> とおくと、<span class="math notranslate nohighlight">\(d^2\theta/dt^2 = (g/L)\, d^2\theta/d\tau^2\)</span> なので</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-pendulum">
+<span class="eqno">(16.2)<a class="headerlink" href="#equation-eq-ch16-pendulum" title="Link to this equation"></a></span>\[\frac{d^2 \theta}{d\tau^2} = -\sin\theta\]</div>
+<p>となり、パラメータが 1 つも無くなる。つまり、どんな長さの振り子も、時間の尺度を変えれば同じ方程式に従う。数値計算は式 <a class="reference internal" href="#equation-eq-ch16-pendulum">(16.2)</a> を 1 回だけ行えばよく、結果は <span class="math notranslate nohighlight">\(t = t_0 \tau\)</span> で元の単位に戻せる。</p>
+<p>同じように、ケプラー問題 <span class="math notranslate nohighlight">\(\ddot{\bm{r}} = -GM \bm{r} / |\bm{r}|^3\)</span> では、長さを軌道長半径 <span class="math notranslate nohighlight">\(a\)</span>、時間を <span class="math notranslate nohighlight">\(\sqrt{a^3/GM}\)</span> で測ると <span class="math notranslate nohighlight">\(GM = 1\)</span>、<span class="math notranslate nohighlight">\(a = 1\)</span> の方程式になり、周期は <span class="math notranslate nohighlight">\(2\pi\)</span> になる。熱伝導方程式 <span class="math notranslate nohighlight">\(\partial_t T = \alpha \Delta T\)</span>（<span class="math notranslate nohighlight">\(\alpha\)</span> は熱拡散率）では、長さを板の大きさ <span class="math notranslate nohighlight">\(L\)</span>、時間を <span class="math notranslate nohighlight">\(L^2/\alpha\)</span>、温度を基準の温度差 <span class="math notranslate nohighlight">\(T_1 - T_0\)</span> で測り <span class="math notranslate nohighlight">\(u = (T - T_0)/(T_1 - T_0)\)</span> とすると、<span class="math notranslate nohighlight">\(\partial_t u = \Delta u\)</span> となる。時間の尺度 <span class="math notranslate nohighlight">\(L^2/\alpha\)</span> は「熱が距離 <span class="math notranslate nohighlight">\(L\)</span> を伝わるのにかかる時間」の目安であり、例えば <span class="math notranslate nohighlight">\(L = 0.1\)</span> m の鋼板（<span class="math notranslate nohighlight">\(\alpha \approx 1.2 \times 10^{-5}\)</span> <span class="math notranslate nohighlight">\(\mathrm{m^2/s}\)</span>）なら約 830 秒である。</p>
+<p>無次元化の利点は次の 3 つである。第一に、本質的なパラメータの数が減り、どのパラメータの組み合わせ（無次元数）が解の振る舞いを決めるかが分かる。例えば減衰振動では、質量・減衰係数・ばね定数の 3 つではなく、減衰比 1 つが振る舞いを決める（<a class="reference internal" href="#ex-ch16-1"><span class="std std-ref">問 16.1</span></a>）。第二に、変数の大きさが 1 の程度にそろうので、<a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>で見た桁あふれや情報落ち、許容誤差の設定の難しさ（<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の <code class="docutils literal notranslate"><span class="pre">atol</span></code> は変数の大きさに合わせる必要がある）を避けやすい。第三に、時間刻みや格子幅をどの程度にすべきかの見当が付く。陽解法の安定条件 <span class="math notranslate nohighlight">\(\Delta t \le h^2/4\)</span>（後述）も、無次元の形で覚えておけば、元の単位では <span class="math notranslate nohighlight">\(\Delta t \le h^2/(4\alpha)\)</span> とすぐに分かる。</p>
+<p>無次元化に近い考え方として、変数の<strong>スケーリング</strong>がある。連立一次方程式や最適化で、変数の大きさが極端に異なる（例えば長さを m と μm で混ぜる）と、行列やヘッセ行列の条件数が人工的に大きくなる（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>、<a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>）。変数を典型的な大きさで割っておくことは、手法を選ぶ前にできる最も安価な改善である。</p>
+</section>
+<section id="ch16-vv">
+<span id="id3"></span><h2><span class="section-number">16.2. </span>検証と妥当性確認<a class="headerlink" href="#ch16-vv" title="Link to this heading"></a></h2>
+<p>シミュレーションの結果を信頼するには、2 種類の確認が必要である。<strong>検証</strong>（verification）は「方程式を正しく解いているか」、すなわちプログラムが意図した数学モデルを、見積もった精度で解いているかの確認である。<strong>妥当性確認</strong>（validation）は「正しい方程式を解いているか」、すなわち数学モデルが現実の現象を目的に足る精度で表しているかの確認で、実験や観測との比較によって行う。2 つを合わせて V&amp;V という。順序が重要で、検証が済んでいないプログラムの結果を実験と比べても、食い違いがモデルの誤りなのかプログラムの誤りなのか区別できない。本書の範囲は主に検証である。</p>
+<p>検証はさらに、プログラムに誤りが無いことを確かめる<strong>コードの検証</strong>と、個々の計算結果の離散化誤差を見積もる<strong>解の検証</strong>に分けられる。コードの検証で最も確実なのは、厳密解が分かっている問題で解き、格子を細かくしたときの誤差が理論どおりの次数で減ることを確かめる方法である。単に「誤差が小さい」ことではなく「次数が理論と一致する」ことを確かめるのが要点である。誤差が小さいだけなら偶然の可能性があるが、次数の一致は離散化のすべての項が正しく実装されていることの強い証拠になる。</p>
+<section id="id4">
+<h3><span class="section-number">16.2.1. </span>製造解の方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>問題は、実際に解きたい方程式（変数係数、非線形、複雑な境界条件）では厳密解が分からないことである。そこで逆向きに考える。まず解 <span class="math notranslate nohighlight">\(u_m(x)\)</span> を<strong>好きに決め</strong>、それを方程式に代入して右辺（湧き出し項）や境界条件を計算し、その右辺を与えて解く。数値解が <span class="math notranslate nohighlight">\(u_m\)</span> に正しい次数で収束すれば、プログラムは検証される。これを<strong>製造解の方法</strong>（method of manufactured solutions、MMS）という。製造解は物理的に意味がある必要は無く、すべての項が 0 でなくなるような滑らかな関数を選ぶ（例えば多項式や <span class="math notranslate nohighlight">\(\sin\)</span> だけだと、特定の項が偶然消えて誤りを見逃すことがある）。</p>
+<p>例として、変数係数の拡散方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-mms-problem">
+<span class="eqno">(16.3)<a class="headerlink" href="#equation-eq-ch16-mms-problem" title="Link to this equation"></a></span>\[-\frac{d}{dx}\left( k(x) \frac{du}{dx} \right) = f(x) \quad (0 &lt; x &lt; 1), \qquad u(0) = u(1) = 0, \qquad k(x) = 1 + x^2\]</div>
+<p>を考える。製造解を <span class="math notranslate nohighlight">\(u_m = e^x \sin(\pi x)\)</span> とすると、右辺は <span class="math notranslate nohighlight">\(f = -k' u_m' - k u_m''\)</span> である。差分化には、係数を半整数点 <span class="math notranslate nohighlight">\(x_{i \pm 1/2}\)</span> で評価する保存形の差分</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-conservative">
+<span class="eqno">(16.4)<a class="headerlink" href="#equation-eq-ch16-conservative" title="Link to this equation"></a></span>\[-\frac{k_{i+1/2} (u_{i+1} - u_i) - k_{i-1/2} (u_i - u_{i-1})}{h^2} = f_i\]</div>
+<p>を使う（<a class="reference internal" href="ch13_ode_bvp.html#ch13"><span class="std std-ref">13 章</span></a>の差分法と同じく三重対角行列になる）。比較のため、<span class="math notranslate nohighlight">\(-(k u')' = -k u'' - k' u'\)</span> の <span class="math notranslate nohighlight">\(k' u'\)</span> の項を落として <span class="math notranslate nohighlight">\(-k_i (u_{i+1} - 2u_i + u_{i-1})/h^2 = f_i\)</span> とした「誤りを含む実装」も用意した。</p>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-number">リスト 16.1 </span><span class="caption-text">vv_manufactured.py（保存形の差分）</span><a class="headerlink" href="#id27" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">solve_conservative</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">FloatArray</span><span class="p">],</span> <span class="n">FloatArray</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;保存形の差分（係数を半整数点で評価）で解く。2 次精度.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    -(k_{i+1/2} (u_{i+1} - u_i) - k_{i-1/2} (u_i - u_{i-1})) / h^2 = f_i</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        n: 内部の格子点の数（h = 1 / (n + 1)）。</span>
+<span class="linenos"> 8</span><span class="sd">        f: 右辺の関数。</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="sd">    Returns:</span>
+<span class="linenos">11</span><span class="sd">        (内部の格子点の座標, 数値解) の組。</span>
+<span class="linenos">12</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">13</span>    <span class="n">h</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>  <span class="c1"># 内部の格子点</span>
+<span class="linenos">15</span>    <span class="n">kp</span> <span class="o">=</span> <span class="n">k_coef</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>  <span class="c1"># k_{i+1/2}</span>
+<span class="linenos">16</span>    <span class="n">km</span> <span class="o">=</span> <span class="n">k_coef</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>  <span class="c1"># k_{i-1/2}</span>
+<span class="linenos">17</span>    <span class="n">ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>  <span class="c1"># solve_banded 用の帯行列（上・対角・下）</span>
+<span class="linenos">18</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="o">-</span><span class="n">kp</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">19</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">kp</span> <span class="o">+</span> <span class="n">km</span>
+<span class="linenos">20</span>    <span class="n">ab</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">km</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="linenos">21</span>    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">solve_banded</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">ab</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/7fcb06972d2995932a2ce356fc864bfb/vv_manufactured.py"><code class="xref download docutils literal notranslate"><span class="pre">vv_manufactured.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>製造解 u = e^x sin(πx) との最大誤差と、h を半分にしたときの誤差の比から求めた次数
+      h       正しい実装     次数        誤りを含む実装     次数
+    1/8   7.136e-03             1.045e-01
+   1/16   1.838e-03   1.96      1.052e-01  -0.01
+   1/32   4.661e-04   1.98      1.033e-01   0.03
+   1/64   1.166e-04   2.00      1.028e-01   0.01
+  1/128   2.918e-05   2.00      1.027e-01   0.00
+  1/256   7.294e-06   2.00      1.027e-01   0.00
+  1/512   1.824e-06   2.00      1.027e-01   0.00
+ 1/1024   4.559e-07   2.00      1.027e-01   0.00
+</pre></div>
+</div>
+<p>正しい実装は誤差がきれいに 2 次で減る。誤りを含む実装は、誤差が約 0.1 で止まり、格子を細かくしても減らない（<a class="reference internal" href="#fig-ch16-mms"><span class="std std-numref">図 16.1</span></a>）。ここで注意したいのは、誤りを含む実装の解も、グラフに描けば「それらしい」形をしていることである。誤差 10 % の解は目で見ても誤りに気付きにくく、物理的な直観に頼った確認では見逃される。収束試験はこうした誤りを機械的に検出できる。</p>
+<figure class="align-default" id="fig-ch16-mms">
+<a class="reference internal image-reference" href="_images/fig_ch16_mms.svg"><img alt="_images/fig_ch16_mms.svg" src="_images/fig_ch16_mms.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.1 </span><span class="caption-text">製造解の方法による収束試験。正しい実装は傾き 2 で収束し、誤りを含む実装は収束しない</span><a class="headerlink" href="#fig-ch16-mms" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch16-convergence">
+<span id="id5"></span><h2><span class="section-number">16.3. </span>収束試験と保存量の確認<a class="headerlink" href="#ch16-convergence" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3><span class="section-number">16.3.1. </span>収束試験<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>格子幅（または時間刻み）を <span class="math notranslate nohighlight">\(h, h/2, h/4, \dots\)</span> と変えて誤差 <span class="math notranslate nohighlight">\(e_h\)</span> を求め、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-observed-order">
+<span class="eqno">(16.5)<a class="headerlink" href="#equation-eq-ch16-observed-order" title="Link to this equation"></a></span>\[p_{\mathrm{obs}} = \frac{\log(e_h / e_{h/2})}{\log 2}\]</div>
+<p>で観測された次数を求める。これを理論の次数と比べるのが<strong>収束試験</strong>（convergence test）である。両対数グラフの傾きを読むのと同じことである（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。</p>
+<p>厳密解が無い実際の計算でも、3 つの格子の解 <span class="math notranslate nohighlight">\(u_h, u_{h/2}, u_{h/4}\)</span> があれば、誤差が <span class="math notranslate nohighlight">\(C h^p\)</span> の形をしていると仮定して</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-three-grid">
+<span class="eqno">(16.6)<a class="headerlink" href="#equation-eq-ch16-three-grid" title="Link to this equation"></a></span>\[p_{\mathrm{obs}} \approx \frac{1}{\log 2} \log \frac{\| u_h - u_{h/2} \|}{\| u_{h/2} - u_{h/4} \|}, \qquad u - u_{h/4} \approx \frac{u_{h/4} - u_{h/2}}{2^{p} - 1}\]</div>
+<p>と、次数と最も細かい格子の解の誤差を見積もれる。後者は <a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>のリチャードソン補外と同じ考え方である（解の検証）。比べるのは同じ点（粗い格子の点）での値か、積分量・最大値など格子によらない量にする。</p>
+<p>収束試験で注意すべきことが 3 つある。第一に、誤差の式 <span class="math notranslate nohighlight">\(C h^p\)</span> は <span class="math notranslate nohighlight">\(h\)</span> が十分小さい<strong>漸近領域</strong>でしか成り立たない。粗い格子で次数を測ると理論とずれる。後で見るように、ケプラー問題のオイラー法は 1 周期に数千ステップを使っても漸近領域に入らない。第二に、<span class="math notranslate nohighlight">\(h\)</span> が小さすぎると丸め誤差が支配的になり、誤差が減らなくなる（<a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>の刻み幅と誤差の V 字型）。第三に、時間と空間の両方を離散化する場合、両方の誤差が混ざる。<span class="math notranslate nohighlight">\(O(\Delta t + h^2)\)</span> の手法で <span class="math notranslate nohighlight">\(\Delta t \propto h\)</span> として細かくすると、観測される次数は 1 になる。どちらの誤差を見ているのかを意識して、片方を十分小さくするか、<span class="math notranslate nohighlight">\(\Delta t \propto h^2\)</span> のように比率を決めて細かくする。</p>
+</section>
+<section id="id7">
+<h3><span class="section-number">16.3.2. </span>保存量の確認<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>多くの物理系には保存量がある。力学系のエネルギー・運動量・角運動量、熱伝導（断熱境界）の全熱量、流体の質量などである。数値解で保存量がどれだけ保たれているかは、厳密解が無くても計算できる便利な診断である。保存量が大きくずれていれば、刻み幅が粗すぎるか、手法が問題に合っていないか、プログラムに誤りがある。</p>
+<p>ただし、保存量が保たれていることは<strong>必要条件であって十分条件ではない</strong>。後で見るように、Verlet 法はエネルギーの誤差が長時間にわたって有界に保たれ、角運動量は丸め誤差の範囲で保存されるが、軌道の位相（惑星がいまどこにいるか）は時間とともにずれていく。保存量の確認は収束試験の代わりにはならず、両方を行う必要がある。</p>
+</section>
+</section>
+<section id="ch16-performance">
+<span id="id8"></span><h2><span class="section-number">16.4. </span>性能<a class="headerlink" href="#ch16-performance" title="Link to this heading"></a></h2>
+<p>正しく動くことを確かめたら、次は必要な精度の計算が現実的な時間で終わるかを考える。性能を考える順序は、(1) 計算量の見積もり、(2) 測定による遅い部分の特定、(3) 改善、である。測定せずに推測で最適化してはならない。</p>
+<section id="id9">
+<h3><span class="section-number">16.4.1. </span>計算量の見積もり<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>2 次元の熱伝導方程式を、各方向 <span class="math notranslate nohighlight">\(n\)</span> 点（未知数 <span class="math notranslate nohighlight">\(N = n^2\)</span>、格子幅 <span class="math notranslate nohighlight">\(h \approx 1/n\)</span>）の格子で時刻 <span class="math notranslate nohighlight">\(T\)</span> まで解く場合を見積もる。陽解法（FTCS）は 1 ステップが <span class="math notranslate nohighlight">\(O(N)\)</span> だが、安定条件 <span class="math notranslate nohighlight">\(\Delta t \le h^2/4\)</span> のためステップ数が <span class="math notranslate nohighlight">\(O(T/h^2) = O(n^2)\)</span> となり、全体で <span class="math notranslate nohighlight">\(O(n^4)\)</span> になる。格子を 2 倍細かくすると計算時間は 16 倍になる。陰解法（クランク・ニコルソン法）なら精度だけで <span class="math notranslate nohighlight">\(\Delta t \propto h\)</span> と選べるのでステップ数は <span class="math notranslate nohighlight">\(O(n)\)</span> で済む。1 ステップには疎行列の連立方程式の求解が必要になるが、LU 分解を最初に 1 回だけ行えば、各ステップは前進・後退代入だけになり、2 次元の 5 点差分では分解の結果（フィルインを含む）の非零要素数がおおよそ <span class="math notranslate nohighlight">\(O(N \log N)\)</span> に抑えられる（入れ替えの順序を適切に選んだ場合）。したがって全体で <span class="math notranslate nohighlight">\(O(n^3 \log n)\)</span> 程度となり、細かい格子ほど陰解法が有利になる。このように、安定条件による時間刻みの制限は計算量に直結する。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">16.4.2. </span>ベクトル化<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Python では、配列の要素を 1 つずつ処理するループは遅い。1 回の演算ごとに型の判定やオブジェクトの生成が行われるからである。NumPy の配列演算（スライスを使った演算）や疎行列とベクトルの積は、同じ計算をコンパイルされたコードでまとめて行う。これを<strong>ベクトル化</strong>（vectorization）という。次のサンプルは、5 点差分のラプラシアンを二重ループ・スライス・疎行列の 3 通りで計算し、<code class="docutils literal notranslate"><span class="pre">timeit</span></code> で時間を比べたものである。</p>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-number">リスト 16.2 </span><span class="caption-text">perf_vectorize.py（スライスによる 5 点差分）</span><a class="headerlink" href="#id28" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">laplace_slice</span><span class="p">(</span><span class="n">U</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;同じ計算を配列のスライスでまとめて行う（ベクトル化）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">U</span><span class="p">[</span><span class="mi">2</span><span class="p">:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">5</span>    <span class="k">return</span> <span class="n">V</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/f61a0f1cf5996581277474be31c851cc/perf_vectorize.py"><code class="xref download docutils literal notranslate"><span class="pre">perf_vectorize.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>格子 202 × 202（内部 200 × 200）
+ループ版とスライス版の最大差: 0.0e+00
+疎行列版とスライス版の最大差: 8.9e-16
+1 回あたりの計算時間（目安。環境によって大きく変わる）
+  Python の二重ループ     89.925 ms
+  NumPy のスライス         1.350 ms （ループの約 67 分の 1）
+  疎行列とベクトルの積     0.294 ms
+
+cProfile の結果（累積時間の多い順に 3 件。時間は目安）
+  関数                     呼び出し回数     累積時間 [s]
+  simulation                  1        0.508
+  laplace_loop               20        0.507
+  zeros_like                 20        0.001
+</pre></div>
+</div>
+<p>計算時間は計算機や他の負荷によって変わるので、上の値は<strong>目安</strong>である（この出力はビルドのたびに変わりうる）。それでも、ループとベクトル化の間には 2 桁程度の差があるのが普通である。<code class="docutils literal notranslate"><span class="pre">timeit</span></code> は同じ計算を何度もくり返して最短の時間をとるので、1 回だけ測るより安定した値が得られる。結果が 3 通りで一致することを最初に確かめている点にも注意してほしい。高速化は結果を変えてはならず、変えていないことを確かめてから時間を比べる。</p>
+<p>ループを避けられない計算（時間発展の各ステップなど）は、ループの中身をベクトル化すれば十分なことが多い。それでも遅い場合は、Numba や Cython でループをコンパイルする方法があるが、本書の範囲を超える。</p>
+</section>
+<section id="id11">
+<h3><span class="section-number">16.4.3. </span>プロファイリング<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>プログラムのどこに時間がかかっているかを測るのが<strong>プロファイリング</strong>（profiling）である。Python 標準の <code class="docutils literal notranslate"><span class="pre">cProfile</span></code> を使うと、関数ごとの呼び出し回数と時間が分かる。コマンドラインからは次のように使う。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>python -m cProfile -s cumtime heat_2d.py
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">cumtime</span></code> は、その関数から呼んだ関数を含めた累積時間の順に並べる指定である。サンプルでは <code class="docutils literal notranslate"><span class="pre">cProfile.Profile</span></code> をプログラムの中で使い、累積時間の多い関数を表示した。ほぼすべての時間が <code class="docutils literal notranslate"><span class="pre">laplace_loop</span></code> で使われているので、改善すべきはこの関数だと分かる。経験的に、プログラムの実行時間の大部分はごく一部のコードで使われる。その部分を見つけてから改善するのが効率的である。</p>
+</section>
+</section>
+<section id="ch16-case1">
+<span id="id12"></span><h2><span class="section-number">16.5. </span>総合演習 1: 振り子と惑星軌道<a class="headerlink" href="#ch16-case1" title="Link to this heading"></a></h2>
+<section id="id13">
+<h3><span class="section-number">16.5.1. </span>非線形振り子の周期<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>無次元化した振り子の方程式 <a class="reference internal" href="#equation-eq-ch16-pendulum">(16.2)</a> は、振幅が小さければ <span class="math notranslate nohighlight">\(\sin\theta \approx \theta\)</span> として単振動になり、周期は <span class="math notranslate nohighlight">\(2\pi\)</span> である。振幅 <span class="math notranslate nohighlight">\(\theta_0\)</span> が大きくなると周期は長くなる。エネルギー保存 <span class="math notranslate nohighlight">\(\dot{\theta}^2/2 - \cos\theta = -\cos\theta_0\)</span> から <span class="math notranslate nohighlight">\(\dot{\theta}\)</span> を求めて積分すると、周期は第 1 種完全楕円積分 <span class="math notranslate nohighlight">\(K\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-period">
+<span class="eqno">(16.7)<a class="headerlink" href="#equation-eq-ch16-period" title="Link to this equation"></a></span>\[T = 4 K(m), \qquad m = \sin^2\frac{\theta_0}{2}, \qquad K(m) = \int_0^{\pi/2} \frac{d\phi}{\sqrt{1 - m \sin^2\phi}}\]</div>
+<p>と表される。SciPy の <code class="docutils literal notranslate"><span class="pre">scipy.special.ellipk</span></code> は引数にパラメータ <span class="math notranslate nohighlight">\(m\)</span>（母数 <span class="math notranslate nohighlight">\(k\)</span> の 2 乗）をとる。文献によっては <span class="math notranslate nohighlight">\(K(k)\)</span> と母数で書くので、取り違えに注意する。</p>
+<p>数値解では、<span class="math notranslate nohighlight">\(\theta(0) = \theta_0\)</span>、<span class="math notranslate nohighlight">\(\dot{\theta}(0) = 0\)</span> から出発し、<span class="math notranslate nohighlight">\(\theta\)</span> が初めて 0 を横切る時刻（周期の 4 分の 1）を <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> のイベント検出（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）で求める。</p>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-number">リスト 16.3 </span><span class="caption-text">pendulum.py（イベント検出による周期の計算）</span><a class="headerlink" href="#id29" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">period_numerical</span><span class="p">(</span><span class="n">theta0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;θ(0) = theta0、ω(0) = 0 から θ = 0 を初めて横切る時刻（周期の 1/4）をイベント検出で求める.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        theta0: 振幅（ラジアン、0 &lt; theta0 &lt; π）。</span>
+<span class="linenos"> 6</span><span class="sd">        rtol: solve_ivp の相対許容誤差（絶対許容誤差も同じ値にする）。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        周期（無次元）。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="k">def</span><span class="w"> </span><span class="nf">crossing</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="n">crossing</span><span class="o">.</span><span class="n">terminal</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># type: ignore[attr-defined]</span>
+<span class="linenos">16</span>    <span class="n">crossing</span><span class="o">.</span><span class="n">direction</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>  <span class="c1"># type: ignore[attr-defined]</span>
+<span class="linenos">17</span>    <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span><span class="n">pendulum_rhs</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span> <span class="p">[</span><span class="n">theta0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;DOP853&quot;</span><span class="p">,</span>
+<span class="linenos">18</span>                    <span class="n">events</span><span class="o">=</span><span class="n">crossing</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">rtol</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">t_events</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/17899aac6155cc149195bf2db86bef3b/pendulum.py"><code class="xref download docutils literal notranslate"><span class="pre">pendulum.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>非線形振り子の周期（無次元、小振幅の周期 2π = 6.283185）
+   振幅 [度]          数値解      厳密解 4K(m)       相対差     T/2π   近似 1+θ²/16
+        1   6.28330493     6.28330493   5.1e-12   1.0000       1.0000
+       10   6.29516852     6.29516852   8.9e-13   1.0019       1.0019
+       30   6.39256801     6.39256801   2.3e-13   1.0174       1.0171
+       60   6.74300142     6.74300142   8.6e-14   1.0732       1.0685
+       90   7.41629871     7.41629871   5.6e-14   1.1803       1.1542
+      120   8.62606259     8.62606259   1.1e-13   1.3729       1.2742
+      150  11.07225258    11.07225258   8.6e-14   1.7622       1.4284
+      170  15.32696800    15.32696800   2.2e-13   2.4394       1.5502
+      179  24.51111530    24.51111530   3.2e-12   3.9011       1.6100
+</pre></div>
+</div>
+<p>数値解と厳密解は相対差 <span class="math notranslate nohighlight">\(10^{-11}\)</span> 以下で一致している。これは数値解の検証であると同時に、<span class="math notranslate nohighlight">\(m\)</span> と <span class="math notranslate nohighlight">\(k\)</span> を取り違えていないことの確認にもなっている。小振幅の近似 <span class="math notranslate nohighlight">\(T \approx 2\pi(1 + \theta_0^2/16)\)</span> は 30 度までは 0.1 % 以内で正しいが、90 度では 2 % 以上ずれる。振幅が 180 度（真上）に近づくと周期は対数的に発散する。<a class="reference internal" href="#fig-ch16-pendulum"><span class="std std-numref">図 16.2</span></a> の右図は位相図である。保存量 <span class="math notranslate nohighlight">\(E = \omega^2/2 - \cos\theta\)</span> の等高線が軌道になり、<span class="math notranslate nohighlight">\(E &lt; 1\)</span> の閉じた曲線が振動、<span class="math notranslate nohighlight">\(E &gt; 1\)</span> の波打つ曲線が回転、その境界 <span class="math notranslate nohighlight">\(E = 1\)</span>（セパラトリクス）が真上で止まる運動に対応する。セパラトリクスの近くでは周期が非常に長くなり、刻み幅の制御が重要になる。</p>
+<figure class="align-default" id="fig-ch16-pendulum">
+<a class="reference internal image-reference" href="_images/fig_ch16_pendulum.svg"><img alt="_images/fig_ch16_pendulum.svg" src="_images/fig_ch16_pendulum.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.2 </span><span class="caption-text">非線形振り子の周期の振幅依存性（左）と位相図（右）</span><a class="headerlink" href="#fig-ch16-pendulum" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id14">
+<h3><span class="section-number">16.5.2. </span>ケプラー問題<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>太陽のまわりの惑星の運動（2 体問題）は、無次元化すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-kepler">
+<span class="eqno">(16.8)<a class="headerlink" href="#equation-eq-ch16-kepler" title="Link to this equation"></a></span>\[\ddot{\bm{q}} = -\frac{\bm{q}}{|\bm{q}|^3}, \qquad E = \frac{1}{2} |\dot{\bm{q}}|^2 - \frac{1}{|\bm{q}|}, \qquad L = q_x \dot{q}_y - q_y \dot{q}_x\]</div>
+<p>となる。エネルギー <span class="math notranslate nohighlight">\(E\)</span> と角運動量 <span class="math notranslate nohighlight">\(L\)</span> が保存され、厳密解は楕円軌道である。近日点の方向を表すルンゲ・レンツ・ベクトル <span class="math notranslate nohighlight">\(\bm{A} = \dot{\bm{q}} \times \bm{L} - \bm{q}/|\bm{q}|\)</span> も保存されるので、楕円は空間に固定され、回転（歳差）しない。軌道長半径 <span class="math notranslate nohighlight">\(a = 1\)</span>、離心率 <span class="math notranslate nohighlight">\(e = 0.6\)</span> とし、近日点 <span class="math notranslate nohighlight">\(\bm{q} = (1 - e, 0)\)</span>、<span class="math notranslate nohighlight">\(\dot{\bm{q}} = (0, \sqrt{(1 + e)/(1 - e)})\)</span> から出発する。このとき <span class="math notranslate nohighlight">\(E = -1/2\)</span>、<span class="math notranslate nohighlight">\(L = \sqrt{1 - e^2} = 0.8\)</span>、周期は <span class="math notranslate nohighlight">\(2\pi\)</span> である。近日点では速さが 2、遠日点では 0.5 と大きく変わるので、固定刻み幅では近日点付近の精度が問題になる。</p>
+<p><a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>のオイラー法・4 次のルンゲ・クッタ法（RK4）・速度 Verlet 法を比べる。速度 Verlet 法は</p>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-number">リスト 16.4 </span><span class="caption-text">kepler.py（速度 Verlet 法の 1 ステップ）</span><a class="headerlink" href="#id30" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">verlet_step</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;速度 Verlet 法（シンプレクティック、2 次）の 1 ステップ.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">q</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+<span class="linenos">4</span>    <span class="n">p_half</span> <span class="o">=</span> <span class="n">p</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">acceleration</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">q_new</span> <span class="o">=</span> <span class="n">q</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">p_half</span>
+<span class="linenos">6</span>    <span class="n">p_new</span> <span class="o">=</span> <span class="n">p_half</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">acceleration</span><span class="p">(</span><span class="n">q_new</span><span class="p">)</span>
+<span class="linenos">7</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">q_new</span><span class="p">,</span> <span class="n">p_new</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/3a52136e57fb3a06ff977a42f3dccc73/kepler.py"><code class="xref download docutils literal notranslate"><span class="pre">kepler.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p>と書ける。関数 1 回の評価（加速度の計算）で 1 ステップ進めるので、1 ステップに 4 回の評価が要る RK4 より安い。実行結果を示す。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>離心率 e = 0.6、刻み幅 Δt = T/500、10 周期（E0 = -0.500000、L0 = 0.800000）
+手法                エネルギー誤差         角運動量誤差       近日点の移動 [度]       位置の誤差
+オイラー法           4.047e-01      2.355e-01           6.0626   9.958e+00
+RK4            -3.407e-07     -6.052e-08           0.0003   9.440e-05
+Verlet 法        1.824e-04      1.077e-14          -0.5508   2.130e-01
+参照解 solve_ivp (DOP853, rtol = atol = 1e-12) の 10 周期後の位置の誤差: 2.95e-09
+
+収束試験: 1 周期後の位置の誤差
+      1 周期のステップ数        オイラー法          RK4     Verlet 法
+             256    3.709e+00    6.255e-05    8.288e-02
+             512    2.527e+00    3.314e-06    2.062e-02
+            1024    1.661e+00    1.889e-07    5.145e-03
+            2048    1.036e+00    1.124e-08    1.286e-03
+            4096    5.979e-01    6.852e-10    3.214e-04
+            8192    3.192e-01    4.225e-11    8.035e-05
+           16384    1.628e-01    2.751e-12    2.009e-05
+      推定した次数         0.97         3.94         2.00
+
+solve_ivp (RK45) の刻み幅制御: 1 周期
+  rtol = atol = 1e-06: ステップ数   32、刻み幅 最小 1.78e-02 最大 4.97e-01、位置の誤差 2.75e-04
+  rtol = atol = 1e-09: ステップ数  118、刻み幅 最小 4.16e-03 最大 1.23e-01、位置の誤差 1.63e-07
+</pre></div>
+</div>
+<p>刻み幅 <span class="math notranslate nohighlight">\(T/500\)</span> で 10 周期計算した結果を見ると、3 つの手法の性格の違いがはっきり分かる（<a class="reference internal" href="#fig-ch16-kepler-orbits"><span class="std std-numref">図 16.3</span></a>、<a class="reference internal" href="#fig-ch16-kepler-invariants"><span class="std std-numref">図 16.4</span></a>）。</p>
+<ul class="simple">
+<li><p><strong>オイラー法</strong>はエネルギーが単調に増え続け（<span class="math notranslate nohighlight">\(-0.5 \to -0.095\)</span>）、軌道は外側に広がって 10 周期後には位置が完全にずれる。近日点を通るたびにエネルギーが跳ね上がる。オイラー法は 1 次の手法であるうえ、このような振動的な系ではエネルギーを系統的に増やす性質がある（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の安定領域の外側に固有値がある状況に対応する）。</p></li>
+<li><p><strong>RK4</strong> はエネルギーの誤差が <span class="math notranslate nohighlight">\(3 \times 10^{-7}\)</span> と非常に小さいが、誤差は時間にほぼ比例してゆっくり増え続ける（エネルギーが減っていく）。短い時間なら最も高精度だが、非常に長い時間の計算では誤差が蓄積する。</p></li>
+<li><p><strong>Verlet 法</strong>はエネルギーの誤差が <span class="math notranslate nohighlight">\(10^{-4}\)</span> 程度と RK4 より大きいが、増え続けることはなく、周期的に振動して有界に保たれる。角運動量は丸め誤差の範囲（<span class="math notranslate nohighlight">\(10^{-14}\)</span>）で保存される。これはシンプレクティック積分法（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）の特徴である。一方で、近日点の方向は 1 周ごとに一定の角度だけずれ、10 周期で約 0.55 度回転する（軌道の歳差）。この位相の誤差のため、10 周期後の位置の誤差は 0.21 と RK4 よりずっと大きい。</p></li>
+</ul>
+<figure class="align-default" id="fig-ch16-kepler-orbits">
+<a class="reference internal image-reference" href="_images/fig_ch16_kepler_orbits.svg"><img alt="_images/fig_ch16_kepler_orbits.svg" src="_images/fig_ch16_kepler_orbits.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.3 </span><span class="caption-text">3 つの手法で 10 周期計算した軌道（刻み幅 <span class="math notranslate nohighlight">\(T/200\)</span>）。破線は厳密な楕円軌道</span><a class="headerlink" href="#fig-ch16-kepler-orbits" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="fig-ch16-kepler-invariants">
+<a class="reference internal image-reference" href="_images/fig_ch16_kepler_invariants.svg"><img alt="_images/fig_ch16_kepler_invariants.svg" src="_images/fig_ch16_kepler_invariants.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.4 </span><span class="caption-text">エネルギーの誤差（左）と近日点の方向の変化（右）。刻み幅 <span class="math notranslate nohighlight">\(T/500\)</span>、20 周期</span><a class="headerlink" href="#fig-ch16-kepler-invariants" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の動画は、刻み幅 <span class="math notranslate nohighlight">\(T/200\)</span> で 10 周期の軌道が伸びていく様子である。オイラー法の軌道はすぐに外側へ飛び出し、Verlet 法の軌道は形を保ったままゆっくり回転し、RK4 は厳密な軌道にほぼ重なる。</p>
+<div class="video-figure"><video controls loop muted playsinline preload="metadata" src="_static/anim_ch16_kepler.mp4"></video><p>動画: ケプラー問題の軌道（左: オイラー法、中: RK4、右: Verlet 法）</p></div><p>どの手法がよいかは目的による。数周期の軌道を高い精度で求めたいなら RK4 や、許容誤差を厳しくした <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> がよい。太陽系の長期安定性のように何百万周期も計算し、軌道の形（エネルギーなど）の統計的な性質が重要な場合は、シンプレクティック積分法が適している。いずれにしても、1 つの量だけを見て判断してはならない。</p>
+</section>
+<section id="id15">
+<h3><span class="section-number">16.5.3. </span>参照解と収束試験<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>厳密解が分からない問題では、非常に厳しい許容誤差で解いた解を<strong>参照解</strong>として使う。ここでは <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の DOP853（8 次の埋め込み型ルンゲ・クッタ法）を <code class="docutils literal notranslate"><span class="pre">rtol</span> <span class="pre">=</span> <span class="pre">atol</span> <span class="pre">=</span> <span class="pre">1e-12</span></code> で使った。ケプラー問題では整数周期後に初期位置に戻るという厳密な性質があるので、参照解自身の誤差も確かめられ、10 周期後で <span class="math notranslate nohighlight">\(3 \times 10^{-9}\)</span> であった。参照解の誤差は、比べる数値解の誤差より十分小さくなければならない。</p>
+<p>収束試験として、1 周期後の位置の誤差を刻み幅を変えて調べた（<a class="reference internal" href="#fig-ch16-kepler-convergence"><span class="std std-numref">図 16.5</span></a>）。RK4 と Verlet 法は早くから理論どおりの次数 4 と 2 を示す。オイラー法は 1 周期に 256 ステップでは誤差が 3.7 と軌道の大きさを超えており、次数がほぼ 1 になるのは数千ステップ以上からである。粗い刻み幅で測った次数を信じてはならない例である。RK4 の最も細かい刻み幅では誤差が <span class="math notranslate nohighlight">\(10^{-12}\)</span> に近づき、丸め誤差の影響が見え始めている。</p>
+<figure class="align-default" id="fig-ch16-kepler-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch16_kepler_convergence.svg"><img alt="_images/fig_ch16_kepler_convergence.svg" src="_images/fig_ch16_kepler_convergence.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.5 </span><span class="caption-text">ケプラー問題の収束試験（1 周期後の位置の誤差）</span><a class="headerlink" href="#fig-ch16-kepler-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id16">
+<h3><span class="section-number">16.5.4. </span>刻み幅の制御<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>固定刻み幅では、最も厳しい近日点付近に合わせて刻み幅を決めることになり、遠日点付近では無駄が多い。<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> の RK45 は、<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>の埋め込み型ルンゲ・クッタ法による誤差推定で刻み幅を自動的に変える。実行結果の最後の 2 行のとおり、<code class="docutils literal notranslate"><span class="pre">rtol</span> <span class="pre">=</span> <span class="pre">1e-9</span></code> では最小の刻み幅（近日点付近）と最大の刻み幅（遠日点付近）に約 30 倍の差があり、118 ステップで 1 周期の位置の誤差 <span class="math notranslate nohighlight">\(1.6 \times 10^{-7}\)</span> を達成している。固定刻み幅の RK4 で同程度の精度を得るには 1 周期に約 1000 ステップ（4000 回の関数評価）が必要なので、刻み幅の制御の効果は大きい。離心率が大きいほどこの差は広がる。ただし、刻み幅を変えるとシンプレクティック性は失われるので、長時間の計算でエネルギーの誤差が有界に保たれる性質は期待できない。</p>
+</section>
+</section>
+<section id="ch16-case2">
+<span id="id17"></span><h2><span class="section-number">16.6. </span>総合演習 2: 2 次元熱伝導<a class="headerlink" href="#ch16-case2" title="Link to this heading"></a></h2>
+<section id="id18">
+<h3><span class="section-number">16.6.1. </span>問題の設定<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>無次元化した 2 次元の熱伝導方程式</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-heat2d">
+<span class="eqno">(16.9)<a class="headerlink" href="#equation-eq-ch16-heat2d" title="Link to this equation"></a></span>\[\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \qquad (0 &lt; x, y &lt; 1)\]</div>
+<p>を考える。例題は、最初に温度 0 の正方形の板の上の辺（<span class="math notranslate nohighlight">\(y = 1\)</span>）だけを温度 1 に保ち、ほかの 3 辺を温度 0 に保つ問題とする。<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>と同じく、各方向に内部の点を <span class="math notranslate nohighlight">\(n\)</span> 個とる等間隔の格子（<span class="math notranslate nohighlight">\(h = 1/(n + 1)\)</span>）で、ラプラシアンを 5 点差分で近似する。境界の値を含めた配列 <code class="docutils literal notranslate"><span class="pre">U[j,</span> <span class="pre">i]</span></code>（<span class="math notranslate nohighlight">\(j\)</span> が <span class="math notranslate nohighlight">\(y\)</span> 方向、<span class="math notranslate nohighlight">\(i\)</span> が <span class="math notranslate nohighlight">\(x\)</span> 方向の番号）で温度を表す。</p>
+</section>
+<section id="id19">
+<h3><span class="section-number">16.6.2. </span>陽解法と安定条件<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>陽解法（FTCS）は配列のスライスで 1 行で書ける。</p>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-number">リスト 16.5 </span><span class="caption-text">heat_2d.py（陽解法の 1 ステップ）</span><a class="headerlink" href="#id31" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">ftcs_step</span><span class="p">(</span><span class="n">U</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;陽解法（FTCS）の 1 ステップ。r = Δt / h^2 で、安定条件は r &lt;= 1/4 である.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    Args:</span>
+<span class="linenos"> 5</span><span class="sd">        U: 境界を含む温度の配列（形は (n + 2, n + 2)）。境界の値は変えない。</span>
+<span class="linenos"> 6</span><span class="sd">        r: Δt / h^2。</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    Returns:</span>
+<span class="linenos"> 9</span><span class="sd">        1 ステップ後の配列（新しい配列）。</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">V</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">12</span>    <span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">r</span> <span class="o">*</span> <span class="p">(</span><span class="n">U</span><span class="p">[</span><span class="mi">2</span><span class="p">:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">+</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">V</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/d177d628800b23f2457ebeec20c03017/heat_2d.py"><code class="xref download docutils literal notranslate"><span class="pre">heat_2d.py</span> <span class="pre">をダウンロード</span></code></a></p>
+<p><span class="math notranslate nohighlight">\(r = \Delta t / h^2\)</span> とする。<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>のフォン・ノイマンの安定性解析を 2 次元に拡張すると、波数 <span class="math notranslate nohighlight">\((\xi, \eta)\)</span> のフーリエモードの増幅率は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-ftcs-amp">
+<span class="eqno">(16.10)<a class="headerlink" href="#equation-eq-ch16-ftcs-amp" title="Link to this equation"></a></span>\[G = 1 - 4r \left( \sin^2\frac{\xi h}{2} + \sin^2\frac{\eta h}{2} \right)\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(|G| \le 1\)</span> がすべてのモードで成り立つ条件は <span class="math notranslate nohighlight">\(8r \le 2\)</span>、すなわち <span class="math notranslate nohighlight">\(r \le 1/4\)</span> である（<a class="reference internal" href="#ex-ch16-4"><span class="std std-ref">問 16.4</span></a>）。1 次元の <span class="math notranslate nohighlight">\(r \le 1/2\)</span> より厳しく、<span class="math notranslate nohighlight">\(d\)</span> 次元では <span class="math notranslate nohighlight">\(r \le 1/(2d)\)</span> になる。実行結果の 1 番目のとおり、<span class="math notranslate nohighlight">\(r = 0.25\)</span> では温度が 0 から 1 の範囲に収まるが、<span class="math notranslate nohighlight">\(r = 0.26\)</span> では 400 ステップで <span class="math notranslate nohighlight">\(10^{7}\)</span>、<span class="math notranslate nohighlight">\(r = 0.30\)</span> では <span class="math notranslate nohighlight">\(10^{52}\)</span> に増大して破綻する。わずか 4 % 安定条件を超えただけで破綻することに注意してほしい。</p>
+</section>
+<section id="id20">
+<h3><span class="section-number">16.6.3. </span>陰解法と疎行列<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>陰解法は、内部の <span class="math notranslate nohighlight">\(N = n^2\)</span> 点の値を 1 本のベクトル <span class="math notranslate nohighlight">\(\bm{u}\)</span> に並べ、5 点差分のラプラシアンを疎行列 <span class="math notranslate nohighlight">\(L\)</span> で表して書く。境界の値の寄与をベクトル <span class="math notranslate nohighlight">\(\bm{b}\)</span> にまとめると、θ 法は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch16-theta">
+<span class="eqno">(16.11)<a class="headerlink" href="#equation-eq-ch16-theta" title="Link to this equation"></a></span>\[(I - \theta \Delta t L) \bm{u}^{k+1} = (I + (1 - \theta) \Delta t L) \bm{u}^{k} + \Delta t \bm{b}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(\theta = 1\)</span> が後退オイラー法、<span class="math notranslate nohighlight">\(\theta = 1/2\)</span> がクランク・ニコルソン法である（<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）。どちらも任意の <span class="math notranslate nohighlight">\(\Delta t\)</span> で安定である。<span class="math notranslate nohighlight">\(L\)</span> は <code class="docutils literal notranslate"><span class="pre">scipy.sparse.kron</span></code> を使って 1 次元の差分行列から組み立てられる（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）。左辺の行列は時間によらないので、<code class="docutils literal notranslate"><span class="pre">scipy.sparse.linalg.splu</span></code> で最初に 1 回だけ LU 分解しておき、各ステップでは <code class="docutils literal notranslate"><span class="pre">solve</span></code> で前進・後退代入だけを行う。</p>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-number">リスト 16.6 </span><span class="caption-text">heat_2d.py（θ 法の 1 ステップを作る）</span><a class="headerlink" href="#id32" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">theta_stepper</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">FloatArray</span><span class="p">],</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;θ 法（theta = 1: 後退オイラー法、theta = 1/2: クランク・ニコルソン法）の 1 ステップを返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    (I - θ Δt L) u^{k+1} = (I + (1 - θ) Δt L) u^k + Δt b を解く。左辺の行列は最初に 1 回だけ LU 分解する。</span>
+<span class="linenos"> 5</span><span class="sd">    境界の値は時間によらず一定とする。</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="sd">    Args:</span>
+<span class="linenos"> 8</span><span class="sd">        n: 内部の点の数（各方向）。</span>
+<span class="linenos"> 9</span><span class="sd">        dt: 時間刻み。</span>
+<span class="linenos">10</span><span class="sd">        theta: θ（0 &lt;= θ &lt;= 1）。</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="sd">    Returns:</span>
+<span class="linenos">13</span><span class="sd">        境界を含む配列 U を受け取り、1 ステップ後の配列を返す関数。</span>
+<span class="linenos">14</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">15</span>    <span class="n">L</span> <span class="o">=</span> <span class="n">laplacian</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">eye</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">eye_array</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;csc&quot;</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">A</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csc_array</span><span class="p">(</span><span class="n">eye</span> <span class="o">-</span> <span class="n">theta</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">L</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">eye</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">L</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="n">lu</span> <span class="o">=</span> <span class="n">splu</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># 疎行列の LU 分解（ステップごとには前進・後退代入だけ）</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">U</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="linenos">22</span>        <span class="n">u</span> <span class="o">=</span> <span class="n">U</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="linenos">23</span>        <span class="n">rhs</span> <span class="o">=</span> <span class="n">B</span> <span class="o">@</span> <span class="n">u</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">boundary_term</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">V</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">25</span>        <span class="n">V</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">rhs</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="k">return</span> <span class="n">V</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span>    <span class="k">return</span> <span class="n">step</span>
+</pre></div>
+</div>
+</div>
+<p>ステップごとに <code class="docutils literal notranslate"><span class="pre">spsolve</span></code> を呼ぶと毎回分解からやり直すので、時間発展では分解の再利用が大きな差になる。2 次元の別の陰解法として <strong>ADI 法</strong>（交互方向陰解法、alternating direction implicit method）もよく使われる。半ステップごとに <span class="math notranslate nohighlight">\(x\)</span> 方向だけ、<span class="math notranslate nohighlight">\(y\)</span> 方向だけを陰的に扱う方法で、各半ステップは三重対角行列の連立方程式（<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>のトーマス法で <span class="math notranslate nohighlight">\(O(N)\)</span>）に帰着する。疎行列の LU 分解を使わずに無条件安定な 2 次精度の解法が得られるが、本書では扱わない。</p>
+</section>
+<section id="id21">
+<h3><span class="section-number">16.6.4. </span>収束試験<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>厳密解 <span class="math notranslate nohighlight">\(u = \sin(\pi x) \sin(\pi y) e^{-2\pi^2 t}\)</span>（境界で 0）を初期値として与え、<span class="math notranslate nohighlight">\(t = 0.05\)</span> での最大誤差を格子を細かくしながら調べた。時間刻みは、FTCS では安定限界 <span class="math notranslate nohighlight">\(\Delta t = h^2/4\)</span>、陰解法では <span class="math notranslate nohighlight">\(\Delta t = h/4\)</span> とした。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. 陽解法の安定性（n = 31、h = 1/32、上の辺を温度 1 に保つ板、400 ステップ）
+  r = Δt/h^2 = 0.20: 内部の最大値 9.272e-01
+  r = Δt/h^2 = 0.25: 内部の最大値 9.308e-01
+  r = Δt/h^2 = 0.26: 内部の最大値 8.808e+06
+  r = Δt/h^2 = 0.30: 内部の最大値 1.328e+52
+
+2. 収束試験（厳密解 sin(πx) sin(πy) exp(-2π^2 t)、t = 0.05 での最大誤差）
+       h  FTCS (Δt=h²/4)      後退オイラー (Δt=h/4)   CN (Δt=h/4)
+    1/16       2.395e-03            5.434e-02     2.153e-03
+    1/32       5.911e-04            2.860e-02     5.351e-04
+    1/64       1.478e-04            1.361e-02     1.029e-04
+   1/128       3.693e-05            6.891e-03     2.571e-05
+    次数            2.00                 0.98          2.00
+
+3. 定常状態（n = 31）: 後退オイラー法で時間発展させた解とラプラス方程式の解の比較
+  t =  0.10: 定常解との最大差 6.759e-02
+  t =  0.50: 定常解との最大差 4.990e-05
+  t =  1.00: 定常解との最大差 6.154e-09
+  t =  2.00: 定常解との最大差 1.887e-15
+  t =  3.00: 定常解との最大差 1.887e-15
+  定常解の中心の温度 0.250000 （対称性から 1/4）
+</pre></div>
+</div>
+<p>FTCS とクランク・ニコルソン法は次数 2、後退オイラー法は次数 1 となった（<a class="reference internal" href="#fig-ch16-heat2d-convergence"><span class="std std-numref">図 16.6</span></a>）。後退オイラー法の誤差は <span class="math notranslate nohighlight">\(O(\Delta t + h^2)\)</span> で、<span class="math notranslate nohighlight">\(\Delta t \propto h\)</span> としたので時間の誤差 <span class="math notranslate nohighlight">\(O(h)\)</span> が支配している。空間の離散化が 2 次でも、全体の次数は最も低い部分で決まる。後退オイラー法で 2 次の収束を得るには <span class="math notranslate nohighlight">\(\Delta t \propto h^2\)</span> とする必要があり、そうすると陽解法と同じくステップ数が <span class="math notranslate nohighlight">\(O(n^2)\)</span> になって陰解法の利点が薄れる。クランク・ニコルソン法は時間についても 2 次なので、<span class="math notranslate nohighlight">\(\Delta t \propto h\)</span> のまま 2 次の精度が得られる。ステップ数で比べると、<span class="math notranslate nohighlight">\(h = 1/128\)</span> で FTCS は 3277 ステップ、クランク・ニコルソン法は 26 ステップである。</p>
+<figure class="align-default" id="fig-ch16-heat2d-convergence">
+<a class="reference internal image-reference" href="_images/fig_ch16_heat2d_convergence.svg"><img alt="_images/fig_ch16_heat2d_convergence.svg" src="_images/fig_ch16_heat2d_convergence.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.6 </span><span class="caption-text">2 次元熱伝導の収束試験（厳密解との最大誤差）</span><a class="headerlink" href="#fig-ch16-heat2d-convergence" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ただし、クランク・ニコルソン法は A 安定だが L 安定ではないので、初期値や境界の値に不連続がある問題で <span class="math notranslate nohighlight">\(\Delta t / h^2\)</span> が大きいと、高い波数の成分が減衰せずに符号を変えながら残り、解に細かい振動が現れる。例題（上の辺だけ温度 1 という不連続な境界）の時間発展では、この理由から後退オイラー法を使った。必要なら、最初の数ステップだけ後退オイラー法を使ってからクランク・ニコルソン法に切り替える方法もある。</p>
+</section>
+<section id="id22">
+<h3><span class="section-number">16.6.5. </span>定常状態とラプラス方程式<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<p>十分に時間がたつと温度は変化しなくなり、<span class="math notranslate nohighlight">\(\partial u / \partial t = 0\)</span> の<strong>定常状態</strong>に達する。定常解はラプラス方程式 <span class="math notranslate nohighlight">\(\Delta u = 0\)</span>（湧き出しがあればポアソン方程式）の解であり、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>の 5 点差分と疎行列の直接法で直接求められる。時間発展の解が定常解に近づくことは、2 つの独立な計算の結果が一致することの確認になる。実行結果の 3 番目のとおり、後退オイラー法の解と定常解の差は指数関数的に減り、<span class="math notranslate nohighlight">\(t = 2\)</span> で丸め誤差の水準に達する。減衰の速さは最も遅いモード <span class="math notranslate nohighlight">\(\sin(\pi x)\sin(\pi y)\)</span> の減衰率 <span class="math notranslate nohighlight">\(2\pi^2 \approx 19.7\)</span> で決まる。また、4 つの辺のうち 1 辺だけを温度 1 にした問題の解を 4 辺について足し合わせると、全辺が温度 1 の問題（解は至る所 1）になるので、対称性から定常解の中心の温度は 1/4 である。数値解でも 0.250000 となり、これも簡単な検証になる。</p>
+<p><a class="reference internal" href="#fig-ch16-heat2d-snapshots"><span class="std std-numref">図 16.7</span></a> は温度分布の時間変化である。熱は上の辺から内部へ広がり、<span class="math notranslate nohighlight">\(t = 0.2\)</span> ではほぼ定常解の形になっている。</p>
+<figure class="align-default" id="fig-ch16-heat2d-snapshots">
+<a class="reference internal image-reference" href="_images/fig_ch16_heat2d_snapshots.png"><img alt="_images/fig_ch16_heat2d_snapshots.png" src="_images/fig_ch16_heat2d_snapshots.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16.7 </span><span class="caption-text">上の辺を温度 1 に保った板の温度分布（後退オイラー法、<span class="math notranslate nohighlight">\(h = 1/64\)</span>、<span class="math notranslate nohighlight">\(\Delta t = 0.001\)</span>）。白線は温度 0.1、0.25、0.5 の等温線</span><a class="headerlink" href="#fig-ch16-heat2d-snapshots" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の動画は同じ計算の時間発展で、右側に中心線 <span class="math notranslate nohighlight">\(x = 1/2\)</span> 上の温度を定常解（破線）と並べて示した。</p>
+<div class="video-figure"><video controls loop muted playsinline preload="metadata" src="_static/anim_ch16_heat2d.mp4"></video><p>動画: 2 次元熱伝導の温度分布の時間変化（左: 温度分布、右: 中心線上の温度）</p></div></section>
+</section>
+<section id="ch16-flowchart">
+<span id="id23"></span><h2><span class="section-number">16.7. </span>手法の選び方のまとめ<a class="headerlink" href="#ch16-flowchart" title="Link to this heading"></a></h2>
+<p>本書で扱った手法を、問題の種類から選ぶためのフローチャートにまとめる（<a class="reference internal" href="#fig-ch16-flowchart"><span class="std std-numref">図 16.8</span></a>）。どの場面でも、最初はライブラリ（NumPy・SciPy）の標準的な関数を使い、結果を検証してから必要に応じて手法を変える、という順序が基本である。</p>
+<figure class="align-default" id="fig-ch16-flowchart">
+<div class="graphviz"><object data="_images/graphviz-436094ff467254d35c00f1c9a0e06f3b6c8e50d5.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph methods {
+  rankdir=LR;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#eef4fb&quot;, fontsize=11];
+  edge [fontsize=10];
+  start [label=&quot;解きたい問題&quot;, shape=ellipse, fillcolor=&quot;#fde8d0&quot;];
+  nl [label=&quot;非線形方程式\nf(x) = 0&quot;];
+  lin [label=&quot;連立一次方程式\nAx = b&quot;];
+  eig [label=&quot;固有値問題&quot;];
+  fit [label=&quot;データの補間・近似&quot;];
+  cal [label=&quot;微分・積分&quot;];
+  ode [label=&quot;常微分方程式&quot;];
+  pde [label=&quot;偏微分方程式&quot;];
+  opt [label=&quot;最適化&quot;];
+  start -&gt; {nl lin eig fit cal ode pde opt};
+  nl1 [label=&quot;1 変数・区間あり: brentq（4 章）&quot;];
+  nl2 [label=&quot;多変数: root、ニュートン法（4 章）&quot;];
+  nl -&gt; nl1; nl -&gt; nl2;
+  lin1 [label=&quot;密・中規模: linalg.solve、LU・コレスキー（5 章）&quot;];
+  lin2 [label=&quot;帯行列: solve_banded（5 章）&quot;];
+  lin3 [label=&quot;大規模疎・対称正定値: CG + 前処理（6 章）&quot;];
+  lin4 [label=&quot;大規模疎・非対称: spsolve、GMRES（6 章）&quot;];
+  lin -&gt; {lin1 lin2 lin3 lin4};
+  eig1 [label=&quot;密: eigh（対称）・eig（7 章）&quot;];
+  eig2 [label=&quot;大規模疎・一部: eigsh（7 章）&quot;];
+  eig -&gt; {eig1 eig2};
+  fit1 [label=&quot;点を通す: スプライン（8 章）&quot;];
+  fit2 [label=&quot;誤差を含むデータ: 最小二乗・QR・SVD（9 章）&quot;];
+  fit3 [label=&quot;非線形モデル: curve_fit（9 章）&quot;];
+  fit -&gt; {fit1 fit2 fit3};
+  cal1 [label=&quot;微分: 中心差分・複素ステップ・自動微分（10 章）&quot;];
+  cal2 [label=&quot;低次元の積分: quad、ガウス求積（11 章）&quot;];
+  cal3 [label=&quot;高次元の積分: モンテカルロ・準モンテカルロ（15 章）&quot;];
+  cal -&gt; {cal1 cal2 cal3};
+  ode1 [label=&quot;初期値問題・硬くない: solve_ivp RK45・DOP853（12 章）&quot;];
+  ode2 [label=&quot;初期値問題・硬い: Radau・BDF（12 章）&quot;];
+  ode3 [label=&quot;長時間の保存系: Verlet 法（12・16 章）&quot;];
+  ode4 [label=&quot;境界値問題: 差分法・solve_bvp（13 章）&quot;];
+  ode -&gt; {ode1 ode2 ode3 ode4};
+  pde1 [label=&quot;楕円型: 5 点差分 + 疎行列の解法（14 章）&quot;];
+  pde2 [label=&quot;放物型: 陰解法（CN）・線の方法（14・16 章）&quot;];
+  pde3 [label=&quot;双曲型: 風上差分・CFL 条件（14 章）&quot;];
+  pde -&gt; {pde1 pde2 pde3};
+  opt1 [label=&quot;1 変数: minimize_scalar（15 章）&quot;];
+  opt2 [label=&quot;滑らか・勾配あり: BFGS・L-BFGS-B（15 章）&quot;];
+  opt3 [label=&quot;制約付き: SLSQP・trust-constr（15 章）&quot;];
+  opt4 [label=&quot;勾配なし・大域的: Nelder-Mead・differential_evolution（15 章）&quot;];
+  opt -&gt; {opt1 opt2 opt3 opt4};
+}</p></object></div>
+<figcaption>
+<p><span class="caption-number">図 16.8 </span><span class="caption-text">問題の種類から手法を選ぶフローチャート（括弧内は章）</span><a class="headerlink" href="#fig-ch16-flowchart" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>フローチャートは出発点にすぎない。手法を選んだ後には、本章で述べたように、(1) 無次元化して変数の大きさをそろえる、(2) 厳密解・製造解で次数を確かめる、(3) 収束試験と保存量で結果を確かめる、(4) 計算量を見積もり、必要なら手法を変える、という手順をくり返す。どの手法にも失敗する場面があり、その多くは誤差・安定性・計算量のいずれかの観点で説明できる。本書全体を通じて身に付けてほしいのは、個々の公式よりもこの見方である。</p>
+</section>
+<section id="ch16-further">
+<span id="id24"></span><h2><span class="section-number">16.8. </span>さらに学ぶために<a class="headerlink" href="#ch16-further" title="Link to this heading"></a></h2>
+<p>本書は数値解析の入口にあたる。ここでは、本書で扱わなかった、あるいは入口だけを紹介した話題と、それを学ぶための代表的な文献を挙げる。</p>
+<ul class="simple">
+<li><p><strong>数値線形代数</strong> : 行列の分解の安定性や反復法の理論を深く学ぶには、Trefethen と Bau の <em>Numerical Linear Algebra</em>（SIAM, 1997）が読みやすく、Golub と Van Loan の <em>Matrix Computations</em>（第 4 版、Johns Hopkins University Press, 2013）が標準的な参考書である。大規模疎行列の反復法と前処理は Saad の <em>Iterative Methods for Sparse Linear Systems</em>（第 2 版、SIAM, 2003）に詳しい。</p></li>
+<li><p><strong>丸め誤差の解析</strong> : Higham の <em>Accuracy and Stability of Numerical Algorithms</em>（第 2 版、SIAM, 2002）は、本書の <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>と <a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>の内容を厳密に扱っている。</p></li>
+<li><p><strong>常微分方程式</strong> : Hairer・Nørsett・Wanner の <em>Solving Ordinary Differential Equations I</em>（Springer）と Hairer・Wanner の <em>II</em>（硬い問題）が網羅的である。シンプレクティック積分法など構造を保つ解法は Hairer・Lubich・Wanner の <em>Geometric Numerical Integration</em>（第 2 版、Springer, 2006）で学べる。</p></li>
+<li><p><strong>偏微分方程式</strong> : 差分法は LeVeque の <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>（SIAM, 2007）、双曲型方程式の有限体積法は同じ著者の <em>Finite Volume Methods for Hyperbolic Problems</em>（Cambridge University Press, 2002）が定番である。複雑な形状を扱う有限要素法や、滑らかな問題で非常に高い精度を与えるスペクトル法（Trefethen の <em>Spectral Methods in MATLAB</em>、SIAM, 2000）、大規模な楕円型方程式を <span class="math notranslate nohighlight">\(O(N)\)</span> で解くマルチグリッド法（Briggs・Henson・McCormick の <em>A Multigrid Tutorial</em>、第 2 版、SIAM, 2000）も重要な発展である。</p></li>
+<li><p><strong>最適化</strong> : Nocedal と Wright の <em>Numerical Optimization</em>（第 2 版、Springer, 2006）が、直線探索・信頼領域法・準ニュートン法・制約付き最適化を体系的に扱っている。</p></li>
+<li><p><strong>モンテカルロ法</strong> : Owen の <em>Monte Carlo theory, methods and examples</em>（2013 年から著者の Web ページで公開されている）が、分散減少法や準モンテカルロ法を詳しく扱う。マルコフ連鎖モンテカルロ法（MCMC）は統計や物理で広く使われる発展的な話題である。</p></li>
+<li><p><strong>検証と妥当性確認</strong> : Oberkampf と Roy の <em>Verification and Validation in Scientific Computing</em>（Cambridge University Press, 2010）が、製造解の方法や解の検証を含めて詳しい。</p></li>
+<li><p><strong>ライブラリと高速化</strong> : 本書のサンプルが使った NumPy と SciPy の公式文書（<a class="reference external" href="https://numpy.org/doc/">https://numpy.org/doc/</a>、<a class="reference external" href="https://docs.scipy.org/doc/scipy/">https://docs.scipy.org/doc/scipy/</a>）は、各関数の手法と引数の意味を確かめる一次資料である。Python のループを高速化する Numba や Cython、自動微分と GPU 計算を備えた JAX、大規模並列計算のための PETSc（petsc4py）や MPI（mpi4py）、有限要素法の FEniCS などは、本書の次の段階で役に立つ道具である。</p></li>
+</ul>
+<p>いずれの方向に進む場合でも、新しい手法に出会ったら、本書で行ってきたように「何次の誤差か、どこで不安定になるか、計算量はいくらか」を問い、小さな問題で実装して収束試験を行ってほしい。それが数値計算の結果を信頼するための最も確かな方法である。</p>
+</section>
+<section id="id25">
+<h2><span class="section-number">16.9. </span>まとめ<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>無次元化によって方程式のパラメータが減り、変数の大きさがそろい、時間刻みや格子幅の見当が付く。</p></li>
+<li><p>検証（方程式を正しく解いているか）と妥当性確認（正しい方程式か）を区別し、検証を先に行う。製造解の方法を使えば、厳密解の無い方程式でもプログラムの誤りを次数の不一致として検出できる。</p></li>
+<li><p>収束試験では漸近領域に入っているか、丸め誤差が支配していないか、時間と空間のどちらの誤差を見ているかに注意する。保存量の確認は有用だが、それだけでは十分でない。</p></li>
+<li><p>性能はまず計算量を見積もり、プロファイリングで遅い部分を特定してから改善する。Python ではベクトル化の効果が大きい。計算時間は環境依存の目安として扱う。</p></li>
+<li><p>ケプラー問題では、オイラー法はエネルギーが増え続け、RK4 は高精度だが誤差がゆっくり蓄積し、Verlet 法はエネルギーの誤差が有界で角運動量を保存するが軌道が歳差する。目的に応じて手法を選び、刻み幅制御を活用する。</p></li>
+<li><p>2 次元熱伝導では、陽解法は <span class="math notranslate nohighlight">\(\Delta t \le h^2/4\)</span> の制約のため計算量が <span class="math notranslate nohighlight">\(O(n^4)\)</span> になる。陰解法は疎行列の LU 分解を再利用して効率よく解け、クランク・ニコルソン法なら <span class="math notranslate nohighlight">\(\Delta t \propto h\)</span> で 2 次の精度が得られる。定常解はラプラス（ポアソン）方程式の解と一致する。</p></li>
+</ul>
+</section>
+<section id="id26">
+<h2><span class="section-number">16.10. </span>確認問題<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<p id="ex-ch16-1"><strong>問 16.1</strong>（計算・導出）減衰振動の方程式 <span class="math notranslate nohighlight">\(m \ddot{x} + c \dot{x} + k x = 0\)</span>、<span class="math notranslate nohighlight">\(x(0) = X_0\)</span>、<span class="math notranslate nohighlight">\(\dot{x}(0) = 0\)</span> を無次元化し、解の振る舞いを決める無次元数が 1 つだけであることを示せ。<a class="reference internal" href="appendix_f_answers.html#ans-ch16-1"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch16-2"><strong>問 16.2</strong>（実装）<span class="math notranslate nohighlight">\(-u'' = f\)</span>（<span class="math notranslate nohighlight">\(0 &lt; x &lt; 1\)</span>）、<span class="math notranslate nohighlight">\(u(0) = 0\)</span>、<span class="math notranslate nohighlight">\(u'(1) = \beta\)</span> を差分法で解くプログラムを、右端のノイマン境界条件を (a) 片側差分 <span class="math notranslate nohighlight">\((u_n - u_{n-1})/h = \beta\)</span>、(b) 仮想点 <span class="math notranslate nohighlight">\(u_{n+1} = u_{n-1} + 2h\beta\)</span> の 2 通りで実装し、製造解 <span class="math notranslate nohighlight">\(u = e^x \sin(\pi x)\)</span> を使って収束の次数を調べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch16-2"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch16-3"><strong>問 16.3</strong>（考察）ケプラー問題で、Verlet 法のエネルギーの誤差は 10 周期の間 <span class="math notranslate nohighlight">\(2 \times 10^{-4}\)</span> 程度に保たれたのに、10 周期後の位置の誤差は 0.21 と大きかった。この理由を説明し、軌道計算の結果を評価するときに確かめるべき量を挙げよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch16-3"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch16-4"><strong>問 16.4</strong>（計算・導出）2 次元の熱伝導方程式 <span class="math notranslate nohighlight">\(u_t = \alpha (u_{xx} + u_{yy})\)</span> の陽解法（FTCS）で、<span class="math notranslate nohighlight">\(x\)</span> 方向と <span class="math notranslate nohighlight">\(y\)</span> 方向の格子幅が <span class="math notranslate nohighlight">\(h_x\)</span>、<span class="math notranslate nohighlight">\(h_y\)</span> と異なる場合の安定条件を、フォン・ノイマンの方法で導け。また、<span class="math notranslate nohighlight">\(h_x = h_y = h\)</span> で時刻 <span class="math notranslate nohighlight">\(T\)</span> まで計算するときの計算量が <span class="math notranslate nohighlight">\(h\)</span> を半分にすると何倍になるかを答えよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch16-4"><span class="std std-ref">→ 解答</span></a></p>
+<p id="ex-ch16-5"><strong>問 16.5</strong>（実装）ケプラー問題（<span class="math notranslate nohighlight">\(a = 1\)</span>）の周期を、<code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code> のイベント検出で測るプログラムを書け。離心率 <span class="math notranslate nohighlight">\(e = 0, 0.6, 0.9\)</span>、手法 RK45 と DOP853、相対許容誤差 <span class="math notranslate nohighlight">\(10^{-4}, 10^{-8}, 10^{-12}\)</span> について、厳密な周期 <span class="math notranslate nohighlight">\(2\pi\)</span> との差と右辺の評価回数を比べよ。<a class="reference internal" href="appendix_f_answers.html#ans-ch16-5"><span class="std std-ref">→ 解答</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch15_monte_carlo_optimization.html" class="btn btn-neutral float-left" title="15. モンテカルロ法と最適化" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_a_prerequisites.html" class="btn btn-neutral float-right" title="付録 A 前提知識の確認" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,822 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 D サンプル一覧 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 E 参考文献" href="appendix_e_references.html" />
+    <link rel="prev" title="付録 C 用語集" href="appendix_c_glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 D サンプル一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">一覧</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 D サンプル一覧</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d">
+<span id="app-d"></span><h1>付録 D サンプル一覧<a class="headerlink" href="#d" title="Link to this heading"></a></h1>
+<p>本書のサンプルコードの一覧である。ファイル名のリンクから個別にダウンロードできる。すべてのサンプルをまとめた ZIP ファイルは次のリンクからダウンロードできる。</p>
+<p><a class="reference download internal" download="" href="_downloads/b65c1036c13a343a56ae6f0b7a03daa5/examples.zip"><code class="xref download docutils literal notranslate"><span class="pre">examples.zip（全サンプル）</span></code></a></p>
+<section id="id1">
+<h2>使い方<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>サンプルは章ごとのフォルダに分かれている。各フォルダのファイルは、同じフォルダの他のファイルだけを読み込むので、フォルダ単位で実行できる。</p></li>
+<li><p>実行するには、サンプルのフォルダに移動して <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">ファイル名.py</span></code> を実行する。グラフを描くサンプルは、PNG ファイルをカレントフォルダに保存する。</p></li>
+<li><p>exercises フォルダには、確認問題のうち実装の問題の解答がある。ファイル名の <code class="docutils literal notranslate"><span class="pre">exNN_M</span></code> は「NN 章の問 M」を表す。</p></li>
+<li><p>必要なライブラリは NumPy・SciPy・matplotlib である（<a class="reference internal" href="ch01_introduction.html#ch01"><span class="std std-ref">1 章</span></a>を参照）。</p></li>
+<li><p>型ヒントの検査（mypy）とコードの書き方の検査（flake8）の設定は <code class="docutils literal notranslate"><span class="pre">setup.cfg</span></code> にある。</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>cd examples/ch04_nonlinear_equations
+<span class="linenos">2</span>python newton.py
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>一覧<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">表 2 </span><span class="caption-text">ch01_introduction（1 章 はじめに）</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/8e71d5b5fd3ad4e7d2403f2f8a1129a6/check_environment.py"><code class="xref download docutils literal notranslate"><span class="pre">check_environment.py</span></code></a></p></td>
+<td><p>実行環境（Python・NumPy・SciPy・matplotlib の版）を確認する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/deec470d9d7bbc416f747180484477eb/first_simulation.py"><code class="xref download docutils literal notranslate"><span class="pre">first_simulation.py</span></code></a></p></td>
+<td><p>減衰の方程式 dy/dt = -k y をオイラー法で解き、厳密解と比べる</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">表 3 </span><span class="caption-text">ch02_floating_point（2 章 浮動小数点数と誤差）</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/24305dcadf9e3fccb31b5d8d7bf040bd/cancellation.py"><code class="xref download docutils literal notranslate"><span class="pre">cancellation.py</span></code></a></p></td>
+<td><p>桁落ちの例（2 次方程式の解の公式、e^x - 1）と、その回避方法を示す</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/6dec6657c23325f9c1b731fc45573f2a/float_representation.py"><code class="xref download docutils literal notranslate"><span class="pre">float_representation.py</span></code></a></p></td>
+<td><p>倍精度浮動小数点数のビット列（符号部・指数部・仮数部）を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/8d5776adea77a952d9f0d9ef9f981a15/kahan_sum.py"><code class="xref download docutils literal notranslate"><span class="pre">kahan_sum.py</span></code></a></p></td>
+<td><p>単純な総和・カハンの総和・np.sum・math.fsum の誤差を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/4ae2d93376d60721c0a7960f4001ff06/machine_epsilon.py"><code class="xref download docutils literal notranslate"><span class="pre">machine_epsilon.py</span></code></a></p></td>
+<td><p>計算機イプシロンを求め、丸めの相対誤差が単位丸め誤差以下であることを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a2e1e86bcdfae4fc9ed7fdb7f8f5aa6b/truncation_rounding.py"><code class="xref download docutils literal notranslate"><span class="pre">truncation_rounding.py</span></code></a></p></td>
+<td><p>前進差分による微分の近似で、打ち切り誤差と丸め誤差の兼ね合いを調べる</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 4 </span><span class="caption-text">ch03_conditioning（3 章 条件数・安定性・収束）</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/979368ff9aa1cd5ba5260ac352d0a864/backward_error.py"><code class="xref download docutils literal notranslate"><span class="pre">backward_error.py</span></code></a></p></td>
+<td><p>ヒルベルト行列の連立一次方程式で、前進誤差・後退誤差・条件数の関係を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f79b8cbb4fe06c4bcfd875f04815f681/condition_number.py"><code class="xref download docutils literal notranslate"><span class="pre">condition_number.py</span></code></a></p></td>
+<td><p>関数の相対条件数を式と数値実験の両方で求める</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/507d7ec9175f16f48c0e7cdb405d986f/convergence_order.py"><code class="xref download docutils literal notranslate"><span class="pre">convergence_order.py</span></code></a></p></td>
+<td><p>1 次収束・超 1 次収束・2 次収束の反復の誤差を比べ、収束次数を推定する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/c61b736839f02d71088b1f9c6ea7b286/ill_vs_unstable.py"><code class="xref download docutils literal notranslate"><span class="pre">ill_vs_unstable.py</span></code></a></p></td>
+<td><p>「悪い問題」（悪条件）と「悪い解き方」（不安定なアルゴリズム）を見分ける例</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/e159863d35dbdf00de47d2b4b2569df5/order_estimation.py"><code class="xref download docutils literal notranslate"><span class="pre">order_estimation.py</span></code></a></p></td>
+<td><p>差分近似の誤差を刻み幅 h を変えて測り、誤差の次数 p を両対数グラフの傾きとして推定する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/d8424e1b789415acb8ea5e2c5b7da766/recurrence_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">recurrence_stability.py</span></code></a></p></td>
+<td><p>漸化式 I_n = 1 - n I_{n-1} の前向きの計算が不安定であることを示す</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/31f086baa73b48efa0fdd13343610722/stopping_criteria.py"><code class="xref download docutils literal notranslate"><span class="pre">stopping_criteria.py</span></code></a></p></td>
+<td><p>反復法の停止条件（更新量・残差・最大反復回数）と、残差と誤差の違いを示す</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 5 </span><span class="caption-text">ch04_nonlinear_equations（4 章 非線形方程式）</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b64b615714eb53a8bd3a8016b9e35a49/bisection.py"><code class="xref download docutils literal notranslate"><span class="pre">bisection.py</span></code></a></p></td>
+<td><p>二分法で非線形方程式を解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/18520653df7ae6950e8d38acec03d0d5/fixed_point.py"><code class="xref download docutils literal notranslate"><span class="pre">fixed_point.py</span></code></a></p></td>
+<td><p>不動点反復で非線形方程式を解き、書き換え方による収束・発散の違いを調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/58002b94603451b04fed7c73702e8d42/newton.py"><code class="xref download docutils literal notranslate"><span class="pre">newton.py</span></code></a></p></td>
+<td><p>ニュートン法で非線形方程式を解き、単根での 2 次収束と重根での 1 次収束を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/0c63061a5daac3157d691f252ad34cfe/newton_basin.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_basin.py</span></code></a></p></td>
+<td><p>複素平面でのニュートン法の吸引領域（z^3 = 1）を計算する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/6fcaad314b5458f417f13486ed4e509e/newton_failures.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_failures.py</span></code></a></p></td>
+<td><p>ニュートン法が失敗する例（振動・発散）を示す</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/da7be0d46890b5f1c46281a9fb74e5a9/newton_system.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_system.py</span></code></a></p></td>
+<td><p>多変数のニュートン法で連立非線形方程式を解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/688126cc413fc0797661a5e8993f523f/polynomial_roots.py"><code class="xref download docutils literal notranslate"><span class="pre">polynomial_roots.py</span></code></a></p></td>
+<td><p>コンパニオン行列の固有値として多項式の根を求め、ウィルキンソンの多項式の悪条件を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/7319ecf01b88c1fa62ab229b5031efe9/root_convergence.py"><code class="xref download docutils literal notranslate"><span class="pre">root_convergence.py</span></code></a></p></td>
+<td><p>二分法・不動点反復・ニュートン法・割線法の収束の速さを比べ、収束次数を数値的に推定する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/819b51c028866550ef042f9c17eca38a/scipy_rootfinding.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_rootfinding.py</span></code></a></p></td>
+<td><p>SciPy の brentq・root_scalar・root で非線形方程式を解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/0688b785388819a0e1320f0d5248ce2f/secant.py"><code class="xref download docutils literal notranslate"><span class="pre">secant.py</span></code></a></p></td>
+<td><p>割線法で非線形方程式を解く（導関数を使わない）</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 6 </span><span class="caption-text">ch05_linear_direct（5 章 連立一次方程式（直接法））</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a3f1fcc049597b43248c82b8e44f820f/cholesky.py"><code class="xref download docutils literal notranslate"><span class="pre">cholesky.py</span></code></a></p></td>
+<td><p>対称正定値行列をコレスキー分解し、連立一次方程式を解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/8bc15bba6c49d680f96acfbd1d83a825/condition_bound.py"><code class="xref download docutils literal notranslate"><span class="pre">condition_bound.py</span></code></a></p></td>
+<td><p>右辺の摂動に対する解の相対変化が条件数で抑えられることを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/120f94f29610a010fab156987eca3ed4/gauss_elimination.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_elimination.py</span></code></a></p></td>
+<td><p>ガウスの消去法と後退代入で連立一次方程式を解き、ピボット選択の有無を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/b385136d33e0137e913c116d12e7a3b4/hilbert_condition.py"><code class="xref download docutils literal notranslate"><span class="pre">hilbert_condition.py</span></code></a></p></td>
+<td><p>ヒルベルト行列の条件数と、連立一次方程式の解の誤差の関係を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a00202fd64054abdc71433d47232e1dc/inverse_vs_solve.py"><code class="xref download docutils literal notranslate"><span class="pre">inverse_vs_solve.py</span></code></a></p></td>
+<td><p>逆行列を掛けて解く方法と、LU 分解で解く方法（numpy.linalg.solve）の精度を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/b471943db5c87d9bd83bda2bd0238f99/lu.py"><code class="xref download docutils literal notranslate"><span class="pre">lu.py</span></code></a></p></td>
+<td><p>部分ピボット選択付きの LU 分解で連立一次方程式を解き、行列式を求める</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/08b7adfca7cc1750ad6b287b5052db6e/operation_count.py"><code class="xref download docutils literal notranslate"><span class="pre">operation_count.py</span></code></a></p></td>
+<td><p>LU 分解・前進代入と後退代入・トーマス法の浮動小数点演算の回数を数え、理論式と比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/be54483927c405b8d6a718bba0244f00/scipy_linear_solvers.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_linear_solvers.py</span></code></a></p></td>
+<td><p>NumPy と SciPy の関数で連立一次方程式を解く（solve・lu_factor・cho_factor・solve_banded）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/8acaca75b8e01b152c54e26a70a76315/thomas.py"><code class="xref download docutils literal notranslate"><span class="pre">thomas.py</span></code></a></p></td>
+<td><p>三重対角行列の連立一次方程式をトーマス法で O(n) の計算量で解く</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 7 </span><span class="caption-text">ch06_linear_iterative（6 章 連立一次方程式（反復法））</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a772efb5b84ef08bfd5940bad6f7a8bf/cg_condition_number.py"><code class="xref download docutils literal notranslate"><span class="pre">cg_condition_number.py</span></code></a></p></td>
+<td><p>共役勾配法の反復回数が条件数にどう依存するかを 2 次元ポアソン方程式で調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/db204e6a8da571b77090ef84d74dbf1b/conjugate_gradient.py"><code class="xref download docutils literal notranslate"><span class="pre">conjugate_gradient.py</span></code></a></p></td>
+<td><p>最急降下法・共役勾配法・前処理付き共役勾配法で対称正定値の連立一次方程式を解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/6df1584dd9a75fef1ae04d64f52ad341/gmres_convection.py"><code class="xref download docutils literal notranslate"><span class="pre">gmres_convection.py</span></code></a></p></td>
+<td><p>非対称な連立一次方程式（移流拡散方程式の差分）を GMRES 法で解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/82ea3bd2fdb728bbe64ebd3c1512df71/jacobi_gauss_seidel.py"><code class="xref download docutils literal notranslate"><span class="pre">jacobi_gauss_seidel.py</span></code></a></p></td>
+<td><p>ヤコビ法とガウス・ザイデル法で連立一次方程式を解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/fb0d26f212559d236dde8f8a81dc4489/sor.py"><code class="xref download docutils literal notranslate"><span class="pre">sor.py</span></code></a></p></td>
+<td><p>SOR 法で連立一次方程式を解き、緩和係数と反復回数の関係を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/1e5bf8b17e3ba117cc65763a90aac65a/sparse_poisson_matrix.py"><code class="xref download docutils literal notranslate"><span class="pre">sparse_poisson_matrix.py</span></code></a></p></td>
+<td><p>2 次元ポアソン方程式の 5 点差分の係数行列を疎行列（CSR 形式）で作る</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 8 </span><span class="caption-text">ch07_eigenvalues（7 章 固有値問題）</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/7c292133ef5332976c7901201593ef90/householder_qr.py"><code class="xref download docutils literal notranslate"><span class="pre">householder_qr.py</span></code></a></p></td>
+<td><p>ハウスホルダー変換で QR 分解を計算し、グラム・シュミット法と直交性を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/999f7584cded4055adee749e065f1c4e/power_method.py"><code class="xref download docutils literal notranslate"><span class="pre">power_method.py</span></code></a></p></td>
+<td><p>べき乗法・逆反復法・レイリー商反復で固有値と固有ベクトルを求める</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/eda819c307362f760e9423a9e0b9ae28/qr_algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">qr_algorithm.py</span></code></a></p></td>
+<td><p>ヘッセンベルグ化とシフト付き QR 法で対称行列の固有値を求める</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/369b20d1a15255f4c5a46d7a5e77d39c/sparse_eigsh.py"><code class="xref download docutils literal notranslate"><span class="pre">sparse_eigsh.py</span></code></a></p></td>
+<td><p>長方形の膜の振動（ラプラシアンの固有値問題）の低い固有値を scipy.sparse.linalg.eigsh で求める</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/656899210d2ae75f82cb653d9e39c46e/vibration_modes.py"><code class="xref download docutils literal notranslate"><span class="pre">vibration_modes.py</span></code></a></p></td>
+<td><p>ばね・質点系の固有振動数と固有モードを一般化固有値問題 K v = ω^2 M v で求める</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 9 </span><span class="caption-text">ch08_interpolation（8 章 補間）</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/184d08d238e697cbb4d81a97c60820fa/cubic_spline.py"><code class="xref download docutils literal notranslate"><span class="pre">cubic_spline.py</span></code></a></p></td>
+<td><p>3 次スプラインを自作し、境界条件ごとに SciPy の CubicSpline と比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/7db05394f79b0c23ed59b3909a55e781/interp_multidim.py"><code class="xref download docutils literal notranslate"><span class="pre">interp_multidim.py</span></code></a></p></td>
+<td><p>2 次元の補間（格子上のデータと散布データ）を SciPy で行い、誤差を比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/335d156e7c6f400de0d891ed2a167e66/interp_scipy_tools.py"><code class="xref download docutils literal notranslate"><span class="pre">interp_scipy_tools.py</span></code></a></p></td>
+<td><p>SciPy の 1 次元補間（CubicSpline・PCHIP・Akima など）を段差のあるデータで比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/315e3571b973d9ce5c82040fe5608f3a/lagrange.py"><code class="xref download docutils literal notranslate"><span class="pre">lagrange.py</span></code></a></p></td>
+<td><p>ラグランジュ補間を素朴な形と重心形式で計算し、SciPy の結果と比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/ffd05f6cb546150c30d2c9ca11191d5e/newton_interp.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_interp.py</span></code></a></p></td>
+<td><p>差分商を使ってニュートン形式の補間多項式を作り、節点を追加する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/1bb0012fb0c16422f7bd0d60fecc08a3/piecewise_hermite.py"><code class="xref download docutils literal notranslate"><span class="pre">piecewise_hermite.py</span></code></a></p></td>
+<td><p>区分線形補間と区分 3 次エルミート補間の誤差の次数を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/75d4e7a0ba1961924826fec1908567ba/runge_phenomenon.py"><code class="xref download docutils literal notranslate"><span class="pre">runge_phenomenon.py</span></code></a></p></td>
+<td><p>ルンゲ関数を等間隔の節点とチェビシェフ点で補間し、誤差を比べる</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 10 </span><span class="caption-text">ch09_least_squares（9 章 最小二乗法と関数近似）</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/861de4fb62904897d27d3009e4f9062f/chebyshev_approx.py"><code class="xref download docutils literal notranslate"><span class="pre">chebyshev_approx.py</span></code></a></p></td>
+<td><p>チェビシェフ多項式で関数を近似し、係数の減衰と誤差、基底による条件数の違いを調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/fe366ea4e095f8b62b873f46db8cc117/curve_fit_example.py"><code class="xref download docutils literal notranslate"><span class="pre">curve_fit_example.py</span></code></a></p></td>
+<td><p>SciPy の curve_fit と least_squares で非線形モデルを当てはめ、ガウス・ニュートン法と比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/77371f0b7f5bd4fc97c3eb28e2c9a30d/gauss_newton_fit.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_newton_fit.py</span></code></a></p></td>
+<td><p>ガウス・ニュートン法で非線形モデル y = a exp(-b t) + c をデータに当てはめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/7bef042f3dc23292467bc1ac6558b31a/least_squares.py"><code class="xref download docutils literal notranslate"><span class="pre">least_squares.py</span></code></a></p></td>
+<td><p>線形最小二乗問題を正規方程式・QR 分解・特異値分解で解き、精度を比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/513c2526880b19a0790d482f7245a131/polynomial_fit.py"><code class="xref download docutils literal notranslate"><span class="pre">polynomial_fit.py</span></code></a></p></td>
+<td><p>雑音のあるデータに多項式を当てはめ、次数と訓練誤差・検証誤差の関係を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f50ae47cd0765bf96384c1bbf5e5dd37/rank_deficiency.py"><code class="xref download docutils literal notranslate"><span class="pre">rank_deficiency.py</span></code></a></p></td>
+<td><p>ランク落ちした最小二乗問題を特異値分解（lstsq・pinv）で解き、最小ノルム解を確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/e715b3c8bb0270bc9677267ba8aa6433/ridge_regression.py"><code class="xref download docutils literal notranslate"><span class="pre">ridge_regression.py</span></code></a></p></td>
+<td><p>リッジ回帰（正則化した最小二乗法）で高次の多項式近似の過学習を抑える</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 11 </span><span class="caption-text">ch10_differentiation（10 章 数値微分）</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/0e2ae64f027bdb6847a3643f55a00f88/complex_step.py"><code class="xref download docutils literal notranslate"><span class="pre">complex_step.py</span></code></a></p></td>
+<td><p>複素ステップ微分で桁落ちを起こさずに導関数を求める</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/3706be5198f13054b2dd55fc8de46916/dual_number.py"><code class="xref download docutils literal notranslate"><span class="pre">dual_number.py</span></code></a></p></td>
+<td><p>双対数による前進モードの自動微分を実装する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/3f4408fe1e764fa05f67f5a1647ae10e/finite_difference.py"><code class="xref download docutils literal notranslate"><span class="pre">finite_difference.py</span></code></a></p></td>
+<td><p>差分公式（前進・後退・中心・4 次・2 階微分）で導関数を近似し、刻み幅と誤差の関係を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/53f16205b5781e28bdceb35f4c724c9c/noisy_derivative.py"><code class="xref download docutils literal notranslate"><span class="pre">noisy_derivative.py</span></code></a></p></td>
+<td><p>ノイズを含む測定データを微分し、差分がノイズを増幅することと平滑化の効果を確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/99809886753efc2651216054e6e69bae/richardson.py"><code class="xref download docutils literal notranslate"><span class="pre">richardson.py</span></code></a></p></td>
+<td><p>リチャードソン補外で中心差分の精度を段階的に上げる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/ced80c6a01d3be8311fcefa3aca374bf/scipy_derivative.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_derivative.py</span></code></a></p></td>
+<td><p>NumPy・SciPy の数値微分（numpy.gradient と scipy.differentiate.derivative）の使い方を示す</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 12 </span><span class="caption-text">ch11_integration（11 章 数値積分）</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/deba30682f16445b29c30ad1c45dcfc6/adaptive_simpson.py"><code class="xref download docutils literal notranslate"><span class="pre">adaptive_simpson.py</span></code></a></p></td>
+<td><p>再帰による適応型シンプソン積分を実装し、一様な分割と比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/9373fc9463e59bc944ff88fef3cadbc3/gauss_legendre.py"><code class="xref download docutils literal notranslate"><span class="pre">gauss_legendre.py</span></code></a></p></td>
+<td><p>ガウス・ルジャンドル求積の節点と重みを求め、精度を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/158d44fb661a9d16478ca4c30007c761/improper_integrals.py"><code class="xref download docutils literal notranslate"><span class="pre">improper_integrals.py</span></code></a></p></td>
+<td><p>端点の特異性と無限区間を、変数変換と二重指数関数型（tanh-sinh）積分で扱う</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/7def592945407ae6affa6052c795572b/multiple_integrals.py"><code class="xref download docutils literal notranslate"><span class="pre">multiple_integrals.py</span></code></a></p></td>
+<td><p>テンソル積の求積公式で多重積分を計算し、次元の呪いを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/d84ca8e3fc813a21cbc98440ffe691e8/newton_cotes.py"><code class="xref download docutils literal notranslate"><span class="pre">newton_cotes.py</span></code></a></p></td>
+<td><p>複合台形則・複合シンプソン則とニュートン・コーツ公式の重みを調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/9ba6a13a61069cc860f304100c0799b3/periodic_trapezoid.py"><code class="xref download docutils literal notranslate"><span class="pre">periodic_trapezoid.py</span></code></a></p></td>
+<td><p>周期関数の 1 周期にわたる積分で、台形則が指数関数的に収束することを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/81e27fc5f1e5eb91eb602e2d5c27d45f/romberg.py"><code class="xref download docutils literal notranslate"><span class="pre">romberg.py</span></code></a></p></td>
+<td><p>ロンバーグ積分（台形則の値にリチャードソン補外を繰り返す）を実装する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/037dd1e69322023d6c085bc4a0874b51/scipy_quad.py"><code class="xref download docutils literal notranslate"><span class="pre">scipy_quad.py</span></code></a></p></td>
+<td><p>SciPy の quad・dblquad・tanhsinh・trapezoid・simpson による数値積分の使い方を示す</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 13 </span><span class="caption-text">ch12_ode_ivp（12 章 常微分方程式（初期値問題））</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/d881e2994b884cf6562b3cc83b86bfd5/ode_adaptive_rk.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_adaptive_rk.py</span></code></a></p></td>
+<td><p>埋め込み型ルンゲ・クッタ法（ボガツキ・シャンピーヌ 3(2) 法）で刻み幅を自動制御する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/c0ab573437a8006b9a363c36f42d4853/ode_euler.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_euler.py</span></code></a></p></td>
+<td><p>オイラー法で初期値問題を解き、局所打ち切り誤差と大域誤差の次数を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/16cd8b7fc6f78c33012cc9aa0e59c8f6/ode_events.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_events.py</span></code></a></p></td>
+<td><p>solve_ivp のイベント検出で、空気抵抗のあるボールの最高点と着地の時刻を求める</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/4f2ba4e8d71c0ccd044c5f79d2c8dbc3/ode_multistep.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_multistep.py</span></code></a></p></td>
+<td><p>線形多段法（アダムス・バッシュフォース法とアダムス・ムルトン法の予測子・修正子法）で初期値問題を解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/795062e83e3078b7e436b9ef50635995/ode_robertson.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_robertson.py</span></code></a></p></td>
+<td><p>硬い化学反応系（Robertson の問題）を solve_ivp の陽解法と陰解法で解き比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/5860c8fc06910b203821684ac3f0c2dc/ode_runge_kutta.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_runge_kutta.py</span></code></a></p></td>
+<td><p>ブッチャー表で与えた陽的ルンゲ・クッタ法で初期値問題を解き、収束次数を確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/452a800e63681e7273774c33ae9afd9f/ode_solve_ivp_methods.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_solve_ivp_methods.py</span></code></a></p></td>
+<td><p>scipy.integrate.solve_ivp の手法・許容誤差・密出力を試す</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/0478874a8e6ad8d152d817de33d37747/ode_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_stability.py</span></code></a></p></td>
+<td><p>試験方程式 y' = λy に対する各手法の安定性関数と安定領域を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/14ef9c47e7cccf4b709226c92cc1614d/ode_stiff.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_stiff.py</span></code></a></p></td>
+<td><p>硬い問題を陽解法と陰解法（後退オイラー法・BDF2）で解き比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/946c9e8d22fd805bded453330737d5bc/ode_symplectic.py"><code class="xref download docutils literal notranslate"><span class="pre">ode_symplectic.py</span></code></a></p></td>
+<td><p>シンプレクティック積分法（シンプレクティック・オイラー法・Verlet 法）と RK4 の長時間のエネルギー誤差を比べる</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">表 14 </span><span class="caption-text">ch13_ode_bvp（13 章 常微分方程式（境界値問題））</span><a class="headerlink" href="#id15" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/ef95d4da2a7cbffb9603c5c9a08a945a/bvp_bratu.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_bratu.py</span></code></a></p></td>
+<td><p>非線形の境界値問題（ブラトゥ問題 u'' + λ e^u = 0）を差分法とニュートン法で解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/725a16f4e32f841904fd24845d16d80d/bvp_finite_difference.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_finite_difference.py</span></code></a></p></td>
+<td><p>差分法で境界値問題 -u'' + c u = f を三重対角行列の連立方程式に帰着して解く（ディリクレ条件・ノイマン条件）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/5c23e087789c1694bcae15387627f3ee/bvp_shooting.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_shooting.py</span></code></a></p></td>
+<td><p>シューティング法で非線形の境界値問題 u'' = 1.5 u^2, u(0) = 4, u(1) = 1 を解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/fb73846fa6ec156c92a4018f58d9417e/bvp_solve_bvp_demo.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_solve_bvp_demo.py</span></code></a></p></td>
+<td><p>scipy.integrate.solve_bvp でブラトゥ問題と、未知のパラメータ（固有値）を含む境界値問題を解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/dc3b8c60a3b68f34558f487ac3454250/bvp_string_eigen.py"><code class="xref download docutils literal notranslate"><span class="pre">bvp_string_eigen.py</span></code></a></p></td>
+<td><p>弦の振動の固有値問題 -u'' = λu, u(0) = u(1) = 0 を差分法で三重対角行列の固有値問題にして解く</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 15 </span><span class="caption-text">ch14_pde（14 章 偏微分方程式と差分法）</span><a class="headerlink" href="#id16" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/3a2c17cb687646babef9b3a25a86ee23/advection_1d.py"><code class="xref download docutils literal notranslate"><span class="pre">advection_1d.py</span></code></a></p></td>
+<td><p>1 次元の移流方程式を中心差分・風上差分・ラックス・ヴェンドロフ法で解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f363062811edddb6264877fc5e852768/fvm_fem_1d.py"><code class="xref download docutils literal notranslate"><span class="pre">fvm_fem_1d.py</span></code></a></p></td>
+<td><p>1 次元のポアソン方程式を差分法・有限体積法・有限要素法で解いて比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b93dd71d9ff1e288ee0240d063f997c5/heat_1d.py"><code class="xref download docutils literal notranslate"><span class="pre">heat_1d.py</span></code></a></p></td>
+<td><p>1 次元の熱方程式を陽解法（FTCS）・陰解法・クランク・ニコルソン法で解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/8136bef5e0597209003a8acd0bf2f917/method_of_lines.py"><code class="xref download docutils literal notranslate"><span class="pre">method_of_lines.py</span></code></a></p></td>
+<td><p>線の方法: 熱方程式を空間だけ離散化し、常微分方程式系として solve_ivp で解く</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a01af3114f9f0c764903f15afdae4ad0/poisson_2d.py"><code class="xref download docutils literal notranslate"><span class="pre">poisson_2d.py</span></code></a></p></td>
+<td><p>2 次元のポアソン方程式を 5 点差分と疎行列の直接法で解く</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/104fd8c6d752810ff6ed76cd6f0c064c/von_neumann.py"><code class="xref download docutils literal notranslate"><span class="pre">von_neumann.py</span></code></a></p></td>
+<td><p>フォン・ノイマンの安定性解析で差分スキームの増幅率を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/13b1785842e23e037ff190e0c14dd271/wave_1d.py"><code class="xref download docutils literal notranslate"><span class="pre">wave_1d.py</span></code></a></p></td>
+<td><p>1 次元の波動方程式を陽解法（中心差分、蛙跳び型）で解く</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-number">表 16 </span><span class="caption-text">ch15_monte_carlo_optimization（15 章 モンテカルロ法と最適化）</span><a class="headerlink" href="#id17" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/973e13b69f7211ccd85afac041dbd987/mc_integration.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_integration.py</span></code></a></p></td>
+<td><p>モンテカルロ積分で定積分を求め、誤差が 1/√N で減ることと信頼区間を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/1e8c686ae0daf9e7c2fc41c778a44957/mc_quasi.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_quasi.py</span></code></a></p></td>
+<td><p>準モンテカルロ法（ソボル列・ハルトン列）とモンテカルロ法の誤差を多次元の積分で比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/46fbcbf48c22ed257cf4539dedc2b951/mc_random_walk.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_random_walk.py</span></code></a></p></td>
+<td><p>ランダムウォークの平均二乗変位が時間に比例すること（拡散）を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/4a5cea2de05eb353a45d51a83c9f877e/mc_rng_streams.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_rng_streams.py</span></code></a></p></td>
+<td><p>NumPy の乱数生成器の使い方（シードと再現性、独立な乱数列）を確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/45181eac93066e8d157ee3b5f7c7e713/mc_sampling.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_sampling.py</span></code></a></p></td>
+<td><p>逆関数法と棄却法で、一様乱数から指定した分布の乱数を作る</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/a372d6709b73478dcb974782acd263ff/mc_variance_reduction.py"><code class="xref download docutils literal notranslate"><span class="pre">mc_variance_reduction.py</span></code></a></p></td>
+<td><p>分散減少法（重点サンプリングと制御変量）の効果を確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/cf393194ef283dd70d7a3d154ad79210/opt_golden_section.py"><code class="xref download docutils literal notranslate"><span class="pre">opt_golden_section.py</span></code></a></p></td>
+<td><p>黄金分割探索で 1 変数関数の最小点を求める</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/8660e3624c197643958f460ea48c1066/opt_gradient_descent.py"><code class="xref download docutils literal notranslate"><span class="pre">opt_gradient_descent.py</span></code></a></p></td>
+<td><p>バックトラッキング直線探索（アルミホ条件）付きの勾配降下法でローゼンブロック関数を最小化する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/2a360b5badf5fe75d5871ae6327ac7e8/opt_newton_bfgs.py"><code class="xref download docutils literal notranslate"><span class="pre">opt_newton_bfgs.py</span></code></a></p></td>
+<td><p>ニュートン法と準ニュートン法（BFGS 法）でローゼンブロック関数を最小化する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/84a33b575e7a8b15ba192ea41433d77b/opt_rosenbrock.py"><code class="xref download docutils literal notranslate"><span class="pre">opt_rosenbrock.py</span></code></a></p></td>
+<td><p>最適化の試験に使うローゼンブロック関数とその勾配・ヘッセ行列</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/664a424405c402311b8a4a15411ebb39/opt_scipy_minimize.py"><code class="xref download docutils literal notranslate"><span class="pre">opt_scipy_minimize.py</span></code></a></p></td>
+<td><p>scipy.optimize.minimize の手法を比べ、制約付きの最小化も試す</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-number">表 17 </span><span class="caption-text">ch16_practice（16 章 シミュレーションの実践とまとめ）</span><a class="headerlink" href="#id18" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/d177d628800b23f2457ebeec20c03017/heat_2d.py"><code class="xref download docutils literal notranslate"><span class="pre">heat_2d.py</span></code></a></p></td>
+<td><p>2 次元の熱伝導方程式を陽解法（FTCS）と陰解法（θ 法、疎行列の LU 分解）で解き、安定性と収束を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/3a52136e57fb3a06ff977a42f3dccc73/kepler.py"><code class="xref download docutils literal notranslate"><span class="pre">kepler.py</span></code></a></p></td>
+<td><p>ケプラー問題（惑星軌道）をオイラー法・RK4・Verlet 法で解き、保存量と軌道の誤差を比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/17899aac6155cc149195bf2db86bef3b/pendulum.py"><code class="xref download docutils literal notranslate"><span class="pre">pendulum.py</span></code></a></p></td>
+<td><p>非線形振り子の周期を数値計算で求め、完全楕円積分による厳密な周期と比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f61a0f1cf5996581277474be31c851cc/perf_vectorize.py"><code class="xref download docutils literal notranslate"><span class="pre">perf_vectorize.py</span></code></a></p></td>
+<td><p>Python のループ・NumPy のベクトル化・疎行列による 5 点差分の計算時間を比べ、cProfile で遅い所を探す</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/7fcb06972d2995932a2ce356fc864bfb/vv_manufactured.py"><code class="xref download docutils literal notranslate"><span class="pre">vv_manufactured.py</span></code></a></p></td>
+<td><p>製造解の方法（MMS）で、変数係数の拡散方程式を解く差分法のプログラムを検証する</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-number">表 18 </span><span class="caption-text">exercises（確認問題の解答）</span><a class="headerlink" href="#id19" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/4212224b14a3a240d69e65a783c5ac64/ex01_3_heun_decay.py"><code class="xref download docutils literal notranslate"><span class="pre">ex01_3_heun_decay.py</span></code></a></p></td>
+<td><p>問 1.3 の解答: 減衰の方程式をオイラー法とホイン法で解き、誤差の減り方を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/0d57efdee4de2698f4934064c2f3ae93/ex02_3_sqrt_difference.py"><code class="xref download docutils literal notranslate"><span class="pre">ex02_3_sqrt_difference.py</span></code></a></p></td>
+<td><p>問 2.3 の解答: sqrt(x + 1) - sqrt(x) を桁落ちしない形に変形して計算する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/a9174944c9fe5d70fa7fd8fdc7a41a1c/ex02_5_variance.py"><code class="xref download docutils literal notranslate"><span class="pre">ex02_5_variance.py</span></code></a></p></td>
+<td><p>問 2.5 の解答: 分散の 1 パス公式と 2 パス公式・ウェルフォード法の精度を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/92f1ef752597628d86b7af102146cbec/ex03_3_euler_number_order.py"><code class="xref download docutils literal notranslate"><span class="pre">ex03_3_euler_number_order.py</span></code></a></p></td>
+<td><p>問 3.3 の解答: (1 + 1/n)^n が e に近づく速さ（誤差の次数）を測る</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/6a392633350410e0b1fcb5a3bdcd242f/ex03_5_backward_recurrence.py"><code class="xref download docutils literal notranslate"><span class="pre">ex03_5_backward_recurrence.py</span></code></a></p></td>
+<td><p>問 3.5 の解答: 漸化式 I_n = 1 - n I_{n-1} を後ろ向きに使って I_n を安定に計算する</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/e3783a0338c2bdd7c5ede017d1a7d68d/ex04_4_modified_newton.py"><code class="xref download docutils literal notranslate"><span class="pre">ex04_4_modified_newton.py</span></code></a></p></td>
+<td><p>問 4.4 の解答: 重根に対する修正ニュートン法で 2 次収束を取り戻す</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/06e0a2241730f1ab5f982fb152d2c358/ex04_5_newton_fd_jacobian.py"><code class="xref download docutils literal notranslate"><span class="pre">ex04_5_newton_fd_jacobian.py</span></code></a></p></td>
+<td><p>問 4.5 の解答: ヤコビ行列を差分で近似した多変数のニュートン法</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/adab0104959c389435a37dde021fdd16/ex05_5_thomas_pivot.py"><code class="xref download docutils literal notranslate"><span class="pre">ex05_5_thomas_pivot.py</span></code></a></p></td>
+<td><p>問 5.5 の解答: ピボット選択をしないトーマス法が破綻する三重対角行列を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/3c5d7694e57a817550a1e80e0ce1a172/ex05_6_error_bound_hilbert.py"><code class="xref download docutils literal notranslate"><span class="pre">ex05_6_error_bound_hilbert.py</span></code></a></p></td>
+<td><p>問 5.6 の解答: ヒルベルト行列で誤差の評価式の等号が成り立つ右辺と摂動を作る</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/81b558f322e792eb6c8ba3912ef60fdf/ex06_4_jacobi_preconditioner.py"><code class="xref download docutils literal notranslate"><span class="pre">ex06_4_jacobi_preconditioner.py</span></code></a></p></td>
+<td><p>問 6.4: 係数が場所によって大きく変わる拡散方程式で、ヤコビ前処理の効果を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/bfdd57d59124d446e09a7df40650ab0f/ex06_5_cg_clustered.py"><code class="xref download docutils literal notranslate"><span class="pre">ex06_5_cg_clustered.py</span></code></a></p></td>
+<td><p>問 6.5: 固有値の分布と共役勾配法の反復回数の関係（固有値が集中していると速い）を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/a6a7a544e6d0e11aa8dcf9b6517ddbec/ex07_5_rayleigh_quotient_error.py"><code class="xref download docutils literal notranslate"><span class="pre">ex07_5_rayleigh_quotient_error.py</span></code></a></p></td>
+<td><p>問 7.5: 対称行列ではレイリー商の誤差が固有ベクトルの誤差の 2 乗に比例することを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/7c2c45ee0f45939fc07bcf10e52c1d12/ex07_6_free_chain.py"><code class="xref download docutils literal notranslate"><span class="pre">ex07_6_free_chain.py</span></code></a></p></td>
+<td><p>問 7.6: 両端が自由なばね・質点系の固有振動（剛体モードと固有値 0）を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/452cd93bfd75cd1ec39235ac37d8ae39/ex08_4_abs_interp.py"><code class="xref download docutils literal notranslate"><span class="pre">ex08_4_abs_interp.py</span></code></a></p></td>
+<td><p>問 8.4: 微分できない関数 |x| をチェビシェフ点で補間し、誤差の減り方を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/209100e7cbba1d0d1478051d6fc5ce4f/ex08_5_natural_interior.py"><code class="xref download docutils literal notranslate"><span class="pre">ex08_5_natural_interior.py</span></code></a></p></td>
+<td><p>問 8.5: 自然スプラインの誤差を区間全体と内側の部分区間で測り、収束次数を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/826ee96067da4a5255614fadb3fd305b/ex09_4_ridge_svd.py"><code class="xref download docutils literal notranslate"><span class="pre">ex09_4_ridge_svd.py</span></code></a></p></td>
+<td><p>問 9.4: 特異値分解の「フィルター係数」でリッジ回帰の解を求め、拡大行列による解と比べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/7f58bd76d62f41f6d24b6019b8f67b1b/ex09_5_damped_gauss_newton.py"><code class="xref download docutils literal notranslate"><span class="pre">ex09_5_damped_gauss_newton.py</span></code></a></p></td>
+<td><p>問 9.5: 初期値が悪いときのガウス・ニュートン法と、直線探索で減衰させた方法を比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/65e0809b74f59171880a8cfbffa1fa99/ex10_4_dual_newton.py"><code class="xref download docutils literal notranslate"><span class="pre">ex10_4_dual_newton.py</span></code></a></p></td>
+<td><p>問 10.4: 双対数の自動微分で導関数を求めながらニュートン法を実行する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/96ae33c683222b292acfda21a29c6206/ex10_5_noisy_step.py"><code class="xref download docutils literal notranslate"><span class="pre">ex10_5_noisy_step.py</span></code></a></p></td>
+<td><p>問 10.5: ノイズを含むデータの中心差分で、誤差を最小にする刻み幅を実験と理論で比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/26b007bb38e0251f90d8c6646bf164bb/ex11_4_sqrt_order.py"><code class="xref download docutils literal notranslate"><span class="pre">ex11_4_sqrt_order.py</span></code></a></p></td>
+<td><p>問 11.4: 端点で導関数が発散する sqrt(x) に対する複合台形則・シンプソン則の収束次数を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/c23348906d3e4367310c82ca72d6b33a/ex11_5_gauss_2d.py"><code class="xref download docutils literal notranslate"><span class="pre">ex11_5_gauss_2d.py</span></code></a></p></td>
+<td><p>問 11.5: テンソル積のガウス・ルジャンドル公式で 2 重積分を計算し、dblquad と比べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/5aaf89d275c9327b070e30486c66a5d5/ex12_3_trapezoid_stiff.py"><code class="xref download docutils literal notranslate"><span class="pre">ex12_3_trapezoid_stiff.py</span></code></a></p></td>
+<td><p>問 12.3 の解答: 硬い問題で台形則と後退オイラー法を比べ、L 安定性の違いを確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/ae27d0042dc62367ca55a878b7725720/ex12_5_bouncing_ball.py"><code class="xref download docutils literal notranslate"><span class="pre">ex12_5_bouncing_ball.py</span></code></a></p></td>
+<td><p>問 12.5 の解答: solve_ivp のイベント検出で、跳ね返るボールの衝突時刻を求める</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/164a7a2e37af76d99fb55df2aa8c8eef/ex13_3_linear_shooting.py"><code class="xref download docutils literal notranslate"><span class="pre">ex13_3_linear_shooting.py</span></code></a></p></td>
+<td><p>問 13.3 の解答: 線形の境界値問題を 2 回のシューティングと重ね合わせで解き、その限界を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/fed11f6738f78017c542c9456ab8ae19/ex13_5_robin.py"><code class="xref download docutils literal notranslate"><span class="pre">ex13_5_robin.py</span></code></a></p></td>
+<td><p>問 13.5 の解答: ロバン条件 u'(1) + β u(1) = 0 を仮想点で扱い、2 次の収束を確かめる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/16901a4109af335eeb8407926160e25d/ex14_4_heat_2d_ftcs.py"><code class="xref download docutils literal notranslate"><span class="pre">ex14_4_heat_2d_ftcs.py</span></code></a></p></td>
+<td><p>問 14.4: 2 次元の熱方程式の FTCS で安定条件 r &lt;= 1/4 を実験で確かめる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/4810876f443f3a850c116b1b16889233/ex14_5_heat_time_order.py"><code class="xref download docutils literal notranslate"><span class="pre">ex14_5_heat_time_order.py</span></code></a></p></td>
+<td><p>問 14.5: 熱方程式の後退オイラー法とクランク・ニコルソン法の時間方向の収束次数を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/2d9f2066cd2800151a847f275c3dc69e/ex15_2_pi_coverage.py"><code class="xref download docutils literal notranslate"><span class="pre">ex15_2_pi_coverage.py</span></code></a></p></td>
+<td><p>問 15.2 の解答: モンテカルロ法で π を推定し、95 % 信頼区間の被覆率を調べる</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/1d82f032049c1387bd6002733186121b/ex15_5_condition_gd.py"><code class="xref download docutils literal notranslate"><span class="pre">ex15_5_condition_gd.py</span></code></a></p></td>
+<td><p>問 15.5 の解答: 2 次関数の条件数と、勾配降下法・BFGS 法の反復回数の関係を調べる</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/79adacb33eb88ea2d2b6236fa9c5262b/ex16_2_mms_neumann.py"><code class="xref download docutils literal notranslate"><span class="pre">ex16_2_mms_neumann.py</span></code></a></p></td>
+<td><p>問 16.2 の解答: ノイマン境界条件の 2 通りの離散化を製造解の方法で検証する</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/c5618bb43cabce0429c7e09a86ec041e/ex16_5_kepler_period.py"><code class="xref download docutils literal notranslate"><span class="pre">ex16_5_kepler_period.py</span></code></a></p></td>
+<td><p>問 16.5 の解答: solve_ivp のイベント検出でケプラー問題の周期を測り、2π と比べる</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_c_glossary.html" class="btn btn-neutral float-left" title="付録 C 用語集" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_e_references.html" class="btn btn-neutral float-right" title="付録 E 参考文献" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

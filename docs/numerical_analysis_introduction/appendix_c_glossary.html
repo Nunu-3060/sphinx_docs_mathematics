@@ -1,0 +1,1788 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 C 用語集 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 D サンプル一覧" href="appendix_d_samples.html" />
+    <link rel="prev" title="付録 B 記号表" href="appendix_b_symbols.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_prerequisites.html">付録 A 前提知識の確認</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 C 用語集</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">1 章 はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2 章 浮動小数点数と誤差</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">3 章 条件数・安定性・収束</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">4 章 非線形方程式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">5 章 連立一次方程式（直接法）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">6 章 連立一次方程式（反復法）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">7 章 固有値問題</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">8 章 補間</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">9 章 最小二乗法と関数近似</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">10 章 数値微分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">11 章 数値積分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">12 章 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">13 章 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">14 章 偏微分方程式と差分法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">15 章 モンテカルロ法と最適化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id16">16 章 シミュレーションの実践とまとめ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a">付録 A 前提知識の確認</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 C 用語集</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c">
+<span id="app-c"></span><h1>付録 C 用語集<a class="headerlink" href="#c" title="Link to this heading"></a></h1>
+<p>本書で使う主な用語を、初めて詳しく説明した章ごとにまとめる。英語表記は、英語の文献や SciPy などのライブラリの文書を調べるときの手がかりになる。</p>
+<section id="id1">
+<h2>1 章 はじめに<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>数値解析</p></td>
+<td><p>numerical analysis</p></td>
+<td><p>数学の問題の答えを有限回の演算で近似的に求める方法を設計し、その近似の良さを解析する学問（1 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>解析解</p></td>
+<td><p>analytical solution</p></td>
+<td><p>既知の関数の有限個の組み合わせで書ける解（1 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>数値解</p></td>
+<td><p>numerical solution</p></td>
+<td><p>数の列として近似的に求めた解（1 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>オイラー法</p></td>
+<td><p>Euler method</p></td>
+<td><p>y_{i+1} = y_i + h f(y_i) で時間を進める 1 次の方法（1 章で導入、12 章で詳述）</p></td>
+</tr>
+<tr class="row-even"><td><p>刻み幅</p></td>
+<td><p>step size</p></td>
+<td><p>離散化の間隔 h（1 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ホイン法</p></td>
+<td><p>Heun's method</p></td>
+<td><p>2 次のルンゲ・クッタ法の一つ（1 章の問 1.3）</p></td>
+</tr>
+<tr class="row-even"><td><p>モデル誤差</p></td>
+<td><p>model error</p></td>
+<td><p>現象を数式で表すときの単純化による誤差（1 章、2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>データの誤差</p></td>
+<td><p>data error</p></td>
+<td><p>入力データ（測定値など）の不正確さによる誤差（2 章）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>2 章 浮動小数点数と誤差<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>浮動小数点数</p></td>
+<td><p>floating-point number</p></td>
+<td><p>符号・仮数・指数の組で表した数（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>仮数</p></td>
+<td><p>significand (mantissa)</p></td>
+<td><p>浮動小数点数の有効数字の部分（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>指数</p></td>
+<td><p>exponent</p></td>
+<td><p>浮動小数点数の桁の位置を表す部分（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>IEEE 754</p></td>
+<td><p>IEEE 754</p></td>
+<td><p>浮動小数点数の形式と演算を定める規格（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>倍精度</p></td>
+<td><p>double precision (binary64)</p></td>
+<td><p>64 ビットの浮動小数点数、p = 53（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>単精度</p></td>
+<td><p>single precision (binary32)</p></td>
+<td><p>32 ビットの浮動小数点数、p = 24（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>非正規化数</p></td>
+<td><p>subnormal number</p></td>
+<td><p>最小の正規化数より小さい数を仮数の先頭 0 で表す数（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>NaN</p></td>
+<td><p>Not a Number</p></td>
+<td><p>定義できない演算の結果を表す特別な値（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>計算機イプシロン</p></td>
+<td><p>machine epsilon</p></td>
+<td><p>1 と 1 より大きい最小の浮動小数点数との差（倍精度で 2^-52）（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>単位丸め誤差</p></td>
+<td><p>unit roundoff</p></td>
+<td><p>丸めの相対誤差の上限 u = eps/2（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>丸め</p></td>
+<td><p>rounding</p></td>
+<td><p>実数を近い浮動小数点数で表すこと（既定は最近接偶数丸め）（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>丸め誤差</p></td>
+<td><p>rounding error</p></td>
+<td><p>有限桁の数で表し演算ごとに丸めることによる誤差（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>打ち切り誤差</p></td>
+<td><p>truncation error</p></td>
+<td><p>無限の操作を有限で打ち切ることによる誤差（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>絶対誤差・相対誤差</p></td>
+<td><p>absolute / relative error</p></td>
+<td><p>|x̂ − x|と|x̂ − x|/|x|（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>有効桁数</p></td>
+<td><p>significant digits</p></td>
+<td><p>正しい 10 進の桁数、約 −log10(相対誤差)（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>桁落ち</p></td>
+<td><p>cancellation</p></td>
+<td><p>誤差を含むほぼ等しい数の引き算で有効桁が失われる現象（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>情報落ち</p></td>
+<td><p>absorption (loss of trailing digits)</p></td>
+<td><p>大きさの大きく異なる数の足し算で小さい数の下位の桁が失われる現象（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ステルベンツの補題</p></td>
+<td><p>Sterbenz lemma</p></td>
+<td><p>y/2 ≤ x ≤ 2y なら x − y は正確に計算できるという性質（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>標準モデル（浮動小数点演算の）</p></td>
+<td><p>standard model of floating-point arithmetic</p></td>
+<td><p>fl(x∘y) = (x∘y)(1+δ),|δ|≤ u（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>カハンの総和</p></td>
+<td><p>Kahan (compensated) summation</p></td>
+<td><p>失われた下位の桁を補正項に保存して加え戻す総和法（2 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>ペアごとの総和</p></td>
+<td><p>pairwise summation</p></td>
+<td><p>部分和を対にして足し合わせる総和法（np.sum）（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ウェルフォード法</p></td>
+<td><p>Welford's method</p></td>
+<td><p>平均と偏差の 2 乗和を逐次更新して分散を求める方法（2 章の問 2.5）</p></td>
+</tr>
+<tr class="row-even"><td><p>オーダー記法</p></td>
+<td><p>big O notation</p></td>
+<td><p>O(h^p)（h→0、誤差）と O(n^q)（n→∞、計算量）（2 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>誤差の次数</p></td>
+<td><p>order of accuracy</p></td>
+<td><p>誤差が O(h^p) で減るときの p（2 章）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>3 章 条件数・安定性・収束<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>条件数（相対条件数）</p></td>
+<td><p>(relative) condition number</p></td>
+<td><p>入力の相対誤差が答えの相対誤差に何倍に拡大されるか。κ_f(x) =|x f'(x)/f(x)|（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>絶対条件数</p></td>
+<td><p>absolute condition number</p></td>
+<td><p>絶対誤差どうしの拡大率|f'(x)|（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>悪条件・良条件</p></td>
+<td><p>ill-conditioned / well-conditioned</p></td>
+<td><p>条件数が大きい／小さい問題（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>前進誤差</p></td>
+<td><p>forward error</p></td>
+<td><p>答えの空間での誤差|ŷ − y|（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>後退誤差</p></td>
+<td><p>backward error</p></td>
+<td><p>計算結果がどれだけずれた入力に対する正確な答えかを表す入力の空間での誤差（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>後退安定</p></td>
+<td><p>backward stable</p></td>
+<td><p>後退誤差が常に u の小さな定数倍で抑えられる性質（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>反復法</p></td>
+<td><p>iterative method</p></td>
+<td><p>近似解の列を作って真の解に近づける方法（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>収束次数</p></td>
+<td><p>order of convergence</p></td>
+<td><p>e_{k+1} ≈ C e_k^p となる p（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>1 次収束・超 1 次収束・2 次収束</p></td>
+<td><p>linear / superlinear / quadratic convergence</p></td>
+<td><p>p = 1（0&lt;C&lt;1）、e_{k+1}/e_k → 0、p = 2（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>収束率</p></td>
+<td><p>rate of convergence</p></td>
+<td><p>1 次収束の定数 C（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>残差</p></td>
+<td><p>residual</p></td>
+<td><p>方程式がどれだけ満たされていないか f(x_k)、b − A x_k（3 章）</p></td>
+</tr>
+<tr class="row-odd"><td><p>停止条件</p></td>
+<td><p>stopping criterion</p></td>
+<td><p>反復を止める条件（更新量・残差・最大反復回数）（3 章）</p></td>
+</tr>
+<tr class="row-even"><td><p>ヒルベルト行列</p></td>
+<td><p>Hilbert matrix</p></td>
+<td><p>H_ij = 1/(i+j−1)、悪条件の代表例（3 章で使用、5 章で詳述）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ホーナー法</p></td>
+<td><p>Horner's method</p></td>
+<td><p>多項式を入れ子の形で評価する方法（3 章）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>4 章 非線形方程式<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>囲い込み区間</p></td>
+<td><p>bracket</p></td>
+<td><p>端点での関数値の符号が異なり、中間値の定理により解を含むことが保証される区間。</p></td>
+</tr>
+<tr class="row-odd"><td><p>二分法</p></td>
+<td><p>bisection method</p></td>
+<td><p>囲い込み区間を中点で半分に分け、符号の変わる側を残す操作を繰り返す解法。</p></td>
+</tr>
+<tr class="row-even"><td><p>不動点反復</p></td>
+<td><p>fixed-point iteration</p></td>
+<td><p>方程式を x = g(x) に書き換え、x_{k+1} = g(x_k) と反復する解法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>不動点</p></td>
+<td><p>fixed point</p></td>
+<td><p>x* = g(x*) を満たす点。</p></td>
+</tr>
+<tr class="row-even"><td><p>縮小写像</p></td>
+<td><p>contraction mapping</p></td>
+<td><p>ある L &lt; 1 について|g(x) - g(y)|&lt;= L|x - y|を満たす写像。不動点がただ 1 つ存在し、不動点反復が収束する。</p></td>
+</tr>
+<tr class="row-odd"><td><p>くもの巣図</p></td>
+<td><p>cobweb plot</p></td>
+<td><p>y = g(x) と y = x のグラフ上に不動点反復の軌跡を描いた図。</p></td>
+</tr>
+<tr class="row-even"><td><p>ニュートン法</p></td>
+<td><p>Newton's method (Newton-Raphson method)</p></td>
+<td><p>接線の零点を次の近似値とする解法。単根では 2 次収束する。</p></td>
+</tr>
+<tr class="row-odd"><td><p>重根</p></td>
+<td><p>multiple root</p></td>
+<td><p>f(x*) = f'(x*) = 0 となる根。ニュートン法は 1 次収束に落ち、解は悪条件になる。</p></td>
+</tr>
+<tr class="row-even"><td><p>修正ニュートン法</p></td>
+<td><p>modified Newton's method</p></td>
+<td><p>重複度 m を使い x_{k+1} = x_k - m f/f' とするニュートン法（2 次収束を取り戻す）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>割線法</p></td>
+<td><p>secant method</p></td>
+<td><p>導関数を直前 2 点の割線の傾きで置き換えたニュートン法。収束次数は (1+√5)/2。</p></td>
+</tr>
+<tr class="row-even"><td><p>効率指数</p></td>
+<td><p>efficiency index</p></td>
+<td><p>関数の評価 1 回あたりに換算した収束次数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ブレント法</p></td>
+<td><p>Brent's method</p></td>
+<td><p>囲い込み区間を保ちつつ逆 2 次補間・割線法を使い、必要に応じて二分法に切り替える解法（scipy.optimize.brentq）。</p></td>
+</tr>
+<tr class="row-even"><td><p>逆 2 次補間</p></td>
+<td><p>inverse quadratic interpolation</p></td>
+<td><p>x を y = f(x) の 2 次式として補間し、y = 0 での値を次の近似値とする方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>吸引領域</p></td>
+<td><p>basin of attraction</p></td>
+<td><p>反復法がある解に収束する初期値の集合。</p></td>
+</tr>
+<tr class="row-even"><td><p>コンパニオン行列</p></td>
+<td><p>companion matrix</p></td>
+<td><p>固有多項式が与えられた多項式に一致する行列。その固有値が多項式の根になる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ウィルキンソンの多項式</p></td>
+<td><p>Wilkinson's polynomial</p></td>
+<td><p>(x-1)(x-2)…(x-20)。係数のわずかな変化で根が大きく変わる悪条件の例。</p></td>
+</tr>
+<tr class="row-even"><td><p>準ニュートン法</p></td>
+<td><p>quasi-Newton method</p></td>
+<td><p>ヤコビ行列（ヘッセ行列）を前の反復の情報から更新して近似するニュートン法の変形（ブロイデン法など）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>減速（ダンピング）</p></td>
+<td><p>damping</p></td>
+<td><p>ニュートン法の修正量を残差が減るまで縮めて使う工夫（最も簡単な直線探索）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>5 章 連立一次方程式（直接法）<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>直接法</p></td>
+<td><p>direct method</p></td>
+<td><p>有限回の演算で連立一次方程式の解を求める方法（消去法・行列の分解）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ガウスの消去法</p></td>
+<td><p>Gaussian elimination</p></td>
+<td><p>行の定数倍を他の行から引いて係数行列を上三角行列に変形し、後退代入で解く方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>前進消去</p></td>
+<td><p>forward elimination</p></td>
+<td><p>ガウスの消去法で係数行列を上三角行列にする段階。</p></td>
+</tr>
+<tr class="row-odd"><td><p>後退代入</p></td>
+<td><p>back substitution</p></td>
+<td><p>上三角の方程式を最後の行から順に解く操作。</p></td>
+</tr>
+<tr class="row-even"><td><p>前進代入</p></td>
+<td><p>forward substitution</p></td>
+<td><p>下三角の方程式を最初の行から順に解く操作。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ピボット</p></td>
+<td><p>pivot</p></td>
+<td><p>消去で割る対角成分。</p></td>
+</tr>
+<tr class="row-even"><td><p>乗数</p></td>
+<td><p>multiplier</p></td>
+<td><p>消去で第 k 行に掛けて第 i 行から引く数 l_ik = a_ik / a_kk。</p></td>
+</tr>
+<tr class="row-odd"><td><p>部分ピボット選択</p></td>
+<td><p>partial pivoting</p></td>
+<td><p>各段で列の絶対値最大の成分をもつ行をピボット行に入れ替える方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>完全ピボット選択</p></td>
+<td><p>complete pivoting</p></td>
+<td><p>行と列の両方を入れ替えて残り全体の最大成分をピボットにする方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>増大因子</p></td>
+<td><p>growth factor</p></td>
+<td><p>消去の途中に現れる成分の最大値と元の行列の成分の最大値の比。</p></td>
+</tr>
+<tr class="row-even"><td><p>LU 分解</p></td>
+<td><p>LU decomposition</p></td>
+<td><p>行列を単位下三角行列 L と上三角行列 U の積に分解すること（部分ピボット選択付きでは PA = LU）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>置換行列</p></td>
+<td><p>permutation matrix</p></td>
+<td><p>単位行列の行を並べ替えた行列。行の入れ替えを表す。</p></td>
+</tr>
+<tr class="row-even"><td><p>コレスキー分解</p></td>
+<td><p>Cholesky decomposition</p></td>
+<td><p>対称正定値行列を A = L L^T（L は対角成分が正の下三角行列）に分解すること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>三重対角行列</p></td>
+<td><p>tridiagonal matrix</p></td>
+<td><p>対角とその 1 つ上・1 つ下だけに非零成分をもつ行列。</p></td>
+</tr>
+<tr class="row-even"><td><p>帯行列</p></td>
+<td><p>band matrix</p></td>
+<td><p>対角の近くの帯の中にだけ非零成分をもつ行列。</p></td>
+</tr>
+<tr class="row-odd"><td><p>トーマス法</p></td>
+<td><p>Thomas algorithm (TDMA)</p></td>
+<td><p>三重対角行列の連立一次方程式をピボット選択なしの LU 分解で O(n) で解く方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>フィルイン</p></td>
+<td><p>fill-in</p></td>
+<td><p>分解により元々 0 だった位置に非零成分が生じること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>優対角行列</p></td>
+<td><p>diagonally dominant matrix</p></td>
+<td><p>各行で対角成分の絶対値が非対角成分の絶対値の和以上の行列。</p></td>
+</tr>
+<tr class="row-even"><td><p>作用素ノルム（誘導ノルム）</p></td>
+<td><p>operator norm (induced norm)</p></td>
+<td><p>ベクトルのノルムから||A||= max||Ax||/||x||で定めた行列のノルム。</p></td>
+</tr>
+<tr class="row-odd"><td><p>浮動小数点演算の回数</p></td>
+<td><p>flop count</p></td>
+<td><p>加減乗除の回数で表したアルゴリズムの手間。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2>6 章 連立一次方程式（反復法）<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>疎行列</p></td>
+<td><p>sparse matrix</p></td>
+<td><p>ほとんどの要素が 0 で、非零要素の値と位置だけを記憶する行列</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSR 形式</p></td>
+<td><p>compressed sparse row</p></td>
+<td><p>非零要素の値・列番号・各行の開始位置の 3 つの配列で疎行列を表す格納形式</p></td>
+</tr>
+<tr class="row-even"><td><p>5 点差分</p></td>
+<td><p>five-point stencil</p></td>
+<td><p>2 次元ラプラシアンを中心と上下左右の 4 点で近似する差分（14 章でも使用）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヤコビ法</p></td>
+<td><p>Jacobi method</p></td>
+<td><p>すべての成分を前の反復の値だけから同時に更新する反復法</p></td>
+</tr>
+<tr class="row-even"><td><p>ガウス・ザイデル法</p></td>
+<td><p>Gauss-Seidel method</p></td>
+<td><p>更新済みの成分を直ちに使って成分を順に更新する反復法</p></td>
+</tr>
+<tr class="row-odd"><td><p>SOR 法</p></td>
+<td><p>successive over-relaxation</p></td>
+<td><p>ガウス・ザイデル法の更新量を緩和係数 ω 倍する反復法</p></td>
+</tr>
+<tr class="row-even"><td><p>緩和係数</p></td>
+<td><p>relaxation parameter</p></td>
+<td><p>SOR 法で更新量にかける係数 ω（0 &lt; ω &lt; 2）</p></td>
+</tr>
+<tr class="row-odd"><td><p>反復行列</p></td>
+<td><p>iteration matrix</p></td>
+<td><p>誤差を e_{k+1} = G e_k と変換する行列 G = I - M^{-1}A</p></td>
+</tr>
+<tr class="row-even"><td><p>最急降下法（連立方程式）</p></td>
+<td><p>steepest descent method</p></td>
+<td><p>2 次形式の勾配の逆向き（残差の方向）に直線探索する反復法（15 章の勾配降下法と同じ考え方）</p></td>
+</tr>
+<tr class="row-odd"><td><p>A ノルム</p></td>
+<td><p>A-norm (energy norm)</p></td>
+<td><p>対称正定値行列 A による||e||_A = sqrt(e^T A e)</p></td>
+</tr>
+<tr class="row-even"><td><p>A 共役</p></td>
+<td><p>A-conjugate</p></td>
+<td><p>p_i^T A p_j = 0（i ≠ j）を満たすこと</p></td>
+</tr>
+<tr class="row-odd"><td><p>共役勾配法</p></td>
+<td><p>conjugate gradient method (CG)</p></td>
+<td><p>対称正定値行列の連立方程式を A 共役な方向への直線探索で解くクリロフ部分空間法</p></td>
+</tr>
+<tr class="row-even"><td><p>クリロフ部分空間</p></td>
+<td><p>Krylov subspace</p></td>
+<td><p>span{r_0, A r_0, ..., A^{k-1} r_0}</p></td>
+</tr>
+<tr class="row-odd"><td><p>前処理</p></td>
+<td><p>preconditioning</p></td>
+<td><p>A に近く逆行列の作用を安く計算できる M を使い、M^{-1}A の条件数を下げて反復回数を減らすこと</p></td>
+</tr>
+<tr class="row-even"><td><p>不完全コレスキー分解・不完全 LU 分解</p></td>
+<td><p>incomplete Cholesky / incomplete LU (IC / ILU)</p></td>
+<td><p>フィルインを捨てながら計算した近似の分解。前処理に使う</p></td>
+</tr>
+<tr class="row-odd"><td><p>GMRES 法</p></td>
+<td><p>generalized minimal residual method</p></td>
+<td><p>クリロフ部分空間で残差の 2 ノルムを最小化する非対称行列向けの反復法</p></td>
+</tr>
+<tr class="row-even"><td><p>リスタート</p></td>
+<td><p>restart</p></td>
+<td><p>GMRES 法で一定回数ごとに基底を捨ててやり直し、記憶容量を一定に保つこと</p></td>
+</tr>
+<tr class="row-odd"><td><p>多重格子法</p></td>
+<td><p>multigrid method</p></td>
+<td><p>粗い格子での補正を組み合わせる解法・前処理（6 章では名前の紹介のみ）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2>7 章 固有値問題<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>固有値問題</p></td>
+<td><p>eigenvalue problem</p></td>
+<td><p>A v = λ v を満たす固有値 λ と固有ベクトル v を求める問題</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般化固有値問題</p></td>
+<td><p>generalized eigenvalue problem</p></td>
+<td><p>K v = λ M v の形の固有値問題（振動解析など）</p></td>
+</tr>
+<tr class="row-even"><td><p>べき乗法</p></td>
+<td><p>power method</p></td>
+<td><p>ベクトルに行列を繰り返しかけて絶対値最大の固有値と固有ベクトルを求める方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>逆反復法（シフト付き）</p></td>
+<td><p>inverse iteration</p></td>
+<td><p>(A - σI)^{-1} にべき乗法を適用し σ に近い固有値を求める方法</p></td>
+</tr>
+<tr class="row-even"><td><p>シフト</p></td>
+<td><p>shift</p></td>
+<td><p>固有値を求める反復で A から引く数 σ（μ）</p></td>
+</tr>
+<tr class="row-odd"><td><p>レイリー商反復</p></td>
+<td><p>Rayleigh quotient iteration</p></td>
+<td><p>シフトを毎回レイリー商に更新する逆反復法。対称行列で 3 次収束</p></td>
+</tr>
+<tr class="row-even"><td><p>ハウスホルダー変換</p></td>
+<td><p>Householder transformation</p></td>
+<td><p>H = I - 2 v v^T / v^T v で表される鏡映（対称な直交行列）</p></td>
+</tr>
+<tr class="row-odd"><td><p>QR 分解</p></td>
+<td><p>QR decomposition</p></td>
+<td><p>行列を直交行列と上三角行列の積に分解すること（9 章でも使用）</p></td>
+</tr>
+<tr class="row-even"><td><p>グラム・シュミット法</p></td>
+<td><p>Gram-Schmidt process</p></td>
+<td><p>ベクトルを順に直交化する方法。古典的な形は丸め誤差で直交性を失いやすい</p></td>
+</tr>
+<tr class="row-odd"><td><p>相似変換</p></td>
+<td><p>similarity transformation</p></td>
+<td><p>S^{-1} A S。固有値を変えない</p></td>
+</tr>
+<tr class="row-even"><td><p>QR 法</p></td>
+<td><p>QR algorithm</p></td>
+<td><p>A_k = Q_k R_k, A_{k+1} = R_k Q_k を繰り返してすべての固有値を求める方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>上ヘッセンベルグ行列</p></td>
+<td><p>upper Hessenberg matrix</p></td>
+<td><p>副対角より下の成分が 0 の行列</p></td>
+</tr>
+<tr class="row-even"><td><p>ウィルキンソンのシフト</p></td>
+<td><p>Wilkinson shift</p></td>
+<td><p>右下 2 x 2 部分行列の固有値のうち右下の成分に近いほうを使うシフト</p></td>
+</tr>
+<tr class="row-odd"><td><p>減次（デフレーション）</p></td>
+<td><p>deflation</p></td>
+<td><p>収束した固有値を取り除いて小さな行列で計算を続けること</p></td>
+</tr>
+<tr class="row-even"><td><p>ランチョス法</p></td>
+<td><p>Lanczos method</p></td>
+<td><p>対称行列のクリロフ部分空間法による固有値計算（eigsh の中身、ARPACK）</p></td>
+</tr>
+<tr class="row-odd"><td><p>シフト・インバート法</p></td>
+<td><p>shift-invert mode</p></td>
+<td><p>(A - σI)^{-1} の固有値を求めることで σ 付近の固有値を求める方法</p></td>
+</tr>
+<tr class="row-even"><td><p>固有モード</p></td>
+<td><p>natural mode</p></td>
+<td><p>固有ベクトルが表す振動の形</p></td>
+</tr>
+<tr class="row-odd"><td><p>剛体モード</p></td>
+<td><p>rigid body mode</p></td>
+<td><p>固有値 0 の、変形を伴わない運動（全体の平行移動など）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h2>8 章 補間<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>補間</p></td>
+<td><p>interpolation</p></td>
+<td><p>与えられた点（節点）をすべて通る関数を作ること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>近似</p></td>
+<td><p>approximation</p></td>
+<td><p>データ点を通ることは求めず、全体として差が小さい関数を求めること。</p></td>
+</tr>
+<tr class="row-even"><td><p>節点</p></td>
+<td><p>node</p></td>
+<td><p>補間で値を与える点 x_0, ..., x_n。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヴァンデルモンド行列</p></td>
+<td><p>Vandermonde matrix</p></td>
+<td><p>A_ij = x_i^j を成分とする行列。多項式補間・多項式近似の係数行列で、次数とともに急速に悪条件になる。</p></td>
+</tr>
+<tr class="row-even"><td><p>ラグランジュ補間</p></td>
+<td><p>Lagrange interpolation</p></td>
+<td><p>基底多項式 ell_k(x) の 1 次結合で補間多項式を表す方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>補間誤差の式</p></td>
+<td><p>interpolation error formula</p></td>
+<td><p>f(x) - p(x) = f^{(n+1)}(xi) w(x) / (n+1)!。</p></td>
+</tr>
+<tr class="row-even"><td><p>節点多項式</p></td>
+<td><p>node polynomial</p></td>
+<td><p>w(x) = prod (x - x_k)。補間誤差の大きさを節点の配置で決める因子。</p></td>
+</tr>
+<tr class="row-odd"><td><p>重心形式</p></td>
+<td><p>barycentric form</p></td>
+<td><p>重み w_k を使って補間多項式を 1 点あたり O(n) で安定に計算する形。</p></td>
+</tr>
+<tr class="row-even"><td><p>差分商</p></td>
+<td><p>divided difference</p></td>
+<td><p>f[x_0, ..., x_k]。ニュートン形式の係数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ニュートン補間</p></td>
+<td><p>Newton interpolation</p></td>
+<td><p>差分商を係数とする補間多項式の形。節点の追加が容易。</p></td>
+</tr>
+<tr class="row-even"><td><p>ルンゲ現象</p></td>
+<td><p>Runge phenomenon</p></td>
+<td><p>等間隔の節点で次数を上げると区間の端で補間多項式が振動し、誤差が発散する現象。</p></td>
+</tr>
+<tr class="row-odd"><td><p>チェビシェフ点</p></td>
+<td><p>Chebyshev nodes</p></td>
+<td><p>チェビシェフ多項式 T_{n+1} の零点。max|w(x)|を最小にする節点。</p></td>
+</tr>
+<tr class="row-even"><td><p>ルベーグ定数</p></td>
+<td><p>Lebesgue constant</p></td>
+<td><p>max_x sum_k|ell_k(x)|。データの誤差が補間で拡大される最大の倍率（補間の条件数）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>区分線形補間</p></td>
+<td><p>piecewise linear interpolation</p></td>
+<td><p>隣り合う節点を直線で結ぶ補間。誤差 O(h^2)。</p></td>
+</tr>
+<tr class="row-even"><td><p>エルミート補間</p></td>
+<td><p>Hermite interpolation</p></td>
+<td><p>値と導関数の値の両方を合わせる補間。区分 3 次なら誤差 O(h^4)。</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 次スプライン</p></td>
+<td><p>cubic spline</p></td>
+<td><p>各小区間で 3 次式、全体で 2 階導関数まで連続な関数。三重対角の連立方程式で求まる。</p></td>
+</tr>
+<tr class="row-even"><td><p>自然スプライン</p></td>
+<td><p>natural spline</p></td>
+<td><p>両端で 2 階導関数を 0 とした 3 次スプライン。</p></td>
+</tr>
+<tr class="row-odd"><td><p>not-a-knot 条件</p></td>
+<td><p>not-a-knot condition</p></td>
+<td><p>2 番目と最後から 2 番目の節点で 3 階導関数も連続とするスプラインの境界条件（SciPy の CubicSpline の既定）。</p></td>
+</tr>
+<tr class="row-even"><td><p>双線形補間</p></td>
+<td><p>bilinear interpolation</p></td>
+<td><p>格子の四角形の 4 頂点の値から、方向ごとの線形補間を組み合わせる 2 次元の補間。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ドロネー三角形分割</p></td>
+<td><p>Delaunay triangulation</p></td>
+<td><p>散布点を頂点とする三角形への分割（griddata の基礎）。</p></td>
+</tr>
+<tr class="row-even"><td><p>動径基底関数</p></td>
+<td><p>radial basis function (RBF)</p></td>
+<td><p>点からの距離だけの関数 phi(||x - x_j||) の 1 次結合による散布データの補間。</p></td>
+</tr>
+<tr class="row-odd"><td><p>PCHIP</p></td>
+<td><p>piecewise cubic Hermite interpolating polynomial</p></td>
+<td><p>単調性を保つように導関数を推定する区分 3 次エルミート補間。</p></td>
+</tr>
+<tr class="row-even"><td><p>外挿</p></td>
+<td><p>extrapolation</p></td>
+<td><p>データの範囲の外で値を推定すること。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h2>9 章 最小二乗法と関数近似<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>最小二乗法</p></td>
+<td><p>method of least squares</p></td>
+<td><p>残差の 2 乗和を最小にするようにモデルのパラメータを決める方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>線形最小二乗問題</p></td>
+<td><p>linear least squares problem</p></td>
+<td><p>min||A c - b||_2 の形の問題（モデルがパラメータについて線形）。</p></td>
+</tr>
+<tr class="row-even"><td><p>正規方程式</p></td>
+<td><p>normal equations</p></td>
+<td><p>A^T A c = A^T b。最小二乗解が満たす方程式。条件数が cond(A)^2 になる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>直交射影</p></td>
+<td><p>orthogonal projection</p></td>
+<td><p>ベクトルを部分空間に垂直に下ろした点。最小二乗解の A c は b の列空間への直交射影。</p></td>
+</tr>
+<tr class="row-even"><td><p>縮約 QR 分解</p></td>
+<td><p>reduced (thin) QR decomposition</p></td>
+<td><p>A = QR（Q は m x n で列が正規直交、R は n x n の上三角）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>特異値分解</p></td>
+<td><p>singular value decomposition (SVD)</p></td>
+<td><p>A = U Sigma V^T。</p></td>
+</tr>
+<tr class="row-even"><td><p>特異値</p></td>
+<td><p>singular value</p></td>
+<td><p>SVD の Sigma の対角成分。A^T A の固有値の平方根。</p></td>
+</tr>
+<tr class="row-odd"><td><p>擬似逆行列</p></td>
+<td><p>Moore-Penrose pseudoinverse</p></td>
+<td><p>A^+ = V Sigma^+ U^T。最小ノルムの最小二乗解を与える。</p></td>
+</tr>
+<tr class="row-even"><td><p>ランク落ち</p></td>
+<td><p>rank deficiency</p></td>
+<td><p>行列の列（または行）が 1 次従属であること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>最小ノルム解</p></td>
+<td><p>minimum-norm solution</p></td>
+<td><p>最小二乗解のうちノルムが最小のもの。</p></td>
+</tr>
+<tr class="row-even"><td><p>数値的なランク</p></td>
+<td><p>numerical rank</p></td>
+<td><p>しきい値より大きい特異値の数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>打ち切り SVD</p></td>
+<td><p>truncated SVD</p></td>
+<td><p>小さい特異値の成分を捨てて解を求める方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>過学習</p></td>
+<td><p>overfitting</p></td>
+<td><p>モデルが訓練データの雑音にまで合わせ込み、新しいデータでの誤差が大きくなる現象。</p></td>
+</tr>
+<tr class="row-odd"><td><p>交差検証</p></td>
+<td><p>cross-validation</p></td>
+<td><p>データを分け、訓練に使わなかった部分で誤差を測ってモデルを選ぶ方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>リッジ回帰（チホノフ正則化）</p></td>
+<td><p>ridge regression (Tikhonov regularization)</p></td>
+<td><p>||A c - b||^2 + lambda||c||^2 を最小にする正則化した最小二乗法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>正則化パラメータ</p></td>
+<td><p>regularization parameter</p></td>
+<td><p>正則化の強さ lambda。</p></td>
+</tr>
+<tr class="row-even"><td><p>フィルター係数</p></td>
+<td><p>filter factor</p></td>
+<td><p>f_k = sigma_k^2 / (sigma_k^2 + lambda)。リッジ回帰が SVD の各成分に掛ける重み。</p></td>
+</tr>
+<tr class="row-odd"><td><p>直交多項式</p></td>
+<td><p>orthogonal polynomials</p></td>
+<td><p>重み付きの内積について互いに直交する多項式の列。</p></td>
+</tr>
+<tr class="row-even"><td><p>ルジャンドル多項式</p></td>
+<td><p>Legendre polynomials</p></td>
+<td><p>[-1, 1]、重み 1 の直交多項式 P_k。</p></td>
+</tr>
+<tr class="row-odd"><td><p>チェビシェフ多項式</p></td>
+<td><p>Chebyshev polynomials</p></td>
+<td><p>[-1, 1]、重み 1/sqrt(1 - x^2) の直交多項式 T_k(cos theta) = cos k theta。</p></td>
+</tr>
+<tr class="row-even"><td><p>チェビシェフ級数</p></td>
+<td><p>Chebyshev series</p></td>
+<td><p>関数をチェビシェフ多項式で展開したもの。</p></td>
+</tr>
+<tr class="row-odd"><td><p>非線形最小二乗問題</p></td>
+<td><p>nonlinear least squares problem</p></td>
+<td><p>残差がパラメータについて非線形な最小二乗問題。</p></td>
+</tr>
+<tr class="row-even"><td><p>ガウス・ニュートン法</p></td>
+<td><p>Gauss-Newton method</p></td>
+<td><p>残差を線形化して線形最小二乗問題を繰り返し解く方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>レーベンバーグ・マーカート法</p></td>
+<td><p>Levenberg-Marquardt method</p></td>
+<td><p>(J^T J + mu I) d = -J^T r で更新量を制御する非線形最小二乗法。</p></td>
+</tr>
+<tr class="row-even"><td><p>信頼領域法</p></td>
+<td><p>trust-region method</p></td>
+<td><p>線形化（モデル）が信頼できる範囲の中で更新量を決める最適化の方法。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id10">
+<h2>10 章 数値微分<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>数値微分</p></td>
+<td><p>numerical differentiation</p></td>
+<td><p>関数値から導関数を近似的に求めること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>前進差分</p></td>
+<td><p>forward difference</p></td>
+<td><p>(f(x+h) - f(x))/h による 1 次精度の導関数の近似。</p></td>
+</tr>
+<tr class="row-even"><td><p>後退差分</p></td>
+<td><p>backward difference</p></td>
+<td><p>(f(x) - f(x-h))/h による 1 次精度の導関数の近似。</p></td>
+</tr>
+<tr class="row-odd"><td><p>中心差分</p></td>
+<td><p>central difference</p></td>
+<td><p>(f(x+h) - f(x-h))/(2h) による 2 次精度の導関数の近似。</p></td>
+</tr>
+<tr class="row-even"><td><p>未定係数法</p></td>
+<td><p>method of undetermined coefficients</p></td>
+<td><p>テイラー展開の係数を比べて差分公式などの係数を連立一次方程式から決める方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>リチャードソン補外</p></td>
+<td><p>Richardson extrapolation</p></td>
+<td><p>誤差の形 c h^p を利用して異なる刻み幅の近似値を組み合わせ、誤差の先頭の項を消す方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>複素ステップ微分</p></td>
+<td><p>complex-step derivative</p></td>
+<td><p>Im f(x+ih)/h で導関数を求める方法。引き算が無く桁落ちしない。</p></td>
+</tr>
+<tr class="row-odd"><td><p>自動微分</p></td>
+<td><p>automatic differentiation</p></td>
+<td><p>プログラムの各演算に微分の規則を適用して微分係数を丸め誤差の範囲で厳密に計算する方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>前進モード / 後退モード</p></td>
+<td><p>forward mode / reverse mode</p></td>
+<td><p>自動微分で入力側から（出力側から）連鎖律を適用する方式。</p></td>
+</tr>
+<tr class="row-odd"><td><p>双対数</p></td>
+<td><p>dual number</p></td>
+<td><p>ε^2 = 0 を満たす ε を用いた数 a + bε。前進モードの自動微分に使う。</p></td>
+</tr>
+<tr class="row-even"><td><p>サビツキー・ゴレイ法</p></td>
+<td><p>Savitzky–Golay filter</p></td>
+<td><p>窓内のデータへの多項式の最小二乗近似による平滑化・微分。</p></td>
+</tr>
+<tr class="row-odd"><td><p>平滑化スプライン</p></td>
+<td><p>smoothing spline</p></td>
+<td><p>当てはまりと滑らかさの重み付き和を最小にするスプライン。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id11">
+<h2>11 章 数値積分<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>数値積分（求積）</p></td>
+<td><p>numerical integration (quadrature)</p></td>
+<td><p>定積分を関数値の重み付きの和で近似すること。</p></td>
+</tr>
+<tr class="row-odd"><td><p>節点・重み</p></td>
+<td><p>node / weight</p></td>
+<td><p>求積公式で関数を評価する点と、その値に掛ける係数。</p></td>
+</tr>
+<tr class="row-even"><td><p>精度の次数</p></td>
+<td><p>degree of exactness</p></td>
+<td><p>求積公式が厳密に積分できる多項式の最大の次数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>台形則</p></td>
+<td><p>trapezoidal rule</p></td>
+<td><p>両端の 1 次補間を積分する公式（複合で O(h^2)）。</p></td>
+</tr>
+<tr class="row-even"><td><p>中点則</p></td>
+<td><p>midpoint rule</p></td>
+<td><p>中点の値で積分を近似する公式（複合で O(h^2)）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>シンプソン則</p></td>
+<td><p>Simpson's rule</p></td>
+<td><p>両端と中点の 2 次補間を積分する公式（3 次まで厳密、複合で O(h^4)）。</p></td>
+</tr>
+<tr class="row-even"><td><p>複合公式</p></td>
+<td><p>composite rule</p></td>
+<td><p>区間を小区間に分けて各小区間に低次の公式を適用する方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ニュートン・コーツ公式</p></td>
+<td><p>Newton–Cotes formula</p></td>
+<td><p>等間隔の節点での補間型の求積公式。高次で負の重みが現れる。</p></td>
+</tr>
+<tr class="row-even"><td><p>オイラー・マクローリンの公式</p></td>
+<td><p>Euler–Maclaurin formula</p></td>
+<td><p>台形則の誤差を h の偶数乗と端点の奇数階導関数で表す公式。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ロンバーグ積分</p></td>
+<td><p>Romberg integration</p></td>
+<td><p>台形則にリチャードソン補外を繰り返す積分法。</p></td>
+</tr>
+<tr class="row-even"><td><p>ガウス求積 / ガウス・ルジャンドル公式</p></td>
+<td><p>Gaussian quadrature / Gauss–Legendre quadrature</p></td>
+<td><p>直交多項式の根を節点とし n 点で 2n-1 次まで厳密な公式。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ゴラブ・ウェルシュ法</p></td>
+<td><p>Golub–Welsch algorithm</p></td>
+<td><p>ヤコビ行列の固有値問題としてガウス公式の節点・重みを求める方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>ガウス・クロンロッド公式</p></td>
+<td><p>Gauss–Kronrod quadrature</p></td>
+<td><p>ガウス公式に節点を追加して誤差推定を可能にした公式（QUADPACK）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>適応型積分</p></td>
+<td><p>adaptive quadrature</p></td>
+<td><p>誤差の推定に基づいて必要な所だけ区間を分割する積分法。</p></td>
+</tr>
+<tr class="row-even"><td><p>二重指数関数型積分（tanh-sinh 公式）</p></td>
+<td><p>double exponential formula (tanh-sinh quadrature)</p></td>
+<td><p>変換後の被積分関数が二重指数関数的に減衰する変数変換と台形則による積分法（高橋・森）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>次元の呪い</p></td>
+<td><p>curse of dimensionality</p></td>
+<td><p>格子に基づく方法の計算量が次元について指数関数的に増えること。</p></td>
+</tr>
+<tr class="row-even"><td><p>テンソル積の公式</p></td>
+<td><p>tensor-product rule</p></td>
+<td><p>1 次元の公式を各軸に適用して作る多次元の求積公式（点の数 n^d）。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h2>12 章 常微分方程式（初期値問題）<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>初期値問題</p></td>
+<td><p>initial value problem</p></td>
+<td><p>初期時刻の状態を与えて常微分方程式の解を時間方向に求める問題</p></td>
+</tr>
+<tr class="row-odd"><td><p>局所打ち切り誤差</p></td>
+<td><p>local truncation error</p></td>
+<td><p>厳密解の上から 1 ステップ進めたときに生じる誤差</p></td>
+</tr>
+<tr class="row-even"><td><p>大域誤差</p></td>
+<td><p>global error</p></td>
+<td><p>初期時刻から計算したときの、ある時刻での近似解と厳密解の差</p></td>
+</tr>
+<tr class="row-odd"><td><p>後退オイラー法</p></td>
+<td><p>backward Euler method</p></td>
+<td><p>終点の傾きを使う 1 次の陰解法（A 安定・L 安定）</p></td>
+</tr>
+<tr class="row-even"><td><p>ルンゲ・クッタ法</p></td>
+<td><p>Runge–Kutta method</p></td>
+<td><p>1 ステップ内で複数回 f を評価して高い次数を得る 1 段法</p></td>
+</tr>
+<tr class="row-odd"><td><p>ブッチャー表</p></td>
+<td><p>Butcher tableau</p></td>
+<td><p>ルンゲ・クッタ法の係数 a_ij, b_i, c_i を並べた表</p></td>
+</tr>
+<tr class="row-even"><td><p>埋め込み型ルンゲ・クッタ法</p></td>
+<td><p>embedded Runge–Kutta method</p></td>
+<td><p>同じ段から次数の異なる 2 つの解を作り局所誤差を推定する手法</p></td>
+</tr>
+<tr class="row-odd"><td><p>ボガツキ・シャンピーヌ法</p></td>
+<td><p>Bogacki–Shampine method</p></td>
+<td><p>3 次と 2 次の埋め込み型ルンゲ・クッタ法（solve_ivp の RK23）</p></td>
+</tr>
+<tr class="row-even"><td><p>ドルマン・プリンス法</p></td>
+<td><p>Dormand–Prince method</p></td>
+<td><p>5 次と 4 次の埋め込み型ルンゲ・クッタ法（solve_ivp の RK45）</p></td>
+</tr>
+<tr class="row-odd"><td><p>線形多段法</p></td>
+<td><p>linear multistep method</p></td>
+<td><p>過去の複数のステップの値を使う解法</p></td>
+</tr>
+<tr class="row-even"><td><p>アダムス・バッシュフォース法</p></td>
+<td><p>Adams–Bashforth method</p></td>
+<td><p>過去の f の補間多項式を積分する陽的な線形多段法</p></td>
+</tr>
+<tr class="row-odd"><td><p>アダムス・ムルトン法</p></td>
+<td><p>Adams–Moulton method</p></td>
+<td><p>未来の点も含めた補間多項式を積分する陰的な線形多段法</p></td>
+</tr>
+<tr class="row-even"><td><p>予測子・修正子法</p></td>
+<td><p>predictor–corrector method</p></td>
+<td><p>陽解法で予測し陰解法の式で修正する方法（PECE）</p></td>
+</tr>
+<tr class="row-odd"><td><p>出発値</p></td>
+<td><p>starting values</p></td>
+<td><p>多段法の最初の数ステップに必要な値</p></td>
+</tr>
+<tr class="row-even"><td><p>零安定性</p></td>
+<td><p>zero-stability</p></td>
+<td><p>多段法の特性多項式の根が根の条件を満たす性質</p></td>
+</tr>
+<tr class="row-odd"><td><p>試験方程式</p></td>
+<td><p>test equation</p></td>
+<td><p>安定性を調べるための y' = λy</p></td>
+</tr>
+<tr class="row-even"><td><p>安定性関数</p></td>
+<td><p>stability function</p></td>
+<td><p>試験方程式で y_{n+1} = R(z) y_n となる R(z)</p></td>
+</tr>
+<tr class="row-odd"><td><p>安定領域</p></td>
+<td><p>region of absolute stability</p></td>
+<td><p>|R(z)|≦ 1 となる複素数 z = hλ の集合</p></td>
+</tr>
+<tr class="row-even"><td><p>A 安定</p></td>
+<td><p>A-stability</p></td>
+<td><p>安定領域が左半平面全体を含む性質</p></td>
+</tr>
+<tr class="row-odd"><td><p>L 安定</p></td>
+<td><p>L-stability</p></td>
+<td><p>A 安定かつ z → -∞ で R(z) → 0 となる性質</p></td>
+</tr>
+<tr class="row-even"><td><p>硬い問題</p></td>
+<td><p>stiff problem</p></td>
+<td><p>時間スケールの大きく異なる成分を含み、陽解法では安定性のために刻み幅が極端に制限される問題</p></td>
+</tr>
+<tr class="row-odd"><td><p>後退微分公式</p></td>
+<td><p>backward differentiation formula (BDF)</p></td>
+<td><p>補間多項式の終点での微分を f に等しいとおく陰的な多段法</p></td>
+</tr>
+<tr class="row-even"><td><p>ハミルトン系</p></td>
+<td><p>Hamiltonian system</p></td>
+<td><p>q' = ∂H/∂p, p' = -∂H/∂q の形の方程式</p></td>
+</tr>
+<tr class="row-odd"><td><p>シンプレクティック積分法</p></td>
+<td><p>symplectic integrator</p></td>
+<td><p>相空間の面積（シンプレクティック構造）を保つ数値積分法</p></td>
+</tr>
+<tr class="row-even"><td><p>シンプレクティック・オイラー法</p></td>
+<td><p>symplectic Euler method</p></td>
+<td><p>運動量を先に更新する 1 次のシンプレクティック積分法</p></td>
+</tr>
+<tr class="row-odd"><td><p>速度 Verlet 法</p></td>
+<td><p>velocity Verlet method</p></td>
+<td><p>2 次のシンプレクティック積分法（Störmer–Verlet 法）</p></td>
+</tr>
+<tr class="row-even"><td><p>密出力</p></td>
+<td><p>dense output</p></td>
+<td><p>ステップ間の任意の時刻の値を補間で与える機能</p></td>
+</tr>
+<tr class="row-odd"><td><p>イベント検出</p></td>
+<td><p>event detection</p></td>
+<td><p>解が条件 g(t, y) = 0 を満たす時刻を求める機能</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<h2>13 章 常微分方程式（境界値問題）<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>境界値問題</p></td>
+<td><p>boundary value problem</p></td>
+<td><p>条件が区間の両端に分かれて与えられる微分方程式の問題</p></td>
+</tr>
+<tr class="row-odd"><td><p>ディリクレ条件</p></td>
+<td><p>Dirichlet boundary condition</p></td>
+<td><p>境界で解の値を指定する条件</p></td>
+</tr>
+<tr class="row-even"><td><p>ノイマン条件</p></td>
+<td><p>Neumann boundary condition</p></td>
+<td><p>境界で解の微分の値を指定する条件</p></td>
+</tr>
+<tr class="row-odd"><td><p>ロバン条件</p></td>
+<td><p>Robin boundary condition</p></td>
+<td><p>境界で解の値と微分の 1 次結合を指定する条件（問 13.5）</p></td>
+</tr>
+<tr class="row-even"><td><p>シューティング法</p></td>
+<td><p>shooting method</p></td>
+<td><p>未知の初期値を変えて初期値問題を解き、右端の条件を満たす値を根の探索で求める方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>多重シューティング法</p></td>
+<td><p>multiple shooting method</p></td>
+<td><p>区間を分割して各区間でシューティングし、境目の連続条件を連立させる方法（名称のみ）</p></td>
+</tr>
+<tr class="row-even"><td><p>差分法</p></td>
+<td><p>finite difference method</p></td>
+<td><p>微分を差分で置き換えて連立方程式に帰着する方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>仮想点</p></td>
+<td><p>ghost point</p></td>
+<td><p>ノイマン条件を中心差分で扱うために区間の外に置く格子点</p></td>
+</tr>
+<tr class="row-even"><td><p>ブラトゥ問題</p></td>
+<td><p>Bratu problem</p></td>
+<td><p>u'' + λe^u = 0 の非線形境界値問題</p></td>
+</tr>
+<tr class="row-odd"><td><p>パラメータ継続法</p></td>
+<td><p>parameter continuation</p></td>
+<td><p>パラメータを少しずつ変え、前の解を初期値として解の枝をたどる方法</p></td>
+</tr>
+<tr class="row-even"><td><p>折り返し点</p></td>
+<td><p>turning point (fold)</p></td>
+<td><p>解の枝が折り返し、ヤコビ行列が特異になるパラメータの値</p></td>
+</tr>
+<tr class="row-odd"><td><p>選点法</p></td>
+<td><p>collocation method</p></td>
+<td><p>区間内の点で微分方程式を満たすように多項式の係数を決める方法（solve_bvp の内部）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id14">
+<h2>14 章 偏微分方程式と差分法<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>楕円型・放物型・双曲型</p></td>
+<td><p>elliptic / parabolic / hyperbolic</p></td>
+<td><p>2 階線形偏微分方程式の 2 階の係数の判別式による分類。</p></td>
+</tr>
+<tr class="row-odd"><td><p>適切（な問題）</p></td>
+<td><p>well-posed</p></td>
+<td><p>解が存在し、一意で、データに連続に依存する問題。</p></td>
+</tr>
+<tr class="row-even"><td><p>ディリクレ境界条件</p></td>
+<td><p>Dirichlet boundary condition</p></td>
+<td><p>境界で未知関数の値を指定する境界条件。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ノイマン境界条件</p></td>
+<td><p>Neumann boundary condition</p></td>
+<td><p>境界で法線方向の微分（流束）を指定する境界条件。</p></td>
+</tr>
+<tr class="row-even"><td><p>ステンシル</p></td>
+<td><p>stencil</p></td>
+<td><p>差分スキームで 1 点の値を求めるのに使う格子点の組。</p></td>
+</tr>
+<tr class="row-odd"><td><p>FTCS</p></td>
+<td><p>forward time, centered space</p></td>
+<td><p>時間に前進差分、空間に中心差分を使う陽的な差分スキーム。</p></td>
+</tr>
+<tr class="row-even"><td><p>拡散数</p></td>
+<td><p>diffusion number</p></td>
+<td><p>r = αΔt/Δx²。熱方程式の FTCS は r ≤ 1/2 で安定。</p></td>
+</tr>
+<tr class="row-odd"><td><p>フォン・ノイマンの安定性解析</p></td>
+<td><p>von Neumann stability analysis</p></td>
+<td><p>フーリエモードを代入して増幅率|G|≤ 1 を調べる安定性の判定法。</p></td>
+</tr>
+<tr class="row-even"><td><p>増幅率</p></td>
+<td><p>amplification factor</p></td>
+<td><p>フーリエモードが 1 ステップで何倍になるかを表す G(θ)。</p></td>
+</tr>
+<tr class="row-odd"><td><p>無条件安定</p></td>
+<td><p>unconditionally stable</p></td>
+<td><p>刻み幅によらず安定であること。</p></td>
+</tr>
+<tr class="row-even"><td><p>クランク・ニコルソン法</p></td>
+<td><p>Crank–Nicolson method</p></td>
+<td><p>空間差分を新旧 2 時刻の平均で評価する 2 次精度の陰解法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>θ 法</p></td>
+<td><p>theta method</p></td>
+<td><p>陽解法と陰解法を重み θ で混ぜたスキームの族。</p></td>
+</tr>
+<tr class="row-even"><td><p>移流方程式</p></td>
+<td><p>advection equation</p></td>
+<td><p>u_t + c u_x = 0。形を保って速さ c で運ばれる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>特性曲線</p></td>
+<td><p>characteristic</p></td>
+<td><p>双曲型方程式で解の値が伝わる曲線（移流方程式では x − ct = 一定）。</p></td>
+</tr>
+<tr class="row-even"><td><p>クーラン数</p></td>
+<td><p>Courant number</p></td>
+<td><p>ν = cΔt/Δx。1 ステップで波が進む格子幅の数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>風上差分</p></td>
+<td><p>upwind scheme</p></td>
+<td><p>上流側の片側差分を使う移流方程式のスキーム。</p></td>
+</tr>
+<tr class="row-even"><td><p>CFL 条件</p></td>
+<td><p>Courant–Friedrichs–Lewy condition</p></td>
+<td><p>数値解の依存領域が厳密解の依存領域を含むという、収束の必要条件。</p></td>
+</tr>
+<tr class="row-odd"><td><p>修正方程式</p></td>
+<td><p>modified equation</p></td>
+<td><p>差分スキームが実際により正確に近似している微分方程式（打ち切り誤差の主要項を含む）。</p></td>
+</tr>
+<tr class="row-even"><td><p>数値拡散</p></td>
+<td><p>numerical diffusion</p></td>
+<td><p>打ち切り誤差の 2 階微分項による人工的な拡散。</p></td>
+</tr>
+<tr class="row-odd"><td><p>数値振動 / 分散</p></td>
+<td><p>numerical oscillation / dispersion</p></td>
+<td><p>波長により伝播速度が異なることで急な変化の近くに生じる振動。</p></td>
+</tr>
+<tr class="row-even"><td><p>ラックス・ヴェンドロフ法</p></td>
+<td><p>Lax–Wendroff method</p></td>
+<td><p>時間のテイラー展開に基づく 2 次精度の移流方程式のスキーム。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ラックス・フリードリクス法</p></td>
+<td><p>Lax–Friedrichs method</p></td>
+<td><p>中心差分の u_j を両隣の平均で置き換えた 1 次精度のスキーム（確認問題）。</p></td>
+</tr>
+<tr class="row-even"><td><p>ゴドノフの定理</p></td>
+<td><p>Godunov's theorem</p></td>
+<td><p>単調な線形スキームは高々 1 次精度であるという定理。</p></td>
+</tr>
+<tr class="row-odd"><td><p>流束制限関数</p></td>
+<td><p>flux limiter</p></td>
+<td><p>解の滑らかさに応じて高次と低次のスキームを切り替える関数。</p></td>
+</tr>
+<tr class="row-even"><td><p>製造解の方法</p></td>
+<td><p>method of manufactured solutions</p></td>
+<td><p>解を先に決めて右辺を作り、プログラムと誤差の次数を検証する方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>適合性</p></td>
+<td><p>consistency</p></td>
+<td><p>局所打ち切り誤差が刻み幅 → 0 で 0 に近づくこと。</p></td>
+</tr>
+<tr class="row-even"><td><p>ラックスの同等定理</p></td>
+<td><p>Lax equivalence theorem</p></td>
+<td><p>適切な線形問題で、適合するスキームについて、安定 ⇔ 収束。</p></td>
+</tr>
+<tr class="row-odd"><td><p>有限体積法</p></td>
+<td><p>finite volume method (FVM)</p></td>
+<td><p>検査体積での積分形の保存則を離散化する方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>検査体積</p></td>
+<td><p>control volume</p></td>
+<td><p>有限体積法で保存則を立てる小領域。</p></td>
+</tr>
+<tr class="row-odd"><td><p>有限要素法</p></td>
+<td><p>finite element method (FEM)</p></td>
+<td><p>弱形式を区分多項式の空間で近似（ガラーキン法）する方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>弱形式</p></td>
+<td><p>weak form</p></td>
+<td><p>試験関数を掛けて積分・部分積分した方程式の形。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ガラーキン法</p></td>
+<td><p>Galerkin method</p></td>
+<td><p>試行関数と試験関数に同じ関数空間を使う近似法。</p></td>
+</tr>
+<tr class="row-even"><td><p>帽子関数</p></td>
+<td><p>hat function</p></td>
+<td><p>1 つの節点で 1、他の節点で 0 の区分線形の基底関数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>剛性行列</p></td>
+<td><p>stiffness matrix</p></td>
+<td><p>有限要素法の係数行列 K_ij = ∫ φ_i' φ_j' dx。</p></td>
+</tr>
+<tr class="row-even"><td><p>線の方法</p></td>
+<td><p>method of lines</p></td>
+<td><p>空間だけを離散化し、常微分方程式系として時間積分する方法。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id15">
+<h2>15 章 モンテカルロ法と最適化<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>疑似乱数</p></td>
+<td><p>pseudo-random number</p></td>
+<td><p>決定論的な漸化式で生成され、統計的に一様乱数とみなせる数列。</p></td>
+</tr>
+<tr class="row-odd"><td><p>シード</p></td>
+<td><p>seed</p></td>
+<td><p>疑似乱数生成器の初期状態を決める値。同じシードからは同じ乱数列が得られる。</p></td>
+</tr>
+<tr class="row-even"><td><p>メルセンヌ・ツイスタ</p></td>
+<td><p>Mersenne Twister (MT19937)</p></td>
+<td><p>周期 2^19937 - 1 をもつ代表的な疑似乱数生成器。</p></td>
+</tr>
+<tr class="row-odd"><td><p>PCG64</p></td>
+<td><p>PCG64 (permuted congruential generator)</p></td>
+<td><p>NumPy の Generator の既定のビット生成器。</p></td>
+</tr>
+<tr class="row-even"><td><p>逆関数法</p></td>
+<td><p>inverse transform method</p></td>
+<td><p>一様乱数を累積分布関数の逆関数に代入して目的の分布の乱数を作る方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>棄却法</p></td>
+<td><p>rejection sampling</p></td>
+<td><p>提案した点を密度の下にあるときだけ採用して目的の分布の乱数を作る方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>モンテカルロ積分</p></td>
+<td><p>Monte Carlo integration</p></td>
+<td><p>乱数の標本平均で積分（期待値）を推定する方法。誤差は O(1/√N)。</p></td>
+</tr>
+<tr class="row-odd"><td><p>標準誤差</p></td>
+<td><p>standard error</p></td>
+<td><p>推定量の標準偏差の推定値（モンテカルロ法では s/√N）。</p></td>
+</tr>
+<tr class="row-even"><td><p>信頼区間</p></td>
+<td><p>confidence interval</p></td>
+<td><p>指定した確率で真値を含むように作った区間（95 % なら推定値 ± 1.96 × 標準誤差）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>分散減少法</p></td>
+<td><p>variance reduction</p></td>
+<td><p>推定量の分散を小さくしてモンテカルロ法の誤差の定数を下げる工夫の総称。</p></td>
+</tr>
+<tr class="row-even"><td><p>重点サンプリング</p></td>
+<td><p>importance sampling</p></td>
+<td><p>別の分布から標本を作り、尤度比で重み付けして期待値を推定する方法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>制御変量</p></td>
+<td><p>control variate</p></td>
+<td><p>期待値が既知で推定対象と相関の強い変数を使って分散を減らす方法。</p></td>
+</tr>
+<tr class="row-even"><td><p>準モンテカルロ法</p></td>
+<td><p>quasi-Monte Carlo method</p></td>
+<td><p>低食い違い列を使う積分法。滑らかな関数ではほぼ O(1/N) の誤差。</p></td>
+</tr>
+<tr class="row-odd"><td><p>低食い違い列</p></td>
+<td><p>low-discrepancy sequence</p></td>
+<td><p>空間を均等に埋めるように作った決定論的な点列（ソボル列、ハルトン列など）。</p></td>
+</tr>
+<tr class="row-even"><td><p>食い違い量</p></td>
+<td><p>discrepancy</p></td>
+<td><p>点列の偏りの尺度。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ランダムウォーク</p></td>
+<td><p>random walk</p></td>
+<td><p>独立な乱数の変位を積み重ねた運動。平均二乗変位が時間に比例する。</p></td>
+</tr>
+<tr class="row-even"><td><p>平均二乗変位</p></td>
+<td><p>mean square displacement (MSD)</p></td>
+<td><p>変位の 2 乗の平均。拡散では 2dDt。</p></td>
+</tr>
+<tr class="row-odd"><td><p>局所解・大域解</p></td>
+<td><p>local / global minimum</p></td>
+<td><p>近傍で最小の点・定義域全体で最小の点。</p></td>
+</tr>
+<tr class="row-even"><td><p>ローゼンブロック関数</p></td>
+<td><p>Rosenbrock function</p></td>
+<td><p>細長く曲がった谷をもつ最適化の試験関数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>黄金分割探索</p></td>
+<td><p>golden-section search</p></td>
+<td><p>区間を毎回 0.618 倍に縮める 1 次元の最小化法。</p></td>
+</tr>
+<tr class="row-even"><td><p>勾配降下法（最急降下法）</p></td>
+<td><p>gradient descent</p></td>
+<td><p>負の勾配方向に進む最適化法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>アルミホ条件</p></td>
+<td><p>Armijo condition</p></td>
+<td><p>直線探索で十分な減少を要求する条件。</p></td>
+</tr>
+<tr class="row-even"><td><p>バックトラッキング直線探索</p></td>
+<td><p>backtracking line search</p></td>
+<td><p>アルミホ条件を満たすまで歩幅を縮める直線探索。</p></td>
+</tr>
+<tr class="row-odd"><td><p>BFGS 法</p></td>
+<td><p>Broyden-Fletcher-Goldfarb-Shanno method</p></td>
+<td><p>代表的な準ニュートン法。</p></td>
+</tr>
+<tr class="row-even"><td><p>L-BFGS 法</p></td>
+<td><p>limited-memory BFGS</p></td>
+<td><p>最近の数組の更新だけを保持する省メモリ版の BFGS 法。</p></td>
+</tr>
+<tr class="row-odd"><td><p>セカント条件</p></td>
+<td><p>secant condition</p></td>
+<td><p>準ニュートン法の近似行列に課す条件 B y = s。</p></td>
+</tr>
+<tr class="row-even"><td><p>KKT 条件</p></td>
+<td><p>Karush-Kuhn-Tucker conditions</p></td>
+<td><p>制約付き最適化の最適性の必要条件。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h2>16 章 シミュレーションの実践とまとめ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>無次元化</p></td>
+<td><p>nondimensionalization</p></td>
+<td><p>代表的な尺度で変数を割って単位の無い方程式に直すこと。</p></td>
+</tr>
+<tr class="row-odd"><td><p>検証</p></td>
+<td><p>verification</p></td>
+<td><p>プログラムが数学モデルを正しく（見積もった精度で）解いているかの確認。</p></td>
+</tr>
+<tr class="row-even"><td><p>妥当性確認</p></td>
+<td><p>validation</p></td>
+<td><p>数学モデルが現実の現象を目的に足る精度で表しているかの確認。</p></td>
+</tr>
+<tr class="row-odd"><td><p>V&amp;V</p></td>
+<td><p>verification and validation</p></td>
+<td><p>検証と妥当性確認の総称。</p></td>
+</tr>
+<tr class="row-even"><td><p>収束試験</p></td>
+<td><p>convergence test</p></td>
+<td><p>格子・刻み幅を細かくしたときの誤差の次数を理論と比べる試験。</p></td>
+</tr>
+<tr class="row-odd"><td><p>漸近領域</p></td>
+<td><p>asymptotic range</p></td>
+<td><p>誤差が C h^p の形で表せるほど h が小さい範囲。</p></td>
+</tr>
+<tr class="row-even"><td><p>参照解</p></td>
+<td><p>reference solution</p></td>
+<td><p>厳しい許容誤差などで求め、厳密解の代わりに使う高精度の解。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ベクトル化</p></td>
+<td><p>vectorization</p></td>
+<td><p>ループの代わりに配列演算でまとめて計算すること。</p></td>
+</tr>
+<tr class="row-even"><td><p>プロファイリング</p></td>
+<td><p>profiling</p></td>
+<td><p>プログラムのどこに時間がかかっているかを測ること（cProfile）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>定常状態</p></td>
+<td><p>steady state</p></td>
+<td><p>時間変化が無くなった状態。熱伝導ではラプラス（ポアソン）方程式の解。</p></td>
+</tr>
+<tr class="row-even"><td><p>ADI 法</p></td>
+<td><p>alternating direction implicit method</p></td>
+<td><p>方向ごとに陰的に扱う多次元の陰解法（紹介のみ）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>セパラトリクス</p></td>
+<td><p>separatrix</p></td>
+<td><p>位相図で振動と回転の軌道を分ける境界の軌道。</p></td>
+</tr>
+<tr class="row-even"><td><p>ルンゲ・レンツ・ベクトル</p></td>
+<td><p>Runge-Lenz vector</p></td>
+<td><p>ケプラー問題の保存量で、近日点の方向を向くベクトル。</p></td>
+</tr>
+<tr class="row-odd"><td><p>歳差（近日点移動）</p></td>
+<td><p>precession</p></td>
+<td><p>軌道の向き（近日点の方向）が回転すること。</p></td>
+</tr>
+<tr class="row-even"><td><p>完全楕円積分（第 1 種）</p></td>
+<td><p>complete elliptic integral of the first kind</p></td>
+<td><p>K(m) = ∫_0^{π/2} dφ / √(1 - m sin^2 φ)。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a">
+<h2>付録 A 前提知識の確認<a class="headerlink" href="#a" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 26.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>用語</p></th>
+<th class="head"><p>英語</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>テイラー展開</p></td>
+<td><p>Taylor expansion</p></td>
+<td><p>関数を導関数を係数とするべき級数で近似する式（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>剰余項（ラグランジュの剰余）</p></td>
+<td><p>remainder (Lagrange form)</p></td>
+<td><p>テイラー展開を打ち切った残りの項（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>勾配</p></td>
+<td><p>gradient</p></td>
+<td><p>偏導関数を並べたベクトル ∇f（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヘッセ行列</p></td>
+<td><p>Hessian</p></td>
+<td><p>2 階偏導関数を並べた対称行列（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>ヤコビ行列</p></td>
+<td><p>Jacobian</p></td>
+<td><p>ベクトル値関数の偏導関数を並べた行列（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ノルム</p></td>
+<td><p>norm</p></td>
+<td><p>ベクトルや行列の大きさを測る関数（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>誘導された行列ノルム</p></td>
+<td><p>induced matrix norm / operator norm</p></td>
+<td><p>max||Ax||/||x||で定める行列ノルム（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>フロベニウスノルム</p></td>
+<td><p>Frobenius norm</p></td>
+<td><p>行列の全成分の 2 乗和の平方根（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>スペクトル半径</p></td>
+<td><p>spectral radius</p></td>
+<td><p>固有値の絶対値の最大値 ρ(A)（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>固有値・固有ベクトル</p></td>
+<td><p>eigenvalue / eigenvector</p></td>
+<td><p>Av = λv を満たす λ と v ≠ 0（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>対角化</p></td>
+<td><p>diagonalization</p></td>
+<td><p>A = VΛV^{-1} と書くこと（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ゲルシュゴリンの定理</p></td>
+<td><p>Gershgorin circle theorem</p></td>
+<td><p>固有値が対角成分を中心とする円板の和集合に含まれるという定理（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>レイリー商</p></td>
+<td><p>Rayleigh quotient</p></td>
+<td><p>x^T A x / x^T x（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>対称正定値行列</p></td>
+<td><p>symmetric positive definite matrix</p></td>
+<td><p>すべての x ≠ 0 で x^T A x &gt; 0 となる対称行列（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>リプシッツ条件</p></td>
+<td><p>Lipschitz condition</p></td>
+<td><p>||f(t,y) − f(t,z)||≤ L||y − z||（付録 A）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ピカール・リンデレフの定理</p></td>
+<td><p>Picard–Lindelöf theorem</p></td>
+<td><p>リプシッツ条件の下で初期値問題の解が存在し一意であるという定理（付録 A）</p></td>
+</tr>
+<tr class="row-even"><td><p>グロンウォールの不等式</p></td>
+<td><p>Grönwall's inequality</p></td>
+<td><p>解の差が e^{L(t−t0)} 倍以内に抑えられることを導く不等式（付録 A）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_b_symbols.html" class="btn btn-neutral float-left" title="付録 B 記号表" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_d_samples.html" class="btn btn-neutral float-right" title="付録 D サンプル一覧" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

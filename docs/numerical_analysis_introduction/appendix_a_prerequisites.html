@@ -1,0 +1,356 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 A 前提知識の確認 &mdash; 数値解析入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=80ca08d1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/boldsymbol"]}, "tex": {"packages": {"[+]": ["boldsymbol"]}, "macros": {"bm": ["{\\boldsymbol{#1}}", 1], "eps": "{\\varepsilon_{\\mathrm{mach}}}", "cond": "{\\operatorname{cond}}", "diag": "{\\operatorname{diag}}", "sign": "{\\operatorname{sign}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 B 記号表" href="appendix_b_symbols.html" />
+    <link rel="prev" title="16. シミュレーションの実践とまとめ" href="ch16_practice.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            数値解析入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_introduction.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_floating_point.html">2. 浮動小数点数と誤差</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_conditioning.html">3. 条件数・安定性・収束</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_nonlinear_equations.html">4. 非線形方程式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_linear_direct.html">5. 連立一次方程式（直接法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_linear_iterative.html">6. 連立一次方程式（反復法）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_eigenvalues.html">7. 固有値問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_interpolation.html">8. 補間</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_least_squares.html">9. 最小二乗法と関数近似</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_differentiation.html">10. 数値微分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_integration.html">11. 数値積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_ode_ivp.html">12. 常微分方程式（初期値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_ode_bvp.html">13. 常微分方程式（境界値問題）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_pde.html">14. 偏微分方程式と差分法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_monte_carlo_optimization.html">15. モンテカルロ法と最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_practice.html">16. シミュレーションの実践とまとめ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 A 前提知識の確認</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#app-a-taylor">テイラー展開</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">1 変数のテイラー展開</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">多変数のテイラー展開</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#app-a-norms">ベクトルと行列のノルム</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">ベクトルのノルム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">行列のノルム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">スペクトル半径</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#app-a-eigen">固有値と対角化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">固有値と固有ベクトル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">対角化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">対称行列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#app-a-spd">対称正定値行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#app-a-ode">常微分方程式の解の存在と一意性</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">初期値問題</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">リプシッツ条件と解の存在・一意性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">初期値に対する連続依存性</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_symbols.html">付録 B 記号表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_samples.html">付録 D サンプル一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_references.html">付録 E 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_answers.html">付録 F 確認問題の解答</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">数値解析入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 A 前提知識の確認</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="a">
+<span id="app-a"></span><h1>付録 A 前提知識の確認<a class="headerlink" href="#a" title="Link to this heading"></a></h1>
+<p>本書で前提とする数学の事項（テイラー展開、ベクトルと行列のノルム、固有値と対角化、対称正定値行列、常微分方程式の解の存在と一意性）を、証明を省いて要点だけまとめる。本文を読んでいて記号や定理を確かめたくなったときに参照してほしい。詳しい説明と証明は、微分積分・線形代数・常微分方程式の教科書（<a class="reference internal" href="appendix_e_references.html#app-e"><span class="std std-ref">付録 E</span></a>）を参照のこと。</p>
+<section id="app-a-taylor">
+<span id="id1"></span><h2>テイラー展開<a class="headerlink" href="#app-a-taylor" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3>1 変数のテイラー展開<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>関数 <span class="math notranslate nohighlight">\(f\)</span> が点 <span class="math notranslate nohighlight">\(x\)</span> を含む区間で <span class="math notranslate nohighlight">\(n + 1\)</span> 回連続微分可能なとき、</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-taylor">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-app-a-taylor" title="Link to this equation"></a></span>\[f(x + h) = f(x) + h f'(x) + \frac{h^2}{2!} f''(x) + \cdots + \frac{h^n}{n!} f^{(n)}(x) + R_{n+1}\]</div>
+<p>が成り立つ。剰余項 <span class="math notranslate nohighlight">\(R_{n+1}\)</span> は、<span class="math notranslate nohighlight">\(x\)</span> と <span class="math notranslate nohighlight">\(x + h\)</span> の間のある数 <span class="math notranslate nohighlight">\(\xi\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-remainder">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-app-a-remainder" title="Link to this equation"></a></span>\[R_{n+1} = \frac{h^{n+1}}{(n + 1)!} f^{(n+1)}(\xi)\]</div>
+<p>と書ける（ラグランジュの剰余）。積分の形 <span class="math notranslate nohighlight">\(R_{n+1} = \frac{1}{n!}\int_0^h (h - s)^n f^{(n+1)}(x + s)\,ds\)</span> で書くこともある。<span class="math notranslate nohighlight">\(\xi\)</span> の具体的な値は分からないが、<span class="math notranslate nohighlight">\(|f^{(n+1)}|\)</span> の上限 <span class="math notranslate nohighlight">\(M\)</span> が分かれば <span class="math notranslate nohighlight">\(|R_{n+1}| \le \frac{M |h|^{n+1}}{(n + 1)!}\)</span> と評価できる。したがって <span class="math notranslate nohighlight">\(h \to 0\)</span> で <span class="math notranslate nohighlight">\(R_{n+1} = O(h^{n+1})\)</span> である（<span class="math notranslate nohighlight">\(O\)</span> 記法は <a class="reference internal" href="ch02_floating_point.html#ch02"><span class="std std-ref">2 章</span></a>）。</p>
+<p>数値解析では、テイラー展開は誤差の次数を導く基本的な道具である。たとえば <span class="math notranslate nohighlight">\(f(x + h)\)</span> と <span class="math notranslate nohighlight">\(f(x - h)\)</span> の展開</p>
+<div class="math notranslate nohighlight">
+\[f(x \pm h) = f(x) \pm h f'(x) + \frac{h^2}{2} f''(x) \pm \frac{h^3}{6} f'''(x) + O(h^4)\]</div>
+<p>の差をとると <span class="math notranslate nohighlight">\(\frac{f(x + h) - f(x - h)}{2h} = f'(x) + \frac{h^2}{6} f'''(x) + O(h^4)\)</span> となり、中心差分の誤差が <span class="math notranslate nohighlight">\(O(h^2)\)</span> であることが分かる（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>、<a class="reference internal" href="ch10_differentiation.html#ch10"><span class="std std-ref">10 章</span></a>）。</p>
+<p>よく使う展開を挙げておく（いずれも <span class="math notranslate nohighlight">\(x \to 0\)</span>）。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+e^x &amp;= 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + O(x^4), &amp;
+\log(1 + x) &amp;= x - \frac{x^2}{2} + \frac{x^3}{3} + O(x^4), \\
+\sin x &amp;= x - \frac{x^3}{6} + O(x^5), &amp;
+\cos x &amp;= 1 - \frac{x^2}{2} + \frac{x^4}{24} + O(x^6), \\
+\frac{1}{1 - x} &amp;= 1 + x + x^2 + O(x^3), &amp;
+\sqrt{1 + x} &amp;= 1 + \frac{x}{2} - \frac{x^2}{8} + O(x^3)
+\end{aligned}\end{split}\]</div>
+<p>関連して、次の 2 つの定理もよく使う。</p>
+<ul class="simple">
+<li><p><strong>平均値の定理</strong>: <span class="math notranslate nohighlight">\(f\)</span> が <span class="math notranslate nohighlight">\([a, b]\)</span> で連続、<span class="math notranslate nohighlight">\((a, b)\)</span> で微分可能なら、<span class="math notranslate nohighlight">\(f(b) - f(a) = f'(\xi)(b - a)\)</span> を満たす <span class="math notranslate nohighlight">\(\xi \in (a, b)\)</span> がある（式 <a class="reference internal" href="#equation-eq-app-a-taylor">(1)</a> の <span class="math notranslate nohighlight">\(n = 0\)</span> の場合）。</p></li>
+<li><p><strong>中間値の定理</strong>: <span class="math notranslate nohighlight">\(f\)</span> が <span class="math notranslate nohighlight">\([a, b]\)</span> で連続で <span class="math notranslate nohighlight">\(f(a)\)</span> と <span class="math notranslate nohighlight">\(f(b)\)</span> の符号が異なれば、<span class="math notranslate nohighlight">\(f(c) = 0\)</span> となる <span class="math notranslate nohighlight">\(c \in (a, b)\)</span> がある（二分法の根拠。<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>多変数のテイラー展開<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(n\)</span> 変数の関数 <span class="math notranslate nohighlight">\(f(\bm{x})\)</span>（<span class="math notranslate nohighlight">\(\bm{x} = (x_1, \ldots, x_n)^\top\)</span>）が 2 回連続微分可能なとき、</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-taylor-multi">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-app-a-taylor-multi" title="Link to this equation"></a></span>\[f(\bm{x} + \bm{h}) = f(\bm{x}) + \nabla f(\bm{x})^\top \bm{h} + \frac{1}{2}\bm{h}^\top H(\bm{x})\,\bm{h} + O(\|\bm{h}\|^3)\]</div>
+<p>が成り立つ（最後の項は 3 回連続微分可能な場合）。ここで <span class="math notranslate nohighlight">\(\nabla f = (\partial f/\partial x_1, \ldots, \partial f/\partial x_n)^\top\)</span> は<strong>勾配</strong>、<span class="math notranslate nohighlight">\(H = (\partial^2 f / \partial x_i \partial x_j)\)</span> は<strong>ヘッセ行列</strong>（Hessian）である。ヘッセ行列は対称行列である。最適化（<a class="reference internal" href="ch15_monte_carlo_optimization.html#ch15"><span class="std std-ref">15 章</span></a>）では、勾配が 0 でヘッセ行列が正定値（後述）の点が極小点になる。</p>
+<p>ベクトル値関数 <span class="math notranslate nohighlight">\(\bm{F}: \mathbb{R}^n \to \mathbb{R}^m\)</span> については、</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-jacobian">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-app-a-jacobian" title="Link to this equation"></a></span>\[\bm{F}(\bm{x} + \bm{h}) = \bm{F}(\bm{x}) + J(\bm{x})\,\bm{h} + O(\|\bm{h}\|^2), \qquad J_{ij} = \frac{\partial F_i}{\partial x_j}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(J\)</span> を<strong>ヤコビ行列</strong>（Jacobian）という。多変数のニュートン法（<a class="reference internal" href="ch04_nonlinear_equations.html#ch04"><span class="std std-ref">4 章</span></a>）は、この 1 次の近似を 0 とおいて <span class="math notranslate nohighlight">\(\bm{h}\)</span> を求める方法である。</p>
+</section>
+</section>
+<section id="app-a-norms">
+<span id="id4"></span><h2>ベクトルと行列のノルム<a class="headerlink" href="#app-a-norms" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>ベクトルのノルム<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>ベクトルの「大きさ」を測る関数 <span class="math notranslate nohighlight">\(\|\cdot\|\)</span> で、次の 3 つの性質を満たすものを<strong>ノルム</strong>という。</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\|\bm{x}\| \ge 0\)</span>、等号は <span class="math notranslate nohighlight">\(\bm{x} = \bm{0}\)</span> のときに限る。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\|\alpha \bm{x}\| = |\alpha|\,\|\bm{x}\|\)</span>（<span class="math notranslate nohighlight">\(\alpha\)</span> はスカラー）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\|\bm{x} + \bm{y}\| \le \|\bm{x}\| + \|\bm{y}\|\)</span>（三角不等式）。</p></li>
+</ol>
+<p>よく使うのは次の <span class="math notranslate nohighlight">\(p\)</span> ノルムである。</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-vector-norms">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-app-a-vector-norms" title="Link to this equation"></a></span>\[\|\bm{x}\|_1 = \sum_{i=1}^{n} |x_i|, \qquad
+\|\bm{x}\|_2 = \left(\sum_{i=1}^{n} |x_i|^2\right)^{1/2}, \qquad
+\|\bm{x}\|_\infty = \max_{1 \le i \le n} |x_i|\]</div>
+<p><span class="math notranslate nohighlight">\(\|\cdot\|_2\)</span> は通常の長さ（ユークリッドノルム）であり、本書で添字の無い <span class="math notranslate nohighlight">\(\|\cdot\|\)</span> は 2 ノルムを表す。NumPy では <code class="docutils literal notranslate"><span class="pre">np.linalg.norm(x,</span> <span class="pre">ord)</span></code> で計算できる（<code class="docutils literal notranslate"><span class="pre">ord</span></code> は 1、2、<code class="docutils literal notranslate"><span class="pre">np.inf</span></code>。省略すると 2 ノルム）。</p>
+<p>有限次元では、すべてのノルムは同値である。たとえば <span class="math notranslate nohighlight">\(\|\bm{x}\|_\infty \le \|\bm{x}\|_2 \le \|\bm{x}\|_1 \le \sqrt{n}\,\|\bm{x}\|_2 \le n\,\|\bm{x}\|_\infty\)</span> が成り立つ。したがって「誤差が 0 に収束するか」はノルムの選び方によらない。ただし、定数に <span class="math notranslate nohighlight">\(n\)</span> が含まれるので、格子点の数 <span class="math notranslate nohighlight">\(n\)</span> を増やしていく離散化の誤差を比べるときは、どのノルムで測るかを決めておく必要がある（格子の場合は <span class="math notranslate nohighlight">\(\sqrt{h}\,\|\cdot\|_2\)</span> のように刻み幅で重みを付けた 2 ノルムもよく使う）。</p>
+</section>
+<section id="id6">
+<h3>行列のノルム<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>行列 <span class="math notranslate nohighlight">\(A\)</span> に対しても、上の 3 つの性質を満たすノルムを考える。ベクトルのノルム <span class="math notranslate nohighlight">\(\|\cdot\|\)</span> から</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-induced">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-app-a-induced" title="Link to this equation"></a></span>\[\|A\| = \max_{\bm{x} \ne \bm{0}} \frac{\|A\bm{x}\|}{\|\bm{x}\|}\]</div>
+<p>で定めたものを、そのベクトルのノルムから<strong>誘導された行列ノルム</strong>（作用素ノルム）という。「<span class="math notranslate nohighlight">\(A\)</span> を掛けるとベクトルの長さが最大で何倍になるか」を表す。定義から次が成り立つ。</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-consistent">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-app-a-consistent" title="Link to this equation"></a></span>\[\|A\bm{x}\| \le \|A\|\,\|\bm{x}\|, \qquad \|AB\| \le \|A\|\,\|B\|, \qquad \|I\| = 1\]</div>
+<p><span class="math notranslate nohighlight">\(p = 1, 2, \infty\)</span> に対する誘導ノルムは、次のように計算できる。</p>
+<table class="docutils align-default" id="tab-app-a-matrix-norms">
+<caption><span class="caption-number">表 1 </span><span class="caption-text">誘導された行列ノルム</span><a class="headerlink" href="#tab-app-a-matrix-norms" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ノルム</p></th>
+<th class="head"><p>計算方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\|A\|_1\)</span></p></td>
+<td><p>列ごとの絶対値の和の最大値 <span class="math notranslate nohighlight">\(\max_j \sum_i |a_{ij}|\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\|A\|_\infty\)</span></p></td>
+<td><p>行ごとの絶対値の和の最大値 <span class="math notranslate nohighlight">\(\max_i \sum_j |a_{ij}|\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\|A\|_2\)</span></p></td>
+<td><p>最大の特異値 <span class="math notranslate nohighlight">\(\sigma_{\max}(A) = \sqrt{\lambda_{\max}(A^\top A)}\)</span>。<span class="math notranslate nohighlight">\(A\)</span> が対称なら <span class="math notranslate nohighlight">\(\max_i |\lambda_i(A)|\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>誘導ノルムではないが、よく使う行列ノルムに<strong>フロベニウスノルム</strong>（Frobenius norm）</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-frobenius">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-app-a-frobenius" title="Link to this equation"></a></span>\[\|A\|_F = \left(\sum_{i,j} |a_{ij}|^2\right)^{1/2} = \sqrt{\operatorname{tr}(A^\top A)}\]</div>
+<p>がある。行列を長いベクトルとみなした 2 ノルムであり、計算が簡単である。<span class="math notranslate nohighlight">\(\|A\|_2 \le \|A\|_F \le \sqrt{n}\,\|A\|_2\)</span> が成り立ち、<span class="math notranslate nohighlight">\(\|AB\|_F \le \|A\|_F \|B\|_F\)</span> も満たす（<span class="math notranslate nohighlight">\(\|I\|_F = \sqrt{n}\)</span> なので誘導ノルムではない）。NumPy では <code class="docutils literal notranslate"><span class="pre">np.linalg.norm(A,</span> <span class="pre">ord)</span></code> で <code class="docutils literal notranslate"><span class="pre">ord</span></code> に 1、2、<code class="docutils literal notranslate"><span class="pre">np.inf</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;fro&quot;</span></code> を指定する（行列の既定はフロベニウスノルム）。</p>
+<p>行列のノルムを使って、行列の<strong>条件数</strong> <span class="math notranslate nohighlight">\(\cond(A) = \|A\|\,\|A^{-1}\|\)</span> が定義される（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>、<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）。2 ノルムでは <span class="math notranslate nohighlight">\(\cond_2(A) = \sigma_{\max}/\sigma_{\min}\)</span> である。NumPy の <code class="docutils literal notranslate"><span class="pre">np.linalg.cond(A)</span></code> は既定で 2 ノルムの条件数を返す。</p>
+</section>
+<section id="id7">
+<h3>スペクトル半径<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>正方行列 <span class="math notranslate nohighlight">\(A\)</span> の固有値の絶対値の最大値 <span class="math notranslate nohighlight">\(\rho(A) = \max_i |\lambda_i|\)</span> を<strong>スペクトル半径</strong>という。任意の誘導ノルムについて <span class="math notranslate nohighlight">\(\rho(A) \le \|A\|\)</span> が成り立つ。また、<span class="math notranslate nohighlight">\(A^k \to O\)</span>（<span class="math notranslate nohighlight">\(k \to \infty\)</span>）となるための必要十分条件は <span class="math notranslate nohighlight">\(\rho(A) &lt; 1\)</span> である。この事実は、反復法 <span class="math notranslate nohighlight">\(\bm{x}_{k+1} = M\bm{x}_k + \bm{c}\)</span> の収束条件（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）や、差分法の安定性（<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）の基礎になる。</p>
+</section>
+</section>
+<section id="app-a-eigen">
+<span id="id8"></span><h2>固有値と対角化<a class="headerlink" href="#app-a-eigen" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>固有値と固有ベクトル<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>正方行列 <span class="math notranslate nohighlight">\(A\)</span>（<span class="math notranslate nohighlight">\(n \times n\)</span>）に対して、</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-eigen">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-app-a-eigen" title="Link to this equation"></a></span>\[A\bm{v} = \lambda \bm{v}, \qquad \bm{v} \ne \bm{0}\]</div>
+<p>を満たす数 <span class="math notranslate nohighlight">\(\lambda\)</span> を<strong>固有値</strong>、<span class="math notranslate nohighlight">\(\bm{v}\)</span> を<strong>固有ベクトル</strong>という。固有値は特性方程式 <span class="math notranslate nohighlight">\(\det(A - \lambda I) = 0\)</span> の根であり、重複を含めて <span class="math notranslate nohighlight">\(n\)</span> 個ある（実行列でも複素数になり得る）。固有値の和は <span class="math notranslate nohighlight">\(A\)</span> の対角成分の和（トレース）に、積は行列式に等しい。</p>
+<p>固有値の位置の大まかな見積もりには、ゲルシュゴリンの定理（Gershgorin circle theorem）が便利である。<span class="math notranslate nohighlight">\(A\)</span> のすべての固有値は、複素平面上の円板</p>
+<div class="math notranslate nohighlight">
+\[D_i = \left\{ z : |z - a_{ii}| \le \sum_{j \ne i} |a_{ij}| \right\}, \qquad i = 1, \ldots, n\]</div>
+<p>の和集合に含まれる。たとえば対角成分が正で、各行で対角成分が非対角成分の絶対値の和より大きい（狭義の優対角）対称行列は、固有値がすべて正、すなわち正定値（後述）である。</p>
+</section>
+<section id="id10">
+<h3>対角化<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(A\)</span> が <span class="math notranslate nohighlight">\(n\)</span> 個の 1 次独立な固有ベクトル <span class="math notranslate nohighlight">\(\bm{v}_1, \ldots, \bm{v}_n\)</span> を持つとき、それらを並べた行列 <span class="math notranslate nohighlight">\(V = (\bm{v}_1, \ldots, \bm{v}_n)\)</span> と <span class="math notranslate nohighlight">\(\Lambda = \diag(\lambda_1, \ldots, \lambda_n)\)</span> を使って</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-diag">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-app-a-diag" title="Link to this equation"></a></span>\[A = V \Lambda V^{-1}\]</div>
+<p>と書ける。これを<strong>対角化</strong>という。固有値がすべて異なれば対角化できる。対角化できると、<span class="math notranslate nohighlight">\(A^k = V\Lambda^k V^{-1}\)</span> や <span class="math notranslate nohighlight">\(e^{tA} = V e^{t\Lambda} V^{-1}\)</span> が簡単に計算でき、線形の漸化式 <span class="math notranslate nohighlight">\(\bm{x}_{k+1} = A\bm{x}_k\)</span> や線形の微分方程式 <span class="math notranslate nohighlight">\(\bm{y}' = A\bm{y}\)</span> が成分ごとの独立な式に分解される。たとえば <span class="math notranslate nohighlight">\(\bm{y}' = A\bm{y}\)</span> の解は固有ベクトルの方向の成分ごとに <span class="math notranslate nohighlight">\(e^{\lambda_i t}\)</span> で変化する。この考え方は、常微分方程式の解法の安定性（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>、試験方程式 <span class="math notranslate nohighlight">\(y' = \lambda y\)</span>）や、固有振動モード（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）の基礎である。</p>
+<p>なお、すべての行列が対角化できるわけではない（例: <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}\)</span>）。また、対角化できても <span class="math notranslate nohighlight">\(V\)</span> の条件数が大きいと、<span class="math notranslate nohighlight">\(V\Lambda V^{-1}\)</span> を使った計算は丸め誤差に弱い。</p>
+</section>
+<section id="id11">
+<h3>対称行列<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>実対称行列 <span class="math notranslate nohighlight">\(A = A^\top\)</span> は特に良い性質を持つ。</p>
+<ul class="simple">
+<li><p>固有値はすべて実数である。</p></li>
+<li><p>異なる固有値に属する固有ベクトルは直交する。</p></li>
+<li><p>直交行列 <span class="math notranslate nohighlight">\(Q\)</span>（<span class="math notranslate nohighlight">\(Q^\top Q = I\)</span>）によって必ず対角化できる: <span class="math notranslate nohighlight">\(A = Q\Lambda Q^\top\)</span>。</p></li>
+</ul>
+<p>直交行列はベクトルの 2 ノルムを変えない（<span class="math notranslate nohighlight">\(\|Q\bm{x}\|_2 = \|\bm{x}\|_2\)</span>）ので、<span class="math notranslate nohighlight">\(\cond_2(Q) = 1\)</span> であり、直交行列を使った計算は数値的に安定である（QR 分解や QR 法。<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>、<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）。対称行列では <span class="math notranslate nohighlight">\(\|A\|_2 = \max_i |\lambda_i|\)</span> が成り立つ。NumPy では、対称行列の固有値は <code class="docutils literal notranslate"><span class="pre">np.linalg.eigh</span></code> で、一般の行列の固有値は <code class="docutils literal notranslate"><span class="pre">np.linalg.eig</span></code> で求める。</p>
+<p>また、対称行列 <span class="math notranslate nohighlight">\(A\)</span> と <span class="math notranslate nohighlight">\(\bm{x} \ne \bm{0}\)</span> に対する<strong>レイリー商</strong> <span class="math notranslate nohighlight">\(R(\bm{x}) = \frac{\bm{x}^\top A\bm{x}}{\bm{x}^\top\bm{x}}\)</span> は、最小の固有値と最大の固有値の間の値をとる: <span class="math notranslate nohighlight">\(\lambda_{\min} \le R(\bm{x}) \le \lambda_{\max}\)</span>。</p>
+</section>
+</section>
+<section id="app-a-spd">
+<span id="id12"></span><h2>対称正定値行列<a class="headerlink" href="#app-a-spd" title="Link to this heading"></a></h2>
+<p>対称行列 <span class="math notranslate nohighlight">\(A\)</span> が、すべての <span class="math notranslate nohighlight">\(\bm{x} \ne \bm{0}\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-spd">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-app-a-spd" title="Link to this equation"></a></span>\[\bm{x}^\top A\bm{x} &gt; 0\]</div>
+<p>を満たすとき、<span class="math notranslate nohighlight">\(A\)</span> を<strong>対称正定値行列</strong>（symmetric positive definite matrix）という。<span class="math notranslate nohighlight">\(\ge 0\)</span> の場合は半正定値という。次の条件はどれも同値である。</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span> は対称正定値である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> の固有値がすべて正である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(A = LL^\top\)</span> と、対角成分が正の下三角行列 <span class="math notranslate nohighlight">\(L\)</span> で分解できる（コレスキー分解。<a class="reference internal" href="ch05_linear_direct.html#ch05"><span class="std std-ref">5 章</span></a>）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> の左上の <span class="math notranslate nohighlight">\(k \times k\)</span> の小行列の行列式（首座小行列式）がすべて正である（シルベスターの判定法）。</p></li>
+</ol>
+<p>対称正定値行列は数値解析のいたるところに現れる。最小二乗法の正規方程式の行列 <span class="math notranslate nohighlight">\(A^\top A\)</span>（<span class="math notranslate nohighlight">\(A\)</span> の列が 1 次独立のとき。<a class="reference internal" href="ch09_least_squares.html#ch09"><span class="std std-ref">9 章</span></a>）、ポアソン方程式などを差分法で離散化した行列（符号を調整したもの。<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>、<a class="reference internal" href="ch14_pde.html#ch14"><span class="std std-ref">14 章</span></a>）、ばね・質点系の剛性行列や質量行列（<a class="reference internal" href="ch07_eigenvalues.html#ch07"><span class="std std-ref">7 章</span></a>）などである。</p>
+<p>対称正定値行列は、次の性質のために扱いやすい。</p>
+<ul class="simple">
+<li><p>連立一次方程式 <span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> は、ピボット選択なしのコレスキー分解で安定に解ける（ガウスの消去法の約半分の計算量）。</p></li>
+<li><p>2 次関数 <span class="math notranslate nohighlight">\(\phi(\bm{x}) = \frac{1}{2}\bm{x}^\top A\bm{x} - \bm{b}^\top\bm{x}\)</span> は、<span class="math notranslate nohighlight">\(A\bm{x} = \bm{b}\)</span> の解でただ 1 つの最小値をとる。共役勾配法（<a class="reference internal" href="ch06_linear_iterative.html#ch06"><span class="std std-ref">6 章</span></a>）はこの最小化として導かれる。</p></li>
+<li><p>2 ノルムの条件数は <span class="math notranslate nohighlight">\(\cond_2(A) = \lambda_{\max}/\lambda_{\min}\)</span> と固有値で表せる。</p></li>
+</ul>
+<p>ある行列が対称正定値かどうかを数値的に調べるには、コレスキー分解（<code class="docutils literal notranslate"><span class="pre">np.linalg.cholesky</span></code>）が成功するかを試すのが実用的である（正定値でなければ <code class="docutils literal notranslate"><span class="pre">LinAlgError</span></code> になる）。</p>
+</section>
+<section id="app-a-ode">
+<span id="id13"></span><h2>常微分方程式の解の存在と一意性<a class="headerlink" href="#app-a-ode" title="Link to this heading"></a></h2>
+<section id="id14">
+<h3>初期値問題<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>常微分方程式の初期値問題</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-ivp">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-app-a-ivp" title="Link to this equation"></a></span>\[\frac{d\bm{y}}{dt} = \bm{f}(t, \bm{y}), \qquad \bm{y}(t_0) = \bm{y}_0\]</div>
+<p>を考える（<span class="math notranslate nohighlight">\(\bm{y}\)</span> はベクトルでもよい）。高階の微分方程式は、導関数を新しい未知数とみなして 1 階の連立方程式に書き直せる。たとえば <span class="math notranslate nohighlight">\(y'' = g(t, y, y')\)</span> は <span class="math notranslate nohighlight">\(\bm{y} = (y, y')^\top\)</span> とおけば <span class="math notranslate nohighlight">\(\bm{y}' = (y', g(t, y, y'))^\top\)</span> となる（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）。数値解法を使う前に、解が存在し、ただ 1 つに決まることを確かめておく必要がある。</p>
+</section>
+<section id="id15">
+<h3>リプシッツ条件と解の存在・一意性<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>ある定数 <span class="math notranslate nohighlight">\(L\)</span> が存在して、考えている範囲のすべての <span class="math notranslate nohighlight">\(t, \bm{y}, \bm{z}\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-lipschitz">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-app-a-lipschitz" title="Link to this equation"></a></span>\[\|\bm{f}(t, \bm{y}) - \bm{f}(t, \bm{z})\| \le L\,\|\bm{y} - \bm{z}\|\]</div>
+<p>が成り立つとき、<span class="math notranslate nohighlight">\(\bm{f}\)</span> は <span class="math notranslate nohighlight">\(\bm{y}\)</span> について<strong>リプシッツ条件</strong>（Lipschitz condition）を満たすといい、<span class="math notranslate nohighlight">\(L\)</span> をリプシッツ定数という。<span class="math notranslate nohighlight">\(\bm{f}\)</span> が <span class="math notranslate nohighlight">\(\bm{y}\)</span> について連続微分可能で、ヤコビ行列 <span class="math notranslate nohighlight">\(\partial\bm{f}/\partial\bm{y}\)</span> のノルムが <span class="math notranslate nohighlight">\(L\)</span> 以下なら、リプシッツ条件が成り立つ（平均値の定理による）。</p>
+<p><strong>解の存在と一意性の定理</strong>（ピカール・リンデレフの定理、Picard–Lindelöf theorem）: <span class="math notranslate nohighlight">\(\bm{f}\)</span> が <span class="math notranslate nohighlight">\(t\)</span> について連続で、<span class="math notranslate nohighlight">\((t_0, \bm{y}_0)\)</span> の近くで <span class="math notranslate nohighlight">\(\bm{y}\)</span> についてリプシッツ条件を満たすなら、初期値問題 <a class="reference internal" href="#equation-eq-app-a-ivp">(12)</a> の解は <span class="math notranslate nohighlight">\(t_0\)</span> を含むある区間で存在し、ただ 1 つである。リプシッツ条件が <span class="math notranslate nohighlight">\(\bm{y}\)</span> 全体で（大域的に）成り立てば、解は <span class="math notranslate nohighlight">\(t\)</span> の全区間で存在する。</p>
+<p>条件が満たされない場合の例を挙げる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(y' = y^2\)</span>、<span class="math notranslate nohighlight">\(y(0) = 1\)</span> の解は <span class="math notranslate nohighlight">\(y = 1/(1 - t)\)</span> で、<span class="math notranslate nohighlight">\(t = 1\)</span> で無限大に発散する（爆発）。<span class="math notranslate nohighlight">\(f(y) = y^2\)</span> は <span class="math notranslate nohighlight">\(y\)</span> の有界な範囲ではリプシッツ条件を満たすが、全体では満たさないので、解は局所的にしか存在しない。数値解法でこのような問題を解くと、<span class="math notranslate nohighlight">\(t = 1\)</span> を越えた先でも何らかの数が出てくることがあるので注意が必要である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(y' = \sqrt{|y|}\)</span>、<span class="math notranslate nohighlight">\(y(0) = 0\)</span> は、<span class="math notranslate nohighlight">\(y = 0\)</span> も <span class="math notranslate nohighlight">\(y = t^2/4\)</span>（<span class="math notranslate nohighlight">\(t \ge 0\)</span>）も解である。<span class="math notranslate nohighlight">\(\sqrt{|y|}\)</span> は <span class="math notranslate nohighlight">\(y = 0\)</span> でリプシッツ条件を満たさず、解が一意でない。</p></li>
+</ul>
+</section>
+<section id="id16">
+<h3>初期値に対する連続依存性<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>リプシッツ条件の下では、初期値が少し異なる 2 つの解 <span class="math notranslate nohighlight">\(\bm{y}(t)\)</span>、<span class="math notranslate nohighlight">\(\bm{z}(t)\)</span> の差は</p>
+<div class="math notranslate nohighlight" id="equation-eq-app-a-gronwall">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-app-a-gronwall" title="Link to this equation"></a></span>\[\|\bm{y}(t) - \bm{z}(t)\| \le e^{L(t - t_0)}\,\|\bm{y}_0 - \bm{z}_0\|\]</div>
+<p>で抑えられる（グロンウォールの不等式から導かれる）。初期値の誤差が時間とともに最大で <span class="math notranslate nohighlight">\(e^{L(t - t_0)}\)</span> 倍に拡大され得ることを意味し、これは初期値問題の<strong>条件数</strong>にあたる（<a class="reference internal" href="ch03_conditioning.html#ch03"><span class="std std-ref">3 章</span></a>）。<span class="math notranslate nohighlight">\(L(t - t_0)\)</span> が大きい問題、たとえばカオス的な力学系の長時間の計算では、どれほど正確な数値解法を使っても、初期値や途中の丸め誤差の影響で解の軌道そのものは予測できなくなる。一方、<span class="math notranslate nohighlight">\(y' = -100y\)</span> のように解が速く減衰する問題では、<span class="math notranslate nohighlight">\(L = 100\)</span> と大きくても誤差は実際には減衰するので、式 <a class="reference internal" href="#equation-eq-app-a-gronwall">(14)</a> は過大評価になる。このように解が速く減衰する成分を含む問題は「硬い」問題と呼ばれ、陽解法では刻み幅が安定性によって強く制限される（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）。</p>
+<p>数値解法の誤差解析（オイラー法の大域誤差が <span class="math notranslate nohighlight">\(O(h)\)</span> であることなど）も、リプシッツ条件を使って各ステップの誤差の伝わり方を評価することで行われる（<a class="reference internal" href="ch12_ode_ivp.html#ch12"><span class="std std-ref">12 章</span></a>）。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch16_practice.html" class="btn btn-neutral float-left" title="16. シミュレーションの実践とまとめ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_b_symbols.html" class="btn btn-neutral float-right" title="付録 B 記号表" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
