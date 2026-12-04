@@ -1,0 +1,389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 2 章 平面の等長変換 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 3 章 群の定義と例" href="ch03_groups.html" />
+    <link rel="prev" title="第 1 章 身の回りの対称性" href="ch01_symmetry_around_us.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 2 章 平面の等長変換</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-definition">等長変換とは</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-four-types">平行移動・回転・鏡映・映進</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-matrix">行列と同次座標による表現</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-composition">変換の合成と逆変換</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-classification">等長変換の分類定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch02-complex">複素数による表現</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">まとめ</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 2 章 平面の等長変換</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch02">
+<span id="id1"></span><h1>第 2 章 平面の等長変換<a class="headerlink" href="#ch02" title="Link to this heading"></a></h1>
+<p>この章では、図形の形と大きさを変えずに動かす変換である<a class="reference internal" href="appendix_c_glossary.html#term-67"><span class="xref std std-term">等長変換</span></a>を調べる。平面の等長変換は、平行移動・回転・鏡映・映進の 4 種類（と恒等変換）しかないことを示し、それらを行列と複素数で表す方法を学ぶ。ここで作る行列の道具は、以降の章のプログラムの土台になる。</p>
+<section id="ch02-definition">
+<span id="id2"></span><h2>等長変換とは<a class="headerlink" href="#ch02-definition" title="Link to this heading"></a></h2>
+<p>平面の点 <span class="math notranslate nohighlight">\(P\)</span> を点 <span class="math notranslate nohighlight">\(f(P)\)</span> に移す写像 <span class="math notranslate nohighlight">\(f\)</span> が、任意の 2 点 <span class="math notranslate nohighlight">\(P\)</span>、<span class="math notranslate nohighlight">\(Q\)</span> について</p>
+<div class="math notranslate nohighlight">
+\[d(f(P), f(Q)) = d(P, Q)\]</div>
+<p>を満たすとき、<span class="math notranslate nohighlight">\(f\)</span> を等長変換という。ここで <span class="math notranslate nohighlight">\(d(P, Q)\)</span> は 2 点間の距離である。等長変換は合同変換ともいう。図形に等長変換を施しても、辺の長さや角の大きさは変わらないので、移した図形は元の図形と合同である。</p>
+<p>等長変換には、次の性質がある。</p>
+<ul class="simple">
+<li><p>直線を直線に、円を円に移す。</p></li>
+<li><p>角の大きさを保つ。</p></li>
+<li><p>全単射である（逆変換を持ち、逆変換も等長変換である）。</p></li>
+<li><p>2 つの等長変換を続けて施した結果（合成）も等長変換である。</p></li>
+</ul>
+<p>最後の 2 つの性質は、<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>で、等長変換全体が群になることを示すときに使う。</p>
+</section>
+<section id="ch02-four-types">
+<span id="id3"></span><h2>平行移動・回転・鏡映・映進<a class="headerlink" href="#ch02-four-types" title="Link to this heading"></a></h2>
+<p>平面の等長変換の代表は、次の 4 種類である（<a class="reference internal" href="#fig-ch02-four"><span class="std std-numref">図 5</span></a>）。</p>
+<figure class="align-default" id="fig-ch02-four">
+<a class="reference internal image-reference" href="_images/ch02_four_isometries.svg"><img alt="_images/ch02_four_isometries.svg" src="_images/ch02_four_isometries.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 5 </span><span class="caption-text">平行移動・回転・鏡映・映進の例。灰色が元の図形、色の付いた図形が変換の結果である。映進の白い図形は、鏡映だけを施した途中の段階を表す</span><a class="headerlink" href="#fig-ch02-four" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><a class="reference internal" href="appendix_c_glossary.html#term-78"><span class="xref std std-term">平行移動</span></a>：すべての点を、同じ向きに同じ距離だけ動かす。ベクトル <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> による平行移動を <span class="math notranslate nohighlight">\(T_{\mathbf{v}}\)</span> と書く。</p></li>
+<li><p><a class="reference internal" href="appendix_c_glossary.html#term-7"><span class="xref std std-term">回転</span></a>：1 点（回転の中心）を固定し、そのまわりに一定の角度だけ回す。中心 <span class="math notranslate nohighlight">\(c\)</span>、角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転を <span class="math notranslate nohighlight">\(R_{c, \theta}\)</span> と書き、中心が原点のときは <span class="math notranslate nohighlight">\(R_{\theta}\)</span> と書く。角度は反時計回りを正とする。</p></li>
+<li><p><a class="reference internal" href="appendix_c_glossary.html#term-18"><span class="xref std std-term">鏡映</span></a>：1 本の直線（鏡映の軸）に関して折り返す。軸 <span class="math notranslate nohighlight">\(\ell\)</span> に関する鏡映を <span class="math notranslate nohighlight">\(M_{\ell}\)</span> と書く。</p></li>
+<li><p><a class="reference internal" href="appendix_c_glossary.html#term-5"><span class="xref std std-term">映進</span></a>：鏡映と、その鏡映の軸に平行な平行移動を合成したものである。すべり鏡映ともいう。足跡のように、左右が交互に入れ替わりながら進む模様に現れる。</p></li>
+</ul>
+<p>映進は、鏡映と平行移動に分けて考えられるのに、独立した種類として数えるのはなぜだろうか。それは、映進を 1 回施した結果は、鏡映 1 回でも平行移動 1 回でも実現できないからである。<a class="reference internal" href="#fig-ch02-four"><span class="std std-numref">図 5</span></a> の右の図で、元の F と結果の F は鏡像の関係にあるので平行移動では重ならず、横にずれているので軸を 1 本選んで折り返しても重ならない。</p>
+<p>4 種類の変換は、動かない点（不動点）の様子で区別できる。平行移動（<span class="math notranslate nohighlight">\(\mathbf{v} \neq \mathbf{0}\)</span>）と映進は不動点を持たない。回転は中心の 1 点だけを動かさない。鏡映は軸上のすべての点を動かさない。</p>
+</section>
+<section id="ch02-matrix">
+<span id="id4"></span><h2>行列と同次座標による表現<a class="headerlink" href="#ch02-matrix" title="Link to this heading"></a></h2>
+<p>平面の点を列ベクトル <span class="math notranslate nohighlight">\(\mathbf{x} = (x, y)^\top\)</span> で表す。原点を中心とする角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転と、原点を通り <span class="math notranslate nohighlight">\(x\)</span> 軸と角度 <span class="math notranslate nohighlight">\(\varphi\)</span> をなす直線に関する鏡映は、それぞれ次の行列を掛ける操作で表せる（導き方は<a class="reference internal" href="appendix_a_linear_algebra.html#appendix-a"><span class="std std-ref">付録 A</span></a>）。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_{\theta} = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}, \qquad
+B_{\varphi} = \begin{pmatrix} \cos 2\varphi &amp; \sin 2\varphi \\ \sin 2\varphi &amp; -\cos 2\varphi \end{pmatrix}\end{split}\]</div>
+<p>一方、平行移動 <span class="math notranslate nohighlight">\(\mathbf{x} \mapsto \mathbf{x} + \mathbf{v}\)</span> は、行列を掛けるだけでは表せない。実は、平面のすべての等長変換は、</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch02-affine">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ch02-affine" title="Link to this equation"></a></span>\[f(\mathbf{x}) = A\mathbf{x} + \mathbf{b} \qquad (A^\top A = I)\]</div>
+<p>の形に書ける。ここで <span class="math notranslate nohighlight">\(A\)</span> は 2 行 2 列の直交行列、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> はベクトルである。理由の概略は次のとおりである。<span class="math notranslate nohighlight">\(\mathbf{b} = f(\mathbf{0})\)</span> とおき、<span class="math notranslate nohighlight">\(g(\mathbf{x}) = f(\mathbf{x}) - \mathbf{b}\)</span> を考えると、<span class="math notranslate nohighlight">\(g\)</span> は原点を動かさない等長変換になる。原点からの距離が保たれるのでベクトルの長さが保たれ、さらに 2 点間の距離も保たれることから内積が保たれる。内積を保つ写像は線形であり、直交行列 <span class="math notranslate nohighlight">\(A\)</span> を掛ける操作として表せる。</p>
+<p>直交行列の行列式は <span class="math notranslate nohighlight">\(+1\)</span> か <span class="math notranslate nohighlight">\(-1\)</span> である。回転の行列 <span class="math notranslate nohighlight">\(A_{\theta}\)</span> の行列式は <span class="math notranslate nohighlight">\(+1\)</span>、鏡映の行列 <span class="math notranslate nohighlight">\(B_{\varphi}\)</span> の行列式は <span class="math notranslate nohighlight">\(-1\)</span> である。行列式が <span class="math notranslate nohighlight">\(+1\)</span> の等長変換は図形の向き（時計回り・反時計回り）を保ち、<span class="math notranslate nohighlight">\(-1\)</span> の等長変換は向きを反転する。<a class="reference internal" href="#fig-ch02-four"><span class="std std-numref">図 5</span></a> でも、平行移動と回転の結果は F のままだが、鏡映と映進の結果は裏返った F になっている。</p>
+<p>式 <a class="reference internal" href="#equation-eq-ch02-affine">(1)</a> の変換を 1 つの行列の積で表すには、<a class="reference internal" href="appendix_c_glossary.html#term-66"><span class="xref std std-term">同次座標</span></a>を使う。点 <span class="math notranslate nohighlight">\((x, y)\)</span> を 3 成分のベクトル <span class="math notranslate nohighlight">\((x, y, 1)^\top\)</span> で表すと、</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} f(\mathbf{x}) \\ 1 \end{pmatrix} =
+\begin{pmatrix} A &amp; \mathbf{b} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix}
+\begin{pmatrix} \mathbf{x} \\ 1 \end{pmatrix}\end{split}\]</div>
+<p>となり、平行移動も含めてすべての等長変換を 3 行 3 列の行列で表せる。本書のサンプルでは、この表し方を共通モジュール <code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code> で実装した。平行移動・回転・鏡映を作る関数は次のとおりである。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">translation</span><span class="p">(</span><span class="n">tx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">ty</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ベクトル (tx, ty) だけ平行移動する行列を返す.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">tx</span><span class="p">],</span>
+<span class="linenos"> 4</span>                     <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">ty</span><span class="p">],</span>
+<span class="linenos"> 5</span>                     <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">def</span><span class="w"> </span><span class="nf">rotation</span><span class="p">(</span><span class="n">theta</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">center</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;点 center のまわりに角度 theta（ラジアン、反時計回りが正）だけ回転する行列を返す.&quot;&quot;&quot;</span>
+<span class="linenos">10</span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">c</span><span class="p">,</span> <span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+<span class="linenos">12</span>                  <span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+<span class="linenos">13</span>                  <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="linenos">14</span>    <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">center</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">compose</span><span class="p">(</span><span class="n">translation</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">),</span> <span class="n">r</span><span class="p">,</span> <span class="n">translation</span><span class="p">(</span><span class="o">-</span><span class="n">cx</span><span class="p">,</span> <span class="o">-</span><span class="n">cy</span><span class="p">))</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">def</span><span class="w"> </span><span class="nf">reflection</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos">19</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;点 point を通り、x 軸と角度 angle（ラジアン）をなす直線に関する鏡映の行列を返す.&quot;&quot;&quot;</span>
+<span class="linenos">20</span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">angle</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">angle</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+<span class="linenos">22</span>                  <span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+<span class="linenos">23</span>                  <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="linenos">24</span>    <span class="n">px</span><span class="p">,</span> <span class="n">py</span> <span class="o">=</span> <span class="n">point</span>
+<span class="linenos">25</span>    <span class="k">return</span> <span class="n">compose</span><span class="p">(</span><span class="n">translation</span><span class="p">(</span><span class="n">px</span><span class="p">,</span> <span class="n">py</span><span class="p">),</span> <span class="n">m</span><span class="p">,</span> <span class="n">translation</span><span class="p">(</span><span class="o">-</span><span class="n">px</span><span class="p">,</span> <span class="o">-</span><span class="n">py</span><span class="p">))</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="k">def</span><span class="w"> </span><span class="nf">glide_reflection</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos">29</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;点 point を通り x 軸と角度 angle をなす直線で鏡映し、その直線の向きに distance だけ平行移動する行列を返す.&quot;&quot;&quot;</span>
+<span class="linenos">30</span>    <span class="n">shift</span> <span class="o">=</span> <span class="n">translation</span><span class="p">(</span><span class="n">distance</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="n">compose</span><span class="p">(</span><span class="n">shift</span><span class="p">,</span> <span class="n">reflection</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">point</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>中心が原点でない回転は、「中心を原点へ平行移動する → 原点のまわりに回転する → 元の位置へ平行移動する」という 3 つの変換の合成として作っている（<code class="docutils literal notranslate"><span class="pre">rotation</span></code> の最後の行）。原点を通らない軸の鏡映も同じである。映進は、鏡映の後に軸の向きの平行移動を合成して作る。</p>
+<p>変換の合成は行列の積、点の配列への作用は行列とベクトルの積で計算する。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="o">*</span><span class="n">matrices</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;変換の合成 compose(a, b, c) = a ∘ b ∘ c を返す（c が最初に作用する）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">identity</span><span class="p">()</span>
+<span class="linenos">4</span>    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matrices</span><span class="p">:</span>
+<span class="linenos">5</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">@</span> <span class="n">m</span>
+<span class="linenos">6</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">compose(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> は <span class="math notranslate nohighlight">\(a \circ b \circ c\)</span> を表し、右側の <code class="docutils literal notranslate"><span class="pre">c</span></code> が最初に作用する。数学の関数の合成 <span class="math notranslate nohighlight">\((g \circ h)(x) = g(h(x))\)</span> と同じ順序である。</p>
+</section>
+<section id="ch02-composition">
+<span id="id5"></span><h2>変換の合成と逆変換<a class="headerlink" href="#ch02-composition" title="Link to this heading"></a></h2>
+<p>等長変換 <span class="math notranslate nohighlight">\(f\)</span> の逆変換 <span class="math notranslate nohighlight">\(f^{-1}\)</span> は、<span class="math notranslate nohighlight">\(f\)</span> で移した点を元に戻す変換である。平行移動 <span class="math notranslate nohighlight">\(T_{\mathbf{v}}\)</span> の逆変換は <span class="math notranslate nohighlight">\(T_{-\mathbf{v}}\)</span>、回転 <span class="math notranslate nohighlight">\(R_{c, \theta}\)</span> の逆変換は <span class="math notranslate nohighlight">\(R_{c, -\theta}\)</span>、鏡映の逆変換は同じ鏡映である。鏡映は 2 回施すと元に戻る。</p>
+<p>合成の順序は一般に交換できない。例えば、原点のまわりの 90° の回転 <span class="math notranslate nohighlight">\(R_{90^\circ}\)</span> と、<span class="math notranslate nohighlight">\(x\)</span> 軸の向きに 1 だけ動かす平行移動 <span class="math notranslate nohighlight">\(T\)</span> について、点 <span class="math notranslate nohighlight">\((0, 0)\)</span> は <span class="math notranslate nohighlight">\(R_{90^\circ} \circ T\)</span> で <span class="math notranslate nohighlight">\((0, 1)\)</span> に、<span class="math notranslate nohighlight">\(T \circ R_{90^\circ}\)</span> で <span class="math notranslate nohighlight">\((1, 0)\)</span> に移る。</p>
+<p>鏡映を 2 回合成すると何になるだろうか。鏡映の行列は <span class="math notranslate nohighlight">\(B_{\varphi} = A_{2\varphi} J\)</span> （<span class="math notranslate nohighlight">\(J = \operatorname{diag}(1, -1)\)</span> は <span class="math notranslate nohighlight">\(x\)</span> 軸に関する鏡映）と書け、<span class="math notranslate nohighlight">\(J A_{\alpha} = A_{-\alpha} J\)</span>、<span class="math notranslate nohighlight">\(J^2 = I\)</span> が成り立つので、</p>
+<div class="math notranslate nohighlight">
+\[B_{\varphi_2} B_{\varphi_1} = A_{2\varphi_2} J A_{2\varphi_1} J = A_{2\varphi_2} A_{-2\varphi_1} J J = A_{2(\varphi_2 - \varphi_1)}\]</div>
+<p>となる。つまり、原点で交わる 2 本の軸の鏡映を続けて施すと、軸のなす角の 2 倍の回転になる。軸が平行な場合は、軸の間隔の 2 倍の平行移動になる（<a class="reference internal" href="#fig-ch02-two-reflections"><span class="std std-numref">図 6</span></a>）。</p>
+<figure class="align-default" id="fig-ch02-two-reflections">
+<a class="reference internal image-reference" href="_images/ch02_two_reflections.svg"><img alt="_images/ch02_two_reflections.svg" src="_images/ch02_two_reflections.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6 </span><span class="caption-text">鏡映を 2 回合成した結果。軸が平行なら平行移動（左）、交わるなら回転（右）になる。薄い青の図形は 1 回目の鏡映の結果である</span><a class="headerlink" href="#fig-ch02-two-reflections" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の動画は、30° で交わる 2 本の軸で F を順に折り返すと、元の F を 60° 回転したものと一致することを示している。</p>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch02_composition.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">2 回の鏡映の合成が回転に等しいことを示す動画</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">examples/ch02_isometries.py</span></code> では、いくつかの合成を行列で計算し、結果の種類を判定している。実行結果は次のとおりである（一部）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>平行な軸の鏡映を 2 回 → 平行移動
+30° で交わる軸の鏡映を 2 回 → 回転
+平行移動の後に回転 → 回転
+鏡映の後に軸の向きの平行移動 → 映進
+映進を 2 回 → 平行移動
+中心の異なる 180° の回転を 2 回 → 平行移動
+</pre></div>
+</div>
+<p>種類の判定には、次の関数 <code class="docutils literal notranslate"><span class="pre">classify</span></code> を使った。行列式の符号で向きを保つかどうかを調べ、向きを保つ変換は左上の 2 行 2 列が単位行列かどうか（回転を含まないか）で、向きを反転する変換は 2 回施すと恒等変換になるかどうかで分類している。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;等長変換 m の種類を「恒等変換」「平行移動」「回転」「鏡映」「映進」のいずれかで返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    行列式が +1 なら向きを保つ変換（恒等変換・平行移動・回転）、-1 なら向きを</span>
+<span class="linenos"> 5</span><span class="sd">    反転する変換（鏡映・映進）である。鏡映と映進は、2 回合成すると恒等変換に</span>
+<span class="linenos"> 6</span><span class="sd">    なるかどうかで区別する。</span>
+<span class="linenos"> 7</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 8</span>    <span class="n">det</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]))</span>
+<span class="linenos"> 9</span>    <span class="k">if</span> <span class="n">det</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+<span class="linenos">10</span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="n">TOLERANCE</span><span class="p">):</span>
+<span class="linenos">11</span>            <span class="k">return</span> <span class="s2">&quot;恒等変換&quot;</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">m</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">TOLERANCE</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;平行移動&quot;</span>
+<span class="linenos">12</span>        <span class="k">return</span> <span class="s2">&quot;回転&quot;</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="s2">&quot;鏡映&quot;</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">m</span> <span class="o">@</span> <span class="n">m</span><span class="p">,</span> <span class="n">identity</span><span class="p">(),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;映進&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="ch02-classification">
+<span id="id6"></span><h2>等長変換の分類定理<a class="headerlink" href="#ch02-classification" title="Link to this heading"></a></h2>
+<p>ここまでに見た 4 種類と恒等変換で、平面の等長変換はすべて尽くされる。</p>
+<div class="admonition- admonition">
+<p class="admonition-title">定理（平面の等長変換の分類）</p>
+<p>平面の等長変換は、恒等変換、平行移動、回転、鏡映、映進のいずれかである。</p>
+</div>
+<p>証明の概略は次のとおりである。</p>
+<ol class="arabic simple">
+<li><p>等長変換は、一直線上にない 3 点の行き先で決まる。一直線上にない 3 点からの距離が分かれば、点の位置は 1 つに決まるからである。</p></li>
+<li><p>このことから、どんな等長変換も、高々 3 回の鏡映の合成で表せることが示せる。3 点を 1 点ずつ行き先に合わせる鏡映を順に選べばよい。</p></li>
+<li><p>鏡映 2 回の合成は、軸が平行なら平行移動（軸が一致すれば恒等変換）、軸が交われば回転である（前節）。</p></li>
+<li><p>鏡映 3 回の合成は向きを反転する変換で、調べると鏡映か映進になる。</p></li>
+</ol>
+<p>詳しい証明は<a class="reference internal" href="appendix_d_references.html#martin1982" id="id7"><span>[Martin1982]</span></a>や<a class="reference internal" href="appendix_d_references.html#coxeter1969" id="id8"><span>[Coxeter1969]</span></a>を参照してほしい。結果を<a class="reference internal" href="#table-ch02-classification"><span class="std std-numref">表 4</span></a> にまとめる。</p>
+<table class="docutils align-default" id="table-ch02-classification">
+<caption><span class="caption-number">表 4 </span><span class="caption-text">平面の等長変換の分類</span><a class="headerlink" href="#table-ch02-classification" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>種類</p></th>
+<th class="head"><p>向き（行列式）</p></th>
+<th class="head"><p>不動点</p></th>
+<th class="head"><p>鏡映の合成で表すときの最小の回数</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>恒等変換</p></td>
+<td><p>保つ（<span class="math notranslate nohighlight">\(+1\)</span>）</p></td>
+<td><p>すべての点</p></td>
+<td><p>0 回</p></td>
+</tr>
+<tr class="row-odd"><td><p>平行移動</p></td>
+<td><p>保つ（<span class="math notranslate nohighlight">\(+1\)</span>）</p></td>
+<td><p>なし</p></td>
+<td><p>2 回（平行な軸）</p></td>
+</tr>
+<tr class="row-even"><td><p>回転</p></td>
+<td><p>保つ（<span class="math notranslate nohighlight">\(+1\)</span>）</p></td>
+<td><p>中心の 1 点</p></td>
+<td><p>2 回（交わる軸）</p></td>
+</tr>
+<tr class="row-odd"><td><p>鏡映</p></td>
+<td><p>反転する（<span class="math notranslate nohighlight">\(-1\)</span>）</p></td>
+<td><p>軸上の点</p></td>
+<td><p>1 回</p></td>
+</tr>
+<tr class="row-even"><td><p>映進</p></td>
+<td><p>反転する（<span class="math notranslate nohighlight">\(-1\)</span>）</p></td>
+<td><p>なし</p></td>
+<td><p>3 回</p></td>
+</tr>
+</tbody>
+</table>
+<p>この分類は、以降の章で何度も使う。例えば、模様の対称変換を数え上げるときには、「回転の中心」「鏡映の軸」「映進の軸」がどこにあるかを調べればよい。</p>
+</section>
+<section id="ch02-complex">
+<span id="id9"></span><h2>複素数による表現<a class="headerlink" href="#ch02-complex" title="Link to this heading"></a></h2>
+<p>平面の点 <span class="math notranslate nohighlight">\((x, y)\)</span> を複素数 <span class="math notranslate nohighlight">\(z = x + iy\)</span> で表すと、等長変換をさらに簡潔に書ける。絶対値が 1 の複素数 <span class="math notranslate nohighlight">\(a = e^{i\theta}\)</span> を掛けると、原点のまわりに角度 <span class="math notranslate nohighlight">\(\theta\)</span> だけ回転する。複素共役 <span class="math notranslate nohighlight">\(\bar{z} = x - iy\)</span> をとる操作は、実軸に関する鏡映である。このことから、平面の等長変換は次のどちらかの形に書ける（<span class="math notranslate nohighlight">\(|a| = 1\)</span>）。</p>
+<div class="math notranslate nohighlight">
+\[z \mapsto az + b \quad \text{（向きを保つ）}, \qquad z \mapsto a\bar{z} + b \quad \text{（向きを反転する）}\]</div>
+<p>向きを保つ変換 <span class="math notranslate nohighlight">\(z \mapsto az + b\)</span> は、<span class="math notranslate nohighlight">\(a = 1\)</span> なら平行移動、<span class="math notranslate nohighlight">\(a \neq 1\)</span> なら回転である。回転の中心は、<span class="math notranslate nohighlight">\(z = az + b\)</span> を解いて <span class="math notranslate nohighlight">\(z = b/(1 - a)\)</span>、角度は <span class="math notranslate nohighlight">\(a\)</span> の偏角である。向きを反転する変換 <span class="math notranslate nohighlight">\(z \mapsto a\bar{z} + b\)</span> は、鏡映か映進になる。</p>
+<p>複素数による表現は、回転の合成が複素数の掛け算になるので、計算が見通しやすい。<a class="reference internal" href="ch14_spherical_hyperbolic.html#ch14"><span class="std std-ref">第 14 章</span></a>で扱うポアンカレ円板の変換や、<a class="reference internal" href="ch15_python_patterns.html#ch15"><span class="std std-ref">第 15 章</span></a>で扱う複素関数による模様の生成でも、複素数を使う。<code class="docutils literal notranslate"><span class="pre">examples/ch02_isometries.py</span></code> の関数 <code class="docutils literal notranslate"><span class="pre">complex_to_matrix</span></code> は、複素数の表現を同次座標の行列に直し、両者が同じ結果を与えることを確かめている。</p>
+</section>
+<section id="id10">
+<h2>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>2 点間の距離を変えない変換を等長変換という。平面の等長変換は <span class="math notranslate nohighlight">\(f(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> （<span class="math notranslate nohighlight">\(A\)</span> は直交行列）と書ける。</p></li>
+<li><p>同次座標を使うと、平行移動も含めて、等長変換を 3 行 3 列の行列で表せる。合成は行列の積になる。</p></li>
+<li><p>行列式が <span class="math notranslate nohighlight">\(+1\)</span> の等長変換は向きを保ち、<span class="math notranslate nohighlight">\(-1\)</span> の等長変換は向きを反転する。</p></li>
+<li><p>2 回の鏡映の合成は、軸が平行なら平行移動、交われば軸のなす角の 2 倍の回転になる。</p></li>
+<li><p>平面の等長変換は、恒等変換・平行移動・回転・鏡映・映進のいずれかである。</p></li>
+<li><p>複素数を使うと、等長変換は <span class="math notranslate nohighlight">\(z \mapsto az + b\)</span> または <span class="math notranslate nohighlight">\(z \mapsto a\bar{z} + b\)</span> （<span class="math notranslate nohighlight">\(|a| = 1\)</span>）と書ける。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_symmetry_around_us.html" class="btn btn-neutral float-left" title="第 1 章 身の回りの対称性" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch03_groups.html" class="btn btn-neutral float-right" title="第 3 章 群の定義と例" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

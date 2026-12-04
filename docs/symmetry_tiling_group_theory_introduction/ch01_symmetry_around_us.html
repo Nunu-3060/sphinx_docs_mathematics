@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 1 章 身の回りの対称性 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 2 章 平面の等長変換" href="ch02_isometries.html" />
+    <link rel="prev" title="はじめに" href="ch00_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 1 章 身の回りの対称性</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-nature">自然の対称性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-artifacts">人工物の対称性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-invariance">対称性＝「変換しても変わらない性質」</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-three-types">左右対称・回転対称・並進対称</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch01-questions">本書で扱う問い</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 1 章 身の回りの対称性</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch01">
+<span id="id1"></span><h1>第 1 章 身の回りの対称性<a class="headerlink" href="#ch01" title="Link to this heading"></a></h1>
+<p>この章では、自然や人工物に見られる対称な形を観察し、<a class="reference internal" href="appendix_c_glossary.html#term-54"><span class="xref std std-term">対称性</span></a>を「図形を変えない変換」としてとらえる見方を導入する。左右対称・回転対称・並進対称という 3 つの基本的な対称性を紹介し、本書で扱う問いを示す。</p>
+<section id="ch01-nature">
+<span id="id2"></span><h2>自然の対称性<a class="headerlink" href="#ch01-nature" title="Link to this heading"></a></h2>
+<p>自然界には、対称な形があふれている。</p>
+<ul class="simple">
+<li><p><strong>雪の結晶</strong>：多くは六角形の板や、6 本の枝を持つ星の形をしている。雪の結晶の元になる氷の結晶では、水の分子が六角形を基本とする配列に並ぶ。そのため、枝の形は複雑でも、60° 回すと元と重なり、枝に沿った直線で折り返しても重なる形になりやすい。</p></li>
+<li><p><strong>花</strong>：サクラやウメの花は 5 枚の花弁を持ち、72° 回すとほぼ元と重なる。アブラナ科の花は 4 枚の花弁を持つ。</p></li>
+<li><p><strong>蜂の巣</strong>：正六角形の部屋が平面をすき間なく埋めている。平面を同じ面積の部屋に分けるとき、壁の長さの合計を最小にするのは正六角形の分割であることが、1999 年にヘールズによって証明された。</p></li>
+<li><p><strong>結晶</strong>：食塩や水晶などの結晶では、原子が 3 次元の格子状に規則正しく並ぶ。原子の配列の対称性は、結晶の外形や物理的な性質に現れる。</p></li>
+</ul>
+<p>生物の体の多くは左右対称であり、ヒトデやウニのような 5 回回転対称の体を持つ動物もいる。もちろん、自然の形は厳密に対称なわけではない。本書では、理想化した図形の対称性を扱う。</p>
+</section>
+<section id="ch01-artifacts">
+<span id="id3"></span><h2>人工物の対称性<a class="headerlink" href="#ch01-artifacts" title="Link to this heading"></a></h2>
+<p>人間は昔から、対称な形を美しいと感じ、建築や装飾に取り入れてきた。</p>
+<p>神社の鳥居や多くの建築物の正面は左右対称に作られる。床や壁のタイル張り、布や紙の文様には、同じ図形を規則正しく並べた模様が多い。<a class="reference internal" href="#fig-ch01-wagara"><span class="std std-numref">図 2</span></a> は、日本の伝統的な文様（和柄）の例である。</p>
+<figure class="align-default" id="fig-ch01-wagara">
+<a class="reference internal image-reference" href="_images/ch01_wagara.svg"><img alt="_images/ch01_wagara.svg" src="_images/ch01_wagara.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 2 </span><span class="caption-text">和柄の例。左から麻の葉、青海波、市松、七宝</span><a class="headerlink" href="#fig-ch01-wagara" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>麻の葉</strong>：正三角形を敷き詰め、各三角形の重心から 3 つの頂点へ線を引いた文様である。6 枚の菱形が集まって、麻の葉のような星形を作る。</p></li>
+<li><p><strong>青海波</strong>：同心円を重ねた半円を、半分ずつずらして段に並べた文様で、波を表す。</p></li>
+<li><p><strong>市松</strong>：2 色の正方形を交互に並べた文様である。色を無視すれば正方形のマス目と同じだが、色の配置まで含めると対称性が変わる（<a class="reference internal" href="ch15_python_patterns.html#ch15"><span class="std std-ref">第 15 章</span></a>のカラー対称性）。</p></li>
+<li><p><strong>七宝</strong>：同じ大きさの円を、隣り合う円と円周の 4 分の 1 ずつ重なるように並べた文様である。</p></li>
+</ul>
+<p>スペインのグラナダにあるアルハンブラ宮殿は、イスラム美術の幾何学的なタイル装飾で知られ、多くの種類の対称な模様が見られる。オランダの版画家エッシャーは 1922 年と 1936 年にアルハンブラ宮殿を訪れて装飾を研究し、ポリアの論文<a class="reference internal" href="appendix_d_references.html#polya1924" id="id4"><span>[Polya1924]</span></a>に描かれた 17 種類の模様の図などからも学んで、鳥や魚などの生き物の形で平面を埋め尽くす作品を数多く残した<a class="reference internal" href="appendix_d_references.html#schattschneider2004" id="id5"><span>[Schattschneider2004]</span></a>。エッシャー風の模様の作り方は<a class="reference internal" href="ch12_tile_shapes.html#ch12"><span class="std std-ref">第 12 章</span></a>で説明する。</p>
+</section>
+<section id="ch01-invariance">
+<span id="id6"></span><h2>対称性＝「変換しても変わらない性質」<a class="headerlink" href="#ch01-invariance" title="Link to this heading"></a></h2>
+<p>「対称」とは、正確にはどういうことだろうか。数学者ワイルは著書『シンメトリー』<a class="reference internal" href="appendix_d_references.html#weyl1952" id="id7"><span>[Weyl1952]</span></a>で、図形がある操作を施しても変わらないとき、その図形はその操作に関して対称である、という見方を示した。</p>
+<p>例えば、正方形は中心のまわりに 90° 回しても、元の正方形とぴったり重なる。対角線で折り返しても重なる。一方、正方形を 30° 回すと、元の位置からずれる。そこで、正方形の対称性を「正方形を元の位置に重ねる操作の全体」で表すことにする。</p>
+<p>このように、図形 <span class="math notranslate nohighlight">\(F\)</span> を、形も大きさも変えずに動かして自分自身に重ねる変換を、<span class="math notranslate nohighlight">\(F\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-56"><span class="xref std std-term">対称変換</span></a>という。式で書くと、平面の変換 <span class="math notranslate nohighlight">\(g\)</span> で</p>
+<div class="math notranslate nohighlight">
+\[g(F) = F\]</div>
+<p>が成り立つものである。ここで「形も大きさも変えない」変換とは、2 点間の距離を変えない変換のことで、<a class="reference internal" href="appendix_c_glossary.html#term-67"><span class="xref std std-term">等長変換</span></a>という。等長変換は<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>で詳しく調べる。</p>
+<p>対称変換という見方の利点は、対称性を「対称変換の集まり」という具体的な対象として扱えることである。<a class="reference internal" href="#fig-ch01-snowflake"><span class="std std-numref">図 3</span></a> は、雪の結晶のような図形を、枝の上半分だけから作ったものである。枝の上半分に、60° ずつの回転と、枝に沿った直線での折り返しを組み合わせた 12 個の変換を施すと、全体の図形ができる。この 12 個の変換が、そのまま完成した図形の対称変換になる。</p>
+<figure class="align-default" id="fig-ch01-snowflake">
+<a class="reference internal image-reference" href="_images/ch01_snowflake.svg"><img alt="_images/ch01_snowflake.svg" src="_images/ch01_snowflake.svg" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 3 </span><span class="caption-text">枝の上半分（左）に 12 個の変換を施して作った雪の結晶（右）</span><a class="headerlink" href="#fig-ch01-snowflake" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>図形を描くプログラムでは、この考え方がそのまま使える。対称な図形を描くには、図形の一部分と、対称変換の集まりを用意すればよい。<a class="reference internal" href="#fig-ch01-snowflake"><span class="std std-numref">図 3</span></a> の右の図は、次のように作った（<code class="docutils literal notranslate"><span class="pre">examples/ch01_patterns.py</span></code> の一部）。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">snowflake_lines</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;枝の上半分に D6 の 12 個の変換を作用させ、雪の結晶全体の折れ線の一覧を返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">d6</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">generate_group</span><span class="p">([</span><span class="n">sym</span><span class="o">.</span><span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">),</span> <span class="n">sym</span><span class="o">.</span><span class="n">reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)])</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="p">[</span><span class="n">sym</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">d6</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">HALF_BRANCH</span><span class="p">]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sym.rotation</span></code> と <code class="docutils literal notranslate"><span class="pre">sym.reflection</span></code> は回転と鏡映を表す行列を作る関数で、<code class="docutils literal notranslate"><span class="pre">sym.generate_group</span></code> はそれらを組み合わせてできる変換をすべて求める関数である。これらの関数の仕組みは<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>と<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>で説明する。</p>
+<p>対称変換を 2 つ続けて施した結果も、また対称変換になる。何もしない変換（<a class="reference internal" href="appendix_c_glossary.html#term-30"><span class="xref std std-term">恒等変換</span></a>）も対称変換である。対称変換を逆にたどる変換も対称変換である。この 3 つの性質が、<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>で定義する<a class="reference internal" href="appendix_c_glossary.html#term-20"><span class="xref std std-term">群</span></a>の考え方につながる。</p>
+</section>
+<section id="ch01-three-types">
+<span id="id8"></span><h2>左右対称・回転対称・並進対称<a class="headerlink" href="#ch01-three-types" title="Link to this heading"></a></h2>
+<p>平面の図形の対称性には、基本となる 3 つの種類がある（<a class="reference internal" href="#fig-ch01-types"><span class="std std-numref">図 4</span></a>）。</p>
+<figure class="align-default" id="fig-ch01-types">
+<a class="reference internal image-reference" href="_images/ch01_symmetry_types.svg"><img alt="_images/ch01_symmetry_types.svg" src="_images/ch01_symmetry_types.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4 </span><span class="caption-text">左右対称（左）、回転対称（中央）、並進対称（右）の例</span><a class="headerlink" href="#fig-ch01-types" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>左右対称</strong>：ある直線で折り返すと重なる性質である。この折り返しを<a class="reference internal" href="appendix_c_glossary.html#term-18"><span class="xref std std-term">鏡映</span></a>、折り返しの直線を鏡映の軸という。線対称ともいう。</p></li>
+<li><p><strong>回転対称</strong>：ある点のまわりに回すと重なる性質である。360° を <span class="math notranslate nohighlight">\(n\)</span> 等分した角度 <span class="math notranslate nohighlight">\(360^\circ/n\)</span> の回転で重なるとき、<span class="math notranslate nohighlight">\(n\)</span> 回回転対称という。<a class="reference internal" href="#fig-ch01-types"><span class="std std-numref">図 4</span></a> の中央の図は 4 回回転対称だが、左右対称ではない。180° の回転で重なる 2 回回転対称は、点対称ともいう。</p></li>
+<li><p><strong>並進対称</strong>：図形全体を一定の向きに一定の距離だけずらすと重なる性質である。このずらす変換を<a class="reference internal" href="appendix_c_glossary.html#term-78"><span class="xref std std-term">平行移動</span></a>という。</p></li>
+</ul>
+<p>並進対称を持つ図形は、必ず無限に広がっている。有限の大きさの図形を平行移動すると、必ずどこかがはみ出すからである。<a class="reference internal" href="#fig-ch01-types"><span class="std std-numref">図 4</span></a> の右の図は、左右に無限に続く列の一部を描いたものと考える。<a class="reference internal" href="#fig-ch01-wagara"><span class="std std-numref">図 2</span></a> の和柄も、平面全体に無限に広がる模様の一部である。</p>
+<p>1 つの図形が、複数の種類の対称性を同時に持つこともある。雪の結晶（<a class="reference internal" href="#fig-ch01-snowflake"><span class="std std-numref">図 3</span></a>）は 6 回回転対称であり、6 本の鏡映の軸を持つ。和柄は 2 方向の並進対称を持ち、さらに回転対称や鏡映の対称性も持つ。</p>
+</section>
+<section id="ch01-questions">
+<span id="id9"></span><h2>本書で扱う問い<a class="headerlink" href="#ch01-questions" title="Link to this heading"></a></h2>
+<p>対称性を「対称変換の集まり」としてとらえると、次のような問いを立てられる。</p>
+<ol class="arabic simple">
+<li><p><strong>対称性には何種類あるか。</strong>有限の大きさの図形の対称性は、回転だけのものと、回転と鏡映を含むものの 2 系統に分類できる（<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>）。帯状の模様の対称性は 7 種類（<a class="reference internal" href="ch08_frieze_groups.html#ch08"><span class="std std-ref">第 8 章</span></a>）、平面の周期模様の対称性は 17 種類（<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>）しかない。</p></li>
+<li><p><strong>どんな形で平面を埋められるか。</strong>1 種類の正多角形を辺どうしで合わせて平面を埋める方法は 3 通りしかない。平面を埋められる凸五角形は 15 のタイプが知られており、それですべてであることが示されている（<a class="reference internal" href="ch11_tiling_basics.html#ch11"><span class="std std-ref">第 11 章</span></a>、<a class="reference internal" href="ch12_tile_shapes.html#ch12"><span class="std std-ref">第 12 章</span></a>）。</p></li>
+<li><p><strong>周期的でない秩序はあるか。</strong>ペンローズタイリングは、どの方向にずらしても重ならないのに、高度な秩序を持つ（<a class="reference internal" href="ch13_aperiodic_tilings.html#ch13"><span class="std std-ref">第 13 章</span></a>）。</p></li>
+<li><p><strong>どうすれば描けるか。</strong>対称変換の集まりが分かれば、模様の一部分から全体を計算で生成できる（<a class="reference internal" href="ch15_python_patterns.html#ch15"><span class="std std-ref">第 15 章</span></a>、<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>）。</p></li>
+</ol>
+<p>これらの問いに答えるための道具が群論である。次の<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>では、まず平面の等長変換を詳しく調べる。</p>
+</section>
+<section id="id10">
+<h2>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>対称性とは、ある変換を施しても変わらない性質である。</p></li>
+<li><p>図形を自分自身に重ねる等長変換を、その図形の対称変換という。</p></li>
+<li><p>平面の図形の基本的な対称性には、左右対称（鏡映）、回転対称（回転）、並進対称（平行移動）がある。</p></li>
+<li><p>並進対称を持つ図形は無限に広がっている。</p></li>
+<li><p>対称変換を続けて施した結果や、逆にたどる変換も対称変換になる。この性質が群の考え方につながる。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch00_introduction.html" class="btn btn-neutral float-left" title="はじめに" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch02_isometries.html" class="btn btn-neutral float-right" title="第 2 章 平面の等長変換" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

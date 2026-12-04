@@ -1,0 +1,382 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 8 章 フリーズ群 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 9 章 格子と結晶学的制限" href="ch09_lattices.html" />
+    <link rel="prev" title="第 7 章 点群（ロゼット群）" href="ch07_point_groups.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 8 章 フリーズ群</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-strip">帯状模様と 1 方向の平行移動</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-seven">7 種類のフリーズ群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-notation">記法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-flowchart">判定フローチャート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch08-why-seven">7 種類しかない理由</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-7">Python による 7 種類の生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 8 章 フリーズ群</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch08">
+<span id="id1"></span><h1>第 8 章 フリーズ群<a class="headerlink" href="#ch08" title="Link to this heading"></a></h1>
+<p>建物の軒先の装飾、着物の帯、絨毯の縁取りなど、同じ模様が一方向に繰り返し並んだ帯状の模様は世界中に見られる。このような模様の対称変換群を<a class="reference internal" href="appendix_c_glossary.html#term-77"><span class="xref std std-term">フリーズ群</span></a>という。帯状の模様は無数に考えられるが、その対称性は 7 種類しかない。この章では、7 種類のフリーズ群を、同じモチーフから作った模様で比べ、記法、判定の方法、7 種類しかない理由を説明する。最後に、模様を Python で生成する方法を示す。</p>
+<section id="ch08-strip">
+<span id="id2"></span><h2>帯状模様と 1 方向の平行移動<a class="headerlink" href="#ch08-strip" title="Link to this heading"></a></h2>
+<p>帯状の模様（フリーズ模様）とは、一方向に無限に伸びる帯の上にあり、その方向の<a class="reference internal" href="appendix_c_glossary.html#term-78"><span class="xref std std-term">平行移動</span></a>で自分自身に重なる模様である。本書では、帯は <span class="math notranslate nohighlight">\(x\)</span> 軸に沿って伸び、<span class="math notranslate nohighlight">\(x\)</span> 軸（帯の中心線）を中心とする幅 1 の帯とする。また、模様を自分自身に重ねる最短の平行移動の長さ（周期）を 1 とする。</p>
+<p>フリーズ模様の<a class="reference internal" href="appendix_c_glossary.html#term-57"><span class="xref std std-term">対称変換群</span></a> <span class="math notranslate nohighlight">\(G\)</span> は、次の性質を持つ。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(G\)</span> に含まれる平行移動は、<span class="math notranslate nohighlight">\(x\)</span> 軸方向に整数 <span class="math notranslate nohighlight">\(k\)</span> だけずらす平行移動 <span class="math notranslate nohighlight">\(t^k\)</span> （<span class="math notranslate nohighlight">\(t(x, y) = (x + 1, y)\)</span>）だけである。これらは無限巡回群 <span class="math notranslate nohighlight">\(\langle t \rangle \cong \ZZ\)</span> をなす。</p></li>
+<li><p><span class="math notranslate nohighlight">\(G\)</span> のどの元も帯を帯に移す。したがって、帯の中心線を中心線に移す。</p></li>
+</ul>
+<p>2 番目の性質から、フリーズ群に含まれうる等長変換は限られる。中心線を保つ等長変換は、次のものだけである。</p>
+<ul class="simple">
+<li><p>中心線の方向の平行移動</p></li>
+<li><p>中心線上の点を中心とする 2 回回転（180° の回転）</p></li>
+<li><p>中心線に垂直な直線を軸とする鏡映（垂直な鏡映）</p></li>
+<li><p>中心線を軸とする鏡映（水平な鏡映）</p></li>
+<li><p>中心線を軸とする映進</p></li>
+</ul>
+<p>周期が 1 なので、映進の平行移動の量は 1/2 （に整数を加えたもの）に限られる。映進を 2 回合成すると平行移動になり、それは周期 1 の整数倍でなければならないからである。</p>
+<p>本章で調べる性質は、模様を作っている図形の形には依存せず、対称変換群だけで決まる。そこで本章では、どの群にも同じ非対称なモチーフ（文字 F の形）を使う。F は、鏡映でも回転でも自分自身に重ならないので、模様の中の F の向きを見れば、どの変換で移したものかが分かる。</p>
+</section>
+<section id="ch08-seven">
+<span id="id3"></span><h2>7 種類のフリーズ群<a class="headerlink" href="#ch08-seven" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#fig-ch08-frieze-7"><span class="std std-numref">図 18</span></a> は、7 種類のフリーズ群のそれぞれについて、F に群のすべての変換を作用させて作った模様である。左の文字は、上から国際記法、オービフォールド記法、コンウェイの愛称である（記法は<a class="reference internal" href="#ch08-notation"><span class="std std-ref">次の節</span></a>で説明する）。色は、変換の回転・鏡映の部分（線形部分）の違いを表す。平行移動だけが違う F は同じ色になる。</p>
+<figure class="align-default" id="fig-ch08-frieze-7">
+<a class="reference internal image-reference" href="_images/ch08_frieze_7.svg"><img alt="_images/ch08_frieze_7.svg" src="_images/ch08_frieze_7.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 18 </span><span class="caption-text">7 種類のフリーズ群の模様</span><a class="headerlink" href="#fig-ch08-frieze-7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch08-frieze-7-elements"><span class="std std-numref">図 19</span></a> は、同じ模様に対称要素を描き込んだものである。朱の実線は<a class="reference internal" href="appendix_c_glossary.html#term-18"><span class="xref std std-term">鏡映</span></a>の軸、青の破線は<a class="reference internal" href="appendix_c_glossary.html#term-5"><span class="xref std std-term">映進</span></a>の軸、黒の菱形は 2 回回転の中心を表す。</p>
+<figure class="align-default" id="fig-ch08-frieze-7-elements">
+<a class="reference internal image-reference" href="_images/ch08_frieze_7_elements.svg"><img alt="_images/ch08_frieze_7_elements.svg" src="_images/ch08_frieze_7_elements.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 19 </span><span class="caption-text">7 種類のフリーズ群の対称要素（朱の実線：鏡映の軸、青の破線：映進の軸、黒の菱形：2 回回転の中心）</span><a class="headerlink" href="#fig-ch08-frieze-7-elements" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>各群の生成元と特徴を<a class="reference internal" href="#table-ch08-frieze"><span class="std std-numref">表 9</span></a> にまとめる。<span class="math notranslate nohighlight">\(t\)</span> は周期 1 の平行移動、<span class="math notranslate nohighlight">\(h\)</span> は水平な鏡映（中心線を軸とする鏡映）、<span class="math notranslate nohighlight">\(v\)</span> は垂直な鏡映、<span class="math notranslate nohighlight">\(r\)</span> は中心線上の点を中心とする 2 回回転、<span class="math notranslate nohighlight">\(g\)</span> は中心線に沿って 1/2 だけずらす映進である。</p>
+<table class="docutils align-default" id="table-ch08-frieze">
+<caption><span class="caption-number">表 9 </span><span class="caption-text">7 種類のフリーズ群</span><a class="headerlink" href="#table-ch08-frieze" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>国際記法</p></th>
+<th class="head"><p>オービフォールド記法</p></th>
+<th class="head"><p>愛称</p></th>
+<th class="head"><p>生成元</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">∞∞</span></code></p></td>
+<td><p>hop</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span></p></td>
+<td><p>平行移動だけを持つ。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p11g</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">∞x</span></code></p></td>
+<td><p>step</p></td>
+<td><p><span class="math notranslate nohighlight">\(g\)</span></p></td>
+<td><p>中心線に沿う映進を持つ。<span class="math notranslate nohighlight">\(g^2 = t\)</span> なので、<span class="math notranslate nohighlight">\(g\)</span> だけで群全体が生成される。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p1m1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*∞∞</span></code></p></td>
+<td><p>sidle</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span>、<span class="math notranslate nohighlight">\(v\)</span></p></td>
+<td><p>垂直な鏡映の軸が 1/2 ごとに並ぶ。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22∞</span></code></p></td>
+<td><p>spinning hop</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span>、<span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p>2 回回転の中心が中心線上に 1/2 ごとに並ぶ。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p2mg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2*∞</span></code></p></td>
+<td><p>spinning sidle</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span>、<span class="math notranslate nohighlight">\(v\)</span>、<span class="math notranslate nohighlight">\(g\)</span></p></td>
+<td><p>垂直な鏡映と映進を持つ。2 回回転の中心は鏡映の軸の間にある。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p11m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">∞*</span></code></p></td>
+<td><p>jump</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span>、<span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>水平な鏡映を持つ。<span class="math notranslate nohighlight">\(th\)</span> は映進だが、軸が鏡映の軸と同じなので新しい対称要素にはならない。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">p2mm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*22∞</span></code></p></td>
+<td><p>spinning jump</p></td>
+<td><p><span class="math notranslate nohighlight">\(t\)</span>、<span class="math notranslate nohighlight">\(v\)</span>、<span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>水平な鏡映と垂直な鏡映の両方を持つ。2 回回転の中心は 2 つの軸の交点にある。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">p11g</span></code> の模様では、F が上下に反転しながら半周期ずつずれて並ぶ。足跡のような模様である。<code class="docutils literal notranslate"><span class="pre">p2mg</span></code> では、垂直な鏡映 <span class="math notranslate nohighlight">\(v\)</span> と映進 <span class="math notranslate nohighlight">\(g\)</span> を合成すると 2 回回転になり、その中心は鏡映の軸と軸の中間に現れる（<a class="reference internal" href="#fig-ch08-frieze-7-elements"><span class="std std-numref">図 19</span></a>）。このように、生成元に含まれていない対称要素も、生成元の合成として現れる。</p>
+<p>群の「種類」について注意しておく。7 種類という数え方は、群を抽象的な群として同型かどうかで区別したものではない。例えば、<code class="docutils literal notranslate"><span class="pre">p1</span></code> と <code class="docutils literal notranslate"><span class="pre">p11g</span></code> はどちらも 1 つの元（<span class="math notranslate nohighlight">\(t\)</span> または <span class="math notranslate nohighlight">\(g\)</span>）で生成される無限巡回群で、<a class="reference internal" href="appendix_c_glossary.html#term-65"><span class="xref std std-term">同型</span></a>である。フリーズ群の分類では、平面のアフィン変換（拡大・縮小やずれを含む、直線を直線に移す変換）で座標を取り替えると一方が他方に一致する群どうしを同じ種類とみなす。群としての同型だけで分類すると 4 種類になる。この意味で、平行移動だけの模様と、映進を含む模様は区別される。</p>
+</section>
+<section id="ch08-notation">
+<span id="id4"></span><h2>記法<a class="headerlink" href="#ch08-notation" title="Link to this heading"></a></h2>
+<p>フリーズ群には、目的に応じていくつかの記法がある（<a class="reference internal" href="appendix_d_references.html#conway2008" id="id5"><span>[Conway2008]</span></a>）。</p>
+<p><strong>国際記法</strong>は、結晶学の記法（<a class="reference internal" href="appendix_c_glossary.html#term-31"><span class="xref std std-term">国際記法</span></a>）をフリーズ群に当てはめたもので、4 文字で書く。1 文字目の <code class="docutils literal notranslate"><span class="pre">p</span></code> は格子が単純（primitive）であることを表す。2 文字目は回転の最大の位数（<code class="docutils literal notranslate"><span class="pre">1</span></code> または <code class="docutils literal notranslate"><span class="pre">2</span></code>）、3 文字目は中心線に垂直な鏡映の軸の有無（垂直な鏡映があれば <code class="docutils literal notranslate"><span class="pre">m</span></code>、なければ <code class="docutils literal notranslate"><span class="pre">1</span></code>）、4 文字目は中心線に沿う対称要素（水平な鏡映なら <code class="docutils literal notranslate"><span class="pre">m</span></code>、映進なら <code class="docutils literal notranslate"><span class="pre">g</span></code>、どちらもなければ <code class="docutils literal notranslate"><span class="pre">1</span></code>）である。<code class="docutils literal notranslate"><span class="pre">p111</span></code> は <code class="docutils literal notranslate"><span class="pre">p1</span></code>、<code class="docutils literal notranslate"><span class="pre">p211</span></code> は <code class="docutils literal notranslate"><span class="pre">p2</span></code> と略す。</p>
+<p><strong>オービフォールド記法</strong>は、コンウェイらによる記法である（<a class="reference internal" href="appendix_c_glossary.html#term-6"><span class="xref std std-term">オービフォールド記法</span></a>）。<code class="docutils literal notranslate"><span class="pre">∞</span></code> は帯の両端（無限遠）を表し、<code class="docutils literal notranslate"><span class="pre">*</span></code> は鏡映、<code class="docutils literal notranslate"><span class="pre">x</span></code> は鏡映を伴わない映進、<code class="docutils literal notranslate"><span class="pre">*</span></code> の前の <code class="docutils literal notranslate"><span class="pre">2</span></code> は鏡映の軸上にない 2 回回転の中心、<code class="docutils literal notranslate"><span class="pre">*</span></code> の後の <code class="docutils literal notranslate"><span class="pre">2</span></code> は 2 本の鏡映の軸の交点を表す。壁紙群の記法（<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>）と同じ規則で読めるのが利点である。</p>
+<p><strong>愛称</strong>は、コンウェイが模様を足の運びにたとえて付けた名前である。hop は片足跳び、step は歩み、sidle は横歩き、jump は両足跳びを表し、2 回回転を含むものに spinning（回転しながら）を付ける。</p>
+</section>
+<section id="ch08-flowchart">
+<span id="id6"></span><h2>判定フローチャート<a class="headerlink" href="#ch08-flowchart" title="Link to this heading"></a></h2>
+<p>与えられた帯状模様のフリーズ群は、<a class="reference internal" href="#fig-ch08-flowchart"><span class="std std-numref">図 20</span></a> の質問に順に答えると判定できる。まず中心線が鏡映の軸かどうかを調べ、次に垂直な鏡映の軸、2 回回転の中心、映進の軸の有無を調べる。</p>
+<figure class="align-default" id="fig-ch08-flowchart">
+<img alt="_images/ch08_flowchart.svg" src="_images/ch08_flowchart.svg" />
+<figcaption>
+<p><span class="caption-number">図 20 </span><span class="caption-text">フリーズ群を判定するフローチャート</span><a class="headerlink" href="#fig-ch08-flowchart" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>例えば、<a class="reference internal" href="#fig-ch08-frieze-7"><span class="std std-numref">図 18</span></a> の 5 段目の模様では、中心線は鏡映の軸ではない（上下の F が鏡像の位置からずれている）。垂直な鏡映の軸はあり、2 回回転の中心もあるので <code class="docutils literal notranslate"><span class="pre">p2mg</span></code> と判定できる。</p>
+<p>判定のこつは、模様の中に「回転させると重なる点」「鏡を立てると重なる線」を探すことである。映進は見落としやすいが、水平な鏡映がないのに、上下に反転した図形が半周期ずれて並んでいれば映進がある。</p>
+</section>
+<section id="ch08-why-seven">
+<span id="id7"></span><h2>7 種類しかない理由<a class="headerlink" href="#ch08-why-seven" title="Link to this heading"></a></h2>
+<p>7 種類しかない理由の概略を示す（詳しくは<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id8"><span>[Armstrong1988]</span></a>、<a class="reference internal" href="appendix_d_references.html#martin1982" id="id9"><span>[Martin1982]</span></a>）。</p>
+<p>フリーズ群の元 <span class="math notranslate nohighlight">\(f\)</span> を <span class="math notranslate nohighlight">\(f(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> と書いたとき、2 行 2 列の直交行列 <span class="math notranslate nohighlight">\(A\)</span> を <span class="math notranslate nohighlight">\(f\)</span> の<strong>線形部分</strong>という。<span class="math notranslate nohighlight">\(f\)</span> は帯の中心線を保つので、線形部分は<a class="reference internal" href="#fig-ch08-linear-parts"><span class="std std-numref">図 21</span></a> の 4 つに限られる。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}I = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}, \quad
+H = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}, \quad
+V = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}, \quad
+R = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\end{split}\]</div>
+<figure class="align-default" id="fig-ch08-linear-parts">
+<a class="reference internal image-reference" href="_images/ch08_linear_parts.svg"><img alt="_images/ch08_linear_parts.svg" src="_images/ch08_linear_parts.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 21 </span><span class="caption-text">帯の中心線を保つ 4 つの線形部分（灰色の枠は元の F）</span><a class="headerlink" href="#fig-ch08-linear-parts" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>合成の線形部分は線形部分の積になるので、群 <span class="math notranslate nohighlight">\(G\)</span> の元の線形部分の集まりは、<span class="math notranslate nohighlight">\(\{I, H, V, R\}\)</span> （位数 4 の群）の<a class="reference internal" href="appendix_c_glossary.html#term-74"><span class="xref std std-term">部分群</span></a>になる。この部分群は <span class="math notranslate nohighlight">\(\{I\}\)</span>、<span class="math notranslate nohighlight">\(\{I, H\}\)</span>、<span class="math notranslate nohighlight">\(\{I, V\}\)</span>、<span class="math notranslate nohighlight">\(\{I, R\}\)</span>、<span class="math notranslate nohighlight">\(\{I, H, V, R\}\)</span> の 5 通りである。それぞれの場合に、平行移動の部分の選び方を調べる。</p>
+<ul class="simple">
+<li><p>線形部分が <span class="math notranslate nohighlight">\(H\)</span> の元は <span class="math notranslate nohighlight">\((x, y) \mapsto (x + s, -y)\)</span> の形である。2 回合成すると <span class="math notranslate nohighlight">\(x\)</span> 方向に <span class="math notranslate nohighlight">\(2s\)</span> の平行移動になり、これは整数でなければならない。周期 1 の平行移動を合成して調整すると、<span class="math notranslate nohighlight">\(s = 0\)</span> （水平な鏡映）か <span class="math notranslate nohighlight">\(s = 1/2\)</span> （映進）のどちらかになる。</p></li>
+<li><p>線形部分が <span class="math notranslate nohighlight">\(V\)</span> の元は <span class="math notranslate nohighlight">\((x, y) \mapsto (-x + s, y)\)</span> の形で、直線 <span class="math notranslate nohighlight">\(x = s/2\)</span> を軸とする鏡映である。原点をこの軸上に取り直せば <span class="math notranslate nohighlight">\(s = 0\)</span> にできる。</p></li>
+<li><p>線形部分が <span class="math notranslate nohighlight">\(R\)</span> の元は <span class="math notranslate nohighlight">\((x, y) \mapsto (-x + s, -y)\)</span> の形で、点 <span class="math notranslate nohighlight">\((s/2, 0)\)</span> を中心とする 2 回回転である。これも原点の取り直しで <span class="math notranslate nohighlight">\(s = 0\)</span> にできる。</p></li>
+</ul>
+<p>以上から、<span class="math notranslate nohighlight">\(\{I\}\)</span> から <code class="docutils literal notranslate"><span class="pre">p1</span></code> が、<span class="math notranslate nohighlight">\(\{I, H\}\)</span> から <code class="docutils literal notranslate"><span class="pre">p11m</span></code> （鏡映）と <code class="docutils literal notranslate"><span class="pre">p11g</span></code> （映進）が、<span class="math notranslate nohighlight">\(\{I, V\}\)</span> から <code class="docutils literal notranslate"><span class="pre">p1m1</span></code> が、<span class="math notranslate nohighlight">\(\{I, R\}\)</span> から <code class="docutils literal notranslate"><span class="pre">p2</span></code> が、<span class="math notranslate nohighlight">\(\{I, H, V, R\}\)</span> から <code class="docutils literal notranslate"><span class="pre">p2mm</span></code> （<span class="math notranslate nohighlight">\(H\)</span> の元が鏡映）と <code class="docutils literal notranslate"><span class="pre">p2mg</span></code> （<span class="math notranslate nohighlight">\(H\)</span> の元が映進）が得られ、合計 7 種類になる。最後の場合も、<span class="math notranslate nohighlight">\(H\)</span> の元の <span class="math notranslate nohighlight">\(s\)</span> は 0 か 1/2 のどちらかで（原点を取り直しても変わらない）、水平な鏡映を持つかどうかが違うので、両者はアフィン変換で移り合わない。</p>
+<p>この議論の骨組みは、壁紙群の分類（<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>）でも同じである。まず線形部分の群（<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>）の候補を調べ、次に平行移動の部分の選び方を調べる。</p>
+</section>
+<section id="python-7">
+<span id="ch08-python"></span><h2>Python による 7 種類の生成<a class="headerlink" href="#python-7" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#fig-ch08-frieze-7"><span class="std std-numref">図 18</span></a> の模様は、サンプル <code class="docutils literal notranslate"><span class="pre">frieze.py</span></code> で生成している。各フリーズ群を、1 周期の中での変換の代表（平行移動の違いを除いた変換）と<a class="reference internal" href="appendix_c_glossary.html#term-15"><span class="xref std std-term">基本領域</span></a>で定義する。変換は<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>の同次座標の行列で表し、共通モジュール <code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code> の関数で作る。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">W</span> <span class="o">=</span> <span class="n">STRIP_HALF_WIDTH</span>
+<span class="linenos"> 2</span><span class="n">FRIEZE_GROUPS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FriezeGroup</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 3</span>    <span class="s2">&quot;p1&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p1&quot;</span><span class="p">,</span> <span class="s2">&quot;∞∞&quot;</span><span class="p">,</span> <span class="s2">&quot;hop&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">identity</span><span class="p">()],</span> <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="n">W</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos"> 4</span>    <span class="s2">&quot;p11g&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p11g&quot;</span><span class="p">,</span> <span class="s2">&quot;∞x&quot;</span><span class="p">,</span> <span class="s2">&quot;step&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">glide_reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)],</span>
+<span class="linenos"> 5</span>                        <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos"> 6</span>    <span class="s2">&quot;p1m1&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p1m1&quot;</span><span class="p">,</span> <span class="s2">&quot;*∞∞&quot;</span><span class="p">,</span> <span class="s2">&quot;sidle&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">reflection</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)],</span>
+<span class="linenos"> 7</span>                        <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="n">W</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos"> 8</span>    <span class="s2">&quot;p2&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p2&quot;</span><span class="p">,</span> <span class="s2">&quot;22∞&quot;</span><span class="p">,</span> <span class="s2">&quot;spinning hop&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)],</span>
+<span class="linenos"> 9</span>                      <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="n">W</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos">10</span>    <span class="s2">&quot;p2mg&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p2mg&quot;</span><span class="p">,</span> <span class="s2">&quot;2*∞&quot;</span><span class="p">,</span> <span class="s2">&quot;spinning sidle&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>                        <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">reflection</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">),</span> <span class="n">glide_reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+<span class="linenos">12</span>                         <span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))],</span>
+<span class="linenos">13</span>                        <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos">14</span>    <span class="s2">&quot;p11m&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p11m&quot;</span><span class="p">,</span> <span class="s2">&quot;∞*&quot;</span><span class="p">,</span> <span class="s2">&quot;jump&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)],</span> <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos">15</span>    <span class="s2">&quot;p2mm&quot;</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">(</span><span class="s2">&quot;p2mm&quot;</span><span class="p">,</span> <span class="s2">&quot;*22∞&quot;</span><span class="p">,</span> <span class="s2">&quot;spinning jump&quot;</span><span class="p">,</span>
+<span class="linenos">16</span>                        <span class="p">[</span><span class="n">identity</span><span class="p">(),</span> <span class="n">reflection</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">),</span> <span class="n">reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)],</span>
+<span class="linenos">17</span>                        <span class="n">_strip_rect</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">W</span><span class="p">)),</span>
+<span class="linenos">18</span><span class="p">}</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>
+</pre></div>
+</div>
+<p>例えば <code class="docutils literal notranslate"><span class="pre">p2mg</span></code> の代表は、恒等変換、垂直な鏡映（<span class="math notranslate nohighlight">\(x = 0\)</span> が軸）、中心線に沿って 1/2 ずらす映進、点 <span class="math notranslate nohighlight">\((1/4, 0)\)</span> を中心とする 2 回回転の 4 つである。基本領域は、帯の 1 周期の 1/4 の長方形 <span class="math notranslate nohighlight">\(0 \le x \le 1/2\)</span>、<span class="math notranslate nohighlight">\(0 \le y \le 1/2\)</span> である。</p>
+<p>模様を作るには、モチーフを基本領域の中に置き、平行移動 <span class="math notranslate nohighlight">\(t^k\)</span> と各代表を合成した変換をモチーフに作用させる。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">frieze_polygons</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="n">FriezeGroup</span><span class="p">,</span> <span class="n">x_range</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;フリーズ模様を構成するモチーフの像と、色分けの番号（線形部分の番号）の一覧を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    x_range = (k0, k1) の範囲の周期 k について、平行移動 (k, 0) と群の各変換の</span>
+<span class="linenos"> 5</span><span class="sd">    合成をモチーフに作用させる。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">motif</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">place_motif</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">domain</span><span class="p">),</span> <span class="n">MOTIF</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">classes</span> <span class="o">=</span> <span class="n">linear_classes</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">ops</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">10</span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">ops</span><span class="p">,</span> <span class="n">classes</span><span class="p">):</span>
+<span class="linenos">12</span>            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">apply</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">translation</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">g</span><span class="p">),</span> <span class="n">motif</span><span class="p">),</span> <span class="n">c</span><span class="p">))</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>モチーフを基本領域の中に置くのは、像どうしが重ならないようにするためである。基本領域の像は帯をすき間なく重なりなく覆うので、基本領域の内側に収まるモチーフの像も重ならない。<code class="docutils literal notranslate"><span class="pre">place_motif()</span></code> は、基本領域の重心を中心とし、重心から辺までの最短距離より小さい半径の円にモチーフを縮小して置く。</p>
+<p>対称要素の図（<a class="reference internal" href="#fig-ch08-frieze-7-elements"><span class="std std-numref">図 19</span></a>）は、群の変換から自動的に求めている。<code class="docutils literal notranslate"><span class="pre">find_symmetry_elements()</span></code> は、代表と平行移動を合成した各変換について、向きを反転する変換なら 2 回合成して鏡映か映進かを判定し、向きを保つ変換なら回転の中心を連立一次方程式 <span class="math notranslate nohighlight">\((I - A)\mathbf{c} = \mathbf{b}\)</span> で求める。この関数は、<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>の壁紙群でもそのまま使う。</p>
+<p>次の動画は、7 種類のフリーズ群について、1 個のモチーフから模様ができる過程を示したものである。1 周期の中で代表による像を加え、平行移動で左右に広げ、最後に対称要素を重ねる。</p>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch08_frieze_build.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">モチーフからフリーズ模様ができる過程（サンプル <code class="docutils literal notranslate"><span class="pre">ch08_frieze_video.py</span></code>）</p>
+</div>
+<p>関連するサンプルは次のとおりである。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>：フリーズ群の定義、モチーフの配置、対称要素の判定と描画</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch08_frieze_groups.py</span></code>：<a class="reference internal" href="#fig-ch08-frieze-7"><span class="std std-numref">図 18</span></a>、<a class="reference internal" href="#fig-ch08-frieze-7-elements"><span class="std std-numref">図 19</span></a>、<a class="reference internal" href="#fig-ch08-linear-parts"><span class="std std-numref">図 21</span></a> を描く</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch08_flowchart.py</span></code>：<a class="reference internal" href="#fig-ch08-flowchart"><span class="std std-numref">図 20</span></a> を Graphviz で描く</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch08_frieze_video.py</span></code>：上の動画を作る</p></li>
+</ul>
+</section>
+<section id="id10">
+<h2>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>フリーズ群は、一方向の平行移動を含み、帯を保つ模様の対称変換群である。</p></li>
+<li><p>含まれうる変換は、中心線方向の平行移動、中心線上の 2 回回転、垂直な鏡映、水平な鏡映、中心線に沿う映進に限られる。</p></li>
+<li><p>フリーズ群は 7 種類あり、国際記法・オービフォールド記法・コンウェイの愛称で呼ばれる。</p></li>
+<li><p>線形部分の群が <span class="math notranslate nohighlight">\(\{I, H, V, R\}\)</span> の部分群（5 通り）になることと、平行移動の部分の選び方を調べると、7 種類であることが分かる。</p></li>
+<li><p>模様は、基本領域に置いたモチーフに、変換の代表と平行移動を合成した変換を作用させて生成できる。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch07_point_groups.html" class="btn btn-neutral float-left" title="第 7 章 点群（ロゼット群）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch09_lattices.html" class="btn btn-neutral float-right" title="第 9 章 格子と結晶学的制限" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

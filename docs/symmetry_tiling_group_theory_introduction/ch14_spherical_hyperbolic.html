@@ -1,0 +1,546 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 14 章 球面・双曲平面のタイリング &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 15 章 Python による対称パターン生成" href="ch15_python_patterns.html" />
+    <link rel="prev" title="第 13 章 非周期タイリング" href="ch13_aperiodic_tilings.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 14 章 球面・双曲平面のタイリング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#p-q">シュレーフリ記号 {p, q}</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-three-geometries">3 つの幾何学</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-sphere">球面タイリングと正多面体</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-triangle-groups">三角形群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-poincare">双曲平面の最小限の説明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-drawing">双曲タイリングの描画</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch14-summary">まとめ</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 14 章 球面・双曲平面のタイリング</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch14">
+<span id="id1"></span><h1>第 14 章 球面・双曲平面のタイリング<a class="headerlink" href="#ch14" title="Link to this heading"></a></h1>
+<p>ユークリッド平面を 1 種類の正多角形で敷き詰める方法は、正三角形・正方形・正六角形の 3 通りしかなかった（<a class="reference internal" href="ch11_tiling_basics.html#ch11"><span class="std std-ref">第 11 章</span></a>）。ところが、曲がった面の上では事情が変わる。球面の上では正五角形を 3 枚ずつ集めて全体を覆え、負の曲率を持つ<a class="reference internal" href="appendix_c_glossary.html#term-50"><span class="xref std std-term">双曲平面</span></a>の上では正七角形を 3 枚ずつ集めて無限に敷き詰められる。この章では、正多角形のタイリングを表す<a class="reference internal" href="appendix_c_glossary.html#term-38"><span class="xref std std-term">シュレーフリ記号</span></a> <span class="math notranslate nohighlight">\(\{p, q\}\)</span> を導入し、<span class="math notranslate nohighlight">\(p\)</span> と <span class="math notranslate nohighlight">\(q\)</span> の値によって球面・ユークリッド平面・双曲平面の 3 つの幾何学に分かれることを見る。後半では、双曲平面を円板の中に表す<a class="reference internal" href="appendix_c_glossary.html#term-81"><span class="xref std std-term">ポアンカレ円板</span></a>を最小限だけ説明し、鏡映の繰り返しによって双曲タイリングを描く方法を示す。</p>
+<section id="p-q">
+<span id="ch14-schlafli"></span><h2>シュレーフリ記号 {p, q}<a class="headerlink" href="#p-q" title="Link to this heading"></a></h2>
+<p>正 <span class="math notranslate nohighlight">\(p\)</span> 角形を、各頂点に <span class="math notranslate nohighlight">\(q\)</span> 枚ずつ集まるように辺どうしで合わせて並べたタイリングを、シュレーフリ記号で <span class="math notranslate nohighlight">\(\{p, q\}\)</span> と書く。例えば、ユークリッド平面の<a class="reference internal" href="appendix_c_glossary.html#term-48"><span class="xref std std-term">正則タイリング</span></a>は次のように表せる。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 18 </span><span class="caption-text">ユークリッド平面の正則タイリングのシュレーフリ記号</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>タイリング</p></th>
+<th class="head"><p>シュレーフリ記号</p></th>
+<th class="head"><p>頂点のまわり</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>正三角形のタイリング</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{3, 6\}\)</span></p></td>
+<td><p>正三角形が 6 枚集まる</p></td>
+</tr>
+<tr class="row-odd"><td><p>正方形のタイリング</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{4, 4\}\)</span></p></td>
+<td><p>正方形が 4 枚集まる</p></td>
+</tr>
+<tr class="row-even"><td><p>正六角形のタイリング</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{6, 3\}\)</span></p></td>
+<td><p>正六角形が 3 枚集まる</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math notranslate nohighlight">\(\{p, q\}\)</span> と <span class="math notranslate nohighlight">\(\{q, p\}\)</span> は互いに<a class="reference internal" href="appendix_c_glossary.html#term-51"><span class="xref std std-term">双対</span></a>の関係にある。<span class="math notranslate nohighlight">\(\{p, q\}\)</span> の各正 <span class="math notranslate nohighlight">\(p\)</span> 角形の中心に点を置き、辺を挟んで隣り合う中心どうしを結ぶと、各頂点のまわりにできる正 <span class="math notranslate nohighlight">\(q\)</span> 角形が <span class="math notranslate nohighlight">\(\{q, p\}\)</span> のタイリングになる。正三角形のタイリングと正六角形のタイリングは互いに双対で、正方形のタイリングは自分自身と双対である。</p>
+<p>シュレーフリ記号は<a class="reference internal" href="appendix_c_glossary.html#term-49"><span class="xref std std-term">正多面体</span></a>にも使う。立方体は正方形が各頂点に 3 枚ずつ集まるので <span class="math notranslate nohighlight">\(\{4, 3\}\)</span> である。次の節で見るように、正多面体は球面のタイリングとみなせる<a class="reference internal" href="appendix_d_references.html#coxeter1973" id="id2"><span>[Coxeter1973]</span></a>。</p>
+</section>
+<section id="ch14-three-geometries">
+<span id="id3"></span><h2>3 つの幾何学<a class="headerlink" href="#ch14-three-geometries" title="Link to this heading"></a></h2>
+<p>ユークリッド平面で <span class="math notranslate nohighlight">\(\{p, q\}\)</span> のタイリングができる条件を求める。正 <span class="math notranslate nohighlight">\(p\)</span> 角形の内角は <span class="math notranslate nohighlight">\((p - 2)\pi / p\)</span> である。頂点のまわりに <span class="math notranslate nohighlight">\(q\)</span> 枚の内角が集まって 1 周（<span class="math notranslate nohighlight">\(2\pi\)</span>）になるので</p>
+<div class="math notranslate nohighlight">
+\[q \cdot \frac{(p - 2)\pi}{p} = 2\pi\]</div>
+<p>が成り立つ。両辺に <span class="math notranslate nohighlight">\(p / \pi\)</span> を掛けて整理すると <span class="math notranslate nohighlight">\(pq - 2p - 2q = 0\)</span>、つまり</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-euclid">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-ch14-euclid" title="Link to this equation"></a></span>\[(p - 2)(q - 2) = 4\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(p, q \ge 3\)</span> の整数でこれを満たすのは <span class="math notranslate nohighlight">\((p - 2, q - 2) = (1, 4), (2, 2), (4, 1)\)</span>、すなわち <span class="math notranslate nohighlight">\(\{3, 6\}\)</span>、<span class="math notranslate nohighlight">\(\{4, 4\}\)</span>、<span class="math notranslate nohighlight">\(\{6, 3\}\)</span> だけである。ユークリッド平面の正則タイリングが 3 種類しかない理由は、この式にある。</p>
+<p>曲がった面の上では、正多角形の内角は大きさによって変わる。</p>
+<ul class="simple">
+<li><p><strong>球面</strong>（曲率が正）では、多角形の内角の和はユークリッド平面より大きく、大きな多角形ほど大きくなる。したがって、正 <span class="math notranslate nohighlight">\(p\)</span> 角形の内角をユークリッド平面の値 <span class="math notranslate nohighlight">\((p - 2)\pi / p\)</span> より大きい <span class="math notranslate nohighlight">\(2\pi / q\)</span> にでき、<span class="math notranslate nohighlight">\((p - 2)(q - 2) &lt; 4\)</span> のときにタイリングができる。</p></li>
+<li><p><strong>双曲平面</strong>（曲率が負）では、多角形の内角の和はユークリッド平面より小さく、大きな多角形ほど小さくなる。正 <span class="math notranslate nohighlight">\(p\)</span> 角形の内角を <span class="math notranslate nohighlight">\((p - 2)\pi / p\)</span> より小さい <span class="math notranslate nohighlight">\(2\pi / q\)</span> にでき、<span class="math notranslate nohighlight">\((p - 2)(q - 2) &gt; 4\)</span> のときにタイリングができる。</p></li>
+</ul>
+<p>まとめると、<span class="math notranslate nohighlight">\((p - 2)(q - 2)\)</span> と 4 の大小によって、<span class="math notranslate nohighlight">\(\{p, q\}\)</span> のタイリングが存在する幾何学が決まる。これは <span class="math notranslate nohighlight">\(\frac{1}{p} + \frac{1}{q}\)</span> と <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span> の大小と同じことである（<span class="math notranslate nohighlight">\((p - 2)(q - 2) - 4 = pq\left(1 - \frac{2}{p} - \frac{2}{q}\right)\)</span> より）。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 19 </span><span class="caption-text"><span class="math notranslate nohighlight">\(\{p, q\}\)</span> の分類</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>幾何学</p></th>
+<th class="head"><p>条件</p></th>
+<th class="head"><p>例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>球面</p></td>
+<td><p><span class="math notranslate nohighlight">\((p - 2)(q - 2) &lt; 4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\{3, 3\}\)</span>、<span class="math notranslate nohighlight">\(\{4, 3\}\)</span>、<span class="math notranslate nohighlight">\(\{3, 4\}\)</span>、<span class="math notranslate nohighlight">\(\{5, 3\}\)</span>、<span class="math notranslate nohighlight">\(\{3, 5\}\)</span> の 5 種類だけ</p></td>
+</tr>
+<tr class="row-odd"><td><p>ユークリッド平面</p></td>
+<td><p><span class="math notranslate nohighlight">\((p - 2)(q - 2) = 4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\{3, 6\}\)</span>、<span class="math notranslate nohighlight">\(\{4, 4\}\)</span>、<span class="math notranslate nohighlight">\(\{6, 3\}\)</span> の 3 種類だけ</p></td>
+</tr>
+<tr class="row-even"><td><p>双曲平面</p></td>
+<td><p><span class="math notranslate nohighlight">\((p - 2)(q - 2) &gt; 4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\{7, 3\}\)</span>、<span class="math notranslate nohighlight">\(\{5, 4\}\)</span>、<span class="math notranslate nohighlight">\(\{4, 5\}\)</span>、<span class="math notranslate nohighlight">\(\{3, 7\}\)</span>、<span class="math notranslate nohighlight">\(\{8, 8\}\)</span> など無数にある</p></td>
+</tr>
+</tbody>
+</table>
+<p>双曲平面のタイリングは、<span class="math notranslate nohighlight">\(p\)</span> と <span class="math notranslate nohighlight">\(q\)</span> を十分大きくとればいくらでもある。たった 1 つの不等式の向きで、有限個・3 個・無数と、タイリングの数が大きく変わることに注意してほしい。</p>
+</section>
+<section id="ch14-sphere">
+<span id="id4"></span><h2>球面タイリングと正多面体<a class="headerlink" href="#ch14-sphere" title="Link to this heading"></a></h2>
+<p>正多面体の中心に光源を置き、外接する球面に辺の影を映すと、球面が合同な球面正多角形で覆われる。これが球面タイリングである。逆に、球面タイリングの頂点を直線で結べば正多面体に戻る。<a class="reference internal" href="#fig-ch14-spherical"><span class="std std-numref">図 46</span></a> は、5 つの正多面体を球面タイリングとして描いたものである。</p>
+<figure class="align-default" id="fig-ch14-spherical">
+<img alt="_images/ch14_spherical.svg" src="_images/ch14_spherical.svg" />
+<figcaption>
+<p><span class="caption-number">図 46 </span><span class="caption-text">5 つの正多面体を球面に投影した球面タイリング（濃い線が手前、薄い線が奥の辺）</span><a class="headerlink" href="#fig-ch14-spherical" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>球面タイリングの面の数は、オイラーの多面体定理から求められる。頂点・辺・面の数を <span class="math notranslate nohighlight">\(V\)</span>、<span class="math notranslate nohighlight">\(E\)</span>、<span class="math notranslate nohighlight">\(F\)</span> とすると、各面は <span class="math notranslate nohighlight">\(p\)</span> 本の辺を持ち、各辺は 2 つの面に共有されるので <span class="math notranslate nohighlight">\(pF = 2E\)</span>、各頂点には <span class="math notranslate nohighlight">\(q\)</span> 本の辺が集まり、各辺は 2 つの頂点を結ぶので <span class="math notranslate nohighlight">\(qV = 2E\)</span> である。これらをオイラーの多面体定理 <span class="math notranslate nohighlight">\(V - E + F = 2\)</span> に代入すると</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-faces">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ch14-faces" title="Link to this equation"></a></span>\[F = \frac{4q}{2p + 2q - pq} = \frac{4q}{4 - (p - 2)(q - 2)}\]</div>
+<p>となる。分母が正であることが <span class="math notranslate nohighlight">\((p - 2)(q - 2) &lt; 4\)</span> と同じであり、例えば立方体 <span class="math notranslate nohighlight">\(\{4, 3\}\)</span> では <span class="math notranslate nohighlight">\(F = 12 / 2 = 6\)</span>、正二十面体 <span class="math notranslate nohighlight">\(\{3, 5\}\)</span> では <span class="math notranslate nohighlight">\(F = 20 / 1 = 20\)</span> となる。<span class="math notranslate nohighlight">\((p - 2)(q - 2) = 4\)</span> に近づくほど面の数が増え、ちょうど 4 になると「面の数が無限大」のユークリッド平面のタイリングになる、と見ることもできる。</p>
+<p>正多面体の対称変換群は<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>で紹介した。正四面体の回転の群は <span class="math notranslate nohighlight">\(A_4\)</span>、立方体と正八面体の回転の群は <span class="math notranslate nohighlight">\(S_4\)</span>、正十二面体と正二十面体の回転の群は <span class="math notranslate nohighlight">\(A_5\)</span> と同型である。互いに双対な正多面体は同じ対称変換群を持つ。</p>
+</section>
+<section id="ch14-triangle-groups">
+<span id="id5"></span><h2>三角形群<a class="headerlink" href="#ch14-triangle-groups" title="Link to this heading"></a></h2>
+<p>正多角形のタイリングの対称性を調べるには、タイルをさらに細かく分けた三角形を考えると見通しがよい。<span class="math notranslate nohighlight">\(\{p, q\}\)</span> のタイリングで、正 <span class="math notranslate nohighlight">\(p\)</span> 角形の中心 <span class="math notranslate nohighlight">\(O\)</span>、1 つの辺の中点 <span class="math notranslate nohighlight">\(M\)</span>、その辺の端点（タイリングの頂点）:math:<cite>V</cite> を結ぶ三角形 <span class="math notranslate nohighlight">\(OMV\)</span> を考える。この三角形の内角は</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(O\)</span> で <span class="math notranslate nohighlight">\(\pi / p\)</span>（正 <span class="math notranslate nohighlight">\(p\)</span> 角形の中心角 <span class="math notranslate nohighlight">\(2\pi/p\)</span> の半分）</p></li>
+<li><p><span class="math notranslate nohighlight">\(V\)</span> で <span class="math notranslate nohighlight">\(\pi / q\)</span>（頂点のまわりの角 <span class="math notranslate nohighlight">\(2\pi\)</span> を <span class="math notranslate nohighlight">\(2q\)</span> 等分したもの）</p></li>
+<li><p><span class="math notranslate nohighlight">\(M\)</span> で <span class="math notranslate nohighlight">\(\pi / 2\)</span></p></li>
+</ul>
+<p>である。三角形の 3 辺はどれもタイリングの対称変換の鏡映の軸になっていて、この 3 つの鏡映を繰り返すと、三角形の像がすき間も重なりもなく全体を覆う。つまり三角形 <span class="math notranslate nohighlight">\(OMV\)</span> はタイリングの対称変換群の<a class="reference internal" href="appendix_c_glossary.html#term-15"><span class="xref std std-term">基本領域</span></a>であり、対称変換群は 3 辺に関する鏡映で生成される。</p>
+<p>一般に、内角が <span class="math notranslate nohighlight">\(\pi/p\)</span>、<span class="math notranslate nohighlight">\(\pi/q\)</span>、<span class="math notranslate nohighlight">\(\pi/r\)</span> の三角形の 3 辺に関する鏡映が生成する群を <span class="math notranslate nohighlight">\((p, q, r)\)</span> <a class="reference internal" href="appendix_c_glossary.html#term-34"><span class="xref std std-term">三角形群</span></a>という。上の三角形は <span class="math notranslate nohighlight">\((2, p, q)\)</span> 三角形群（の基本領域）である。三角形の内角の和 <span class="math notranslate nohighlight">\(\pi\left(\frac{1}{p} + \frac{1}{q} + \frac{1}{r}\right)\)</span> が <span class="math notranslate nohighlight">\(\pi\)</span> より大きいか、等しいか、小さいかによって、三角形群は球面・ユークリッド平面・双曲平面に作用する。</p>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 20 </span><span class="caption-text">三角形群の分類</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>幾何学</p></th>
+<th class="head"><p>条件</p></th>
+<th class="head"><p>例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>球面</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{p} + \frac{1}{q} + \frac{1}{r} &gt; 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2, 2, n)\)</span>、<span class="math notranslate nohighlight">\((2, 3, 3)\)</span>、<span class="math notranslate nohighlight">\((2, 3, 4)\)</span>、<span class="math notranslate nohighlight">\((2, 3, 5)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ユークリッド平面</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{p} + \frac{1}{q} + \frac{1}{r} = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2, 3, 6)\)</span>、<span class="math notranslate nohighlight">\((2, 4, 4)\)</span>、<span class="math notranslate nohighlight">\((3, 3, 3)\)</span> の 3 種類だけ</p></td>
+</tr>
+<tr class="row-even"><td><p>双曲平面</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{1}{p} + \frac{1}{q} + \frac{1}{r} &lt; 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2, 3, 7)\)</span>、<span class="math notranslate nohighlight">\((2, 4, 5)\)</span>、<span class="math notranslate nohighlight">\((3, 3, 4)\)</span> など無数にある</p></td>
+</tr>
+</tbody>
+</table>
+<p>ユークリッド平面の 3 つの三角形群は、壁紙群の p6m、p4m、p3m1 である（<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>）。<a class="reference internal" href="#fig-ch14-triangle-group"><span class="std std-numref">図 47</span></a> は、<span class="math notranslate nohighlight">\((2, 3, 7)\)</span> 三角形群の三角形を 2 色に塗り分けたものである。隣り合う三角形は鏡映で移り合うので、色が交互に変わる。濃い線は <span class="math notranslate nohighlight">\(\{7, 3\}\)</span> のタイリングの正七角形の辺である。</p>
+<figure class="align-default" id="fig-ch14-triangle-group">
+<a class="reference internal image-reference" href="_images/ch14_triangle_group.png"><img alt="_images/ch14_triangle_group.png" src="_images/ch14_triangle_group.png" style="width: 360px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 47 </span><span class="caption-text"><span class="math notranslate nohighlight">\((2, 3, 7)\)</span> 三角形群の基本領域とその像（濃い線は <span class="math notranslate nohighlight">\(\{7, 3\}\)</span> の正七角形の辺）</span><a class="headerlink" href="#fig-ch14-triangle-group" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>双曲平面では、三角形の面積は内角の和だけで決まる。曲率が <span class="math notranslate nohighlight">\(-1\)</span> の双曲平面では、内角 <span class="math notranslate nohighlight">\(\alpha\)</span>、<span class="math notranslate nohighlight">\(\beta\)</span>、<span class="math notranslate nohighlight">\(\gamma\)</span> の三角形の面積は <span class="math notranslate nohighlight">\(\pi - (\alpha + \beta + \gamma)\)</span> である（ガウス・ボンネの定理）。したがって <span class="math notranslate nohighlight">\(\{p, q\}\)</span> の基本三角形の面積は <span class="math notranslate nohighlight">\(\pi\left(\frac{1}{2} - \frac{1}{p} - \frac{1}{q}\right)\)</span>、正 <span class="math notranslate nohighlight">\(p\)</span> 角形の面積はその <span class="math notranslate nohighlight">\(2p\)</span> 倍である。ユークリッド平面と違い、双曲平面では「形が同じで大きさだけが違う」図形（相似な図形）は存在しない。</p>
+</section>
+<section id="ch14-poincare">
+<span id="id6"></span><h2>双曲平面の最小限の説明<a class="headerlink" href="#ch14-poincare" title="Link to this heading"></a></h2>
+<p>双曲平面の全体を、私たちが住む 3 次元空間の中に、ゆがみなく曲面として置くことはできない（ヒルベルトの定理）。そこで、双曲平面の点・直線・距離を、ユークリッド平面の図形に対応させた「モデル」を使って描く。本書では、単位円板 <span class="math notranslate nohighlight">\(|z| &lt; 1\)</span> の内部を双曲平面とみなすポアンカレ円板を使う。点は複素数 <span class="math notranslate nohighlight">\(z\)</span> で表す。</p>
+<p><strong>距離</strong>　ポアンカレ円板では、境界に近いほど距離が引き伸ばされる。2 点 <span class="math notranslate nohighlight">\(z\)</span>、<span class="math notranslate nohighlight">\(w\)</span> の双曲距離は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-distance">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-ch14-distance" title="Link to this equation"></a></span>\[d(z, w) = 2 \operatorname{artanh} \frac{|z - w|}{|1 - \bar{w} z|}\]</div>
+<p>であり、特に原点から <span class="math notranslate nohighlight">\(z\)</span> までの距離は <span class="math notranslate nohighlight">\(2 \operatorname{artanh}|z| = \log \frac{1 + |z|}{1 - |z|}\)</span> である。<span class="math notranslate nohighlight">\(|z| \to 1\)</span> のとき距離は無限大になるので、境界の円は双曲平面の「無限遠」にあたる。<a class="reference internal" href="#fig-ch14-disk"><span class="std std-numref">図 48</span></a> の中央は、原点から双曲距離 1, 2, 3, … の円で、外側ほど詰まって見えるが、双曲平面の上では等間隔である。</p>
+<p><strong>直線（測地線）</strong>　2 点を結ぶ最短の曲線を<a class="reference internal" href="appendix_c_glossary.html#term-52"><span class="xref std std-term">測地線</span></a>という。ポアンカレ円板の測地線は、境界の円に直交する円の弧か、円板の直径である（<a class="reference internal" href="#fig-ch14-disk"><span class="std std-numref">図 48</span></a> の左）。</p>
+<p><strong>鏡映</strong>　測地線に関する鏡映は、その測地線を含む円に関する反転である。中心 <span class="math notranslate nohighlight">\(c\)</span>、半径 <span class="math notranslate nohighlight">\(r\)</span> の円に関する反転は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-inversion">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-ch14-inversion" title="Link to this equation"></a></span>\[z \mapsto c + \frac{r^2}{\overline{z - c}}\]</div>
+<p>で、円の内側と外側を入れ替え、円の上の点は動かさない。円が単位円に直交していれば（中心の距離 <span class="math notranslate nohighlight">\(|c|\)</span> と半径の間に <span class="math notranslate nohighlight">\(|c|^2 = r^2 + 1\)</span> が成り立てば）、反転は円板を円板に移し、双曲距離を保つ。直径に関する鏡映は、普通の直線に関する鏡映である。</p>
+<figure class="align-default" id="fig-ch14-disk">
+<img alt="_images/ch14_disk.svg" src="_images/ch14_disk.svg" />
+<figcaption>
+<p><span class="caption-number">図 48 </span><span class="caption-text">ポアンカレ円板の測地線（左）、原点から等距離の円（中央）、円に関する鏡映（右）</span><a class="headerlink" href="#fig-ch14-disk" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>等長変換</strong>　双曲平面の等長変換のうち向きを保つものは、円板を円板に移す<a class="reference internal" href="appendix_c_glossary.html#term-85"><span class="xref std std-term">メビウス変換</span></a></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-mobius">
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-ch14-mobius" title="Link to this equation"></a></span>\[z \mapsto e^{i\theta} \frac{z + a}{1 + \bar{a} z} \qquad (|a| &lt; 1)\]</div>
+<p>で表される。この変換は原点を <span class="math notranslate nohighlight">\(e^{i\theta} a\)</span> に移す。<span class="math notranslate nohighlight">\(\theta = 0\)</span> とすれば、原点にあった図形を、形を変えずに（双曲的に）点 <span class="math notranslate nohighlight">\(a\)</span> まで動かす変換になる。ユークリッド平面の平行移動にあたるものだが、円板の上では図形が境界に近づくほど小さく見える。</p>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch14_moving.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption"><span class="math notranslate nohighlight">\(\{5, 4\}\)</span> のタイリングの中を、メビウス変換で移動していく様子（円板の中心に表示する点を動かしている）</p>
+</div>
+</section>
+<section id="ch14-drawing">
+<span id="id7"></span><h2>双曲タイリングの描画<a class="headerlink" href="#ch14-drawing" title="Link to this heading"></a></h2>
+<p>双曲タイリングを描く方法には、タイルを 1 枚ずつ鏡映で増やしていく方法と、画素ごとに「その点がどのタイルのどこにあるか」を調べる方法がある。後者は画素ごとに独立に計算できるので、numpy の配列計算や GPU のシェーダー（<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>）と相性がよい。本書では後者を使う。</p>
+<p>基本三角形を、原点 <span class="math notranslate nohighlight">\(O\)</span> で角 <span class="math notranslate nohighlight">\(\pi/p\)</span> をなす 2 本の直線と、1 つの円で囲まれた三角形として置く。</p>
+<ul class="simple">
+<li><p>鏡 1：実軸</p></li>
+<li><p>鏡 2：原点を通り、実軸と角 <span class="math notranslate nohighlight">\(\pi/p\)</span> をなす直線</p></li>
+<li><p>鏡 3：中心 <span class="math notranslate nohighlight">\((d, 0)\)</span>、半径 <span class="math notranslate nohighlight">\(r\)</span> の円（正 <span class="math notranslate nohighlight">\(p\)</span> 角形の辺を含む測地線）</p></li>
+</ul>
+<p>鏡 3 の円は実軸上に中心を持つので、実軸（鏡 1）と直交する（角 <span class="math notranslate nohighlight">\(\pi/2\)</span>）。残る条件は、円が単位円に直交すること <span class="math notranslate nohighlight">\(d^2 = r^2 + 1\)</span> と、円と鏡 2 のなす角が <span class="math notranslate nohighlight">\(\pi/q\)</span> になることである。直線と円のなす角を <span class="math notranslate nohighlight">\(\varphi\)</span> とすると、円の中心から直線までの距離は <span class="math notranslate nohighlight">\(r\cos\varphi\)</span> に等しい。中心 <span class="math notranslate nohighlight">\((d, 0)\)</span> から鏡 2 までの距離は <span class="math notranslate nohighlight">\(d\sin(\pi/p)\)</span> なので、<span class="math notranslate nohighlight">\(d\sin(\pi/p) = r\cos(\pi/q)\)</span> である。2 つの式から</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch14-mirror">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-ch14-mirror" title="Link to this equation"></a></span>\[d = \frac{\cos(\pi/q)}{\sqrt{\cos^2(\pi/q) - \sin^2(\pi/p)}}, \qquad r = \frac{\sin(\pi/p)}{\sqrt{\cos^2(\pi/q) - \sin^2(\pi/p)}}\]</div>
+<p>が得られる。根号の中が正になる条件 <span class="math notranslate nohighlight">\(\cos(\pi/q) &gt; \sin(\pi/p) = \cos(\pi/2 - \pi/p)\)</span> は <span class="math notranslate nohighlight">\(\pi/q &lt; \pi/2 - \pi/p\)</span>、つまり <span class="math notranslate nohighlight">\(\frac{1}{p} + \frac{1}{q} &lt; \frac{1}{2}\)</span> であり、双曲平面のタイリングの条件と一致する。</p>
+<p>各画素の点 <span class="math notranslate nohighlight">\(z\)</span> について、次の操作を、どの鏡でも動かなくなるまで繰り返す。</p>
+<ol class="arabic simple">
+<li><p>偏角が <span class="math notranslate nohighlight">\(0\)</span> 以上 <span class="math notranslate nohighlight">\(2\pi/p\)</span> 未満になるように、原点のまわりに <span class="math notranslate nohighlight">\(2\pi/p\)</span> の整数倍だけ回転する。</p></li>
+<li><p>鏡 1 の下側にあれば、鏡 1 で鏡映する（<span class="math notranslate nohighlight">\(z \mapsto \bar{z}\)</span>）。</p></li>
+<li><p>鏡 2 の外側（偏角が <span class="math notranslate nohighlight">\(\pi/p\)</span> より大きい側）にあれば、鏡 2 で鏡映する。</p></li>
+<li><p>鏡 3 の円の内側にあれば、鏡 3 で鏡映する（式 <a class="reference internal" href="#equation-eq-ch14-inversion">(14)</a> の反転）。</p></li>
+</ol>
+<p>最後に点は基本三角形に入る。途中で使った鏡映の回数の偶奇で色を決めると、隣り合う三角形が違う色になる。また、折り畳んだ後の点が鏡 3 の円に近ければ、元の点は正 <span class="math notranslate nohighlight">\(p\)</span> 角形の辺の近くにある。折り畳みは等長変換なので、この判定で描いた線は、双曲平面の上でどこでも同じ太さになる（円板の上では境界に近いほど細く見える）。</p>
+<p>これを numpy で書いたのが、次の関数である（<a class="reference download internal" download="" href="_downloads/bc21982577656a844d7d39abb8ec43e3/hyperbolic.py"><code class="xref download docutils literal notranslate"><span class="pre">hyperbolic.py</span></code></a>）。回転は鏡映 2 回分にあたるので、回数には <span class="math notranslate nohighlight">\(2k\)</span> を足している。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">fold</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="n">Complex</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Complex</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;点の配列 z を基本三角形の中へ折り畳み、折り畳んだ後の点と、使った鏡映の回数を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    次の操作を、どの点も動かなくなるまで繰り返す。</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="sd">    1. 偏角が 0〜2π/p の扇形に入るように回転する（回転は鏡映 2 回分なので回数に 2k を足す）</span>
+<span class="linenos"> 7</span><span class="sd">    2. 鏡 1（実軸）の下側にあれば、鏡 1 で鏡映する</span>
+<span class="linenos"> 8</span><span class="sd">    3. 鏡 2（角 π/p の直線）の外側にあれば、鏡 2 で鏡映する</span>
+<span class="linenos"> 9</span><span class="sd">    4. 鏡 3（円）の内側にあれば、鏡 3 で鏡映する（反転）</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">d</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">triangle_mirrors</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">sector</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">p</span>
+<span class="linenos">13</span>    <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">p</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">))</span>  <span class="c1"># 鏡 2 の法線（扇形の外向き）</span>
+<span class="linenos">14</span>    <span class="n">w</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">15</span>    <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="c1"># 1. 回転で扇形 [0, 2π/p) に入れる</span>
+<span class="linenos">18</span>        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="n">sector</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">sector</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="n">count</span> <span class="o">+=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="linenos">21</span>        <span class="c1"># 2. 鏡 1 による鏡映</span>
+<span class="linenos">22</span>        <span class="n">below</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">imag</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+<span class="linenos">23</span>        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">below</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">w</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">count</span> <span class="o">+=</span> <span class="n">below</span>
+<span class="linenos">25</span>        <span class="c1"># 3. 鏡 2 による鏡映（法線方向の成分が正なら折り返す）</span>
+<span class="linenos">26</span>        <span class="n">side</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">normal</span><span class="p">))</span><span class="o">.</span><span class="n">real</span>
+<span class="linenos">27</span>        <span class="n">outside</span> <span class="o">=</span> <span class="n">side</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+<span class="linenos">28</span>        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">outside</span><span class="p">,</span> <span class="n">w</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">side</span> <span class="o">*</span> <span class="n">normal</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="n">count</span> <span class="o">+=</span> <span class="n">outside</span>
+<span class="linenos">30</span>        <span class="c1"># 4. 鏡 3（円）による鏡映</span>
+<span class="linenos">31</span>        <span class="n">inside</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">r</span>
+<span class="linenos">32</span>        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">inside</span><span class="p">,</span> <span class="n">invert</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">w</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="n">count</span> <span class="o">+=</span> <span class="n">inside</span>
+<span class="linenos">34</span>        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">below</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">outside</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">inside</span><span class="o">.</span><span class="n">any</span><span class="p">()):</span>
+<span class="linenos">35</span>            <span class="k">break</span>
+<span class="linenos">36</span>    <span class="k">return</span> <span class="n">w</span><span class="p">,</span> <span class="n">count</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="#fig-ch14-tilings"><span class="std std-numref">図 49</span></a> は、この方法で描いた 4 つの双曲タイリングである。どのタイルも双曲平面の上では合同な正多角形であり、境界に近いタイルが小さく見えるのは、ポアンカレ円板で表したことによる見かけの効果である。</p>
+<figure class="align-default" id="fig-ch14-tilings">
+<img alt="_images/ch14_tilings.png" src="_images/ch14_tilings.png" />
+<figcaption>
+<p><span class="caption-number">図 49 </span><span class="caption-text">ポアンカレ円板に描いた双曲タイリング <span class="math notranslate nohighlight">\(\{7, 3\}\)</span>、<span class="math notranslate nohighlight">\(\{5, 4\}\)</span>、<span class="math notranslate nohighlight">\(\{4, 5\}\)</span>、<span class="math notranslate nohighlight">\(\{3, 8\}\)</span></span><a class="headerlink" href="#fig-ch14-tilings" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次のデモでは、<span class="math notranslate nohighlight">\(p\)</span> と <span class="math notranslate nohighlight">\(q\)</span> をスライダーで変えられる。円板の中をクリック（ドラッグ）すると、最初の表示でその位置にあった点が円板の中心に来るように、メビウス変換で移動する。<span class="math notranslate nohighlight">\((p - 2)(q - 2) \le 4\)</span> の組（球面またはユークリッド平面のタイリング）を選ぶと、円板は灰色になる。</p>
+<div class="glsl-demo-figure docutils container">
+<div class="glsl-demo" data-config="{&quot;height&quot;: 420, &quot;animate&quot;: false, &quot;pan&quot;: false, &quot;controls&quot;: [{&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;p&quot;, &quot;min&quot;: 3.0, &quot;max&quot;: 12.0, &quot;value&quot;: 7.0, &quot;step&quot;: 1.0, &quot;label&quot;: &quot;p\uff08\u591a\u89d2\u5f62\u306e\u8fba\u306e\u6570\uff09&quot;}, {&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;q&quot;, &quot;min&quot;: 3.0, &quot;max&quot;: 12.0, &quot;value&quot;: 3.0, &quot;step&quot;: 1.0, &quot;label&quot;: &quot;q\uff08\u9802\u70b9\u306b\u96c6\u307e\u308b\u6570\uff09&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;edges&quot;, &quot;value&quot;: 0.0, &quot;label&quot;: &quot;\u591a\u89d2\u5f62\u306e\u8fba\u3060\u3051\u3092\u63cf\u304f&quot;}]}" data-fallback="images/ch14_hyperbolic_demo.png">
+<div class="glsl-demo-view"></div>
+<div class="glsl-demo-controls"></div>
+<script type="x-shader/x-fragment">
+#version 300 es
+// ポアンカレ円板に双曲タイリング {p, q} を描くフラグメントシェーダー.
+//
+// 各画素の点を、3 つの鏡（実軸、角 π/p の直線、単位円に直交する円）による
+// 鏡映を繰り返して基本三角形の中へ折り畳む。鏡映の回数の偶奇で三角形を
+// 2 色に塗り分け、3 つ目の鏡（正 p 角形の辺）の近くを線にする。
+//
+// uniform 変数
+//   u_resolution : canvas の大きさ（画素）
+//   u_mouse      : 最後にクリック・ドラッグした位置（画素）。その点が円板の中心に来るように移動する
+//   u_p, u_q     : シュレーフリ記号 {p, q}（(p - 2)(q - 2) > 4 のときだけ描く）
+//   u_edges      : 1 なら正 p 角形の辺だけを描き、0 なら基本三角形の境界も描く
+precision highp float;
+
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+uniform float u_p;
+uniform float u_q;
+uniform float u_edges;
+
+out vec4 fragColor;
+
+const float PI = 3.14159265358979;
+
+// 複素数の積と割り算（vec2 の x を実部、y を虚部とする）
+vec2 cmul(vec2 a, vec2 b) {
+    return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
+}
+
+vec2 cdiv(vec2 a, vec2 b) {
+    return vec2(a.x * b.x + a.y * b.y, a.y * b.x - a.x * b.y) / dot(b, b);
+}
+
+vec2 conj(vec2 a) {
+    return vec2(a.x, -a.y);
+}
+
+// 原点を点 a に移す、円板を保つメビウス変換 z -> (z + a) / (1 + conj(a) z)
+vec2 mobius(vec2 z, vec2 a) {
+    return cdiv(z + a, vec2(1.0, 0.0) + cmul(conj(a), z));
+}
+
+void main() {
+    // 画面の短いほうの辺が円板の直径（少し余白を取る）になるようにする
+    float scale = 0.5 * min(u_resolution.x, u_resolution.y) * 0.96;
+    vec2 z = (gl_FragCoord.xy - 0.5 * u_resolution) / scale;
+    if (dot(z, z) >= 1.0) {
+        fragColor = vec4(1.0);
+        return;
+    }
+
+    float p = floor(u_p + 0.5);
+    float q = floor(u_q + 0.5);
+    if ((p - 2.0) * (q - 2.0) <= 4.0) {
+        // 双曲平面のタイリングにならない {p, q} は灰色で表示する
+        fragColor = vec4(vec3(0.8), 1.0);
+        return;
+    }
+
+    // マウスの位置 m（円板の座標）にあった点が画面の中心に表示されるように、原点を m に移す変換を施す
+    vec2 m = (u_mouse - 0.5 * u_resolution) / scale;
+    float len = length(m);
+    if (len > 0.95) {
+        m *= 0.95 / len;
+    }
+    z = mobius(z, m);
+
+    // 3 つ目の鏡（円）の中心 (d, 0) と半径 r
+    float s = sin(PI / p);
+    float c = cos(PI / q);
+    float den = sqrt(c * c - s * s);
+    float d = c / den;
+    float r = s / den;
+    vec2 normal = vec2(cos(PI / p + 0.5 * PI), sin(PI / p + 0.5 * PI));  // 鏡 2 の外向きの法線
+    float sector = 2.0 * PI / p;
+
+    float count = 0.0;
+    for (int i = 0; i < 60; i++) {
+        bool moved = false;
+        // 回転で偏角を [0, 2π/p) に入れる（回転は鏡映 2 回分なので偶奇は変わらない）
+        float k = floor(atan(z.y, z.x) / sector);
+        float a = -k * sector;
+        z = vec2(z.x * cos(a) - z.y * sin(a), z.x * sin(a) + z.y * cos(a));
+        // 鏡 1（実軸）
+        if (z.y < 0.0) {
+            z.y = -z.y;
+            count += 1.0;
+            moved = true;
+        }
+        // 鏡 2（角 π/p の直線）
+        float side = dot(z, normal);
+        if (side > 0.0) {
+            z -= 2.0 * side * normal;
+            count += 1.0;
+            moved = true;
+        }
+        // 鏡 3（円）：内側にあれば反転する
+        vec2 v = z - vec2(d, 0.0);
+        if (dot(v, v) < r * r) {
+            z = vec2(d, 0.0) + v * (r * r / dot(v, v));
+            count += 1.0;
+            moved = true;
+        }
+        if (!moved) {
+            break;
+        }
+    }
+
+    // 鏡映の回数の偶奇で 2 色に塗り分ける
+    vec3 color = mod(count, 2.0) < 0.5 ? vec3(0.35, 0.62, 0.85) : vec3(0.95, 0.75, 0.40);
+    // 正 p 角形の辺（鏡 3）からの距離で線を描く
+    float edge = abs(length(z - vec2(d, 0.0)) - r);
+    color = mix(vec3(0.1), color, smoothstep(0.008, 0.016, edge));
+    if (u_edges < 0.5) {
+        // 鏡 1・鏡 2 も細い線で描く
+        float mirror = min(abs(z.y), abs(dot(z, normal)));
+        color = mix(vec3(0.25), color, smoothstep(0.002, 0.006, mirror));
+    }
+    fragColor = vec4(color, 1.0);
+}
+
+</script>
+</div><p class="glsl-demo-caption">双曲タイリング <span class="math notranslate nohighlight">\(\{p, q\}\)</span> の WebGL デモ（シェーダーの仕組みは<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>で説明する）</p>
+</div>
+<p>画家エッシャーは、1958〜1960 年に、コクセターの論文に載っていた双曲タイリングの図をきっかけに、ポアンカレ円板の中で魚などが無限に縮小しながら並ぶ版画「円の極限」I〜IV を制作した<a class="reference internal" href="appendix_d_references.html#schattschneider2004" id="id8"><span>[Schattschneider2004]</span></a>。コンピューターによるエッシャー風の双曲タイリングの描画は、ダナムらによって研究されている<a class="reference internal" href="appendix_d_references.html#dunham1986" id="id9"><span>[Dunham1986]</span></a>。双曲タイリングの対称性は、オービフォールド記法を使うと、ユークリッド平面や球面の場合と統一的に扱える<a class="reference internal" href="appendix_d_references.html#conway2008" id="id10"><span>[Conway2008]</span></a>。</p>
+</section>
+<section id="ch14-summary">
+<span id="id11"></span><h2>まとめ<a class="headerlink" href="#ch14-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>正 <span class="math notranslate nohighlight">\(p\)</span> 角形を各頂点に <span class="math notranslate nohighlight">\(q\)</span> 枚ずつ集めたタイリングをシュレーフリ記号 <span class="math notranslate nohighlight">\(\{p, q\}\)</span> で表す。</p></li>
+<li><p><span class="math notranslate nohighlight">\((p - 2)(q - 2)\)</span> が 4 より小さければ球面（正多面体の 5 種類）、4 に等しければユークリッド平面（3 種類）、4 より大きければ双曲平面（無数）のタイリングになる。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\{p, q\}\)</span> の対称変換群は、内角 <span class="math notranslate nohighlight">\(\pi/2\)</span>、<span class="math notranslate nohighlight">\(\pi/p\)</span>、<span class="math notranslate nohighlight">\(\pi/q\)</span> の三角形の 3 辺に関する鏡映で生成される三角形群である。</p></li>
+<li><p>ポアンカレ円板では、測地線は境界に直交する円弧、鏡映は円に関する反転、向きを保つ等長変換は円板を保つメビウス変換で表される。</p></li>
+<li><p>各点を 3 つの鏡で基本三角形へ折り畳み、鏡映の回数の偶奇で色を決めると、画素ごとに独立に双曲タイリングを描ける。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch13_aperiodic_tilings.html" class="btn btn-neutral float-left" title="第 13 章 非周期タイリング" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch15_python_patterns.html" class="btn btn-neutral float-right" title="第 15 章 Python による対称パターン生成" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

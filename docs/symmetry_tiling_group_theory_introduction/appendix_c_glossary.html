@@ -1,0 +1,346 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 C 用語集 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 D 参考文献" href="appendix_d_references.html" />
+    <link rel="prev" title="付録 B 壁紙群一覧表" href="appendix_b_wallpaper_table.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 C 用語集</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c">
+<span id="appendix-c"></span><h1>付録 C 用語集<a class="headerlink" href="#c" title="Link to this heading"></a></h1>
+<p>本書で使う主な用語を五十音順に並べる。括弧内は英語と、本書で使わない別名である。</p>
+<dl class="simple glossary">
+<dt id="term-GLSL">GLSL<a class="headerlink" href="#term-GLSL" title="Link to this term"></a></dt><dd><p>OpenGL や WebGL で GPU に実行させるプログラム（シェーダー）を書くための言語（OpenGL Shading Language）。本書では WebGL 2 で使う GLSL ES 3.00 を使う。</p>
+</dd>
+<dt id="term-uniform">uniform 変数<a class="headerlink" href="#term-uniform" title="Link to this term"></a></dt><dd><p>シェーダーの外（JavaScript など）から渡され、1 回の描画の間はすべての画素で同じ値をとる変数。</p>
+</dd>
+<dt id="term-WebGL">WebGL<a class="headerlink" href="#term-WebGL" title="Link to this term"></a></dt><dd><p>Web ブラウザーで GPU を使って描画するための API。本書では WebGL 2 を使う。</p>
+</dd>
+<dt id="term-0">アインシュタイン・タイル<a class="headerlink" href="#term-0" title="Link to this term"></a></dt><dd><p>それ 1 種類だけで平面をタイリングでき、しかも非周期タイリングしか作れないタイル（aperiodic monotile）。ドイツ語の ein Stein（1 つの石）にちなむ。2023 年に「ハット」と「スペクター」が発見された。</p>
+</dd>
+<dt id="term-1">アルキメデスタイリング<a class="headerlink" href="#term-1" title="Link to this term"></a></dt><dd><p>2 種類以上の正多角形を辺どうしで合わせて並べ、すべての頂点のまわりの多角形の並び（頂点配置）が同じになるタイリング（Archimedean tiling、半正則タイリング）。8 種類ある。</p>
+</dd>
+<dt id="term-2">位数<a class="headerlink" href="#term-2" title="Link to this term"></a></dt><dd><p>群の元の個数（群の位数）。または、元 <span class="math notranslate nohighlight">\(g\)</span> について <span class="math notranslate nohighlight">\(g^n\)</span> が単位元になる最小の正の整数 <span class="math notranslate nohighlight">\(n\)</span> （元の位数）。</p>
+</dd>
+<dt id="term-3">イソヘドラルタイリング<a class="headerlink" href="#term-3" title="Link to this term"></a></dt><dd><p>どのタイルも、タイリング全体の対称変換によってほかのどのタイルにも重ねられるタイリング（isohedral tiling、タイル推移的なタイリング）。</p>
+</dd>
+<dt id="term-4">一様タイリング<a class="headerlink" href="#term-4" title="Link to this term"></a></dt><dd><p>正多角形によるタイリングで、どの頂点もタイリングの対称変換によってほかのどの頂点にも重ねられるもの（uniform tiling）。平面では正則タイリング 3 種類とアルキメデスタイリング 8 種類の 11 種類がある。</p>
+</dd>
+<dt id="term-5">映進<a class="headerlink" href="#term-5" title="Link to this term"></a></dt><dd><p>直線に関する鏡映と、その直線に平行な平行移動を合成した等長変換（glide reflection、すべり鏡映）。</p>
+</dd>
+<dt id="term-6">オービフォールド記法<a class="headerlink" href="#term-6" title="Link to this term"></a></dt><dd><p>コンウェイらが広めた、対称性の群を回転の中心・鏡映の軸・映進などの特徴で表す記法（orbifold notation）。例えば <span class="math notranslate nohighlight">\({*}632\)</span> は、鏡映の軸が 6 本、3 本、2 本集まる点を持つ壁紙群を表す。</p>
+</dd>
+<dt id="term-7">回転<a class="headerlink" href="#term-7" title="Link to this term"></a></dt><dd><p>1 点（回転の中心）を固定し、平面全体をその点のまわりに一定の角度だけ回す等長変換（rotation）。</p>
+</dd>
+<dt id="term-8">可換群<a class="headerlink" href="#term-8" title="Link to this term"></a></dt><dd><p>任意の元 <span class="math notranslate nohighlight">\(a\)</span>、<span class="math notranslate nohighlight">\(b\)</span> について <span class="math notranslate nohighlight">\(ab = ba\)</span> が成り立つ群（commutative group、アーベル群）。</p>
+</dd>
+<dt id="term-9">核<a class="headerlink" href="#term-9" title="Link to this term"></a></dt><dd><p>準同型 <span class="math notranslate nohighlight">\(f\colon G \to H\)</span> で、<span class="math notranslate nohighlight">\(H\)</span> の単位元に移る <span class="math notranslate nohighlight">\(G\)</span> の元全体（kernel）。正規部分群になる。</p>
+</dd>
+<dt id="term-10">壁紙群<a class="headerlink" href="#term-10" title="Link to this term"></a></dt><dd><p>2 方向に独立な平行移動を含む、平面の模様の対称変換群（wallpaper group、平面結晶群）。同型なものを同じとみなすと 17 種類ある。</p>
+</dd>
+<dt id="term-11">カラー対称性<a class="headerlink" href="#term-11" title="Link to this term"></a></dt><dd><p>色の入れ替えを伴う対称性（color symmetry）。例えば、市松模様は 1 マスずらすと白と黒が入れ替わる。</p>
+</dd>
+<dt id="term-12">軌道<a class="headerlink" href="#term-12" title="Link to this term"></a></dt><dd><p>群作用で、集合の 1 つの元 <span class="math notranslate nohighlight">\(x\)</span> に群のすべての元を作用させて得られる元の集まり（orbit）。<span class="math notranslate nohighlight">\(\Orb(x)\)</span> と書く。</p>
+</dd>
+<dt id="term-13">軌道・固定部分群定理<a class="headerlink" href="#term-13" title="Link to this term"></a></dt><dd><p>有限群 <span class="math notranslate nohighlight">\(G\)</span> が集合に作用するとき、各元 <span class="math notranslate nohighlight">\(x\)</span> について <span class="math notranslate nohighlight">\(|G| = |\Orb(x)|\,|\Stab(x)|\)</span> が成り立つという定理（orbit-stabilizer theorem）。</p>
+</dd>
+<dt id="term-14">基本平行四辺形<a class="headerlink" href="#term-14" title="Link to this term"></a></dt><dd><p>格子の基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> が張る平行四辺形（fundamental parallelogram、単位胞）。これを格子の平行移動で並べると平面が埋まる。</p>
+</dd>
+<dt id="term-15">基本領域<a class="headerlink" href="#term-15" title="Link to this term"></a></dt><dd><p>対称変換群の作用で平面全体を埋め尽くすことができ、そのために必要な最小の領域（fundamental domain）。基本領域の像どうしは内部で重ならない。</p>
+</dd>
+<dt id="term-16">逆元<a class="headerlink" href="#term-16" title="Link to this term"></a></dt><dd><p>群の元 <span class="math notranslate nohighlight">\(g\)</span> に対して、<span class="math notranslate nohighlight">\(gh = hg = e\)</span> （<span class="math notranslate nohighlight">\(e\)</span> は単位元）を満たす元 <span class="math notranslate nohighlight">\(h\)</span> （inverse）。<span class="math notranslate nohighlight">\(g^{-1}\)</span> と書く。</p>
+</dd>
+<dt id="term-17">逆格子<a class="headerlink" href="#term-17" title="Link to this term"></a></dt><dd><p>格子の基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{a}_1\)</span>、<span class="math notranslate nohighlight">\(\mathbf{a}_2\)</span> に対して <span class="math notranslate nohighlight">\(\mathbf{a}_i \cdot \mathbf{b}_j = \delta_{ij}\)</span> を満たすベクトル <span class="math notranslate nohighlight">\(\mathbf{b}_1\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}_2\)</span> の整数係数の組み合わせ全体（reciprocal lattice）。格子の平行移動で不変な平面波の波数ベクトルは逆格子の上にある（<span class="math notranslate nohighlight">\(2\pi\)</span> 倍する流儀もある）。</p>
+</dd>
+<dt id="term-18">鏡映<a class="headerlink" href="#term-18" title="Link to this term"></a></dt><dd><p>直線（鏡映の軸）を固定し、その直線に関して平面を折り返す等長変換（reflection、反射、線対称移動）。</p>
+</dd>
+<dt id="term-19">空間群<a class="headerlink" href="#term-19" title="Link to this term"></a></dt><dd><p>3 次元の結晶の対称変換群（space group）。同型なものを同じとみなすと 219 種類、鏡像を区別すると 230 種類ある。</p>
+</dd>
+<dt id="term-20">群<a class="headerlink" href="#term-20" title="Link to this term"></a></dt><dd><p>集合と、その上の演算（積）の組で、結合法則が成り立ち、単位元と、各元の逆元が存在するもの（group）。</p>
+</dd>
+<dt id="term-21">群作用<a class="headerlink" href="#term-21" title="Link to this term"></a></dt><dd><p>群の各元を集合の変換として働かせる仕組み（group action）。単位元は恒等変換として働き、積は変換の合成として働く。</p>
+</dd>
+<dt id="term-22">群の表示<a class="headerlink" href="#term-22" title="Link to this term"></a></dt><dd><p>生成元と、生成元が満たす関係式によって群を表す方法（presentation）。例えば二面体群は <span class="math notranslate nohighlight">\(D_n = \langle r, s \mid r^n = s^2 = e,\ srs^{-1} = r^{-1} \rangle\)</span> と表示できる。</p>
+</dd>
+<dt id="term-23">ケーリーグラフ<a class="headerlink" href="#term-23" title="Link to this term"></a></dt><dd><p>群の元を頂点とし、各元 <span class="math notranslate nohighlight">\(g\)</span> と生成元 <span class="math notranslate nohighlight">\(s\)</span> について <span class="math notranslate nohighlight">\(g\)</span> から <span class="math notranslate nohighlight">\(gs\)</span> へ辺を引いたグラフ（Cayley graph）。</p>
+</dd>
+<dt id="term-24">ケーリーの定理<a class="headerlink" href="#term-24" title="Link to this term"></a></dt><dd><p>どんな群も、ある置換群と同型であるという定理（Cayley's theorem）。</p>
+</dd>
+<dt id="term-25">ケーリー表<a class="headerlink" href="#term-25" title="Link to this term"></a></dt><dd><p>有限群のすべての元の組の積を並べた表（Cayley table、乗積表）。</p>
+</dd>
+<dt id="term-26">結合法則<a class="headerlink" href="#term-26" title="Link to this term"></a></dt><dd><p>任意の元 <span class="math notranslate nohighlight">\(a\)</span>、<span class="math notranslate nohighlight">\(b\)</span>、<span class="math notranslate nohighlight">\(c\)</span> について <span class="math notranslate nohighlight">\((ab)c = a(bc)\)</span> が成り立つこと（associativity）。</p>
+</dd>
+<dt id="term-27">結晶学的制限定理<a class="headerlink" href="#term-27" title="Link to this term"></a></dt><dd><p>平面や空間の格子を保つ回転は、2 回・3 回・4 回・6 回回転に限られるという定理（crystallographic restriction theorem）。</p>
+</dd>
+<dt id="term-28">格子<a class="headerlink" href="#term-28" title="Link to this term"></a></dt><dd><p>2 つの独立なベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> の整数係数の組み合わせ <span class="math notranslate nohighlight">\(m\mathbf{a} + n\mathbf{b}\)</span> 全体がなす点の集まり（lattice）。</p>
+</dd>
+<dt id="term-29">交代群<a class="headerlink" href="#term-29" title="Link to this term"></a></dt><dd><p><span class="math notranslate nohighlight">\(n\)</span> 個の文字の偶置換全体がなす群（alternating group）。<span class="math notranslate nohighlight">\(A_n\)</span> と書き、位数は <span class="math notranslate nohighlight">\(n!/2\)</span> である。</p>
+</dd>
+<dt id="term-30">恒等変換<a class="headerlink" href="#term-30" title="Link to this term"></a></dt><dd><p>平面のすべての点を動かさない変換（identity）。対称変換群の単位元である。</p>
+</dd>
+<dt id="term-31">国際記法<a class="headerlink" href="#term-31" title="Link to this term"></a></dt><dd><p>結晶学で使われる、格子の種類と、回転・鏡映・映進の有無を並べて対称性の群を表す記法（international notation、ヘルマン・モーガン記法）。壁紙群では p4m や cmm のように書く。</p>
+</dd>
+<dt id="term-32">五重格子<a class="headerlink" href="#term-32" title="Link to this term"></a></dt><dd><p>72° ずつ向きの異なる 5 方向の平行線の族を重ねたもの（pentagrid）。ド・ブラウンは、五重格子からペンローズタイリングを作る方法を示した。</p>
+</dd>
+<dt id="term-33">固定部分群<a class="headerlink" href="#term-33" title="Link to this term"></a></dt><dd><p>群作用で、集合の元 <span class="math notranslate nohighlight">\(x\)</span> を動かさない群の元全体（stabilizer、安定化群）。<span class="math notranslate nohighlight">\(\Stab(x)\)</span> と書き、部分群になる。</p>
+</dd>
+<dt id="term-34">三角形群<a class="headerlink" href="#term-34" title="Link to this term"></a></dt><dd><p>三角形の 3 辺に関する鏡映で生成される群（triangle group）。三角形の内角が <span class="math notranslate nohighlight">\(\pi/p\)</span>、<span class="math notranslate nohighlight">\(\pi/q\)</span>、<span class="math notranslate nohighlight">\(\pi/r\)</span> のとき <span class="math notranslate nohighlight">\((p, q, r)\)</span> 三角形群という。</p>
+</dd>
+<dt id="term-35">自己相関<a class="headerlink" href="#term-35" title="Link to this term"></a></dt><dd><p>画像などの信号を、ずらして元の信号と重ねたときの一致の度合いを、ずらす量の関数として表したもの（autocorrelation）。周期や対称性の検出に使う。</p>
+</dd>
+<dt id="term-36">指数<a class="headerlink" href="#term-36" title="Link to this term"></a></dt><dd><p>部分群 <span class="math notranslate nohighlight">\(H\)</span> による群 <span class="math notranslate nohighlight">\(G\)</span> の剰余類の個数（index）。<span class="math notranslate nohighlight">\([G : H]\)</span> と書く。</p>
+</dd>
+<dt id="term-37">周期的タイリング<a class="headerlink" href="#term-37" title="Link to this term"></a></dt><dd><p>2 方向に独立な平行移動で自分自身に重なるタイリング（periodic tiling）。</p>
+</dd>
+<dt id="term-38">シュレーフリ記号<a class="headerlink" href="#term-38" title="Link to this term"></a></dt><dd><p>正 <span class="math notranslate nohighlight">\(p\)</span> 角形を各頂点に <span class="math notranslate nohighlight">\(q\)</span> 枚ずつ集めた正則タイリング（または正多面体）を表す記号 <span class="math notranslate nohighlight">\(\{p, q\}\)</span> （Schläfli symbol）。</p>
+</dd>
+<dt id="term-39">巡回群<a class="headerlink" href="#term-39" title="Link to this term"></a></dt><dd><p>1 つの元で生成される群（cyclic group）。位数 <span class="math notranslate nohighlight">\(n\)</span> の巡回群を、図形の回転の群としては <span class="math notranslate nohighlight">\(C_n\)</span>、整数の加法の群としては <span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> と書く。</p>
+</dd>
+<dt id="term-40">巡回指数<a class="headerlink" href="#term-40" title="Link to this term"></a></dt><dd><p>有限群の置換としての作用を、各元の巡回分解の型（長さ <span class="math notranslate nohighlight">\(\ell\)</span> の巡回の個数）を変数 <span class="math notranslate nohighlight">\(x_\ell\)</span> の単項式で表し、群全体で平均した多項式（cycle index）。ポリアの数え上げ定理で使う。</p>
+</dd>
+<dt id="term-41">準結晶<a class="headerlink" href="#term-41" title="Link to this term"></a></dt><dd><p>周期的ではないが、原子の配置に長距離の秩序を持ち、鋭い回折像を示す物質（quasicrystal）。結晶では許されない 5 回対称などの回折像を示す。</p>
+</dd>
+<dt id="term-42">準同型<a class="headerlink" href="#term-42" title="Link to this term"></a></dt><dd><p>群 <span class="math notranslate nohighlight">\(G\)</span> から群 <span class="math notranslate nohighlight">\(H\)</span> への写像 <span class="math notranslate nohighlight">\(f\)</span> で、<span class="math notranslate nohighlight">\(f(ab) = f(a)f(b)\)</span> を満たすもの（homomorphism）。</p>
+</dd>
+<dt id="term-43">準同型定理<a class="headerlink" href="#term-43" title="Link to this term"></a></dt><dd><p>準同型 <span class="math notranslate nohighlight">\(f\colon G \to H\)</span> について <span class="math notranslate nohighlight">\(G/\Ker f \cong \Img f\)</span> が成り立つという定理（first isomorphism theorem）。</p>
+</dd>
+<dt id="term-44">商群<a class="headerlink" href="#term-44" title="Link to this term"></a></dt><dd><p>群 <span class="math notranslate nohighlight">\(G\)</span> を正規部分群 <span class="math notranslate nohighlight">\(N\)</span> で割った、剰余類 <span class="math notranslate nohighlight">\(gN\)</span> 全体がなす群（quotient group、剰余群）。<span class="math notranslate nohighlight">\(G/N\)</span> と書く。</p>
+</dd>
+<dt id="term-45">剰余類<a class="headerlink" href="#term-45" title="Link to this term"></a></dt><dd><p>群 <span class="math notranslate nohighlight">\(G\)</span> の部分群 <span class="math notranslate nohighlight">\(H\)</span> と元 <span class="math notranslate nohighlight">\(g\)</span> に対する集合 <span class="math notranslate nohighlight">\(gH = \{gh \mid h \in H\}\)</span> （左剰余類、coset）。</p>
+</dd>
+<dt id="term-46">正規部分群<a class="headerlink" href="#term-46" title="Link to this term"></a></dt><dd><p>任意の <span class="math notranslate nohighlight">\(g \in G\)</span> について <span class="math notranslate nohighlight">\(gNg^{-1} = N\)</span> を満たす部分群 <span class="math notranslate nohighlight">\(N\)</span> （normal subgroup）。</p>
+</dd>
+<dt id="term-47">生成元<a class="headerlink" href="#term-47" title="Link to this term"></a></dt><dd><p>群のすべての元を、それらの元と逆元の積で表せるような元の集まり（generators）。</p>
+</dd>
+<dt id="term-48">正則タイリング<a class="headerlink" href="#term-48" title="Link to this term"></a></dt><dd><p>1 種類の正多角形を辺どうしで合わせて並べたタイリング（regular tiling）。平面では正三角形・正方形・正六角形の 3 種類だけである。</p>
+</dd>
+<dt id="term-49">正多面体<a class="headerlink" href="#term-49" title="Link to this term"></a></dt><dd><p>すべての面が合同な正多角形で、すべての頂点に同じ数の面が集まる凸多面体（regular polyhedron、プラトン立体）。正四面体・正六面体（立方体）・正八面体・正十二面体・正二十面体の 5 種類だけである。</p>
+</dd>
+<dt id="term-50">双曲平面<a class="headerlink" href="#term-50" title="Link to this term"></a></dt><dd><p>曲率が一定の負の値をとる平面（hyperbolic plane）。三角形の内角の和が <span class="math notranslate nohighlight">\(\pi\)</span> より小さい。本書ではポアンカレ円板で表す。</p>
+</dd>
+<dt id="term-51">双対<a class="headerlink" href="#term-51" title="Link to this term"></a></dt><dd><p>タイリングの各タイルの中心に点を置き、隣り合うタイルの点どうしを結んで得られる新しいタイリング（dual tiling）。<span class="math notranslate nohighlight">\(\{p, q\}\)</span> の双対は <span class="math notranslate nohighlight">\(\{q, p\}\)</span> である。</p>
+</dd>
+<dt id="term-52">測地線<a class="headerlink" href="#term-52" title="Link to this term"></a></dt><dd><p>曲面や双曲平面の上で、2 点を結ぶ最短の曲線（geodesic）。その空間での「直線」にあたる。</p>
+</dd>
+<dt id="term-53">対称群<a class="headerlink" href="#term-53" title="Link to this term"></a></dt><dd><p><span class="math notranslate nohighlight">\(n\)</span> 個の文字の置換全体がなす群（symmetric group）。<span class="math notranslate nohighlight">\(S_n\)</span> と書き、位数は <span class="math notranslate nohighlight">\(n!\)</span> である。図形の「対称変換群」とは別のものなので注意する。</p>
+</dd>
+<dt id="term-54">対称性<a class="headerlink" href="#term-54" title="Link to this term"></a></dt><dd><p>図形や模様、法則などが、ある変換を施しても変わらない性質（symmetry）。</p>
+</dd>
+<dt id="term-55">対称性の破れ<a class="headerlink" href="#term-55" title="Link to this term"></a></dt><dd><p>対称な法則や条件のもとで、それより対称性の低い状態が現れること（symmetry breaking）。</p>
+</dd>
+<dt id="term-56">対称変換<a class="headerlink" href="#term-56" title="Link to this term"></a></dt><dd><p>図形をそれ自身に重ねる等長変換（symmetry）。</p>
+</dd>
+<dt id="term-57">対称変換群<a class="headerlink" href="#term-57" title="Link to this term"></a></dt><dd><p>図形のすべての対称変換がなす群（symmetry group）。図形 <span class="math notranslate nohighlight">\(F\)</span> の対称変換群を <span class="math notranslate nohighlight">\(\operatorname{Sym}(F)\)</span> と書く。</p>
+</dd>
+<dt id="term-58">タイリング<a class="headerlink" href="#term-58" title="Link to this term"></a></dt><dd><p>平面などを、図形（タイル）で、すき間も重なりもなく覆うこと（tiling、平面充填、テセレーション）。</p>
+</dd>
+<dt id="term-59">単位元<a class="headerlink" href="#term-59" title="Link to this term"></a></dt><dd><p>任意の元 <span class="math notranslate nohighlight">\(g\)</span> について <span class="math notranslate nohighlight">\(eg = ge = g\)</span> を満たす群の元 <span class="math notranslate nohighlight">\(e\)</span> （identity element）。</p>
+</dd>
+<dt id="term-60">置換<a class="headerlink" href="#term-60" title="Link to this term"></a></dt><dd><p>有限集合からそれ自身への全単射（permutation）。</p>
+</dd>
+<dt id="term-61">置換規則<a class="headerlink" href="#term-61" title="Link to this term"></a></dt><dd><p>タイルを、相似な小さいタイルの組み合わせに分割する規則（substitution rule、インフレーション規則）。分割と拡大を繰り返すと非周期タイリングが得られる。</p>
+</dd>
+<dt id="term-62">置換群<a class="headerlink" href="#term-62" title="Link to this term"></a></dt><dd><p>置換を元とし、置換の合成を積とする群（permutation group）。対称群 <span class="math notranslate nohighlight">\(S_n\)</span> の部分群である。</p>
+</dd>
+<dt id="term-63">頂点配置<a class="headerlink" href="#term-63" title="Link to this term"></a></dt><dd><p>タイリングの頂点のまわりに集まる正多角形の辺の数を、順に並べた記法（vertex configuration）。例えば 3.6.3.6 は、正三角形と正六角形が交互に集まる頂点を表す。</p>
+</dd>
+<dt id="term-64">点群<a class="headerlink" href="#term-64" title="Link to this term"></a></dt><dd><p>1 点を固定する対称変換だけからなる群（point group）。平面ではロゼット群と同じものである。</p>
+</dd>
+<dt id="term-65">同型<a class="headerlink" href="#term-65" title="Link to this term"></a></dt><dd><p>全単射である準同型（isomorphism）。同型な群は、元の名前が違うだけで同じ構造を持つ。<span class="math notranslate nohighlight">\(G \cong H\)</span> と書く。</p>
+</dd>
+<dt id="term-66">同次座標<a class="headerlink" href="#term-66" title="Link to this term"></a></dt><dd><p>平面の点 <span class="math notranslate nohighlight">\((x, y)\)</span> を 3 つの成分 <span class="math notranslate nohighlight">\((x, y, 1)\)</span> で表す方法（homogeneous coordinates）。平行移動を含む等長変換を 3 行 3 列の行列の積で表せる。</p>
+</dd>
+<dt id="term-67">等長変換<a class="headerlink" href="#term-67" title="Link to this term"></a></dt><dd><p>2 点間の距離を変えない、平面からそれ自身への変換（isometry、合同変換）。平面の等長変換は、平行移動・回転・鏡映・映進（と恒等変換）に限られる。</p>
+</dd>
+<dt id="term-68">二面体群<a class="headerlink" href="#term-68" title="Link to this term"></a></dt><dd><p>正 <span class="math notranslate nohighlight">\(n\)</span> 角形の対称変換群（dihedral group）。<span class="math notranslate nohighlight">\(n\)</span> 個の回転と <span class="math notranslate nohighlight">\(n\)</span> 個の鏡映からなり、位数は <span class="math notranslate nohighlight">\(2n\)</span> である。本書では <span class="math notranslate nohighlight">\(D_n\)</span> と書く。</p>
+</dd>
+<dt id="term-69">ネーターの定理<a class="headerlink" href="#term-69" title="Link to this term"></a></dt><dd><p>物理法則が連続的な対称性を持つと、それに対応する保存量が存在するという定理（Noether's theorem）。</p>
+</dd>
+<dt id="term-70">バーンサイドの補題<a class="headerlink" href="#term-70" title="Link to this term"></a></dt><dd><p>有限群 <span class="math notranslate nohighlight">\(G\)</span> が有限集合 <span class="math notranslate nohighlight">\(X\)</span> に作用するとき、軌道の数は <span class="math notranslate nohighlight">\(\frac{1}{|G|}\sum_{g \in G} |\Fix(g)|\)</span> に等しいという定理（Burnside's lemma）。<span class="math notranslate nohighlight">\(\Fix(g)\)</span> は <span class="math notranslate nohighlight">\(g\)</span> で動かない <span class="math notranslate nohighlight">\(X\)</span> の元全体である。</p>
+</dd>
+<dt id="term-71">非周期タイリング<a class="headerlink" href="#term-71" title="Link to this term"></a></dt><dd><p>平行移動で自分自身に重なることがない（周期を持たない）タイリング（non-periodic tiling）。</p>
+</dd>
+<dt id="term-72">非周期的なタイルの集合<a class="headerlink" href="#term-72" title="Link to this term"></a></dt><dd><p>平面をタイリングでき、しかも作れるタイリングがすべて非周期タイリングになるタイルの集合（aperiodic set of tiles）。ペンローズのタイル（2 種類）が代表例である。</p>
+</dd>
+<dt id="term-73">符号付き距離<a class="headerlink" href="#term-73" title="Link to this term"></a></dt><dd><p>点から図形の境界までの距離に、図形の内側なら負、外側なら正の符号を付けたもの（signed distance）。シェーダーで図形を描くときに使う。</p>
+</dd>
+<dt id="term-74">部分群<a class="headerlink" href="#term-74" title="Link to this term"></a></dt><dd><p>群 <span class="math notranslate nohighlight">\(G\)</span> の部分集合で、<span class="math notranslate nohighlight">\(G\)</span> と同じ演算で群になるもの（subgroup）。</p>
+</dd>
+<dt id="term-75">フラグメントシェーダー<a class="headerlink" href="#term-75" title="Link to this term"></a></dt><dd><p>描画する画素ごとに実行され、その画素の色を決めるシェーダー（fragment shader）。</p>
+</dd>
+<dt id="term-76">ブラベー格子<a class="headerlink" href="#term-76" title="Link to this term"></a></dt><dd><p>格子を、その対称性によって分類したもの（Bravais lattice）。平面では、斜方格子・長方格子・面心長方格子・正方格子・六方格子の 5 種類がある。</p>
+</dd>
+<dt id="term-77">フリーズ群<a class="headerlink" href="#term-77" title="Link to this term"></a></dt><dd><p>1 方向の平行移動を含み、その方向の直線（帯）を保つ模様の対称変換群（frieze group、帯群）。幾何学的に同じもの（座標の取り方を変えると一致するもの）を同じとみなすと 7 種類ある。群としての同型だけで分類すると 4 種類になる。</p>
+</dd>
+<dt id="term-78">平行移動<a class="headerlink" href="#term-78" title="Link to this term"></a></dt><dd><p>平面のすべての点を、同じ向きに同じ距離だけ動かす等長変換（translation）。</p>
+</dd>
+<dt id="term-79">辺どうしで合わせたタイリング<a class="headerlink" href="#term-79" title="Link to this term"></a></dt><dd><p>隣り合うタイルが辺全体を共有し、どのタイルの頂点もほかのタイルの辺の途中にないタイリング（edge-to-edge tiling）。</p>
+</dd>
+<dt id="term-80">ペンローズタイリング<a class="headerlink" href="#term-80" title="Link to this term"></a></dt><dd><p>ペンローズが考案した、2 種類のタイル（カイトとダート、または 2 種類の菱形）による非周期タイリング（Penrose tiling）。</p>
+</dd>
+<dt id="term-81">ポアンカレ円板<a class="headerlink" href="#term-81" title="Link to this term"></a></dt><dd><p>双曲平面を単位円板の内部で表すモデル（Poincaré disk）。双曲平面の直線（測地線）は、境界の円に直交する円弧または直径で表される。</p>
+</dd>
+<dt id="term-82">ポリアの数え上げ定理<a class="headerlink" href="#term-82" title="Link to this term"></a></dt><dd><p>バーンサイドの補題を拡張し、対称性で同じとみなせる塗り分けを、色ごとの個数まで含めて数える定理（Pólya enumeration theorem）。</p>
+</dd>
+<dt id="term-83">マッチング規則<a class="headerlink" href="#term-83" title="Link to this term"></a></dt><dd><p>タイルの辺に印を付け、隣り合うタイルの印が一致するようにしか並べてはいけないという規則（matching rule）。ペンローズのタイルでは、この規則によって周期的な並べ方が禁止される。</p>
+</dd>
+<dt id="term-84">向きを保つ変換<a class="headerlink" href="#term-84" title="Link to this term"></a></dt><dd><p>図形の向き（時計回り・反時計回り）を変えない等長変換（orientation-preserving）。平行移動と回転である。鏡映と映進は向きを反転する。</p>
+</dd>
+<dt id="term-85">メビウス変換<a class="headerlink" href="#term-85" title="Link to this term"></a></dt><dd><p>複素数 <span class="math notranslate nohighlight">\(z\)</span> を <span class="math notranslate nohighlight">\((az + b)/(cz + d)\)</span> （<span class="math notranslate nohighlight">\(ad - bc \neq 0\)</span>）に移す変換（Möbius transformation、一次分数変換）。円を円（または直線）に移す。</p>
+</dd>
+<dt id="term-86">ラグランジュの定理<a class="headerlink" href="#term-86" title="Link to this term"></a></dt><dd><p>有限群 <span class="math notranslate nohighlight">\(G\)</span> の部分群 <span class="math notranslate nohighlight">\(H\)</span> の位数は <span class="math notranslate nohighlight">\(G\)</span> の位数の約数である、という定理（Lagrange's theorem）。</p>
+</dd>
+<dt id="term-87">レオナルドの定理<a class="headerlink" href="#term-87" title="Link to this term"></a></dt><dd><p>平面の等長変換からなる有限群は、ある点のまわりの巡回群 <span class="math notranslate nohighlight">\(C_n\)</span> か二面体群 <span class="math notranslate nohighlight">\(D_n\)</span> のどちらかであるという定理（Leonardo's theorem）。</p>
+</dd>
+<dt id="term-88">ロゼット群<a class="headerlink" href="#term-88" title="Link to this term"></a></dt><dd><p>平面の有限な対称変換群（rosette group）。巡回群 <span class="math notranslate nohighlight">\(C_n\)</span> か二面体群 <span class="math notranslate nohighlight">\(D_n\)</span> のどちらかである。</p>
+</dd>
+</dl>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_b_wallpaper_table.html" class="btn btn-neutral float-left" title="付録 B 壁紙群一覧表" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_d_references.html" class="btn btn-neutral float-right" title="付録 D 参考文献" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

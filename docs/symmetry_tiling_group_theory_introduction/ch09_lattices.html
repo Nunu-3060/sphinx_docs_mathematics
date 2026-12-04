@@ -1,0 +1,320 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 9 章 格子と結晶学的制限 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 10 章 壁紙群" href="ch10_wallpaper_groups.html" />
+    <link rel="prev" title="第 8 章 フリーズ群" href="ch08_frieze_groups.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 9 章 格子と結晶学的制限</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-lattice">格子と基本平行四辺形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-symmetry">周期模様と格子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-restriction">結晶学的制限定理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">トレースによる証明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">図による証明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch09-bravais">平面のブラベー格子 5 種類</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 9 章 格子と結晶学的制限</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch09">
+<span id="id1"></span><h1>第 9 章 格子と結晶学的制限<a class="headerlink" href="#ch09" title="Link to this heading"></a></h1>
+<p>平面の周期模様は、2 つの独立な方向の平行移動で自分自身に重なる。その平行移動のベクトル全体は<a class="reference internal" href="appendix_c_glossary.html#term-28"><span class="xref std std-term">格子</span></a>と呼ばれる規則正しい点の集まりをなす。格子は模様の「骨組み」であり、模様が持てる回転を強く制限する。この章では、格子と<a class="reference internal" href="appendix_c_glossary.html#term-14"><span class="xref std std-term">基本平行四辺形</span></a>を定義し、周期模様の回転は 2 回・3 回・4 回・6 回に限られるという<a class="reference internal" href="appendix_c_glossary.html#term-27"><span class="xref std std-term">結晶学的制限定理</span></a>を 2 通りの方法で示す。最後に、格子をその対称性で分類した 5 種類の<a class="reference internal" href="appendix_c_glossary.html#term-76"><span class="xref std std-term">ブラベー格子</span></a>を紹介する。これらは<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>の壁紙群の分類の土台になる。</p>
+<section id="ch09-lattice">
+<span id="id2"></span><h2>格子と基本平行四辺形<a class="headerlink" href="#ch09-lattice" title="Link to this heading"></a></h2>
+<p>平面の 2 つのベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> が平行でない（一次独立である）とき、整数係数の組み合わせ全体</p>
+<div class="math notranslate nohighlight">
+\[L = \{ m\mathbf{a} + n\mathbf{b} \mid m, n \in \ZZ \}\]</div>
+<p>を、<span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> を<strong>基本ベクトル</strong>とする格子という。<span class="math notranslate nohighlight">\(L\)</span> の元を格子点ともいう。<span class="math notranslate nohighlight">\(L\)</span> はベクトルの和について群になり、<span class="math notranslate nohighlight">\(\ZZ \times \ZZ\)</span> と同型である。<span class="math notranslate nohighlight">\(\mathbf{a}\)</span> と <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> が張る平行四辺形を基本平行四辺形（単位胞）という。基本平行四辺形を格子点ごとに平行移動して並べると、平面がすき間なく重なりなく埋まる。</p>
+<p>同じ格子に対して、基本ベクトルの選び方は無数にある（<a class="reference internal" href="#fig-ch09-lattice-bases"><span class="std std-numref">図 22</span></a>）。<span class="math notranslate nohighlight">\(\mathbf{a}' = p\mathbf{a} + q\mathbf{b}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}' = r\mathbf{a} + s\mathbf{b}\)</span> （<span class="math notranslate nohighlight">\(p, q, r, s\)</span> は整数）が同じ格子の基本ベクトルになる条件は、</p>
+<div class="math notranslate nohighlight">
+\[ps - qr = \pm 1\]</div>
+<p>である。<span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> を <span class="math notranslate nohighlight">\(\mathbf{a}'\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}'\)</span> で表し直すときの係数も整数でなければならず、逆行列が整数行列になるのは行列式が <span class="math notranslate nohighlight">\(\pm 1\)</span> のときに限られるからである。基本平行四辺形の面積は <span class="math notranslate nohighlight">\(|\det(\mathbf{a}, \mathbf{b})|\)</span> の <span class="math notranslate nohighlight">\(|ps - qr|\)</span> 倍になるので、基本ベクトルの選び方によらず一定である。</p>
+<figure class="align-default" id="fig-ch09-lattice-bases">
+<a class="reference internal image-reference" href="_images/ch09_lattice_bases.svg"><img alt="_images/ch09_lattice_bases.svg" src="_images/ch09_lattice_bases.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 22 </span><span class="caption-text">同じ格子の基本ベクトルの選び方。左の 3 つは面積の等しい基本平行四辺形を張る。右端の <span class="math notranslate nohighlight">\(2\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> は面積が 2 倍で、格子点 <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> を整数係数で表せないので基本ベクトルではない</span><a class="headerlink" href="#fig-ch09-lattice-bases" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch09-symmetry">
+<span id="id3"></span><h2>周期模様と格子<a class="headerlink" href="#ch09-symmetry" title="Link to this heading"></a></h2>
+<p>平面の模様の対称変換群 <span class="math notranslate nohighlight">\(G\)</span> が、平行でない 2 つの平行移動を含み、しかも長さがいくらでも短い平行移動は含まない（離散的である）とする。このとき、<span class="math notranslate nohighlight">\(G\)</span> に含まれる平行移動のベクトル全体は格子 <span class="math notranslate nohighlight">\(L\)</span> をなす。これが<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>で扱う<a class="reference internal" href="appendix_c_glossary.html#term-10"><span class="xref std std-term">壁紙群</span></a>である。</p>
+<p><span class="math notranslate nohighlight">\(G\)</span> の元 <span class="math notranslate nohighlight">\(g(\mathbf{x}) = A\mathbf{x} + \mathbf{c}\)</span> （<span class="math notranslate nohighlight">\(A\)</span> は 2 行 2 列の直交行列）の線形部分 <span class="math notranslate nohighlight">\(A\)</span> は、格子 <span class="math notranslate nohighlight">\(L\)</span> を <span class="math notranslate nohighlight">\(L\)</span> 自身に移す。実際、ベクトル <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> だけの平行移動を <span class="math notranslate nohighlight">\(t_{\mathbf{v}}\)</span> と書くと、</p>
+<div class="math notranslate nohighlight">
+\[g \circ t_{\mathbf{v}} \circ g^{-1} = t_{A\mathbf{v}}\]</div>
+<p>が成り立つ。左辺は <span class="math notranslate nohighlight">\(G\)</span> の元なので、<span class="math notranslate nohighlight">\(\mathbf{v} \in L\)</span> ならば <span class="math notranslate nohighlight">\(A\mathbf{v} \in L\)</span> である。線形部分 <span class="math notranslate nohighlight">\(A\)</span> の全体は、原点を固定する回転と鏡映の有限群、つまり<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>（<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>）になる。有限になるのは、<span class="math notranslate nohighlight">\(A\)</span> が基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> の行き先で決まり、その行き先は長さを保つので「同じ長さの格子のベクトル」（有限個しかない）に限られるからである。これを壁紙群 <span class="math notranslate nohighlight">\(G\)</span> の点群という。</p>
+<p>したがって、壁紙群の点群は「格子を保つ点群」でなければならない。どんな格子も、原点のまわりの 2 回回転 <span class="math notranslate nohighlight">\(\mathbf{x} \mapsto -\mathbf{x}\)</span> では保たれる。一方、格子を保つ回転はそれほど多くない。これを示すのが次の定理である。</p>
+</section>
+<section id="ch09-restriction">
+<span id="id4"></span><h2>結晶学的制限定理<a class="headerlink" href="#ch09-restriction" title="Link to this heading"></a></h2>
+<p><strong>結晶学的制限定理</strong>：平面の格子を保つ回転は、1 回（恒等変換）・2 回・3 回・4 回・6 回回転に限られる。したがって、壁紙群に含まれる回転も、この 4 種類（と恒等変換）に限られる。</p>
+<p>ここで「<span class="math notranslate nohighlight">\(n\)</span> 回回転」は、角度 <span class="math notranslate nohighlight">\(2\pi / n\)</span> （360°/<span class="math notranslate nohighlight">\(n\)</span>）の回転を表す。5 回回転や 7 回以上の回転を持つ周期模様は存在しない。</p>
+<section id="id5">
+<h3>トレースによる証明<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転 <span class="math notranslate nohighlight">\(A\)</span> が格子 <span class="math notranslate nohighlight">\(L\)</span> を保つとする。<span class="math notranslate nohighlight">\(A\mathbf{a}\)</span> と <span class="math notranslate nohighlight">\(A\mathbf{b}\)</span> は格子点なので、整数 <span class="math notranslate nohighlight">\(p, q, r, s\)</span> を使って <span class="math notranslate nohighlight">\(A\mathbf{a} = p\mathbf{a} + q\mathbf{b}\)</span>、<span class="math notranslate nohighlight">\(A\mathbf{b} = r\mathbf{a} + s\mathbf{b}\)</span> と書ける。つまり、基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> を基底とすると、<span class="math notranslate nohighlight">\(A\)</span> は整数を成分とする行列</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} p &amp; r \\ q &amp; s \end{pmatrix}\end{split}\]</div>
+<p>で表される。行列のトレース（対角成分の和）は基底の取り方によらないので、通常の座標での回転行列のトレースと等しい。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}p + s = \tr \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix} = 2\cos\theta\end{split}\]</div>
+<p>左辺は整数なので、<span class="math notranslate nohighlight">\(2\cos\theta\)</span> は <span class="math notranslate nohighlight">\(-2 \le 2\cos\theta \le 2\)</span> を満たす整数 <span class="math notranslate nohighlight">\(-2, -1, 0, 1, 2\)</span> のどれかである。これに対応する回転は、それぞれ 2 回・3 回・4 回・6 回・1 回回転である。</p>
+<p>サンプル <code class="docutils literal notranslate"><span class="pre">ch09_restriction.py</span></code> で、<span class="math notranslate nohighlight">\(n = 1, \dots, 12\)</span> について <span class="math notranslate nohighlight">\(2\cos(2\pi/n)\)</span> を計算すると、整数になるのは <span class="math notranslate nohighlight">\(n = 1, 2, 3, 4, 6\)</span> だけであることが確かめられる。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;n = 1〜12 について、n 回回転の行列のトレース 2 cos(2π/n) と、それが整数かを表示する.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; n   2cos(2π/n)  整数か&quot;</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
+<span class="linenos">5</span>        <span class="n">trace</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">6</span>        <span class="n">is_integer</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">trace</span> <span class="o">-</span> <span class="nb">round</span><span class="p">(</span><span class="n">trace</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+<span class="linenos">7</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">trace</span><span class="si">:</span><span class="s2">+10.6f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">&#39;はい&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">is_integer</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;いいえ&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>実行結果は次のとおりである。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> n   2cos(2π/n)  整数か
+ 1   +2.000000  はい
+ 2   -2.000000  はい
+ 3   -1.000000  はい
+ 4   +0.000000  はい
+ 5   +0.618034  いいえ
+ 6   +1.000000  はい
+ 7   +1.246980  いいえ
+ 8   +1.414214  いいえ
+ 9   +1.532089  いいえ
+10   +1.618034  いいえ
+11   +1.682507  いいえ
+12   +1.732051  いいえ
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>図による証明<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>もう 1 つの証明は、格子点の間の距離に注目する。格子 <span class="math notranslate nohighlight">\(L\)</span> を保つ <span class="math notranslate nohighlight">\(n\)</span> 回回転があれば、どの格子点を中心とする <span class="math notranslate nohighlight">\(n\)</span> 回回転も <span class="math notranslate nohighlight">\(L\)</span> を保つ（格子の平行移動と合成すればよい）。</p>
+<p>距離が最小になる 2 つの格子点を <span class="math notranslate nohighlight">\(A\)</span>、<span class="math notranslate nohighlight">\(B\)</span> とし、その距離を <span class="math notranslate nohighlight">\(d\)</span> とする。<span class="math notranslate nohighlight">\(B\)</span> を <span class="math notranslate nohighlight">\(A\)</span> のまわりに <span class="math notranslate nohighlight">\(2\pi/n\)</span> だけ回転した点を <span class="math notranslate nohighlight">\(B'\)</span>、<span class="math notranslate nohighlight">\(A\)</span> を <span class="math notranslate nohighlight">\(B\)</span> のまわりに <span class="math notranslate nohighlight">\(-2\pi/n\)</span> だけ回転した点を <span class="math notranslate nohighlight">\(A'\)</span> とすると、<span class="math notranslate nohighlight">\(A'\)</span>、<span class="math notranslate nohighlight">\(B'\)</span> も格子点である。<span class="math notranslate nohighlight">\(A'B'\)</span> は <span class="math notranslate nohighlight">\(AB\)</span> に平行で、その長さは</p>
+<div class="math notranslate nohighlight">
+\[|A'B'| = d\,|1 - 2\cos(2\pi/n)|\]</div>
+<p>である（<a class="reference internal" href="#fig-ch09-restriction"><span class="std std-numref">図 23</span></a>）。<span class="math notranslate nohighlight">\(n = 5\)</span> では <span class="math notranslate nohighlight">\(|A'B'| \approx 0.382d\)</span>、<span class="math notranslate nohighlight">\(n \ge 7\)</span> では <span class="math notranslate nohighlight">\(\cos(2\pi/n) &gt; 1/2\)</span> から <span class="math notranslate nohighlight">\(0 &lt; |A'B'| &lt; d\)</span> となる。どちらの場合も、<span class="math notranslate nohighlight">\(d\)</span> より近い 2 つの格子点が現れ、<span class="math notranslate nohighlight">\(d\)</span> が最小であることに矛盾する。<span class="math notranslate nohighlight">\(n = 6\)</span> では <span class="math notranslate nohighlight">\(A' = B'\)</span> となり矛盾は生じない。<span class="math notranslate nohighlight">\(n = 2, 3, 4\)</span> では <span class="math notranslate nohighlight">\(|A'B'| \ge d\)</span> である。</p>
+<figure class="align-default" id="fig-ch09-restriction">
+<a class="reference internal image-reference" href="_images/ch09_restriction.svg"><img alt="_images/ch09_restriction.svg" src="_images/ch09_restriction.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 23 </span><span class="caption-text">最も近い格子点 <span class="math notranslate nohighlight">\(A\)</span>、<span class="math notranslate nohighlight">\(B\)</span> を互いのまわりに回転させて得られる格子点 <span class="math notranslate nohighlight">\(B'\)</span>、<span class="math notranslate nohighlight">\(A'\)</span>。<span class="math notranslate nohighlight">\(n = 5\)</span> と <span class="math notranslate nohighlight">\(n = 8\)</span> では <span class="math notranslate nohighlight">\(AB\)</span> より短い <span class="math notranslate nohighlight">\(A'B'\)</span> ができて矛盾する</span><a class="headerlink" href="#fig-ch09-restriction" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>5 回対称は周期模様では許されないが、周期を持たない模様なら 5 回対称に近い秩序を持てる。ペンローズタイリングや、1982 年に発見された準結晶がその例である（<a class="reference internal" href="ch13_aperiodic_tilings.html#ch13"><span class="std std-ref">第 13 章</span></a>、<a class="reference internal" href="appendix_d_references.html#shechtman1984" id="id7"><span>[Shechtman1984]</span></a>）。</p>
+</section>
+</section>
+<section id="ch09-bravais">
+<span id="id8"></span><h2>平面のブラベー格子 5 種類<a class="headerlink" href="#ch09-bravais" title="Link to this heading"></a></h2>
+<p>格子を、それ自身を保つ等長変換の群（格子の対称性）で分類すると、平面では 5 種類になる。これを平面のブラベー格子という（<a class="reference internal" href="#table-ch09-bravais"><span class="std std-numref">表 10</span></a>、<a class="reference internal" href="#fig-ch09-bravais"><span class="std std-numref">図 24</span></a>）。格子の対称性は、格子点に円を置いた模様の壁紙群と考えればよい。</p>
+<table class="docutils align-default" id="table-ch09-bravais">
+<caption><span class="caption-number">表 10 </span><span class="caption-text">平面のブラベー格子</span><a class="headerlink" href="#table-ch09-bravais" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>基本ベクトルの条件</p></th>
+<th class="head"><p>格子の対称性（壁紙群）</p></th>
+<th class="head"><p>格子の点群</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>斜方格子</p></td>
+<td><p>特別な条件なし（ほかの 4 種類のどの条件を満たす基本ベクトルも選べない）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(C_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>長方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \perp \mathbf{b}\)</span>、<span class="math notranslate nohighlight">\(|\mathbf{a}| \ne |\mathbf{b}|\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pmm</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(D_2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>面心長方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(|\mathbf{a}| = |\mathbf{b}|\)</span>、なす角は 90° でも 60°・120° でもない（基本平行四辺形が菱形）。長方形の中心にも格子点がある格子と同じ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmm</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(D_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>正方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{a} \perp \mathbf{b}\)</span>、<span class="math notranslate nohighlight">\(|\mathbf{a}| = |\mathbf{b}|\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p4m</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(D_4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>六方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(|\mathbf{a}| = |\mathbf{b}|\)</span>、なす角が 120° （または 60°）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p6m</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(D_6\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="fig-ch09-bravais">
+<a class="reference internal image-reference" href="_images/ch09_bravais.svg"><img alt="_images/ch09_bravais.svg" src="_images/ch09_bravais.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 24 </span><span class="caption-text">平面のブラベー格子 5 種類。青は基本平行四辺形（面心長方格子では長方形の単位胞と、緑の菱形の基本平行四辺形）。朱の実線は鏡映の軸、青の破線は映進の軸、黒の記号は回転の中心（菱形：2 回、三角形：3 回、正方形：4 回、六角形：6 回）</span><a class="headerlink" href="#fig-ch09-bravais" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>面心長方格子は、菱形の基本平行四辺形で表すこともできるし、長方形の単位胞の中心にも格子点を加えたものとして表すこともできる。結晶学では、対称性が見やすい後者の長方形を単位胞に使うことが多い。国際記法で <code class="docutils literal notranslate"><span class="pre">c</span></code> （centered）が付く壁紙群（<code class="docutils literal notranslate"><span class="pre">cm</span></code>、<code class="docutils literal notranslate"><span class="pre">cmm</span></code>）は、この格子を持つ。</p>
+<p>壁紙群の点群は、その格子の点群の部分群でなければならない。例えば 4 回回転を持つ壁紙群の格子は正方格子に、3 回または 6 回回転を持つ壁紙群の格子は六方格子に限られる。第 10 章では、この制約のもとで 17 種類の壁紙群を見ていく。</p>
+</section>
+<section id="id9">
+<h2>まとめ<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>2 つの一次独立なベクトルの整数係数の組み合わせ全体を格子という。基本ベクトルの選び方は無数にあるが、基本平行四辺形の面積は一定である。</p></li>
+<li><p>壁紙群の平行移動のベクトル全体は格子をなし、壁紙群の点群は格子を保つ。</p></li>
+<li><p>格子を保つ回転は 1 回・2 回・3 回・4 回・6 回回転に限られる（結晶学的制限定理）。トレースが整数になることから、または最短の格子点の組から示せる。</p></li>
+<li><p>格子を対称性で分類すると、斜方格子・長方格子・面心長方格子・正方格子・六方格子の 5 種類（ブラベー格子）になる。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch08_frieze_groups.html" class="btn btn-neutral float-left" title="第 8 章 フリーズ群" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch10_wallpaper_groups.html" class="btn btn-neutral float-right" title="第 10 章 壁紙群" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

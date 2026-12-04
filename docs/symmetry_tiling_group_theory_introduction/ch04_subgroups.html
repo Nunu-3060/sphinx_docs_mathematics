@@ -1,0 +1,370 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 4 章 部分群と生成元 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 5 章 準同型と商群" href="ch05_homomorphisms.html" />
+    <link rel="prev" title="第 3 章 群の定義と例" href="ch03_groups.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 4 章 部分群と生成元</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">部分群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">生成元と群の表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-cayley">ケーリーグラフ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-subgroups">正方形の対称変換群の部分群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch04-lagrange">剰余類とラグランジュの定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 4 章 部分群と生成元</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch04">
+<span id="id1"></span><h1>第 4 章 部分群と生成元<a class="headerlink" href="#ch04" title="Link to this heading"></a></h1>
+<p>群の中には、それ自身が群になっている小さな集まりがある。例えば正方形の対称変換群 <span class="math notranslate nohighlight">\(D_4\)</span> の 8 つの元のうち、4 つの回転だけを集めても群になる。この章では、このような<a class="reference internal" href="appendix_c_glossary.html#term-74"><span class="xref std std-term">部分群</span></a>と、群を少数の元から組み立てる<a class="reference internal" href="appendix_c_glossary.html#term-47"><span class="xref std std-term">生成元</span></a>の考え方を学ぶ。生成元と関係式で群を表す方法（<a class="reference internal" href="appendix_c_glossary.html#term-22"><span class="xref std std-term">群の表示</span></a>）と、群の構造を図にする<a class="reference internal" href="appendix_c_glossary.html#term-23"><span class="xref std std-term">ケーリーグラフ</span></a>を紹介し、最後に部分群の位数についての基本的な定理である<a class="reference internal" href="appendix_c_glossary.html#term-86"><span class="xref std std-term">ラグランジュの定理</span></a>を説明する。</p>
+<p>本章では<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>と同じく、<span class="math notranslate nohighlight">\(D_4\)</span> の元を 90° の回転 <span class="math notranslate nohighlight">\(r\)</span> と <span class="math notranslate nohighlight">\(x\)</span> 軸に関する鏡映 <span class="math notranslate nohighlight">\(s\)</span> を使って <span class="math notranslate nohighlight">\(e, r, r^2, r^3, s, rs, r^2s, r^3s\)</span> と書く。積 <span class="math notranslate nohighlight">\(gh\)</span> は合成 <span class="math notranslate nohighlight">\(g \circ h\)</span> （<span class="math notranslate nohighlight">\(h\)</span> を先に作用させる）である。<span class="math notranslate nohighlight">\(r^k s\)</span> は、<span class="math notranslate nohighlight">\(x\)</span> 軸と角度 <span class="math notranslate nohighlight">\(45^\circ \times k\)</span> をなす直線に関する鏡映になる。</p>
+<section id="id2">
+<h2>部分群<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> の部分集合 <span class="math notranslate nohighlight">\(H\)</span> が、<span class="math notranslate nohighlight">\(G\)</span> と同じ積について群になっているとき、<span class="math notranslate nohighlight">\(H\)</span> を <span class="math notranslate nohighlight">\(G\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-74"><span class="xref std std-term">部分群</span></a>といい、<span class="math notranslate nohighlight">\(H \le G\)</span> と書く。<span class="math notranslate nohighlight">\(H\)</span> が部分群であるためには、次の 3 つが成り立てばよい（結合法則は <span class="math notranslate nohighlight">\(G\)</span> で成り立っているので、<span class="math notranslate nohighlight">\(H\)</span> でも自動的に成り立つ）。</p>
+<ul class="simple">
+<li><p>積について閉じている：<span class="math notranslate nohighlight">\(a, b \in H\)</span> ならば <span class="math notranslate nohighlight">\(ab \in H\)</span></p></li>
+<li><p>単位元を含む：<span class="math notranslate nohighlight">\(e \in H\)</span></p></li>
+<li><p>逆元について閉じている：<span class="math notranslate nohighlight">\(a \in H\)</span> ならば <span class="math notranslate nohighlight">\(a^{-1} \in H\)</span></p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(G\)</span> が有限群なら、<span class="math notranslate nohighlight">\(H\)</span> が空でない限り、1 つ目の条件だけで十分である。<span class="math notranslate nohighlight">\(a \in H\)</span> の累乗 <span class="math notranslate nohighlight">\(a, a^2, a^3, \dots\)</span> はすべて <span class="math notranslate nohighlight">\(H\)</span> に入るが、有限個しかないのでいつか <span class="math notranslate nohighlight">\(a^i = a^j\)</span> （<span class="math notranslate nohighlight">\(i &lt; j\)</span>）となり、<span class="math notranslate nohighlight">\(a^{j-i} = e\)</span> が得られる。したがって <span class="math notranslate nohighlight">\(e \in H\)</span> であり、<span class="math notranslate nohighlight">\(a^{-1} = a^{j-i-1} \in H\)</span> となる。</p>
+<p>どの群にも、単位元だけからなる <span class="math notranslate nohighlight">\(\{e\}\)</span> と、群全体 <span class="math notranslate nohighlight">\(G\)</span> という 2 つの部分群がある。これらを自明な部分群という。<span class="math notranslate nohighlight">\(D_4\)</span> の自明でない部分群の例を挙げる。</p>
+<ul class="simple">
+<li><p>回転の部分群 <span class="math notranslate nohighlight">\(C_4 = \{e, r, r^2, r^3\}\)</span>：回転どうしを合成しても回転なので、積について閉じている。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\{e, s\}\)</span>：<span class="math notranslate nohighlight">\(s^2 = e\)</span> なので、積について閉じている。1 本の鏡映の軸を持つ図形（左右対称な図形）の対称変換群と同じ形である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(\{e, r^2, s, r^2s\}\)</span>：<span class="math notranslate nohighlight">\(x\)</span> 軸と <span class="math notranslate nohighlight">\(y\)</span> 軸に関する鏡映と、180° の回転からなる。長方形の対称変換群と同じである。</p></li>
+</ul>
+<p>一方、<span class="math notranslate nohighlight">\(\{e, r\}\)</span> は部分群ではない。<span class="math notranslate nohighlight">\(r \cdot r = r^2\)</span> が含まれていないからである。</p>
+<p>無限群の例として、整数の加法群 <span class="math notranslate nohighlight">\(\ZZ\)</span> の中の偶数全体 <span class="math notranslate nohighlight">\(2\ZZ = \{\dots, -4, -2, 0, 2, 4, \dots\}\)</span> は部分群である。偶数どうしの和は偶数で、0 を含み、偶数 <span class="math notranslate nohighlight">\(a\)</span> の逆元 <span class="math notranslate nohighlight">\(-a\)</span> も偶数だからである。同様に、<span class="math notranslate nohighlight">\(n\)</span> の倍数全体 <span class="math notranslate nohighlight">\(n\ZZ\)</span> も <span class="math notranslate nohighlight">\(\ZZ\)</span> の部分群である。</p>
+<p>対称性の言葉でいえば、部分群は「対称性の一部」である。正方形の模様に色を塗って対称性を減らすと、残った対称変換の集まりは <span class="math notranslate nohighlight">\(D_4\)</span> の部分群になる。例えば、正方形の向かい合う 2 辺だけを赤く塗ると、残る対称変換は <span class="math notranslate nohighlight">\(\{e, r^2, s, r^2s\}\)</span> になる。</p>
+</section>
+<section id="id3">
+<h2>生成元と群の表示<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> の元 <span class="math notranslate nohighlight">\(g\)</span> の累乗 <span class="math notranslate nohighlight">\(g^k\)</span> （<span class="math notranslate nohighlight">\(k\)</span> は負の数も含む整数）全体は、<span class="math notranslate nohighlight">\(G\)</span> の部分群になる。これを <span class="math notranslate nohighlight">\(g\)</span> が生成する部分群といい、<span class="math notranslate nohighlight">\(\langle g \rangle\)</span> と書く。<span class="math notranslate nohighlight">\(\langle g \rangle\)</span> は<a class="reference internal" href="appendix_c_glossary.html#term-39"><span class="xref std std-term">巡回群</span></a>であり、その位数は <span class="math notranslate nohighlight">\(g\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-2"><span class="xref std std-term">位数</span></a>に等しい。例えば <span class="math notranslate nohighlight">\(D_4\)</span> では <span class="math notranslate nohighlight">\(\langle r \rangle = C_4\)</span>、<span class="math notranslate nohighlight">\(\langle s \rangle = \{e, s\}\)</span>、<span class="math notranslate nohighlight">\(\langle r^2 \rangle = \{e, r^2\}\)</span> である。</p>
+<p>複数の元 <span class="math notranslate nohighlight">\(g_1, \dots, g_m\)</span> についても同様に、それらと逆元を何回でも掛け合わせてできる元全体を <span class="math notranslate nohighlight">\(\langle g_1, \dots, g_m \rangle\)</span> と書く。これが群 <span class="math notranslate nohighlight">\(G\)</span> 全体に一致するとき、<span class="math notranslate nohighlight">\(g_1, \dots, g_m\)</span> を <span class="math notranslate nohighlight">\(G\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-47"><span class="xref std std-term">生成元</span></a>という。<span class="math notranslate nohighlight">\(D_4\)</span> は <span class="math notranslate nohighlight">\(r\)</span> と <span class="math notranslate nohighlight">\(s\)</span> で生成される。<span class="math notranslate nohighlight">\(D_4 = \langle r, s \rangle\)</span> である。</p>
+<p>生成元だけでは群は決まらない。生成元がどのような関係を満たすかも必要である。<span class="math notranslate nohighlight">\(D_n\)</span> の生成元 <span class="math notranslate nohighlight">\(r\)</span> （<span class="math notranslate nohighlight">\(2\pi/n\)</span> の回転）と <span class="math notranslate nohighlight">\(s\)</span> （鏡映）は、次の関係式を満たす。</p>
+<div class="math notranslate nohighlight">
+\[r^n = e, \qquad s^2 = e, \qquad srs^{-1} = r^{-1}\]</div>
+<p>3 つ目の式は「鏡に映した世界で反時計回りに回すことは、元の世界で時計回りに回すことと同じ」という意味である。これを <span class="math notranslate nohighlight">\(sr = r^{-1}s\)</span> と書き直すと、<span class="math notranslate nohighlight">\(s\)</span> を <span class="math notranslate nohighlight">\(r\)</span> の右側へ移すたびに <span class="math notranslate nohighlight">\(r\)</span> の指数の符号が変わることが分かる。この規則を繰り返し使うと、<span class="math notranslate nohighlight">\(r\)</span> と <span class="math notranslate nohighlight">\(s\)</span> をどのように並べた積も <span class="math notranslate nohighlight">\(r^k\)</span> か <span class="math notranslate nohighlight">\(r^k s\)</span> （<span class="math notranslate nohighlight">\(0 \le k &lt; n\)</span>）のどちらかの形にまとめられる。したがって <span class="math notranslate nohighlight">\(D_n\)</span> の元はちょうど <span class="math notranslate nohighlight">\(2n\)</span> 個である。</p>
+<p>このように、生成元と関係式で群を表す方法を<a class="reference internal" href="appendix_c_glossary.html#term-22"><span class="xref std std-term">群の表示</span></a>といい、次のように書く。</p>
+<div class="math notranslate nohighlight">
+\[D_n = \langle r, s \mid r^n = s^2 = e,\ srs^{-1} = r^{-1} \rangle, \qquad \ZZ/n\ZZ = \langle a \mid a^n = e \rangle\]</div>
+<p>群の表示は、無限群も扱える。例えば <span class="math notranslate nohighlight">\(\ZZ = \langle a \mid \ \rangle\)</span> （関係式なし）であり、第 8 章以降で扱うフリーズ群や壁紙群も、少数の生成元と関係式で表示できる。</p>
+<p>生成元から群の元をすべて求めるには、単位元から始めて、すでに見つかった元に生成元を掛ける操作を、新しい元が出なくなるまで繰り返せばよい。共通モジュール <code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code> の <code class="docutils literal notranslate"><span class="pre">generate_group()</span></code> はこの方法で群を求める（<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>）。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="linenos">2</span><span class="kn">from</span><span class="w"> </span><span class="nn">symmetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_group</span><span class="p">,</span> <span class="n">reflection</span><span class="p">,</span> <span class="n">rotation</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="n">r</span> <span class="o">=</span> <span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>  <span class="c1"># 90° の回転</span>
+<span class="linenos">5</span><span class="n">s</span> <span class="o">=</span> <span class="n">reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>          <span class="c1"># x 軸に関する鏡映</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">generate_group</span><span class="p">([</span><span class="n">r</span><span class="p">,</span> <span class="n">s</span><span class="p">])))</span>     <span class="c1"># 8（D_4 全体）</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">generate_group</span><span class="p">([</span><span class="n">r</span><span class="p">])))</span>        <span class="c1"># 4（C_4）</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">generate_group</span><span class="p">([</span><span class="n">r</span> <span class="o">@</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span><span class="p">])))</span>  <span class="c1"># 4（{e, r^2, s, r^2 s}）</span>
+</pre></div>
+</div>
+</section>
+<section id="ch04-cayley">
+<span id="id4"></span><h2>ケーリーグラフ<a class="headerlink" href="#ch04-cayley" title="Link to this heading"></a></h2>
+<p>生成元を使うと、群の構造を図にできる。群の元を頂点とし、各元 <span class="math notranslate nohighlight">\(g\)</span> と各生成元 <span class="math notranslate nohighlight">\(t\)</span> について、<span class="math notranslate nohighlight">\(g\)</span> から <span class="math notranslate nohighlight">\(gt\)</span> へ辺を引いたグラフを<a class="reference internal" href="appendix_c_glossary.html#term-23"><span class="xref std std-term">ケーリーグラフ</span></a>という。<a class="reference internal" href="#fig-ch04-cayley-d4"><span class="std std-numref">図 9</span></a> は、<span class="math notranslate nohighlight">\(D_4\)</span> の生成元 <span class="math notranslate nohighlight">\(r\)</span> （青い矢印）と <span class="math notranslate nohighlight">\(s\)</span> （赤い線）によるケーリーグラフである。<span class="math notranslate nohighlight">\(s^2 = e\)</span> なので、<span class="math notranslate nohighlight">\(g\)</span> から <span class="math notranslate nohighlight">\(gs\)</span> への辺と <span class="math notranslate nohighlight">\(gs\)</span> から <span class="math notranslate nohighlight">\(g\)</span> への辺をまとめて、向きのない 1 本の線で描いている。</p>
+<figure class="align-default" id="fig-ch04-cayley-d4">
+<a class="reference internal image-reference" href="_images/ch04_cayley_d4.svg"><img alt="_images/ch04_cayley_d4.svg" src="_images/ch04_cayley_d4.svg" style="width: 340px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 9 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_4\)</span> のケーリーグラフ（青：右から <span class="math notranslate nohighlight">\(r\)</span> を掛ける、赤：右から <span class="math notranslate nohighlight">\(s\)</span> を掛ける）</span><a class="headerlink" href="#fig-ch04-cayley-d4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ケーリーグラフでは、群の性質が図形の性質として見える。</p>
+<ul class="simple">
+<li><p>単位元 <span class="math notranslate nohighlight">\(e\)</span> から辺をたどる経路は、生成元の積に対応する。例えば <span class="math notranslate nohighlight">\(e\)</span> から <span class="math notranslate nohighlight">\(r\)</span> の矢印を 2 回たどり、次に <span class="math notranslate nohighlight">\(s\)</span> の線をたどると、<span class="math notranslate nohighlight">\(r^2s\)</span> に着く。</p></li>
+<li><p>閉じた経路は関係式に対応する。外側の 4 つの矢印の閉路は <span class="math notranslate nohighlight">\(r^4 = e\)</span> を表し、<span class="math notranslate nohighlight">\(r, s, r, s\)</span> の順にたどる四角形の閉路は <span class="math notranslate nohighlight">\((rs)^2 = e\)</span> を表す（<span class="math notranslate nohighlight">\(srs^{-1} = r^{-1}\)</span> と同じ内容の関係式である）。</p></li>
+<li><p>内側の 4 頂点（鏡映）では、<span class="math notranslate nohighlight">\(r\)</span> の矢印が外側と逆向きに回る。これは <span class="math notranslate nohighlight">\((r^k s) r = r^{k-1} s\)</span> であり、鏡映の後の回転は向きが逆になることを表している。</p></li>
+</ul>
+<p><a class="reference internal" href="#fig-ch04-cayley-d3"><span class="std std-numref">図 10</span></a> は <span class="math notranslate nohighlight">\(D_3\)</span> のケーリーグラフである。<span class="math notranslate nohighlight">\(D_n\)</span> のケーリーグラフは、どれも 2 つの <span class="math notranslate nohighlight">\(n\)</span> 角形を赤い線でつないだ同じ形をしている。</p>
+<figure class="align-default" id="fig-ch04-cayley-d3">
+<a class="reference internal image-reference" href="_images/ch04_cayley_d3.svg"><img alt="_images/ch04_cayley_d3.svg" src="_images/ch04_cayley_d3.svg" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_3\)</span> のケーリーグラフ</span><a class="headerlink" href="#fig-ch04-cayley-d3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>これらの図は、サンプル <code class="docutils literal notranslate"><span class="pre">ch04_cayley_graph.py</span></code> が Graphviz の dot 言語でグラフを書き出して作っている。次の関数は、<span class="math notranslate nohighlight">\(D_n\)</span> の各元 <span class="math notranslate nohighlight">\(g\)</span> について <span class="math notranslate nohighlight">\(gr\)</span> と <span class="math notranslate nohighlight">\(gs\)</span> を求め、辺の一覧を作る部分である。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">cayley_graph_dot</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;D_n のケーリーグラフを表す dot 言語のテキストを返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    回転 r^k を外側の円に、鏡映 r^k s を内側の円に並べる（neato で座標を固定して描く）。</span>
+<span class="linenos"> 5</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 6</span>    <span class="n">group</span> <span class="o">=</span> <span class="n">dihedral_group</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="n">r</span> <span class="o">=</span> <span class="n">rotation</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">s</span> <span class="o">=</span> <span class="n">reflection</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">10</span>        <span class="s2">&quot;graph G {&quot;</span><span class="p">,</span>
+<span class="linenos">11</span>        <span class="s1">&#39;  graph [bgcolor=&quot;transparent&quot;];&#39;</span><span class="p">,</span>
+<span class="linenos">12</span>        <span class="s1">&#39;  node [shape=circle, width=0.55, fixedsize=true, fontname=&quot;serif&quot;, fontsize=16,&#39;</span>
+<span class="linenos">13</span>        <span class="s1">&#39; style=filled, fillcolor=&quot;#f4f4f4&quot;];&#39;</span><span class="p">,</span>
+<span class="linenos">14</span>        <span class="s2">&quot;  edge [penwidth=1.6];&quot;</span><span class="p">,</span>
+<span class="linenos">15</span>    <span class="p">]</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="n">k</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="n">n</span>
+<span class="linenos">18</span>        <span class="n">radius</span> <span class="o">=</span> <span class="mf">2.2</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="k">else</span> <span class="mf">1.1</span>
+<span class="linenos">19</span>        <span class="c1"># 鏡映 r^k s は、外側の r^k の内側に置く（r^k と r^k s は s の線で結ばれる）</span>
+<span class="linenos">20</span>        <span class="c1"># n が偶数なら正 n 角形の辺が水平になるように回しておく</span>
+<span class="linenos">21</span>        <span class="n">start</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">n</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="linenos">22</span>        <span class="n">angle</span> <span class="o">=</span> <span class="n">start</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">23</span>        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;  v</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> [label=&lt;</span><span class="si">{</span><span class="n">html_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s1">&gt;, pos=&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">,</span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">!&quot;];&#39;</span><span class="p">)</span>
+<span class="linenos">25</span>    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">group</span><span class="p">]</span>
+<span class="linenos">26</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+<span class="linenos">27</span>        <span class="c1"># g から g r（= g ∘ r）への有向辺（無向グラフの中では dir=forward で矢印を付ける）</span>
+<span class="linenos">28</span>        <span class="n">j</span> <span class="o">=</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name_of</span><span class="p">(</span><span class="n">g</span> <span class="o">@</span> <span class="n">r</span><span class="p">,</span> <span class="n">group</span><span class="p">))</span>
+<span class="linenos">29</span>        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;  v</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> -- v</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s1"> [dir=forward, color=&quot;#0072B2&quot;, arrowsize=0.8];&#39;</span><span class="p">)</span>
+<span class="linenos">30</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+<span class="linenos">31</span>        <span class="n">j</span> <span class="o">=</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name_of</span><span class="p">(</span><span class="n">g</span> <span class="o">@</span> <span class="n">s</span><span class="p">,</span> <span class="n">group</span><span class="p">))</span>
+<span class="linenos">32</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span><span class="p">:</span>
+<span class="linenos">33</span>            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;  v</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> -- v</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s1"> [color=&quot;#D55E00&quot;];&#39;</span><span class="p">)</span>
+<span class="linenos">34</span>    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)</span>
+<span class="linenos">35</span>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>ケーリーグラフは生成元の選び方で形が変わる。例えば <span class="math notranslate nohighlight">\(D_4\)</span> は、2 つの鏡映 <span class="math notranslate nohighlight">\(s\)</span> と <span class="math notranslate nohighlight">\(rs\)</span> でも生成できる（<span class="math notranslate nohighlight">\((rs)s = r\)</span> なので <span class="math notranslate nohighlight">\(r\)</span> が作れる）。このときのケーリーグラフは、<span class="math notranslate nohighlight">\(s\)</span> の辺と <span class="math notranslate nohighlight">\(rs\)</span> の辺が交互に並ぶ 8 角形になる。同じ群でも、生成元が違えば見え方が違う。</p>
+</section>
+<section id="ch04-subgroups">
+<span id="id5"></span><h2>正方形の対称変換群の部分群<a class="headerlink" href="#ch04-subgroups" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(D_4\)</span> の部分群をすべて求めてみる。<span class="math notranslate nohighlight">\(D_4\)</span> の部分群は、どれも 2 個以下の元で生成できる。そこで、元の組 <span class="math notranslate nohighlight">\((a, b)\)</span> を 64 通りすべて試し、<span class="math notranslate nohighlight">\(\langle a, b \rangle\)</span> を求めて重複を除けばよい。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">all_subgroups</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;D_4 の部分群をすべて求め、位数の小さい順に並べて返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">found</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="linenos">4</span>    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">D4</span><span class="p">:</span>
+<span class="linenos">5</span>        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">D4</span><span class="p">:</span>
+<span class="linenos">6</span>            <span class="n">found</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">names_of</span><span class="p">(</span><span class="n">generate_group</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">])))</span>
+<span class="linenos">7</span>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">h</span><span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">sort_key</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">h</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">ch04_subgroups.py</span></code> を実行すると、次の 10 個の部分群が得られる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_4 の部分群は 10 個ある。
+  位数 1（8 の約数）: {e}
+  位数 2（8 の約数）: {e, r^2}
+  位数 2（8 の約数）: {e, s}
+  位数 2（8 の約数）: {e, rs}
+  位数 2（8 の約数）: {e, r^2 s}
+  位数 2（8 の約数）: {e, r^3 s}
+  位数 4（8 の約数）: {e, r, r^2, r^3}
+  位数 4（8 の約数）: {e, r^2, s, r^2 s}
+  位数 4（8 の約数）: {e, r^2, rs, r^3 s}
+  位数 8（8 の約数）: {e, r, r^2, r^3, s, rs, r^2 s, r^3 s}
+</pre></div>
+</div>
+<p><a class="reference internal" href="#fig-ch04-subgroup-lattice"><span class="std std-numref">図 11</span></a> は、これらの部分群の包含関係を表した図（ハッセ図）である。下の部分群が上の部分群に含まれ、間に別の部分群がないときだけ線で結んでいる。</p>
+<figure class="align-default" id="fig-ch04-subgroup-lattice">
+<a class="reference internal image-reference" href="_images/ch04_subgroup_lattice.svg"><img alt="_images/ch04_subgroup_lattice.svg" src="_images/ch04_subgroup_lattice.svg" style="width: 520px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_4\)</span> の部分群の包含関係</span><a class="headerlink" href="#fig-ch04-subgroup-lattice" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>位数 2 の部分群は、180° の回転 <span class="math notranslate nohighlight">\(r^2\)</span> が生成するものと、4 本の鏡映の軸がそれぞれ生成するものの 5 個である。位数 4 の部分群は、回転の部分群 <span class="math notranslate nohighlight">\(C_4\)</span> と、互いに直交する 2 本の鏡映の軸を持つもの 2 個（<span class="math notranslate nohighlight">\(D_2\)</span> と同じ形）の 3 個である。この図は、正方形に模様を描き加えて対称性を減らしていくときに、どのような対称性が残りうるかの一覧でもある。</p>
+</section>
+<section id="ch04-lagrange">
+<span id="id6"></span><h2>剰余類とラグランジュの定理<a class="headerlink" href="#ch04-lagrange" title="Link to this heading"></a></h2>
+<p>上の一覧で、部分群の位数は 1、2、4、8 であり、どれも <span class="math notranslate nohighlight">\(|D_4| = 8\)</span> の約数になっている。これは偶然ではない。このことを説明するために、剰余類を導入する。</p>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> の部分群 <span class="math notranslate nohighlight">\(H\)</span> と元 <span class="math notranslate nohighlight">\(g \in G\)</span> に対して、集合</p>
+<div class="math notranslate nohighlight">
+\[gH = \{\, gh \mid h \in H \,\}\]</div>
+<p>を、<span class="math notranslate nohighlight">\(H\)</span> による <span class="math notranslate nohighlight">\(g\)</span> の左<a class="reference internal" href="appendix_c_glossary.html#term-45"><span class="xref std std-term">剰余類</span></a>という。同様に <span class="math notranslate nohighlight">\(Hg = \{\, hg \mid h \in H \,\}\)</span> を右剰余類という。本書では、特に断らない限り剰余類といえば左剰余類を指す。</p>
+<p><a class="reference internal" href="#fig-ch04-cosets"><span class="std std-numref">図 12</span></a> は、<span class="math notranslate nohighlight">\(D_4\)</span> の 8 つの元で旗の形を動かした像を、回転の部分群 <span class="math notranslate nohighlight">\(C_4\)</span> （上の行）と剰余類 <span class="math notranslate nohighlight">\(sC_4\)</span> （下の行）に分けて並べたものである。上の行の旗はどれも同じ向き（表向き）で、下の行の旗はどれも裏返っている。<span class="math notranslate nohighlight">\(D_4\)</span> は、この 2 つの剰余類にちょうど分かれる。</p>
+<figure class="align-default" id="fig-ch04-cosets">
+<a class="reference internal image-reference" href="_images/ch04_cosets.svg"><img alt="_images/ch04_cosets.svg" src="_images/ch04_cosets.svg" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12 </span><span class="caption-text">回転の部分群 <span class="math notranslate nohighlight">\(C_4\)</span> と、その剰余類 <span class="math notranslate nohighlight">\(sC_4\)</span></span><a class="headerlink" href="#fig-ch04-cosets" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>剰余類には、次の性質がある。</p>
+<ol class="arabic simple">
+<li><p>各剰余類 <span class="math notranslate nohighlight">\(gH\)</span> の元の個数は <span class="math notranslate nohighlight">\(|H|\)</span> に等しい。<span class="math notranslate nohighlight">\(h \mapsto gh\)</span> は <span class="math notranslate nohighlight">\(H\)</span> から <span class="math notranslate nohighlight">\(gH\)</span> への全単射だからである（<span class="math notranslate nohighlight">\(gh = gh'\)</span> なら左から <span class="math notranslate nohighlight">\(g^{-1}\)</span> を掛けて <span class="math notranslate nohighlight">\(h = h'\)</span>）。</p></li>
+<li><p>2 つの剰余類は、完全に一致するか、共通部分を持たないかのどちらかである。<span class="math notranslate nohighlight">\(x \in aH \cap bH\)</span> なら <span class="math notranslate nohighlight">\(x = ah = bh'\)</span> と書け、<span class="math notranslate nohighlight">\(a = bh'h^{-1}\)</span> となるので <span class="math notranslate nohighlight">\(aH = b(h'h^{-1}H) = bH\)</span> となるからである。</p></li>
+<li><p>各元 <span class="math notranslate nohighlight">\(g\)</span> は自分の剰余類 <span class="math notranslate nohighlight">\(gH\)</span> に含まれる（<span class="math notranslate nohighlight">\(g = ge\)</span>）。</p></li>
+</ol>
+<p>したがって、群 <span class="math notranslate nohighlight">\(G\)</span> は大きさ <span class="math notranslate nohighlight">\(|H|\)</span> の剰余類に重なりなく分割される。剰余類の個数を、<span class="math notranslate nohighlight">\(H\)</span> の <span class="math notranslate nohighlight">\(G\)</span> における<a class="reference internal" href="appendix_c_glossary.html#term-36"><span class="xref std std-term">指数</span></a>といい、<span class="math notranslate nohighlight">\([G : H]\)</span> と書く。分割の結果を数えると、次の定理が得られる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch04-lagrange">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ch04-lagrange" title="Link to this equation"></a></span>\[|G| = [G : H] \, |H|\]</div>
+<p><strong>ラグランジュの定理</strong>：有限群 <span class="math notranslate nohighlight">\(G\)</span> の部分群 <span class="math notranslate nohighlight">\(H\)</span> の位数は、<span class="math notranslate nohighlight">\(G\)</span> の位数の約数である。</p>
+<p>この定理から、次のことがすぐに分かる。</p>
+<ul class="simple">
+<li><p>有限群の元 <span class="math notranslate nohighlight">\(g\)</span> の位数は、群の位数の約数である。<span class="math notranslate nohighlight">\(g\)</span> の位数は <span class="math notranslate nohighlight">\(\langle g \rangle\)</span> の位数に等しいからである。例えば <span class="math notranslate nohighlight">\(D_4\)</span> の元の位数は 1、2、4 のどれかであり、位数 3 の元はない。</p></li>
+<li><p>位数が素数 <span class="math notranslate nohighlight">\(p\)</span> の群は巡回群である。単位元以外の元 <span class="math notranslate nohighlight">\(g\)</span> を 1 つとると、<span class="math notranslate nohighlight">\(\langle g \rangle\)</span> の位数は 1 より大きい <span class="math notranslate nohighlight">\(p\)</span> の約数、つまり <span class="math notranslate nohighlight">\(p\)</span> なので、<span class="math notranslate nohighlight">\(\langle g \rangle = G\)</span> となる。</p></li>
+</ul>
+<p>ただし、逆は成り立たない。<span class="math notranslate nohighlight">\(|G|\)</span> の約数 <span class="math notranslate nohighlight">\(d\)</span> に対して、位数 <span class="math notranslate nohighlight">\(d\)</span> の部分群があるとは限らない。例えば、位数 12 の交代群 <span class="math notranslate nohighlight">\(A_4\)</span> （正四面体の回転の群、<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>）には位数 6 の部分群がない。</p>
+<p>最後に、左剰余類と右剰余類の違いを確かめておく。<span class="math notranslate nohighlight">\(H = \{e, s\}\)</span> について、<code class="docutils literal notranslate"><span class="pre">ch04_subgroups.py</span></code> で <span class="math notranslate nohighlight">\(gH\)</span> と <span class="math notranslate nohighlight">\(Hg\)</span> を求めると、次のようになる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>H = {e, s} の左剰余類 gH と右剰余類 Hg:
+  g = e     gH = {e, s}         Hg = {e, s}
+  g = r     gH = {r, rs}        Hg = {r, r^3 s}
+  g = r^2   gH = {r^2, r^2 s}   Hg = {r^2, r^2 s}
+  g = r^3   gH = {r^3, r^3 s}   Hg = {r^3, rs}
+  g = s     gH = {e, s}         Hg = {e, s}
+  g = rs    gH = {r, rs}        Hg = {r^3, rs}
+  g = r^2 s gH = {r^2, r^2 s}   Hg = {r^2, r^2 s}
+  g = r^3 s gH = {r^3, r^3 s}   Hg = {r, r^3 s}
+異なる左剰余類の個数（指数 [D_4 : H]）: 4
+</pre></div>
+</div>
+<p>左剰余類も右剰余類も 4 個ずつあり、それぞれ <span class="math notranslate nohighlight">\(D_4\)</span> を分割しているが、例えば <span class="math notranslate nohighlight">\(rH = \{r, rs\}\)</span> と <span class="math notranslate nohighlight">\(Hr = \{r, r^3s\}\)</span> は異なる。一方、<span class="math notranslate nohighlight">\(H = C_4\)</span> の場合は、どの <span class="math notranslate nohighlight">\(g\)</span> についても <span class="math notranslate nohighlight">\(gC_4 = C_4 g\)</span> が成り立つ（<a class="reference internal" href="#fig-ch04-cosets"><span class="std std-numref">図 12</span></a> の 2 行は、右剰余類で分けても同じになる）。左右の剰余類が一致する部分群は特別な性質を持ち、<a class="reference internal" href="ch05_homomorphisms.html#ch05"><span class="std std-ref">第 5 章</span></a>で正規部分群として扱う。</p>
+<p>なお、剰余類による分割は、模様を考えるうえでも役に立つ。例えば <span class="math notranslate nohighlight">\(C_4\)</span> による 2 つの剰余類は、「表向きの像」と「裏返った像」に対応していた。<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>で扱う壁紙群では、平行移動の部分群による剰余類が、模様の 1 周期の中にある像の種類に対応する。</p>
+</section>
+<section id="id7">
+<h2>まとめ<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>群の部分集合が同じ積について群になるとき、部分群という。有限群では、積について閉じていれば部分群である。部分群は「対称性の一部」と見なせる。</p></li>
+<li><p>群全体を生み出す元の集まりを生成元という。生成元と、それらが満たす関係式で群を表す方法を群の表示という。<span class="math notranslate nohighlight">\(D_n = \langle r, s \mid r^n = s^2 = e,\ srs^{-1} = r^{-1} \rangle\)</span> である。</p></li>
+<li><p>ケーリーグラフは群の元を頂点とし、生成元を掛ける操作を辺としたグラフである。経路が積に、閉路が関係式に対応する。</p></li>
+<li><p><span class="math notranslate nohighlight">\(D_4\)</span> には 10 個の部分群がある。</p></li>
+<li><p>部分群 <span class="math notranslate nohighlight">\(H\)</span> の剰余類は群を同じ大きさの集まりに分割する。そのため <span class="math notranslate nohighlight">\(|G| = [G : H]\,|H|\)</span> が成り立ち、部分群の位数は群の位数の約数になる（ラグランジュの定理）。</p></li>
+</ul>
+<p>さらに学ぶには、ケーリーグラフを多用した入門書<a class="reference internal" href="appendix_d_references.html#carter2009" id="id8"><span>[Carter2009]</span></a>や、対称性を題材にした教科書<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id9"><span>[Armstrong1988]</span></a>が参考になる。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch03_groups.html" class="btn btn-neutral float-left" title="第 3 章 群の定義と例" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch05_homomorphisms.html" class="btn btn-neutral float-right" title="第 5 章 準同型と商群" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

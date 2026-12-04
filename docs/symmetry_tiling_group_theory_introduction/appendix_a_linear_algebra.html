@@ -1,0 +1,249 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 A 線形代数と複素数の補足 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 B 壁紙群一覧表" href="appendix_b_wallpaper_table.html" />
+    <link rel="prev" title="第 17 章 対称性の応用と広がり" href="ch17_applications.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 A 線形代数と複素数の補足</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-matrix">ベクトルと行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-determinant">行列式と逆行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-orthogonal">直交行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-rotation">回転の行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-reflection">鏡映の行列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-homogeneous">同次座標</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-complex">複素数</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 A 線形代数と複素数の補足</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="a">
+<span id="appendix-a"></span><h1>付録 A 線形代数と複素数の補足<a class="headerlink" href="#a" title="Link to this heading"></a></h1>
+<p>本書で使う行列と複素数の事項をまとめる。平面の変換を扱うのに必要な範囲に限り、2 行 2 列の行列を中心に説明する。</p>
+<section id="appendix-a-matrix">
+<span id="id1"></span><h2>ベクトルと行列<a class="headerlink" href="#appendix-a-matrix" title="Link to this heading"></a></h2>
+<p>平面の点やベクトルを、列ベクトル <span class="math notranslate nohighlight">\(\mathbf{x} = (x, y)^\top\)</span> で表す（<span class="math notranslate nohighlight">\(\top\)</span> は転置を表し、行と列を入れ替える）。2 行 2 列の行列 <span class="math notranslate nohighlight">\(A\)</span> とベクトルの積は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A\mathbf{x} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}\end{split}\]</div>
+<p>である。行列 <span class="math notranslate nohighlight">\(A\)</span> を掛ける写像 <span class="math notranslate nohighlight">\(\mathbf{x} \mapsto A\mathbf{x}\)</span> は線形写像で、<span class="math notranslate nohighlight">\(A(\mathbf{x} + \mathbf{y}) = A\mathbf{x} + A\mathbf{y}\)</span>、<span class="math notranslate nohighlight">\(A(k\mathbf{x}) = kA\mathbf{x}\)</span> を満たす。</p>
+<p>2 つの行列の積 <span class="math notranslate nohighlight">\(AB\)</span> は、「<span class="math notranslate nohighlight">\(B\)</span> を掛けてから <span class="math notranslate nohighlight">\(A\)</span> を掛ける」写像を表す行列で、<span class="math notranslate nohighlight">\((AB)\mathbf{x} = A(B\mathbf{x})\)</span> が成り立つ。成分で書くと</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \begin{pmatrix} p &amp; q \\ r &amp; s \end{pmatrix} = \begin{pmatrix} ap + br &amp; aq + bs \\ cp + dr &amp; cq + ds \end{pmatrix}\end{split}\]</div>
+<p>である。行列の積は結合法則 <span class="math notranslate nohighlight">\((AB)C = A(BC)\)</span> を満たすが、一般に交換法則 <span class="math notranslate nohighlight">\(AB = BA\)</span> は成り立たない。単位行列 <span class="math notranslate nohighlight">\(I = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\)</span> は、何も動かさない写像（恒等変換）を表す。</p>
+<p>行列 <span class="math notranslate nohighlight">\(A\)</span> の第 1 列と第 2 列は、それぞれ基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{e}_1 = (1, 0)^\top\)</span>、<span class="math notranslate nohighlight">\(\mathbf{e}_2 = (0, 1)^\top\)</span> の行き先 <span class="math notranslate nohighlight">\(A\mathbf{e}_1\)</span>、<span class="math notranslate nohighlight">\(A\mathbf{e}_2\)</span> である。線形写像の行列を求めるには、基本ベクトルの行き先を調べればよい。</p>
+</section>
+<section id="appendix-a-determinant">
+<span id="id2"></span><h2>行列式と逆行列<a class="headerlink" href="#appendix-a-determinant" title="Link to this heading"></a></h2>
+<p>2 行 2 列の行列 <span class="math notranslate nohighlight">\(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span> の行列式は</p>
+<div class="math notranslate nohighlight">
+\[\det A = ad - bc\]</div>
+<p>である。<span class="math notranslate nohighlight">\(|\det A|\)</span> は、<span class="math notranslate nohighlight">\(A\)</span> で写したときの面積の倍率を表し、<span class="math notranslate nohighlight">\(\det A\)</span> の符号は向き（時計回り・反時計回り）を保つか反転するかを表す。<span class="math notranslate nohighlight">\(\det A &gt; 0\)</span> なら向きを保ち、<span class="math notranslate nohighlight">\(\det A &lt; 0\)</span> なら向きを反転する。行列式は積を保ち、<span class="math notranslate nohighlight">\(\det(AB) = \det A \det B\)</span> が成り立つ。</p>
+<p><span class="math notranslate nohighlight">\(\det A \neq 0\)</span> のとき、<span class="math notranslate nohighlight">\(A\)</span> は逆行列</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}\end{split}\]</div>
+<p>を持ち、<span class="math notranslate nohighlight">\(AA^{-1} = A^{-1}A = I\)</span> を満たす。逆行列は逆写像を表す。</p>
+</section>
+<section id="appendix-a-orthogonal">
+<span id="id3"></span><h2>直交行列<a class="headerlink" href="#appendix-a-orthogonal" title="Link to this heading"></a></h2>
+<p>ベクトルの内積 <span class="math notranslate nohighlight">\(\mathbf{x} \cdot \mathbf{y} = \mathbf{x}^\top \mathbf{y}\)</span> を保つ行列、つまり任意の <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>、<span class="math notranslate nohighlight">\(\mathbf{y}\)</span> について <span class="math notranslate nohighlight">\((A\mathbf{x}) \cdot (A\mathbf{y}) = \mathbf{x} \cdot \mathbf{y}\)</span> を満たす行列を直交行列という。条件は</p>
+<div class="math notranslate nohighlight">
+\[A^\top A = I\]</div>
+<p>と同じである。直交行列はベクトルの長さと角度を保つので、原点を動かさない等長変換を表す。<span class="math notranslate nohighlight">\(\det(A^\top A) = (\det A)^2 = 1\)</span> より、直交行列の行列式は <span class="math notranslate nohighlight">\(+1\)</span> か <span class="math notranslate nohighlight">\(-1\)</span> である。</p>
+<p>2 行 2 列の直交行列を求めてみよう。第 1 列 <span class="math notranslate nohighlight">\(A\mathbf{e}_1\)</span> は長さ 1 のベクトルなので、<span class="math notranslate nohighlight">\((\cos\theta, \sin\theta)^\top\)</span> と書ける。第 2 列 <span class="math notranslate nohighlight">\(A\mathbf{e}_2\)</span> は長さ 1 で第 1 列に直交するので、<span class="math notranslate nohighlight">\((-\sin\theta, \cos\theta)^\top\)</span> か <span class="math notranslate nohighlight">\((\sin\theta, -\cos\theta)^\top\)</span> のどちらかである。したがって、2 行 2 列の直交行列は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_{\theta} = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix} \quad (\det = 1), \qquad
+\begin{pmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta \end{pmatrix} \quad (\det = -1)\end{split}\]</div>
+<p>のどちらかの形をしている。前者は角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転、後者は <span class="math notranslate nohighlight">\(x\)</span> 軸と角度 <span class="math notranslate nohighlight">\(\theta/2\)</span> をなす直線に関する鏡映を表す（次の 2 つの節）。</p>
+</section>
+<section id="appendix-a-rotation">
+<span id="id4"></span><h2>回転の行列<a class="headerlink" href="#appendix-a-rotation" title="Link to this heading"></a></h2>
+<p>原点のまわりの角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転で、<span class="math notranslate nohighlight">\(\mathbf{e}_1 = (1, 0)^\top\)</span> は <span class="math notranslate nohighlight">\((\cos\theta, \sin\theta)^\top\)</span> に、<span class="math notranslate nohighlight">\(\mathbf{e}_2 = (0, 1)^\top\)</span> は <span class="math notranslate nohighlight">\((-\sin\theta, \cos\theta)^\top\)</span> に移る。これらを列に並べると、回転の行列</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_{\theta} = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}\end{split}\]</div>
+<p>が得られる。三角関数の加法定理から <span class="math notranslate nohighlight">\(A_{\alpha} A_{\beta} = A_{\alpha + \beta}\)</span> が成り立ち、回転を続けて施すと角度が足される。<span class="math notranslate nohighlight">\(A_{\theta}^{-1} = A_{-\theta} = A_{\theta}^\top\)</span> である。</p>
+</section>
+<section id="appendix-a-reflection">
+<span id="id5"></span><h2>鏡映の行列<a class="headerlink" href="#appendix-a-reflection" title="Link to this heading"></a></h2>
+<p>原点を通り、単位ベクトル <span class="math notranslate nohighlight">\(\mathbf{u} = (\cos\varphi, \sin\varphi)^\top\)</span> の向きの直線 <span class="math notranslate nohighlight">\(\ell\)</span> に関する鏡映を考える。点 <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> の <span class="math notranslate nohighlight">\(\ell\)</span> への正射影は <span class="math notranslate nohighlight">\((\mathbf{u} \cdot \mathbf{x})\mathbf{u}\)</span> なので、鏡映の像は、<span class="math notranslate nohighlight">\(\mathbf{x}\)</span> を正射影の点に関して反対側へ移した点</p>
+<div class="math notranslate nohighlight">
+\[M_{\ell}(\mathbf{x}) = 2(\mathbf{u} \cdot \mathbf{x})\mathbf{u} - \mathbf{x} = (2\mathbf{u}\mathbf{u}^\top - I)\mathbf{x}\]</div>
+<p>である。倍角の公式 <span class="math notranslate nohighlight">\(2\cos^2\varphi - 1 = \cos 2\varphi\)</span>、<span class="math notranslate nohighlight">\(2\sin\varphi\cos\varphi = \sin 2\varphi\)</span> を使うと、</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}B_{\varphi} = 2\mathbf{u}\mathbf{u}^\top - I = \begin{pmatrix} \cos 2\varphi &amp; \sin 2\varphi \\ \sin 2\varphi &amp; -\cos 2\varphi \end{pmatrix}\end{split}\]</div>
+<p>となる。<span class="math notranslate nohighlight">\(B_{\varphi}^2 = I\)</span> （鏡映を 2 回施すと元に戻る）、<span class="math notranslate nohighlight">\(\det B_{\varphi} = -1\)</span> である。また、<span class="math notranslate nohighlight">\(x\)</span> 軸に関する鏡映を <span class="math notranslate nohighlight">\(J = B_0 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</span> とすると、<span class="math notranslate nohighlight">\(B_{\varphi} = A_{2\varphi} J\)</span> と書ける。</p>
+</section>
+<section id="appendix-a-homogeneous">
+<span id="id6"></span><h2>同次座標<a class="headerlink" href="#appendix-a-homogeneous" title="Link to this heading"></a></h2>
+<p>平面の等長変換は <span class="math notranslate nohighlight">\(f(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> （<span class="math notranslate nohighlight">\(A\)</span> は直交行列）の形をしている（<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>）。点 <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> を 3 成分のベクトル <span class="math notranslate nohighlight">\((\mathbf{x}, 1)^\top\)</span> で表す<a class="reference internal" href="appendix_c_glossary.html#term-66"><span class="xref std std-term">同次座標</span></a>を使うと、この変換は 3 行 3 列の行列</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}F = \begin{pmatrix} A &amp; \mathbf{b} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix}\end{split}\]</div>
+<p>を掛ける操作になる。2 つの変換 <span class="math notranslate nohighlight">\(f(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span>、<span class="math notranslate nohighlight">\(g(\mathbf{x}) = C\mathbf{x} + \mathbf{d}\)</span> の合成は</p>
+<div class="math notranslate nohighlight">
+\[g(f(\mathbf{x})) = C(A\mathbf{x} + \mathbf{b}) + \mathbf{d} = CA\mathbf{x} + (C\mathbf{b} + \mathbf{d})\]</div>
+<p>であり、これは行列の積</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} C &amp; \mathbf{d} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix} \begin{pmatrix} A &amp; \mathbf{b} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix} = \begin{pmatrix} CA &amp; C\mathbf{b} + \mathbf{d} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix}\end{split}\]</div>
+<p>に一致する。逆変換は <span class="math notranslate nohighlight">\(f^{-1}(\mathbf{y}) = A^{-1}(\mathbf{y} - \mathbf{b})\)</span> で、行列では</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}F^{-1} = \begin{pmatrix} A^{-1} &amp; -A^{-1}\mathbf{b} \\ \mathbf{0}^\top &amp; 1 \end{pmatrix}\end{split}\]</div>
+<p>となる。中心 <span class="math notranslate nohighlight">\(\mathbf{c}\)</span> のまわりの回転は、「<span class="math notranslate nohighlight">\(\mathbf{c}\)</span> を原点へ移す平行移動 → 原点のまわりの回転 → 元へ戻す平行移動」の合成 <span class="math notranslate nohighlight">\(T_{\mathbf{c}} R_{\theta} T_{-\mathbf{c}}\)</span> として計算できる。</p>
+</section>
+<section id="appendix-a-complex">
+<span id="id7"></span><h2>複素数<a class="headerlink" href="#appendix-a-complex" title="Link to this heading"></a></h2>
+<p>複素数 <span class="math notranslate nohighlight">\(z = x + iy\)</span> （<span class="math notranslate nohighlight">\(i^2 = -1\)</span>）を、平面の点 <span class="math notranslate nohighlight">\((x, y)\)</span> と同一視する。このとき、横軸を実軸、縦軸を虚軸と呼ぶ。<span class="math notranslate nohighlight">\(z\)</span> の絶対値は <span class="math notranslate nohighlight">\(|z| = \sqrt{x^2 + y^2}\)</span>、複素共役は <span class="math notranslate nohighlight">\(\bar{z} = x - iy\)</span> である。<span class="math notranslate nohighlight">\(z\bar{z} = |z|^2\)</span> が成り立つ。</p>
+<p>原点からの距離 <span class="math notranslate nohighlight">\(r = |z|\)</span> と、実軸の正の向きからの角度（偏角）<span class="math notranslate nohighlight">\(\theta = \arg z\)</span> を使うと、</p>
+<div class="math notranslate nohighlight">
+\[z = r(\cos\theta + i\sin\theta) = re^{i\theta}\]</div>
+<p>と書ける（極形式）。ここで、オイラーの公式 <span class="math notranslate nohighlight">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span> を使った。極形式で表した 2 つの複素数の積は</p>
+<div class="math notranslate nohighlight">
+\[r_1 e^{i\theta_1} \cdot r_2 e^{i\theta_2} = r_1 r_2 e^{i(\theta_1 + \theta_2)}\]</div>
+<p>で、絶対値は掛け算され、偏角は足される。したがって、<span class="math notranslate nohighlight">\(e^{i\theta}\)</span> を掛ける操作は原点のまわりの角度 <span class="math notranslate nohighlight">\(\theta\)</span> の回転であり、<span class="math notranslate nohighlight">\(x + iy\)</span> に <span class="math notranslate nohighlight">\(\cos\theta + i\sin\theta\)</span> を掛けて実部と虚部を比べると、回転の行列 <span class="math notranslate nohighlight">\(A_{\theta}\)</span> と同じ式が得られる。複素共役をとる操作は、実軸に関する鏡映である。</p>
+<p>方程式 <span class="math notranslate nohighlight">\(z^n = 1\)</span> の解 <span class="math notranslate nohighlight">\(z = e^{2\pi i k/n}\)</span> （<span class="math notranslate nohighlight">\(k = 0, 1, \dots, n - 1\)</span>）を 1 の <span class="math notranslate nohighlight">\(n\)</span> 乗根という。1 の <span class="math notranslate nohighlight">\(n\)</span> 乗根は単位円上に正 <span class="math notranslate nohighlight">\(n\)</span> 角形の頂点として並び、掛け算について巡回群（<span class="math notranslate nohighlight">\(C_n\)</span> と同型）をなす。<span class="math notranslate nohighlight">\(\omega = e^{2\pi i/n}\)</span> を掛ける操作は、<span class="math notranslate nohighlight">\(360^\circ/n\)</span> の回転である。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch17_applications.html" class="btn btn-neutral float-left" title="第 17 章 対称性の応用と広がり" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_b_wallpaper_table.html" class="btn btn-neutral float-right" title="付録 B 壁紙群一覧表" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

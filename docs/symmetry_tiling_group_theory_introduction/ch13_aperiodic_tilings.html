@@ -1,0 +1,454 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 13 章 非周期タイリング &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 14 章 球面・双曲平面のタイリング" href="ch14_spherical_hyperbolic.html" />
+    <link rel="prev" title="第 12 章 タイルの形" href="ch12_tile_shapes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 13 章 非周期タイリング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-nonperiodic">周期的でないタイリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-penrose">ペンローズタイリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-substitution">置換規則と黄金比</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-pentagrid">五重格子法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-quasicrystal">5 回対称と準結晶</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch13-einstein">アインシュタイン・タイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 13 章 非周期タイリング</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch13">
+<span id="id1"></span><h1>第 13 章 非周期タイリング<a class="headerlink" href="#ch13" title="Link to this heading"></a></h1>
+<p>ここまでのタイリングは、すべて周期的であった。この章では、周期を持たないタイリングを扱う。特に、どう並べても周期的にならないタイルの組である、ペンローズのタイルを詳しく見る。置換規則によってペンローズタイリングを育てる方法と、5 方向の平行線から一度に作る方法（ド・ブラウンの五重格子法）を Python と GLSL で実装し、黄金比や 5 回対称、準結晶との関係を説明する。最後に、2023 年に発見された、1 種類だけで非周期タイリングしか作れないタイル「ハット」を紹介する。</p>
+<section id="ch13-nonperiodic">
+<span id="id2"></span><h2>周期的でないタイリング<a class="headerlink" href="#ch13-nonperiodic" title="Link to this heading"></a></h2>
+<p>平行移動で自分自身に重なることがないタイリングを<a class="reference internal" href="appendix_c_glossary.html#term-71"><span class="xref std std-term">非周期タイリング</span></a>という。非周期タイリングを作るだけなら難しくない。例えば、正方形を並べたタイリングで、各正方形を対角線で 2 つの直角二等辺三角形に分け、対角線の向きを正方形ごとにでたらめに選ぶと、どの平行移動でも自分自身に重ならない非周期タイリングになる（<a class="reference internal" href="#fig-ch13-nonperiodic"><span class="std std-numref">図 39</span></a>）。しかし、直角二等辺三角形は、対角線の向きをそろえれば周期的なタイリングも作れる。</p>
+<figure class="align-center" id="fig-ch13-nonperiodic">
+<a class="reference internal image-reference" href="_images/ch13_nonperiodic.svg"><img alt="_images/ch13_nonperiodic.svg" src="_images/ch13_nonperiodic.svg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 39 </span><span class="caption-text">正方形を対角線で分け、対角線の向きを正方形ごとにでたらめに選んだ非周期タイリング</span><a class="headerlink" href="#fig-ch13-nonperiodic" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>本当に興味深いのは、平面を埋められるが、どう並べても周期的なタイリングにならないタイルの組である。これを<a class="reference internal" href="appendix_c_glossary.html#term-72"><span class="xref std std-term">非周期的なタイルの集合</span></a>という。「非周期タイリング」はタイリングの性質であり、「非周期的なタイルの集合」はタイルの組の性質であることに注意する。</p>
+<p>非周期的なタイルの集合が存在するかどうかは、論理学者ワンが 1961 年に提起した問題（辺に色の付いた正方形のタイルで平面を埋められるかを判定するアルゴリズムは存在するか）に関係していた。ワンは、非周期的なタイルの集合が存在しなければ判定アルゴリズムが作れることを示した<a class="reference internal" href="appendix_d_references.html#wang1961" id="id3"><span>[Wang1961]</span></a>。1966 年にバーガーは、判定アルゴリズムは存在しないことを証明し、その過程で 20426 種類のタイルからなる非周期的なタイルの集合を作った<a class="reference internal" href="appendix_d_references.html#berger1966" id="id4"><span>[Berger1966]</span></a>。その後、タイルの種類は減らされ、1971 年にロビンソンが 6 種類の組を<a class="reference internal" href="appendix_d_references.html#robinson1971" id="id5"><span>[Robinson1971]</span></a>、1974 年にペンローズがわずか 2 種類の組を発表した<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id6"><span>[Grunbaum1987]</span></a>。</p>
+</section>
+<section id="ch13-penrose">
+<span id="id7"></span><h2>ペンローズタイリング<a class="headerlink" href="#ch13-penrose" title="Link to this heading"></a></h2>
+<p>ペンローズのタイルには、カイト（凧形）とダート（矢じり形）の組（P2 と呼ばれる）と、太い菱形と細い菱形の組（P3 と呼ばれる）がある<a class="reference internal" href="appendix_d_references.html#penrose1974" id="id8"><span>[Penrose1974]</span></a>（<a class="reference internal" href="#fig-ch13-penrose-tiles"><span class="std std-numref">図 40</span></a>）。角度はすべて 36° の倍数であり、カイトとダートの長い辺と短い辺の長さの比は黄金比</p>
+<div class="math notranslate nohighlight">
+\[\varphi = \frac{1 + \sqrt{5}}{2} = 1.6180\ldots\]</div>
+<p>である。太い菱形の角は 72° と 108°、細い菱形の角は 36° と 144° である。</p>
+<figure class="align-center" id="fig-ch13-penrose-tiles">
+<a class="reference internal image-reference" href="_images/ch13_penrose_tiles.svg"><img alt="_images/ch13_penrose_tiles.svg" src="_images/ch13_penrose_tiles.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 40 </span><span class="caption-text">ペンローズのタイル（カイトとダート、太い菱形と細い菱形）</span><a class="headerlink" href="#fig-ch13-penrose-tiles" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>これらのタイルは、形だけなら周期的にも並べられる。例えば、カイトとダートを 1 枚ずつ合わせると菱形になり、菱形は平行移動で平面を埋める。そこで、タイルの辺に向きや印を付け、隣り合う辺の印が一致するようにしか並べてはいけない、という<a class="reference internal" href="appendix_c_glossary.html#term-83"><span class="xref std std-term">マッチング規則</span></a>を課す。マッチング規則のもとで平面全体を埋めると、必ず非周期タイリングになる。このタイリングを<a class="reference internal" href="appendix_c_glossary.html#term-80"><span class="xref std std-term">ペンローズタイリング</span></a>という。マッチング規則は、タイルの形に凹凸を付けて、規則どおりにしかはまらないジグソーパズルのピースにすることでも実現できる。</p>
+<p>ペンローズタイリングは無数にあり（数えられないほど多くある）、どれも平行移動の対称性を持たない。一方で、どのペンローズタイリングにも、ほかのペンローズタイリングに現れる有限の部分（パッチ）が必ずどこかに現れる。また、5 回回転の対称性を持つ部分が至るところに現れる。</p>
+</section>
+<section id="ch13-substitution">
+<span id="id9"></span><h2>置換規則と黄金比<a class="headerlink" href="#ch13-substitution" title="Link to this heading"></a></h2>
+<p>ペンローズタイリングは、<a class="reference internal" href="appendix_c_glossary.html#term-61"><span class="xref std std-term">置換規則</span></a>（インフレーション）によって作れる。菱形を対角線で 2 つの二等辺三角形に分けたものを<strong>ロビンソンの三角形</strong>という。細い菱形からは頂角 36° の細い三角形が、太い菱形からは頂角 108° の太い三角形ができる。各三角形は、辺の長さが <span class="math notranslate nohighlight">\(1/\varphi\)</span> 倍の小さい三角形に分割できる（<a class="reference internal" href="#fig-ch13-robinson-rule"><span class="std std-numref">図 41</span></a>）。</p>
+<ul class="simple">
+<li><p>細い三角形は、細い三角形 1 枚と太い三角形 1 枚に分かれる。</p></li>
+<li><p>太い三角形は、細い三角形 1 枚と太い三角形 2 枚に分かれる。</p></li>
+</ul>
+<figure class="align-center" id="fig-ch13-robinson-rule">
+<a class="reference internal image-reference" href="_images/ch13_robinson_rule.svg"><img alt="_images/ch13_robinson_rule.svg" src="_images/ch13_robinson_rule.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 41 </span><span class="caption-text">ロビンソンの三角形の分割規則（橙は細い三角形、青は太い三角形）</span><a class="headerlink" href="#fig-ch13-robinson-rule" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>三角形の頂点を複素数で表すと、分割は次のように書ける。分割の点は、辺を <span class="math notranslate nohighlight">\(1 : (\varphi - 1)\)</span> に分ける点（黄金分割の点）である。</p>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 6 </span><span class="caption-text">ロビンソンの三角形の分割（penrose.py）</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">subdivide</span><span class="p">(</span><span class="n">triangles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Triangle</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Triangle</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;各三角形を、辺の長さが 1/φ 倍の三角形に分割する.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    細い三角形（種類 0）は細い三角形 1 枚と太い三角形 1 枚に、</span>
+<span class="linenos"> 5</span><span class="sd">    太い三角形（種類 1）は細い三角形 1 枚と太い三角形 2 枚に分かれる。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Triangle</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 8</span>    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">triangles</span><span class="p">:</span>
+<span class="linenos"> 9</span>        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">10</span>            <span class="n">p</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">PHI</span>
+<span class="linenos">11</span>            <span class="n">result</span> <span class="o">+=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">)]</span>
+<span class="linenos">12</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">13</span>            <span class="n">q</span> <span class="o">=</span> <span class="n">b</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="n">PHI</span>
+<span class="linenos">14</span>            <span class="n">r</span> <span class="o">=</span> <span class="n">b</span> <span class="o">+</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="n">PHI</span>
+<span class="linenos">15</span>            <span class="n">result</span> <span class="o">+=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span><span class="p">)]</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+</div>
+<p>中心のまわりに細い三角形を 10 枚並べた配置から始めて分割を繰り返すと、タイルはどんどん細かくなり、ペンローズタイリング（P3）の広い範囲が得られる（<a class="reference internal" href="#fig-ch13-penrose-generations"><span class="std std-numref">図 42</span></a>）。同じ菱形を作る 2 枚の三角形の間の辺（対角線）は描いていない。</p>
+<figure class="align-center" id="fig-ch13-penrose-generations">
+<a class="reference internal image-reference" href="_images/ch13_penrose_generations.png"><img alt="_images/ch13_penrose_generations.png" src="_images/ch13_penrose_generations.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 42 </span><span class="caption-text">分割を 1 回から 5 回まで繰り返したペンローズタイリング</span><a class="headerlink" href="#fig-ch13-penrose-generations" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch13_penrose_growth.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">分割を繰り返してペンローズタイリングが細かくなっていく様子</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ch13_penrose_substitution.py</span></code> で、各段階の三角形の枚数を数えると、次のようになる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>黄金比 φ = 1.618034
+回数  細い  太い  太い/細い
+   0    10     0  0.000000
+   1    10    10  1.000000
+   2    20    30  1.500000
+   3    50    80  1.600000
+   4   130   210  1.615385
+   5   340   550  1.617647
+   6   890  1440  1.617978
+   7  2330  3770  1.618026
+   8  6100  9870  1.618033
+</pre></div>
+</div>
+<p>分割の規則から、細い三角形の数 <span class="math notranslate nohighlight">\(a_k\)</span> と太い三角形の数 <span class="math notranslate nohighlight">\(b_k\)</span> は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} a_{k+1} \\ b_{k+1} \end{pmatrix}
+= \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}
+  \begin{pmatrix} a_k \\ b_k \end{pmatrix}\end{split}\]</div>
+<p>を満たす。この行列の大きい方の固有値は <span class="math notranslate nohighlight">\(\varphi^2\)</span>、その固有ベクトルは <span class="math notranslate nohighlight">\((1, \varphi)\)</span> に比例するので、分割を繰り返すと <span class="math notranslate nohighlight">\(b_k / a_k\)</span> は <span class="math notranslate nohighlight">\(\varphi\)</span> に近づく。表の数は、フィボナッチ数列（1, 1, 2, 3, 5, 8, 13, 21, …）の項を 1 つおきに取って 10 倍したものになっている。</p>
+<p>この比はペンローズタイリングが周期的でない理由にもなる。もし周期的なタイリングなら、基本平行四辺形の中の太い菱形と細い菱形の枚数はどちらも整数なので、その比は有理数になるはずである。しかし、ペンローズタイリングの太い菱形と細い菱形の比は無理数 <span class="math notranslate nohighlight">\(\varphi\)</span> である。（正確には、マッチング規則を満たすどのタイリングも、置換を逆にたどる操作で階層的に構成されていることを示す必要があり、そこが証明の中心になる<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id10"><span>[Grunbaum1987]</span></a>。）</p>
+</section>
+<section id="ch13-pentagrid">
+<span id="id11"></span><h2>五重格子法<a class="headerlink" href="#ch13-pentagrid" title="Link to this heading"></a></h2>
+<p>ド・ブラウンは、ペンローズタイリングを一度に作る方法を示した<a class="reference internal" href="appendix_d_references.html#debruijn1981" id="id12"><span>[deBruijn1981]</span></a>。72° ずつ向きの異なる 5 つの単位ベクトル <span class="math notranslate nohighlight">\(\mathbf{e}_0, \ldots, \mathbf{e}_4\)</span> を用意し、方向ごとに間隔 1 の平行線の族</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{y} \cdot \mathbf{e}_j + \gamma_j = k \quad (k \text{ は整数})\]</div>
+<p>を引く（<a class="reference internal" href="#fig-ch13-pentagrid-lines"><span class="std std-numref">図 43</span></a>）。これを<a class="reference internal" href="appendix_c_glossary.html#term-32"><span class="xref std std-term">五重格子</span></a>という。<span class="math notranslate nohighlight">\(\gamma_j\)</span> は平行線の位置のずれで、3 本以上の直線が 1 点で交わらないように選ぶ。</p>
+<figure class="align-center" id="fig-ch13-pentagrid-lines">
+<a class="reference internal image-reference" href="_images/ch13_pentagrid_lines.svg"><img alt="_images/ch13_pentagrid_lines.svg" src="_images/ch13_pentagrid_lines.svg" style="width: 45%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 43 </span><span class="caption-text">五重格子（色は 5 つの方向を表す）</span><a class="headerlink" href="#fig-ch13-pentagrid-lines" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>平面は平行線で小さな区画に分かれる。点 <span class="math notranslate nohighlight">\(\mathbf{y}\)</span> を含む区画に、整数の組 <span class="math notranslate nohighlight">\(K_j = \lfloor \mathbf{y} \cdot \mathbf{e}_j + \gamma_j \rfloor\)</span> （<span class="math notranslate nohighlight">\(j = 0, \ldots, 4\)</span>）で番号を付け、各区画を点 <span class="math notranslate nohighlight">\(\sum_j K_j \mathbf{e}_j\)</span> に移す。方向 <span class="math notranslate nohighlight">\(r\)</span> と <span class="math notranslate nohighlight">\(s\)</span> の平行線の交点のまわりには 4 つの区画があり、それらを移した 4 点は、辺 <span class="math notranslate nohighlight">\(\mathbf{e}_r\)</span> と <span class="math notranslate nohighlight">\(\mathbf{e}_s\)</span> の菱形の頂点になる。<span class="math notranslate nohighlight">\(\mathbf{e}_r\)</span> と <span class="math notranslate nohighlight">\(\mathbf{e}_s\)</span> のなす角が 72° なら太い菱形、144°（つまり 36°）なら細い菱形である。こうして交点ごとに 1 枚ずつ菱形を置くと、すき間も重なりもなく平面が埋まる。<span class="math notranslate nohighlight">\(\gamma_0 + \cdots + \gamma_4 = 0\)</span> のとき、これはペンローズタイリングになる。この方法は、5 次元の立方格子の点のうち細長い帯の中にあるものを平面に射影する方法（射影法）と同じものであることも知られている。</p>
+<p>この方法は、平面の各点がどの菱形に含まれるかを、その点の近くの交点を調べるだけで決められるので、画素ごとに独立に計算するフラグメントシェーダーに向いている。次のデモは、この方法を GLSL で実装したものである。ドラッグで移動、ホイールで拡大・縮小できる。「平行線のずれ」を変えると、<span class="math notranslate nohighlight">\(\gamma_j\)</span> の和を 0 に保ったまま値が変わり、別のペンローズタイリングが現れる。</p>
+<div class="glsl-demo-figure docutils container">
+<div class="glsl-demo" data-config="{&quot;height&quot;: 400, &quot;animate&quot;: false, &quot;pan&quot;: true, &quot;controls&quot;: [{&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;scale&quot;, &quot;min&quot;: 4.0, &quot;max&quot;: 40.0, &quot;value&quot;: 12.0, &quot;step&quot;: 1.0, &quot;label&quot;: &quot;\u83f1\u5f62\u306e\u6570&quot;}, {&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;shift&quot;, &quot;min&quot;: -1.0, &quot;max&quot;: 1.0, &quot;value&quot;: 0.0, &quot;step&quot;: 0.01, &quot;label&quot;: &quot;\u5e73\u884c\u7dda\u306e\u305a\u308c&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;edges&quot;, &quot;value&quot;: 1.0, &quot;label&quot;: &quot;\u8fba\u3092\u63cf\u304f&quot;}, {&quot;type&quot;: &quot;select&quot;, &quot;name&quot;: &quot;color&quot;, &quot;value&quot;: 0.0, &quot;options&quot;: [&quot;\u83f1\u5f62\u306e\u7a2e\u985e&quot;, &quot;\u83f1\u5f62\u306e\u5411\u304d&quot;], &quot;label&quot;: &quot;\u8272\u5206\u3051&quot;}]}" data-fallback="images/ch13_pentagrid.png">
+<div class="glsl-demo-view"></div>
+<div class="glsl-demo-controls"></div>
+<script type="x-shader/x-fragment">
+#version 300 es
+// ド・ブラウンの五重格子法で、ペンローズタイリング（太い菱形と細い菱形）を描く。
+//
+// 5 方向 e_j（j = 0, ..., 4、72° おき）の平行線の族「y・e_j + γ_j = 整数」を重ねる。
+// 方向 r と s の平行線の交点ごとに、交点のまわりの区画の番号 K_j から、
+// 頂点が Σ K_j e_j の菱形が 1 枚決まる。画素ごとに近くの交点を調べ、
+// その画素を含む菱形を見つけて色を塗る。
+//
+// uniform 変数
+//   u_resolution : canvas の大きさ（画素）
+//   u_view       : 表示の中心 (x, y) と倍率 z（ドラッグで移動、ホイールで拡大・縮小）
+//   u_scale      : 画面の高さに入る菱形の辺の数のおよその値
+//   u_shift      : 平行線の位置のずれ γ_j を変える量（和は 0 のままなので、常にペンローズタイリングになる）
+//   u_edges      : 1 なら菱形の辺を描く
+//   u_color      : 0 なら菱形の種類で、1 なら菱形の向きで塗り分ける
+precision highp float;
+
+uniform vec2 u_resolution;
+uniform vec3 u_view;
+uniform float u_scale;
+uniform float u_shift;
+uniform float u_edges;
+uniform float u_color;
+
+out vec4 fragColor;
+
+const float TAU = 6.28318530718;
+
+// 方向 j の単位ベクトル e_j
+vec2 direction(int j) {
+    float a = TAU * float(j) / 5.0;
+    return vec2(cos(a), sin(a));
+}
+
+// 方向 j の平行線のずれ γ_j。基本の値（和は 0）に、和が 0 の cos(4πj/5) を u_shift 倍して加える
+float gamma(int j) {
+    float base[5] = float[5](0.1, 0.2, -0.3, -0.15, 0.15);
+    return base[j] + 0.5 * u_shift * cos(2.0 * TAU * float(j) / 5.0);
+}
+
+// 色相 h（0〜1）から、彩度を抑えた色を作る
+vec3 hue(float h) {
+    vec3 c = clamp(abs(fract(h + vec3(0.0, 2.0, 1.0) / 3.0) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+    return mix(vec3(0.95), c, 0.55);
+}
+
+void main() {
+    // 画面の座標（高さが -0.5〜0.5）を、表示の中心と倍率を反映してタイリングの平面の座標にする
+    vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
+    p = p / u_view.z + u_view.xy;
+    vec2 x = p * u_scale;
+    float pixel = u_scale / (u_resolution.y * u_view.z);  // 1 画素の大きさ（タイリングの平面の単位）
+
+    // タイリングの平面の点 x は、格子の平面のおよそ 2/5 倍の位置 y0 に対応する
+    vec2 y0 = 0.4 * x;
+    int found = -1;      // 見つかった菱形の向き（方向の組の番号 0〜9）
+    bool thick = false;  // 太い菱形か
+    float edge = 1.0;    // 菱形の辺までの距離
+    int pairIndex = 0;
+    for (int r = 0; r < 5; r++) {
+        for (int s = r + 1; s < 5; s++) {
+            vec2 er = direction(r);
+            vec2 es = direction(s);
+            float det = er.x * es.y - er.y * es.x;
+            float baseR = floor(dot(y0, er) + gamma(r) + 0.5);
+            float baseS = floor(dot(y0, es) + gamma(s) + 0.5);
+            for (int dr = -2; dr <= 2; dr++) {
+                for (int ds = -2; ds <= 2; ds++) {
+                    if (found >= 0) {
+                        continue;
+                    }
+                    float kr = baseR + float(dr);
+                    float ks = baseS + float(ds);
+                    // 2 本の直線 y・e_r = kr - γ_r と y・e_s = ks - γ_s の交点
+                    float cr = kr - gamma(r);
+                    float cs = ks - gamma(s);
+                    vec2 y = vec2(cr * es.y - cs * er.y, er.x * cs - es.x * cr) / det;
+                    // 交点のまわりの 4 つの区画のうち、K_r = kr - 1、K_s = ks - 1 の区画の頂点
+                    vec2 vertex = vec2(0.0);
+                    for (int j = 0; j < 5; j++) {
+                        float k;
+                        if (j == r) {
+                            k = kr - 1.0;
+                        } else if (j == s) {
+                            k = ks - 1.0;
+                        } else {
+                            k = floor(dot(y, direction(j)) + gamma(j));
+                        }
+                        vertex += k * direction(j);
+                    }
+                    // x - vertex = u e_r + v e_s を解き、0 <= u, v <= 1 なら x はこの菱形の中にある
+                    vec2 d = x - vertex;
+                    float u = (d.x * es.y - d.y * es.x) / det;
+                    float v = (er.x * d.y - er.y * d.x) / det;
+                    if (u >= 0.0 && u <= 1.0 && v >= 0.0 && v <= 1.0) {
+                        found = pairIndex;
+                        thick = (s - r == 1 || s - r == 4);  // 方向の差が 72° なら太い菱形
+                        float sinAngle = abs(det);
+                        edge = min(min(u, 1.0 - u), min(v, 1.0 - v)) * sinAngle;
+                    }
+                }
+            }
+            pairIndex++;
+        }
+    }
+
+    vec3 color = vec3(1.0);
+    if (found >= 0) {
+        if (u_color < 0.5) {
+            color = thick ? vec3(0.34, 0.71, 0.91) : vec3(0.90, 0.62, 0.0);
+        } else {
+            color = hue(float(found) / 10.0);
+        }
+        if (u_edges > 0.5) {
+            // 辺の近くを暗くする（線の太さはおよそ 1.5 画素）
+            color *= mix(0.15, 1.0, smoothstep(0.5 * pixel, 1.5 * pixel, edge));
+        }
+    }
+    fragColor = vec4(color, 1.0);
+}
+
+</script>
+</div><p class="glsl-demo-caption">五重格子法によるペンローズタイリング（<a class="reference download internal" download="" href="_downloads/4e2f43d6fde0276c2b2af7f8eaa8c1da/penrose.frag"><code class="xref download docutils literal notranslate"><span class="pre">penrose.frag</span></code></a>）</p>
+</div>
+<p>シェーダーの書き方は<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>で説明する。同じ計算を numpy で行うプログラムが <code class="docutils literal notranslate"><span class="pre">penrose.py</span></code> の <code class="docutils literal notranslate"><span class="pre">pentagrid_tiles()</span></code> にあり、WebGL が使えない環境で表示する画像はこれで作っている。</p>
+</section>
+<section id="ch13-quasicrystal">
+<span id="id13"></span><h2>5 回対称と準結晶<a class="headerlink" href="#ch13-quasicrystal" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="ch09_lattices.html#ch09"><span class="std std-ref">第 9 章</span></a>の結晶学的制限定理によれば、周期的な模様の回転の対称性は 2 回・3 回・4 回・6 回に限られ、5 回回転はありえない。ペンローズタイリングは周期を捨てることで、5 回対称の秩序を持つ平面の配置を実現している。</p>
+<p>1982 年、シェヒトマンはアルミニウムとマンガンの合金の電子線回折像に、鋭い点が 10 回対称に並ぶ像を見つけた（論文は 1984 年）<a class="reference internal" href="appendix_d_references.html#shechtman1984" id="id14"><span>[Shechtman1984]</span></a>。鋭い点の並んだ回折像は、原子の配置に長い距離にわたる秩序があることを示す。それまで、鋭い回折像は周期的な結晶だけが示すものと考えられており、5 回や 10 回の対称性は結晶学的制限定理によってありえないとされていた。この物質は、周期的ではないが秩序のある原子の配置を持つ<a class="reference internal" href="appendix_c_glossary.html#term-41"><span class="xref std std-term">準結晶</span></a>と呼ばれるようになり、シェヒトマンは 2011 年にノーベル化学賞を受賞した。国際結晶学連合は 1992 年に、結晶の定義を「本質的に鋭い点からなる回折像を示す固体」に改めている。</p>
+<p>回折像は、原子の配置のフーリエ変換の大きさの 2 乗で表される。原子の位置を <span class="math notranslate nohighlight">\(\mathbf{x}_j\)</span> とすると、波数ベクトル <span class="math notranslate nohighlight">\(\mathbf{k}\)</span> での回折の強さは</p>
+<div class="math notranslate nohighlight">
+\[I(\mathbf{k}) = \left| \sum_j e^{-i \mathbf{k} \cdot \mathbf{x}_j} \right|^2\]</div>
+<p>である。ペンローズタイリングの頂点に原子を置いて <span class="math notranslate nohighlight">\(I(\mathbf{k})\)</span> を計算すると、鋭い点が 10 回対称に並ぶ（<a class="reference internal" href="#fig-ch13-diffraction"><span class="std std-numref">図 44</span></a>）。頂点の配置は周期的でないのに、回折像には周期的な結晶と同じような鋭い点が現れる。</p>
+<figure class="align-center" id="fig-ch13-diffraction">
+<a class="reference internal image-reference" href="_images/ch13_diffraction.png"><img alt="_images/ch13_diffraction.png" src="_images/ch13_diffraction.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 44 </span><span class="caption-text">ペンローズタイリングの頂点の配置（左）と、その回折像（右。濃いほど強い）</span><a class="headerlink" href="#fig-ch13-diffraction" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch13-einstein">
+<span id="id15"></span><h2>アインシュタイン・タイル<a class="headerlink" href="#ch13-einstein" title="Link to this heading"></a></h2>
+<p>ペンローズのタイルは 2 種類の組であった。では、1 種類のタイルだけで非周期的なタイルの集合を作れるだろうか。このようなタイルを<a class="reference internal" href="appendix_c_glossary.html#term-0"><span class="xref std std-term">アインシュタイン・タイル</span></a>という（ドイツ語の ein Stein、「1 つの石」にちなむ。物理学者のアインシュタインとは関係がない）。2010 年にソコラーとテイラーが 1 種類のタイルによる例を示したが<a class="reference internal" href="appendix_d_references.html#socolar2011" id="id16"><span>[Socolar2011]</span></a>、そのタイルはつながっていない形をしているか、隣どうしでない位置にまで及ぶ規則を必要とした。単純な形の 1 枚のタイルで実現できるかは、長い間の未解決問題であった。</p>
+<p>2023 年 3 月、アマチュアの愛好家スミスと、マイヤーズ、カプラン、グッドマン＝ストラウスは、この問題を解決するタイル「ハット」を発表した<a class="reference internal" href="appendix_d_references.html#smith2024" id="id17"><span>[Smith2024]</span></a>。ハットは、正六角形を中心と辺の中点を結んで 6 枚のカイトに分けたタイリングから、カイト 8 枚を選んでつないだ形（ポリカイト）である（<a class="reference internal" href="#fig-ch13-hat"><span class="std std-numref">図 45</span></a>）。多角形としては 13 角形で、辺の長さは 3 種類（1、<span class="math notranslate nohighlight">\(\sqrt{3}\)</span>、2）である。<code class="docutils literal notranslate"><span class="pre">ch13_nonperiodic.py</span></code> では、ハットの面積がカイト 8 枚分に等しいことを確かめている。</p>
+<figure class="align-center" id="fig-ch13-hat">
+<a class="reference internal image-reference" href="_images/ch13_hat.svg"><img alt="_images/ch13_hat.svg" src="_images/ch13_hat.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 45 </span><span class="caption-text">ハット（左）とその鏡像（右）。灰色の線は、正六角形を 6 枚のカイトに分けたタイリング</span><a class="headerlink" href="#fig-ch13-hat" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ハットは平面を埋められるが、周期的なタイリングは作れない。ただし、ハットのタイリングには、裏返した（鏡像の）ハットが必ず混ざる。裏返さないハットと裏返したハットの枚数の比は <span class="math notranslate nohighlight">\(\varphi^4 : 1\)</span> （およそ 6.85 : 1）になり、ここにも黄金比が現れる。</p>
+<p>裏返しを使わずに済むかという疑問にも、同じ年の 5 月に答えが出た。同じ研究者たちは、14 本の辺の長さがすべて等しい多角形の辺を曲線に置き換えた「スペクター」を発表した<a class="reference internal" href="appendix_d_references.html#smith2024b" id="id18"><span>[Smith2024b]</span></a>。スペクターは、裏返さずに回転と平行移動だけで平面を埋められ、しかもそのタイリングは必ず非周期的になる。</p>
+</section>
+<section id="id19">
+<h2>まとめ<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>平行移動の対称性を持たないタイリングを非周期タイリングという。どう並べても非周期タイリングにしかならないタイルの組を、非周期的なタイルの集合という。</p></li>
+<li><p>ペンローズのタイル（カイトとダート、または 2 種類の菱形）は、マッチング規則のもとで非周期的なタイルの集合になる。</p></li>
+<li><p>ロビンソンの三角形の置換規則を繰り返すとペンローズタイリングが育つ。太い菱形と細い菱形の比は黄金比 <span class="math notranslate nohighlight">\(\varphi\)</span> に近づき、この比が無理数であることが非周期性の理由になる。</p></li>
+<li><p>ド・ブラウンの五重格子法では、5 方向の平行線の交点ごとに菱形を置いてペンローズタイリングを作る。画素ごとに計算できるので GLSL で描ける。</p></li>
+<li><p>準結晶は、周期的ではないが秩序のある原子の配置を持ち、結晶では許されない 10 回対称の鋭い回折像を示す。</p></li>
+<li><p>2023 年に、1 種類で非周期的なタイルの集合になるアインシュタイン・タイル（ハット、スペクター）が発見された。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch12_tile_shapes.html" class="btn btn-neutral float-left" title="第 12 章 タイルの形" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch14_spherical_hyperbolic.html" class="btn btn-neutral float-right" title="第 14 章 球面・双曲平面のタイリング" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

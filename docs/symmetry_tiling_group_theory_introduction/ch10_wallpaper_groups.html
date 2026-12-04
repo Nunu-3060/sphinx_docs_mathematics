@@ -1,0 +1,889 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 10 章 壁紙群 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 11 章 タイリングの基礎" href="ch11_tiling_basics.html" />
+    <link rel="prev" title="第 9 章 格子と結晶学的制限" href="ch09_lattices.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 10 章 壁紙群</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-definition">平面の周期模様と 2 方向の平行移動</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-seventeen">17 種類の壁紙群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-domain">基本領域</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-notation">記法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">国際記法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">オービフォールド記法</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-orbifold-cost">オービフォールドの値段による数え上げ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch10-flowchart">判定フローチャート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-webgl-17">Python と WebGL による 17 種類の生成</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">壁紙群の定義</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#webgl">WebGL による描画</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id16">まとめ</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 10 章 壁紙群</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch10">
+<span id="id1"></span><h1>第 10 章 壁紙群<a class="headerlink" href="#ch10" title="Link to this heading"></a></h1>
+<p>壁紙、床のタイル、布地の柄、アルハンブラ宮殿の装飾タイルのように、平面全体に 2 方向の繰り返しで広がる模様の対称変換群を<a class="reference internal" href="appendix_c_glossary.html#term-10"><span class="xref std std-term">壁紙群</span></a>という。周期模様は無限に作れるが、その対称性は 17 種類しかない。この章では、17 種類の壁紙群を同じモチーフから作った模様で比べ、<a class="reference internal" href="appendix_c_glossary.html#term-15"><span class="xref std std-term">基本領域</span></a>、2 つの記法、オービフォールドの「値段」による数え上げ、判定フローチャートを説明する。最後に、Python と WebGL で 17 種類の模様を生成する。</p>
+<section id="ch10-definition">
+<span id="id2"></span><h2>平面の周期模様と 2 方向の平行移動<a class="headerlink" href="#ch10-definition" title="Link to this heading"></a></h2>
+<p>平面の等長変換の群 <span class="math notranslate nohighlight">\(G\)</span> で、次の 2 つの条件を満たすものを壁紙群という。</p>
+<ul class="simple">
+<li><p>平行でない 2 つの方向の平行移動を含む。</p></li>
+<li><p>離散的である。つまり、長さがいくらでも短い平行移動や、角度がいくらでも小さい回転を含まない。</p></li>
+</ul>
+<p><a class="reference internal" href="ch09_lattices.html#ch09"><span class="std std-ref">第 9 章</span></a>で見たように、<span class="math notranslate nohighlight">\(G\)</span> に含まれる平行移動のベクトル全体は<a class="reference internal" href="appendix_c_glossary.html#term-28"><span class="xref std std-term">格子</span></a> <span class="math notranslate nohighlight">\(L\)</span> をなし、<span class="math notranslate nohighlight">\(G\)</span> の元の線形部分全体（<span class="math notranslate nohighlight">\(G\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>）は <span class="math notranslate nohighlight">\(L\)</span> を保つ。したがって、点群は<a class="reference internal" href="appendix_c_glossary.html#term-27"><span class="xref std std-term">結晶学的制限定理</span></a>を満たす <span class="math notranslate nohighlight">\(C_n\)</span> か <span class="math notranslate nohighlight">\(D_n\)</span> （<span class="math notranslate nohighlight">\(n = 1, 2, 3, 4, 6\)</span>）であり、格子の種類（<a class="reference internal" href="appendix_c_glossary.html#term-76"><span class="xref std std-term">ブラベー格子</span></a>）とも整合しなければならない。</p>
+<p>この条件を満たす群を、平面のアフィン変換で移り合うものを同じとみなして分類すると、ちょうど 17 種類になる。この分類は、1891 年にフェドロフが結晶学の研究の中で初めて示し、1924 年にポリアが 17 種類の模様の図とともに発表した（<a class="reference internal" href="appendix_d_references.html#polya1924" id="id3"><span>[Polya1924]</span></a>）。ポリアの論文の図は、エッシャーが周期的な作品を作るときの手がかりになったといわれる。なお、フリーズ群（<a class="reference internal" href="ch08_frieze_groups.html#ch08"><span class="std std-ref">第 8 章</span></a>）と違い、壁紙群では「アフィン変換で移り合う」ことと「抽象的な群として<a class="reference internal" href="appendix_c_glossary.html#term-65"><span class="xref std std-term">同型</span></a>である」ことが一致する。17 種類の壁紙群は、どの 2 つも同型ではない。</p>
+</section>
+<section id="ch10-seventeen">
+<span id="id4"></span><h2>17 種類の壁紙群<a class="headerlink" href="#ch10-seventeen" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#fig-ch10-wallpaper-17"><span class="std std-numref">図 25</span></a> は、17 種類の壁紙群のそれぞれについて、同じモチーフ（文字 F の形）に群のすべての変換を作用させて作った模様である。見出しは国際記法と、括弧内のオービフォールド記法である。色は変換の線形部分（回転・鏡映の向き）の違いを表し、平行移動だけが違う F は同じ色になる。色の数は点群の位数に等しい。</p>
+<figure class="align-default" id="fig-ch10-wallpaper-17">
+<a class="reference internal image-reference" href="_images/ch10_wallpaper_17.svg"><img alt="_images/ch10_wallpaper_17.svg" src="_images/ch10_wallpaper_17.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 25 </span><span class="caption-text">17 種類の壁紙群の模様</span><a class="headerlink" href="#fig-ch10-wallpaper-17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference internal" href="#fig-ch10-wallpaper-17-elements"><span class="std std-numref">図 26</span></a> は、同じ模様に対称要素を描き込んだものである。朱の実線は<a class="reference internal" href="appendix_c_glossary.html#term-18"><span class="xref std std-term">鏡映</span></a>の軸、青の破線は<a class="reference internal" href="appendix_c_glossary.html#term-5"><span class="xref std std-term">映進</span></a>の軸、黒の記号は回転の中心（菱形：2 回、三角形：3 回、正方形：4 回、六角形：6 回）を表す。</p>
+<figure class="align-default" id="fig-ch10-wallpaper-17-elements">
+<a class="reference internal image-reference" href="_images/ch10_wallpaper_17_elements.svg"><img alt="_images/ch10_wallpaper_17_elements.svg" src="_images/ch10_wallpaper_17_elements.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 26 </span><span class="caption-text">17 種類の壁紙群の対称要素</span><a class="headerlink" href="#fig-ch10-wallpaper-17-elements" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>格子の種類ごとに整理すると、<a class="reference internal" href="#table-ch10-by-lattice"><span class="std std-numref">表 11</span></a> のようになる。各群の詳細（回転の位数、鏡映・映進の有無、基本領域の図）は<a class="reference internal" href="appendix_b_wallpaper_table.html#appendix-b"><span class="std std-ref">付録 B</span></a> にまとめた。</p>
+<table class="docutils align-default" id="table-ch10-by-lattice">
+<caption><span class="caption-number">表 11 </span><span class="caption-text">格子の種類と壁紙群</span><a class="headerlink" href="#table-ch10-by-lattice" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>格子</p></th>
+<th class="head"><p>点群</p></th>
+<th class="head"><p>壁紙群</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>斜方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_1\)</span>、<span class="math notranslate nohighlight">\(C_2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p1</span></code>、<code class="docutils literal notranslate"><span class="pre">p2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>長方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(D_1\)</span>、<span class="math notranslate nohighlight">\(D_2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pm</span></code>、<code class="docutils literal notranslate"><span class="pre">pg</span></code>、<code class="docutils literal notranslate"><span class="pre">pmm</span></code>、<code class="docutils literal notranslate"><span class="pre">pmg</span></code>、<code class="docutils literal notranslate"><span class="pre">pgg</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>面心長方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(D_1\)</span>、<span class="math notranslate nohighlight">\(D_2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cm</span></code>、<code class="docutils literal notranslate"><span class="pre">cmm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>正方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_4\)</span>、<span class="math notranslate nohighlight">\(D_4\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p4</span></code>、<code class="docutils literal notranslate"><span class="pre">p4m</span></code>、<code class="docutils literal notranslate"><span class="pre">p4g</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>六方格子</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_3\)</span>、<span class="math notranslate nohighlight">\(D_3\)</span>、<span class="math notranslate nohighlight">\(C_6\)</span>、<span class="math notranslate nohighlight">\(D_6\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p3</span></code>、<code class="docutils literal notranslate"><span class="pre">p3m1</span></code>、<code class="docutils literal notranslate"><span class="pre">p31m</span></code>、<code class="docutils literal notranslate"><span class="pre">p6</span></code>、<code class="docutils literal notranslate"><span class="pre">p6m</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>同じ点群を持つ壁紙群がいくつもあるのは、<a class="reference internal" href="ch08_frieze_groups.html#ch08"><span class="std std-ref">第 8 章</span></a>のフリーズ群と同じ理由による。例えば点群が <span class="math notranslate nohighlight">\(D_1\)</span> （鏡映 1 つ）の場合、その線形部分を持つ元が鏡映になる <code class="docutils literal notranslate"><span class="pre">pm</span></code>、映進にしかならない <code class="docutils literal notranslate"><span class="pre">pg</span></code>、面心長方格子の上で鏡映と映進が交互に現れる <code class="docutils literal notranslate"><span class="pre">cm</span></code> の 3 種類がある。点群が <span class="math notranslate nohighlight">\(D_2\)</span> の場合は、2 方向とも鏡映の <code class="docutils literal notranslate"><span class="pre">pmm</span></code>、一方が鏡映で他方が映進の <code class="docutils literal notranslate"><span class="pre">pmg</span></code>、両方とも映進の <code class="docutils literal notranslate"><span class="pre">pgg</span></code>、面心長方格子の <code class="docutils literal notranslate"><span class="pre">cmm</span></code> の 4 種類になる。</p>
+<p>いくつかの群を、図を見ながら確かめておく。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pmg</span></code> では、鏡映の軸は 1 方向（縦）にしかなく、横方向には映進の軸がある。2 回回転の中心は鏡映の軸上にない。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmm</span></code> は 2 方向の鏡映の軸を持つ点で <code class="docutils literal notranslate"><span class="pre">pmm</span></code> と同じだが、鏡映の軸の交点以外にも 2 回回転の中心がある。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p4m</span></code> と <code class="docutils literal notranslate"><span class="pre">p4g</span></code> はどちらも 4 回回転と鏡映を持つ。<code class="docutils literal notranslate"><span class="pre">p4m</span></code> では 4 回回転の中心を鏡映の軸が通るが、<code class="docutils literal notranslate"><span class="pre">p4g</span></code> では 4 回回転の中心は鏡映の軸上にない。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p3m1</span></code> ではすべての 3 回回転の中心が鏡映の軸上にあるが、<code class="docutils literal notranslate"><span class="pre">p31m</span></code> では鏡映の軸上にない 3 回回転の中心がある。</p></li>
+</ul>
+</section>
+<section id="ch10-domain">
+<span id="id5"></span><h2>基本領域<a class="headerlink" href="#ch10-domain" title="Link to this heading"></a></h2>
+<p>壁紙群 <span class="math notranslate nohighlight">\(G\)</span> の基本領域とは、<span class="math notranslate nohighlight">\(G\)</span> の元による像で平面全体をすき間なく覆い、しかも像どうしが内部で重ならないような領域である。基本領域は模様の「最小単位」であり、基本領域の中の模様を決めれば、群の作用で平面全体の模様が決まる。</p>
+<p><a class="reference internal" href="#fig-ch10-fundamental-domain"><span class="std std-numref">図 27</span></a> は <code class="docutils literal notranslate"><span class="pre">p4m</span></code> の例である。単位胞（基本平行四辺形）は格子の平行移動だけで平面を埋める領域で、その中に点群の位数（<code class="docutils literal notranslate"><span class="pre">p4m</span></code> では 8）個の基本領域が入る。<code class="docutils literal notranslate"><span class="pre">p4m</span></code> の基本領域は、単位胞の 1/8 の直角二等辺三角形で、3 辺がすべて鏡映の軸上にある。</p>
+<figure class="align-default" id="fig-ch10-fundamental-domain">
+<a class="reference internal image-reference" href="_images/ch10_fundamental_domain.svg"><img alt="_images/ch10_fundamental_domain.svg" src="_images/ch10_fundamental_domain.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 27 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">p4m</span></code> の基本領域。(a) 模様と単位胞（灰色の線）と基本領域（灰色の三角形）。(b) 基本領域の像による平面の分割（黒の三角形が基本領域、色は変換の線形部分の違い）</span><a class="headerlink" href="#fig-ch10-fundamental-domain" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>一般に、基本領域の面積は単位胞の面積を「単位胞の中にある変換の代表の数」で割ったものになる。面心長方格子の群では、長方形の単位胞に格子点が 2 つあるので、代表の数は点群の位数の 2 倍になる。</p>
+<p>本書のサンプルでは、各群の基本領域を多角形で与えている。それが本当に基本領域になっていることは、単位胞の中から乱数で選んだ点が、基本領域の像のちょうど 1 つに含まれるかどうかで確かめられる（サンプル <code class="docutils literal notranslate"><span class="pre">ch10_fundamental_domain.py</span></code>）。17 種類すべてで、変換の代表が群として閉じていること（2 つの代表の積が、格子の平行移動の違いを除いて再び代表になること）と、どの点もちょうど 1 つの像に含まれることを確認した。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>群     代表の数  閉じている  覆われない点  重なる点
+p1            1  True                   0         0
+p2            2  True                   0         0
+pm            2  True                   0         0
+pg            2  True                   0         0
+cm            4  True                   0         0
+pmm           4  True                   0         0
+pmg           4  True                   0         0
+pgg           4  True                   0         0
+cmm           8  True                   0         0
+p4            4  True                   0         0
+p4m           8  True                   0         0
+p4g           8  True                   0         0
+p3            3  True                   0         0
+p3m1          6  True                   0         0
+p31m          6  True                   0         0
+p6            6  True                   0         0
+p6m          12  True                   0         0
+</pre></div>
+</div>
+</section>
+<section id="ch10-notation">
+<span id="id6"></span><h2>記法<a class="headerlink" href="#ch10-notation" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>国際記法<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="appendix_c_glossary.html#term-31"><span class="xref std std-term">国際記法</span></a>は結晶学で標準的に使われる記法である（<a class="reference internal" href="appendix_d_references.html#ita2016" id="id8"><span>[ITA2016]</span></a>）。完全な形は 4 文字で、<code class="docutils literal notranslate"><span class="pre">p4mm</span></code> のように書く。</p>
+<ul class="simple">
+<li><p>1 文字目：格子が単純なら <code class="docutils literal notranslate"><span class="pre">p</span></code> （primitive）、面心長方格子なら <code class="docutils literal notranslate"><span class="pre">c</span></code> （centered）。</p></li>
+<li><p>2 文字目：回転の位数の最大値 <span class="math notranslate nohighlight">\(n\)</span> （1、2、3、4、6）。</p></li>
+<li><p>3 文字目：基本ベクトル <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> の方向に関する対称要素。<span class="math notranslate nohighlight">\(\mathbf{a}\)</span> に垂直な鏡映の軸があれば <code class="docutils literal notranslate"><span class="pre">m</span></code>、映進の軸だけがあれば <code class="docutils literal notranslate"><span class="pre">g</span></code>、どちらもなければ <code class="docutils literal notranslate"><span class="pre">1</span></code>。</p></li>
+<li><p>4 文字目：もう 1 つの代表的な方向（長方格子では <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> の方向、正方格子・六方格子では対角線などの方向）に関する対称要素。書き方は 3 文字目と同じ。</p></li>
+</ul>
+<p>通常は、意味が変わらない範囲で省略した短縮形（<code class="docutils literal notranslate"><span class="pre">p4mm</span></code> → <code class="docutils literal notranslate"><span class="pre">p4m</span></code>、<code class="docutils literal notranslate"><span class="pre">p2mg</span></code> → <code class="docutils literal notranslate"><span class="pre">pmg</span></code>、<code class="docutils literal notranslate"><span class="pre">c2mm</span></code> → <code class="docutils literal notranslate"><span class="pre">cmm</span></code>、<code class="docutils literal notranslate"><span class="pre">p1m1</span></code> → <code class="docutils literal notranslate"><span class="pre">pm</span></code> など）を使う。本書の見出しも短縮形である。完全な形との対応は<a class="reference internal" href="appendix_b_wallpaper_table.html#appendix-b"><span class="std std-ref">付録 B</span></a> を参照。<code class="docutils literal notranslate"><span class="pre">p3m1</span></code> と <code class="docutils literal notranslate"><span class="pre">p31m</span></code> は、鏡映の軸が格子の基本ベクトルに垂直か（<code class="docutils literal notranslate"><span class="pre">p3m1</span></code>）、平行か（<code class="docutils literal notranslate"><span class="pre">p31m</span></code>）の違いを表す。</p>
+</section>
+<section id="id9">
+<h3>オービフォールド記法<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="appendix_c_glossary.html#term-6"><span class="xref std std-term">オービフォールド記法</span></a>は、コンウェイらが広めた記法である（<a class="reference internal" href="appendix_d_references.html#conway2008" id="id10"><span>[Conway2008]</span></a>）。模様を基本領域に「折り畳んだ」図形（オービフォールド）の特徴を、次の記号で表す。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">o</span></code>：平行移動しかない（折り畳むとドーナツの表面になる）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code>：鏡映の軸がある。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code> の前の数字 <span class="math notranslate nohighlight">\(n\)</span>：鏡映の軸上にない <span class="math notranslate nohighlight">\(n\)</span> 回回転の中心。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code> の後の数字 <span class="math notranslate nohighlight">\(n\)</span>：<span class="math notranslate nohighlight">\(n\)</span> 本の鏡映の軸が交わる点（<span class="math notranslate nohighlight">\(n\)</span> 回回転の中心でもある）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>：鏡映の軸上にない映進（コンウェイは miracle と呼んだ）。</p></li>
+</ul>
+<p>例えば <code class="docutils literal notranslate"><span class="pre">*632</span></code> （<code class="docutils literal notranslate"><span class="pre">p6m</span></code>）は、鏡映の軸が 6 本、3 本、2 本交わる点を持つことを表す。<code class="docutils literal notranslate"><span class="pre">4*2</span></code> （<code class="docutils literal notranslate"><span class="pre">p4g</span></code>）は、鏡映の軸上にない 4 回回転の中心と、2 本の鏡映の軸が交わる点を持つことを表す。<code class="docutils literal notranslate"><span class="pre">22x</span></code> （<code class="docutils literal notranslate"><span class="pre">pgg</span></code>）は、鏡映の軸上にない 2 回回転の中心が 2 種類と、映進を持つことを表す。</p>
+<p>オービフォールド記法は、回転の中心や鏡映の軸のうち、群の作用で互いに移り合わないもの（本質的に異なるもの）だけを数える。<code class="docutils literal notranslate"><span class="pre">p4m</span></code> の模様には 4 回回転の中心が無数にあるが、群の作用で互いに移り合うものをまとめると 2 種類になる。これに 2 回回転の中心 1 種類を合わせ、いずれも鏡映の軸が交わる点なので <code class="docutils literal notranslate"><span class="pre">*442</span></code> と書く。</p>
+</section>
+</section>
+<section id="ch10-orbifold-cost">
+<span id="id11"></span><h2>オービフォールドの値段による数え上げ<a class="headerlink" href="#ch10-orbifold-cost" title="Link to this heading"></a></h2>
+<p>コンウェイは、オービフォールド記法の各記号に「値段」を付けると、壁紙群では合計がちょうど 2 になることを示した（magic theorem、<a class="reference internal" href="appendix_d_references.html#conway2008" id="id12"><span>[Conway2008]</span></a>）。</p>
+<table class="docutils align-default" id="table-ch10-cost">
+<caption><span class="caption-number">表 12 </span><span class="caption-text">オービフォールド記法の記号の値段</span><a class="headerlink" href="#table-ch10-cost" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>値段</p></th>
+<th class="head"><p>例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">o</span></code></p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">o</span></code> で 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code> または <code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">**</span></code> で 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code> の前の数字 <span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n - 1)/n\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">632</span></code> で <span class="math notranslate nohighlight">\(5/6 + 2/3 + 1/2 = 2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code> の後の数字 <span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((n - 1)/(2n)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*632</span></code> で <span class="math notranslate nohighlight">\(1 + 5/12 + 1/3 + 1/4 = 2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>この値段は、基本領域を折り畳んだ図形（オービフォールド）のオイラー標数 <span class="math notranslate nohighlight">\(\chi\)</span> と <span class="math notranslate nohighlight">\(\chi = 2 - (\text{値段の合計})\)</span> の関係にあり、合計が 2 になる（<span class="math notranslate nohighlight">\(\chi = 0\)</span>）のは平面（曲率 0）の場合である。合計が 2 より小さいものは球面の、2 より大きいものは双曲平面の対称性に対応する（<a class="reference internal" href="ch14_spherical_hyperbolic.html#ch14"><span class="std std-ref">第 14 章</span></a>）。</p>
+<p>合計が 2 になる記号の組み合わせは有限個しかなく、すべて探すと 17 個見つかる。これが壁紙群が 17 種類であることの、見通しのよい説明になっている（ただし、それぞれの記号に実際に壁紙群が存在し、互いに異なることは別に確かめる必要がある）。サンプル <code class="docutils literal notranslate"><span class="pre">ch10_orbifold_count.py</span></code> は、この探索を分数（<code class="docutils literal notranslate"><span class="pre">fractions.Fraction</span></code>）で正確に行う。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">enumerate_signatures</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;値段の合計がちょうど 2 になるオービフォールド記法をすべて返す.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">gyration_cost</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">MAX_ORDER</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+<span class="linenos"> 4</span>    <span class="n">corner_cost</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">MAX_ORDER</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+<span class="linenos"> 5</span>    <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 6</span>    <span class="k">for</span> <span class="n">handles</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="k">for</span> <span class="n">stars</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos"> 8</span>            <span class="k">for</span> <span class="n">crosses</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos"> 9</span>                <span class="n">base</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">handles</span> <span class="o">+</span> <span class="n">stars</span> <span class="o">+</span> <span class="n">crosses</span>
+<span class="linenos">10</span>                <span class="k">if</span> <span class="n">base</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+<span class="linenos">11</span>                    <span class="k">continue</span>
+<span class="linenos">12</span>                <span class="k">for</span> <span class="n">gyrations</span><span class="p">,</span> <span class="n">g_total</span> <span class="ow">in</span> <span class="n">multisets</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">base</span><span class="p">),</span> <span class="n">gyration_cost</span><span class="p">):</span>
+<span class="linenos">13</span>                    <span class="c1"># 鏡映の軸が交わる点（* の後の数字）は * が 1 個のときだけ考える</span>
+<span class="linenos">14</span>                    <span class="n">corner_choices</span> <span class="o">=</span> <span class="n">multisets</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">-</span> <span class="n">g_total</span><span class="p">,</span> <span class="n">corner_cost</span><span class="p">)</span> <span class="k">if</span> <span class="n">stars</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> \
+<span class="linenos">15</span>                        <span class="p">[((),</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">0</span><span class="p">))]</span>
+<span class="linenos">16</span>                    <span class="k">for</span> <span class="n">corners</span><span class="p">,</span> <span class="n">c_total</span> <span class="ow">in</span> <span class="n">corner_choices</span><span class="p">:</span>
+<span class="linenos">17</span>                        <span class="k">if</span> <span class="n">base</span> <span class="o">+</span> <span class="n">g_total</span> <span class="o">+</span> <span class="n">c_total</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+<span class="linenos">18</span>                            <span class="k">continue</span>
+<span class="linenos">19</span>                        <span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;o&quot;</span> <span class="o">*</span> <span class="n">handles</span> <span class="o">+</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">gyrations</span><span class="p">))</span>
+<span class="linenos">20</span>                        <span class="n">text</span> <span class="o">+=</span> <span class="s2">&quot;*&quot;</span> <span class="o">+</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">corners</span><span class="p">))</span> <span class="k">if</span> <span class="n">stars</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">21</span>                        <span class="n">text</span> <span class="o">+=</span> <span class="s2">&quot;*&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="n">stars</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">stars</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">22</span>                        <span class="n">text</span> <span class="o">+=</span> <span class="s2">&quot;x&quot;</span> <span class="o">*</span> <span class="n">crosses</span>
+<span class="linenos">23</span>                        <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="linenos">24</span>    <span class="k">return</span> <span class="n">found</span>
+</pre></div>
+</div>
+<p>実行すると、次の 17 個が見つかる（右は対応する国際記法）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>632    p6
+442    p4
+333    p3
+2222   p2
+22x    pgg
+xx     pg
+*632   p6m
+*442   p4m
+*333   p3m1
+*2222  pmm
+4*2    p4g
+3*3    p31m
+2*22   cmm
+22*    pmg
+*x     cm
+**     pm
+o      p1
+合計 17 個
+</pre></div>
+</div>
+</section>
+<section id="ch10-flowchart">
+<span id="id13"></span><h2>判定フローチャート<a class="headerlink" href="#ch10-flowchart" title="Link to this heading"></a></h2>
+<p>与えられた周期模様の壁紙群は、<a class="reference internal" href="#fig-ch10-flowchart"><span class="std std-numref">図 28</span></a> のように、まず回転の位数の最大値を調べ、次に鏡映の軸と映進の軸の有無と位置を調べると判定できる（<a class="reference internal" href="appendix_d_references.html#schattschneider1978" id="id14"><span>[Schattschneider1978]</span></a>）。</p>
+<figure class="align-default" id="fig-ch10-flowchart">
+<a class="reference internal image-reference" href="_images/ch10_flowchart.svg"><img alt="_images/ch10_flowchart.svg" src="_images/ch10_flowchart.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 28 </span><span class="caption-text">壁紙群を判定するフローチャート</span><a class="headerlink" href="#fig-ch10-flowchart" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>判定のこつをいくつか挙げる。</p>
+<ul class="simple">
+<li><p>回転の位数は、模様の中で「回すと重なる点」を探して調べる。3 回と 6 回の区別は、その点のまわりで模様が 60° の回転で重なるかどうかで行う。</p></li>
+<li><p>鏡映の軸がないのに、鏡像の向きのモチーフがあれば、映進がある。</p></li>
+<li><p>回転の位数の最大値が 2 で、鏡映の軸が 2 方向にある場合（<code class="docutils literal notranslate"><span class="pre">pmm</span></code> と <code class="docutils literal notranslate"><span class="pre">cmm</span></code>）は、鏡映の軸の交点以外に 2 回回転の中心があるかを調べる。</p></li>
+</ul>
+</section>
+<section id="python-webgl-17">
+<span id="ch10-python"></span><h2>Python と WebGL による 17 種類の生成<a class="headerlink" href="#python-webgl-17" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3>壁紙群の定義<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="#fig-ch10-wallpaper-17"><span class="std std-numref">図 25</span></a> の模様は、サンプル <code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code> で生成している。各群は、格子の基本ベクトルと、単位胞の中での変換の代表で定義する。変換は分数座標（点を <span class="math notranslate nohighlight">\(x\mathbf{a} + y\mathbf{b}\)</span> と表したときの <span class="math notranslate nohighlight">\((x, y)\)</span>）で「<span class="math notranslate nohighlight">\((x, y)\)</span> を <span class="math notranslate nohighlight">\(W(x, y) + \mathbf{w}\)</span> に移す」と書き、整数の行列 <span class="math notranslate nohighlight">\(W\)</span> とベクトル <span class="math notranslate nohighlight">\(\mathbf{w}\)</span> で表す。分数座標を使うと、六方格子の 3 回回転なども整数の行列で書ける。例えば <code class="docutils literal notranslate"><span class="pre">p4g</span></code> は次のように定義している。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>    <span class="n">WallpaperGroup</span><span class="p">(</span><span class="s2">&quot;p4g&quot;</span><span class="p">,</span> <span class="s2">&quot;p4gm&quot;</span><span class="p">,</span> <span class="s2">&quot;4*2&quot;</span><span class="p">,</span> <span class="s2">&quot;正方格子&quot;</span><span class="p">,</span> <span class="n">SQUARE</span><span class="p">,</span>
+<span class="linenos">2</span>                   <span class="p">[(</span><span class="n">I2</span><span class="p">,</span> <span class="n">ZERO</span><span class="p">),</span> <span class="p">(</span><span class="n">_ROT2</span><span class="p">,</span> <span class="n">ZERO</span><span class="p">),</span> <span class="p">(</span><span class="n">_R4</span><span class="p">,</span> <span class="n">ZERO</span><span class="p">),</span> <span class="p">(</span><span class="n">_R4I</span><span class="p">,</span> <span class="n">ZERO</span><span class="p">),</span>
+<span class="linenos">3</span>                    <span class="p">(</span><span class="n">_MX</span><span class="p">,</span> <span class="p">(</span><span class="n">HALF</span><span class="p">,</span> <span class="n">HALF</span><span class="p">)),</span> <span class="p">(</span><span class="n">_MY</span><span class="p">,</span> <span class="p">(</span><span class="n">HALF</span><span class="p">,</span> <span class="n">HALF</span><span class="p">)),</span> <span class="p">(</span><span class="n">_D1</span><span class="p">,</span> <span class="p">(</span><span class="n">HALF</span><span class="p">,</span> <span class="n">HALF</span><span class="p">)),</span> <span class="p">(</span><span class="n">_D2</span><span class="p">,</span> <span class="p">(</span><span class="n">HALF</span><span class="p">,</span> <span class="n">HALF</span><span class="p">))],</span>
+<span class="linenos">4</span>                   <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)]),</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">_R4</span></code> は <span class="math notranslate nohighlight">\((x, y) \mapsto (-y, x)\)</span> （90° の回転）、<code class="docutils literal notranslate"><span class="pre">_D1</span></code> は <span class="math notranslate nohighlight">\((x, y) \mapsto (y, x)\)</span> （対角線を軸とする鏡映）などを表す。後半の 4 つの代表は、鏡映の線形部分に <span class="math notranslate nohighlight">\((1/2, 1/2)\)</span> の平行移動を合成したもので、軸の位置によって鏡映にも映進にもなる。最後の行が基本領域（分数座標の三角形）である。</p>
+<p>模様は、フリーズ群と同じく、基本領域の中にモチーフを置き、格子の平行移動と代表を合成した変換を作用させて作る。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">wallpaper_polygons</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="n">WallpaperGroup</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;壁紙模様を構成するモチーフの像と、色分けの番号（線形部分の番号）の一覧を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    格子の平行移動 i a + j b（-n &lt;= i, j &lt;= n）と変換の代表の合成をモチーフに作用させる。</span>
+<span class="linenos"> 5</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 6</span>    <span class="n">motif</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">motif_transform</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">MOTIF</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="n">ops</span> <span class="o">=</span> <span class="n">cartesian_ops</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">classes</span> <span class="o">=</span> <span class="n">linear_classes</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">10</span>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">lattice_vectors</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ops</span><span class="p">,</span> <span class="n">classes</span><span class="p">):</span>
+<span class="linenos">12</span>            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">apply</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">translation</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span> <span class="n">g</span><span class="p">),</span> <span class="n">motif</span><span class="p">),</span> <span class="n">c</span><span class="p">))</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>次の動画は、<code class="docutils literal notranslate"><span class="pre">p4g</span></code> について、基本領域に置いたモチーフから平面が埋まる過程を示したものである。変換の代表による基本領域の像を 1 つずつ加えて単位胞を埋め、次に格子の平行移動で単位胞を並べ、最後に対称要素を重ねる。</p>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch10_fill_plane.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">基本領域から平面が埋まる過程（<code class="docutils literal notranslate"><span class="pre">p4g</span></code>、サンプル <code class="docutils literal notranslate"><span class="pre">ch10_wallpaper_video.py</span></code>）</p>
+</div>
+</section>
+<section id="webgl">
+<h3>WebGL による描画<a class="headerlink" href="#webgl" title="Link to this heading"></a></h3>
+<p>同じ模様は、GPU で画素ごとに計算しても描ける。次のデモでは、壁紙群を選ぶと模様が切り替わる。ドラッグで移動、マウスのホイールで拡大・縮小できる。</p>
+<div class="glsl-demo-figure docutils container">
+<div class="glsl-demo" data-config="{&quot;height&quot;: 400, &quot;animate&quot;: false, &quot;pan&quot;: true, &quot;controls&quot;: [{&quot;type&quot;: &quot;select&quot;, &quot;name&quot;: &quot;group&quot;, &quot;value&quot;: 11.0, &quot;options&quot;: [&quot;p1&quot;, &quot;p2&quot;, &quot;pm&quot;, &quot;pg&quot;, &quot;cm&quot;, &quot;pmm&quot;, &quot;pmg&quot;, &quot;pgg&quot;, &quot;cmm&quot;, &quot;p4&quot;, &quot;p4m&quot;, &quot;p4g&quot;, &quot;p3&quot;, &quot;p3m1&quot;, &quot;p31m&quot;, &quot;p6&quot;, &quot;p6m&quot;], &quot;label&quot;: &quot;\u58c1\u7d19\u7fa4&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;color&quot;, &quot;value&quot;: 1.0, &quot;label&quot;: &quot;\u7dda\u5f62\u90e8\u5206\u3054\u3068\u306b\u8272\u5206\u3051\u3059\u308b&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;cell&quot;, &quot;value&quot;: 0.0, &quot;label&quot;: &quot;\u5358\u4f4d\u80de\u306e\u5883\u754c\u3092\u8868\u793a\u3059\u308b&quot;}]}" data-fallback="images/ch10_wallpaper_demo.png">
+<div class="glsl-demo-view"></div>
+<div class="glsl-demo-controls"></div>
+<script type="x-shader/x-fragment">
+#version 300 es
+// 壁紙群 17 種類の模様を描くフラグメントシェーダー
+//
+// 非対称なモチーフ（文字 F の形）に、選んだ壁紙群の変換をすべて作用させた模様を描く。
+// 画素の位置 p が模様のどこに当たるかは、次のように求める。
+//
+//   1. p を分数座標 f（p = f.x a + f.y b となる (f.x, f.y)）に直す。
+//   2. 群の変換の代表 g（分数座標で g(x) = W x + w）ごとに、q = W^-1 (f - w) を求める。
+//      p が g の像（を格子の平行移動で動かしたもの）に含まれることと、
+//      q を格子の平行移動で動かした点のどれかがモチーフに含まれることは同じである。
+//   3. q の小数部分を取り、その近くの 9 個の格子の位置でモチーフに含まれるかを調べる。
+//
+// 変換の代表、格子の基本ベクトル、モチーフの位置と大きさは、サンプル wallpaper.py の
+// 定義から計算した値である（Python で描いた模様と同じになる）。
+//
+// uniform 変数
+//   u_resolution  canvas の大きさ（画素）
+//   u_view        表示の中心 (x, y) と倍率 z（ドラッグで移動、ホイールで拡大・縮小）
+//   u_group       壁紙群の番号 0=p1 1=p2 2=pm 3=pg 4=cm 5=pmm 6=pmg 7=pgg 8=cmm 9=p4 10=p4m 11=p4g 12=p3 13=p3m1 14=p31m 15=p6 16=p6m
+//   u_cell        1 なら単位胞（基本ベクトルが張る平行四辺形）の境界を描く
+//   u_color       1 なら変換の線形部分（回転・鏡映の向き）ごとに色を変える。0 なら 1 色
+
+precision highp float;
+
+uniform vec2 u_resolution;
+uniform vec3 u_view;
+uniform float u_group;
+uniform float u_cell;
+uniform float u_color;
+
+out vec4 fragColor;
+
+// 画面の高さに表示する長さ（格子の基本ベクトル a の長さは 1）
+const float VIEW_HEIGHT = 4.0;
+
+// 各群の格子の基本ベクトル (a.x, a.y, b.x, b.y)
+const vec4 BASIS[17] = vec4[](
+    vec4(1.0, 0.0, 0.3, 0.85),  // p1
+    vec4(1.0, 0.0, 0.3, 0.85),  // p2
+    vec4(1.0, 0.0, 0.0, 0.75),  // pm
+    vec4(1.0, 0.0, 0.0, 0.75),  // pg
+    vec4(1.0, 0.0, 0.0, 1.4),  // cm
+    vec4(1.0, 0.0, 0.0, 0.75),  // pmm
+    vec4(1.0, 0.0, 0.0, 0.75),  // pmg
+    vec4(1.0, 0.0, 0.0, 0.75),  // pgg
+    vec4(1.0, 0.0, 0.0, 1.4),  // cmm
+    vec4(1.0, 0.0, 0.0, 1.0),  // p4
+    vec4(1.0, 0.0, 0.0, 1.0),  // p4m
+    vec4(1.0, 0.0, 0.0, 1.0),  // p4g
+    vec4(1.0, 0.0, -0.5, 0.866025),  // p3
+    vec4(1.0, 0.0, -0.5, 0.866025),  // p3m1
+    vec4(1.0, 0.0, -0.5, 0.866025),  // p31m
+    vec4(1.0, 0.0, -0.5, 0.866025),  // p6
+    vec4(1.0, 0.0, -0.5, 0.866025)   // p6m
+);
+
+// 各群の変換の代表が、下の配列の何番目から何個あるか
+const ivec2 RANGE[17] = ivec2[](
+    ivec2(0, 1),  // p1
+    ivec2(1, 2),  // p2
+    ivec2(3, 2),  // pm
+    ivec2(5, 2),  // pg
+    ivec2(7, 4),  // cm
+    ivec2(11, 4),  // pmm
+    ivec2(15, 4),  // pmg
+    ivec2(19, 4),  // pgg
+    ivec2(23, 8),  // cmm
+    ivec2(31, 4),  // p4
+    ivec2(35, 8),  // p4m
+    ivec2(43, 8),  // p4g
+    ivec2(51, 3),  // p3
+    ivec2(54, 6),  // p3m1
+    ivec2(60, 6),  // p31m
+    ivec2(66, 6),  // p6
+    ivec2(72, 12)   // p6m
+);
+
+// 各群でモチーフを置く位置 (x, y) と縮小率
+const vec3 PLACE[17] = vec3[](
+    vec3(0.65, 0.425, 0.367045),  // p1
+    vec3(0.4, 0.425, 0.2036),  // p2
+    vec3(0.25, 0.375, 0.215909),  // pm
+    vec3(0.5, 0.1875, 0.161932),  // pg
+    vec3(0.25, 0.35, 0.215909),  // cm
+    vec3(0.25, 0.1875, 0.161932),  // pmm
+    vec3(0.5, 0.1875, 0.161932),  // pmg
+    vec3(0.25, 0.1875, 0.161932),  // pgg
+    vec3(0.166667, 0.233333, 0.117128),  // cmm
+    vec3(0.25, 0.25, 0.215909),  // p4
+    vec3(0.333333, 0.166667, 0.101781),  // p4m
+    vec3(0.166667, 0.166667, 0.101781),  // p4g
+    vec3(0.25, 0.433013, 0.215909),  // p3
+    vec3(0.166667, 0.288675, 0.143939),  // p3m1
+    vec3(0.5, 0.096225, 0.083103),  // p31m
+    vec3(0.5, 0.096225, 0.083103),  // p6
+    vec3(0.333333, 0.096225, 0.07197)   // p6m
+);
+
+// 変換の代表の W^-1（分数座標）
+const mat2 W_INV[84] = mat2[](
+    mat2(1.0, 0.0, 0.0, 1.0),  // p1 0
+    mat2(1.0, 0.0, 0.0, 1.0),  // p2 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p2 1
+    mat2(1.0, 0.0, 0.0, 1.0),  // pm 0
+    mat2(-1.0, 0.0, -0.0, 1.0),  // pm 1
+    mat2(1.0, 0.0, 0.0, 1.0),  // pg 0
+    mat2(-1.0, 0.0, -0.0, 1.0),  // pg 1
+    mat2(1.0, 0.0, 0.0, 1.0),  // cm 0
+    mat2(-1.0, 0.0, -0.0, 1.0),  // cm 1
+    mat2(1.0, 0.0, 0.0, 1.0),  // cm 2
+    mat2(-1.0, 0.0, -0.0, 1.0),  // cm 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // pmm 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // pmm 1
+    mat2(-1.0, 0.0, -0.0, 1.0),  // pmm 2
+    mat2(1.0, -0.0, 0.0, -1.0),  // pmm 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // pmg 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // pmg 1
+    mat2(-1.0, 0.0, -0.0, 1.0),  // pmg 2
+    mat2(1.0, -0.0, 0.0, -1.0),  // pmg 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // pgg 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // pgg 1
+    mat2(-1.0, 0.0, -0.0, 1.0),  // pgg 2
+    mat2(1.0, -0.0, 0.0, -1.0),  // pgg 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // cmm 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // cmm 1
+    mat2(-1.0, 0.0, -0.0, 1.0),  // cmm 2
+    mat2(1.0, -0.0, 0.0, -1.0),  // cmm 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // cmm 4
+    mat2(-1.0, -0.0, -0.0, -1.0),  // cmm 5
+    mat2(-1.0, 0.0, -0.0, 1.0),  // cmm 6
+    mat2(1.0, -0.0, 0.0, -1.0),  // cmm 7
+    mat2(1.0, 0.0, 0.0, 1.0),  // p4 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p4 1
+    mat2(0.0, -1.0, 1.0, -0.0),  // p4 2
+    mat2(-0.0, 1.0, -1.0, 0.0),  // p4 3
+    mat2(1.0, 0.0, 0.0, 1.0),  // p4m 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p4m 1
+    mat2(0.0, -1.0, 1.0, -0.0),  // p4m 2
+    mat2(-0.0, 1.0, -1.0, 0.0),  // p4m 3
+    mat2(-1.0, 0.0, -0.0, 1.0),  // p4m 4
+    mat2(1.0, -0.0, 0.0, -1.0),  // p4m 5
+    mat2(0.0, 1.0, 1.0, 0.0),  // p4m 6
+    mat2(-0.0, -1.0, -1.0, -0.0),  // p4m 7
+    mat2(1.0, 0.0, 0.0, 1.0),  // p4g 0
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p4g 1
+    mat2(0.0, -1.0, 1.0, -0.0),  // p4g 2
+    mat2(-0.0, 1.0, -1.0, 0.0),  // p4g 3
+    mat2(-1.0, 0.0, -0.0, 1.0),  // p4g 4
+    mat2(1.0, -0.0, 0.0, -1.0),  // p4g 5
+    mat2(0.0, 1.0, 1.0, 0.0),  // p4g 6
+    mat2(-0.0, -1.0, -1.0, -0.0),  // p4g 7
+    mat2(1.0, 0.0, 0.0, 1.0),  // p3 0
+    mat2(-1.0, -1.0, 1.0, -0.0),  // p3 1
+    mat2(-0.0, 1.0, -1.0, -1.0),  // p3 2
+    mat2(1.0, 0.0, 0.0, 1.0),  // p3m1 0
+    mat2(-1.0, -1.0, 1.0, -0.0),  // p3m1 1
+    mat2(-0.0, 1.0, -1.0, -1.0),  // p3m1 2
+    mat2(-0.0, -1.0, -1.0, -0.0),  // p3m1 3
+    mat2(-1.0, 0.0, 1.0, 1.0),  // p3m1 4
+    mat2(1.0, 1.0, 0.0, -1.0),  // p3m1 5
+    mat2(1.0, 0.0, 0.0, 1.0),  // p31m 0
+    mat2(-1.0, -1.0, 1.0, -0.0),  // p31m 1
+    mat2(-0.0, 1.0, -1.0, -1.0),  // p31m 2
+    mat2(0.0, 1.0, 1.0, 0.0),  // p31m 3
+    mat2(1.0, -0.0, -1.0, -1.0),  // p31m 4
+    mat2(-1.0, -1.0, -0.0, 1.0),  // p31m 5
+    mat2(1.0, 0.0, 0.0, 1.0),  // p6 0
+    mat2(-1.0, -1.0, 1.0, -0.0),  // p6 1
+    mat2(-0.0, 1.0, -1.0, -1.0),  // p6 2
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p6 3
+    mat2(1.0, 1.0, -1.0, 0.0),  // p6 4
+    mat2(0.0, -1.0, 1.0, 1.0),  // p6 5
+    mat2(1.0, 0.0, 0.0, 1.0),  // p6m 0
+    mat2(-1.0, -1.0, 1.0, -0.0),  // p6m 1
+    mat2(-0.0, 1.0, -1.0, -1.0),  // p6m 2
+    mat2(-1.0, -0.0, -0.0, -1.0),  // p6m 3
+    mat2(1.0, 1.0, -1.0, 0.0),  // p6m 4
+    mat2(0.0, -1.0, 1.0, 1.0),  // p6m 5
+    mat2(-0.0, -1.0, -1.0, -0.0),  // p6m 6
+    mat2(-1.0, 0.0, 1.0, 1.0),  // p6m 7
+    mat2(1.0, 1.0, 0.0, -1.0),  // p6m 8
+    mat2(0.0, 1.0, 1.0, 0.0),  // p6m 9
+    mat2(1.0, -0.0, -1.0, -1.0),  // p6m 10
+    mat2(-1.0, -1.0, -0.0, 1.0)   // p6m 11
+);
+
+// 変換の代表の平行移動の部分 w（分数座標）
+const vec2 W_SHIFT[84] = vec2[](
+    vec2(0.0, 0.0),  // p1 0
+    vec2(0.0, 0.0),  // p2 0
+    vec2(0.0, 0.0),  // p2 1
+    vec2(0.0, 0.0),  // pm 0
+    vec2(0.0, 0.0),  // pm 1
+    vec2(0.0, 0.0),  // pg 0
+    vec2(0.0, 0.5),  // pg 1
+    vec2(0.0, 0.0),  // cm 0
+    vec2(0.0, 0.0),  // cm 1
+    vec2(0.5, 0.5),  // cm 2
+    vec2(0.5, 0.5),  // cm 3
+    vec2(0.0, 0.0),  // pmm 0
+    vec2(0.0, 0.0),  // pmm 1
+    vec2(0.0, 0.0),  // pmm 2
+    vec2(0.0, 0.0),  // pmm 3
+    vec2(0.0, 0.0),  // pmg 0
+    vec2(0.0, 0.0),  // pmg 1
+    vec2(0.5, 0.0),  // pmg 2
+    vec2(0.5, 0.0),  // pmg 3
+    vec2(0.0, 0.0),  // pgg 0
+    vec2(0.0, 0.0),  // pgg 1
+    vec2(0.5, 0.5),  // pgg 2
+    vec2(0.5, 0.5),  // pgg 3
+    vec2(0.0, 0.0),  // cmm 0
+    vec2(0.0, 0.0),  // cmm 1
+    vec2(0.0, 0.0),  // cmm 2
+    vec2(0.0, 0.0),  // cmm 3
+    vec2(0.5, 0.5),  // cmm 4
+    vec2(0.5, 0.5),  // cmm 5
+    vec2(0.5, 0.5),  // cmm 6
+    vec2(0.5, 0.5),  // cmm 7
+    vec2(0.0, 0.0),  // p4 0
+    vec2(0.0, 0.0),  // p4 1
+    vec2(0.0, 0.0),  // p4 2
+    vec2(0.0, 0.0),  // p4 3
+    vec2(0.0, 0.0),  // p4m 0
+    vec2(0.0, 0.0),  // p4m 1
+    vec2(0.0, 0.0),  // p4m 2
+    vec2(0.0, 0.0),  // p4m 3
+    vec2(0.0, 0.0),  // p4m 4
+    vec2(0.0, 0.0),  // p4m 5
+    vec2(0.0, 0.0),  // p4m 6
+    vec2(0.0, 0.0),  // p4m 7
+    vec2(0.0, 0.0),  // p4g 0
+    vec2(0.0, 0.0),  // p4g 1
+    vec2(0.0, 0.0),  // p4g 2
+    vec2(0.0, 0.0),  // p4g 3
+    vec2(0.5, 0.5),  // p4g 4
+    vec2(0.5, 0.5),  // p4g 5
+    vec2(0.5, 0.5),  // p4g 6
+    vec2(0.5, 0.5),  // p4g 7
+    vec2(0.0, 0.0),  // p3 0
+    vec2(0.0, 0.0),  // p3 1
+    vec2(0.0, 0.0),  // p3 2
+    vec2(0.0, 0.0),  // p3m1 0
+    vec2(0.0, 0.0),  // p3m1 1
+    vec2(0.0, 0.0),  // p3m1 2
+    vec2(0.0, 0.0),  // p3m1 3
+    vec2(0.0, 0.0),  // p3m1 4
+    vec2(0.0, 0.0),  // p3m1 5
+    vec2(0.0, 0.0),  // p31m 0
+    vec2(0.0, 0.0),  // p31m 1
+    vec2(0.0, 0.0),  // p31m 2
+    vec2(0.0, 0.0),  // p31m 3
+    vec2(0.0, 0.0),  // p31m 4
+    vec2(0.0, 0.0),  // p31m 5
+    vec2(0.0, 0.0),  // p6 0
+    vec2(0.0, 0.0),  // p6 1
+    vec2(0.0, 0.0),  // p6 2
+    vec2(0.0, 0.0),  // p6 3
+    vec2(0.0, 0.0),  // p6 4
+    vec2(0.0, 0.0),  // p6 5
+    vec2(0.0, 0.0),  // p6m 0
+    vec2(0.0, 0.0),  // p6m 1
+    vec2(0.0, 0.0),  // p6m 2
+    vec2(0.0, 0.0),  // p6m 3
+    vec2(0.0, 0.0),  // p6m 4
+    vec2(0.0, 0.0),  // p6m 5
+    vec2(0.0, 0.0),  // p6m 6
+    vec2(0.0, 0.0),  // p6m 7
+    vec2(0.0, 0.0),  // p6m 8
+    vec2(0.0, 0.0),  // p6m 9
+    vec2(0.0, 0.0),  // p6m 10
+    vec2(0.0, 0.0)   // p6m 11
+);
+
+// 変換の代表の色の番号（線形部分が同じ変換は同じ色）
+const int COLOR_INDEX[84] = int[](0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+
+const vec3 COLORS[12] = vec3[](
+    vec3(0.0, 0.447059, 0.698039),
+    vec3(0.901961, 0.623529, 0.0),
+    vec3(0.0, 0.619608, 0.45098),
+    vec3(0.8, 0.47451, 0.654902),
+    vec3(0.337255, 0.705882, 0.913725),
+    vec3(0.835294, 0.368627, 0.0),
+    vec3(0.941176, 0.894118, 0.258824),
+    vec3(0.6, 0.6, 0.6),
+    vec3(0.54902, 0.337255, 0.294118),
+    vec3(0.498039, 0.498039, 1.0),
+    vec3(0.172549, 0.627451, 0.172549),
+    vec3(1.0, 0.615686, 0.654902)
+);
+
+// モチーフ（文字 F の形）の頂点
+const vec2 MOTIF[10] = vec2[](vec2(-0.5, -0.9), vec2(-0.1, -0.9), vec2(-0.1, 0.0), vec2(0.35, 0.0), vec2(0.35, 0.35), vec2(-0.1, 0.35), vec2(-0.1, 0.55), vec2(0.6, 0.55), vec2(0.6, 0.9), vec2(-0.5, 0.9));
+
+// 点 p からモチーフの境界までの符号付き距離（内部は負）
+float motifDistance(vec2 p) {
+    float d = dot(p - MOTIF[0], p - MOTIF[0]);
+    float s = 1.0;
+    for (int i = 0, j = 9; i < 10; j = i, i++) {
+        vec2 e = MOTIF[j] - MOTIF[i];
+        vec2 w = p - MOTIF[i];
+        vec2 b = w - e * clamp(dot(w, e) / dot(e, e), 0.0, 1.0);
+        d = min(d, dot(b, b));
+        // 点から右へ伸ばした半直線が辺と交わるたびに、内外を反転する
+        bvec3 c = bvec3(p.y >= MOTIF[i].y, p.y < MOTIF[j].y, e.x * w.y > e.y * w.x);
+        if (all(c) || all(not(c))) {
+            s = -s;
+        }
+    }
+    return s * sqrt(d);
+}
+
+void main() {
+    vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
+    p = (p / u_view.z + u_view.xy) * VIEW_HEIGHT;
+    float pixel = VIEW_HEIGHT / (u_resolution.y * u_view.z);  // 1 画素の長さ
+
+    int group = clamp(int(u_group + 0.5), 0, 16);
+    vec4 basis = BASIS[group];
+    mat2 b = mat2(basis.xy, basis.zw);
+    vec2 f = inverse(b) * p;
+    vec3 place = PLACE[group];
+
+    vec3 color = vec3(0.97);
+    ivec2 range = RANGE[group];
+    for (int k = 0; k < 12; k++) {
+        if (k >= range.y) {
+            break;
+        }
+        int i = range.x + k;
+        vec2 q = fract(W_INV[i] * (f - W_SHIFT[i]));
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                vec2 c = b * (q + vec2(dx, dy));
+                float d = motifDistance((c - place.xy) / place.z) * place.z;
+                if (d < 0.0) {
+                    color = u_color > 0.5 ? COLORS[COLOR_INDEX[i]] : COLORS[0];
+                }
+                if (abs(d) < 0.8 * pixel) {
+                    color = vec3(0.2);
+                }
+            }
+        }
+    }
+
+    // 単位胞の境界：分数座標の直線 x = 整数、y = 整数までの距離を通常の長さに直して調べる
+    if (u_cell > 0.5) {
+        vec2 g = fract(f);
+        float area = abs(determinant(b));
+        float da = min(g.x, 1.0 - g.x) * area / length(basis.zw);
+        float db = min(g.y, 1.0 - g.y) * area / length(basis.xy);
+        if (min(da, db) < pixel) {
+            color = vec3(0.35);
+        }
+    }
+    fragColor = vec4(color, 1.0);
+}
+
+</script>
+</div><p class="glsl-demo-caption">17 種類の壁紙群の模様（WebGL デモ、シェーダー <code class="docutils literal notranslate"><span class="pre">glsl/wallpaper.frag</span></code>）</p>
+</div>
+<p>Python では「モチーフに変換を作用させて像を描く」が、シェーダーでは逆に「画素の位置 <span class="math notranslate nohighlight">\(\mathbf{p}\)</span> が、どの変換の像に含まれるか」を調べる。<span class="math notranslate nohighlight">\(\mathbf{p}\)</span> の分数座標を <span class="math notranslate nohighlight">\(\mathbf{f}\)</span> とすると、<span class="math notranslate nohighlight">\(\mathbf{p}\)</span> が代表 <span class="math notranslate nohighlight">\(g\)</span> の像（を格子の平行移動で動かしたもの）に含まれることは、<span class="math notranslate nohighlight">\(\mathbf{q} = W^{-1}(\mathbf{f} - \mathbf{w})\)</span> を整数ベクトルだけずらした点のどれかがモチーフに含まれることと同じである。<span class="math notranslate nohighlight">\(W^{-1}\)</span> は格子点を格子点に移すので、整数ベクトルのずれは整数ベクトルのずれのまま残るからである。そこで、<span class="math notranslate nohighlight">\(\mathbf{q}\)</span> の小数部分を取り、その近くの 9 個の位置でモチーフに含まれるかを調べる。</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="kt">vec2</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">gl_FragCoord</span><span class="p">.</span><span class="n">xy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u_resolution</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">u_resolution</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">u_view</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u_view</span><span class="p">.</span><span class="n">xy</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VIEW_HEIGHT</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pixel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VIEW_HEIGHT</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">u_resolution</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u_view</span><span class="p">.</span><span class="n">z</span><span class="p">);</span><span class="w">  </span><span class="c1">// 1 画素の長さ</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clamp</span><span class="p">(</span><span class="kt">int</span><span class="p">(</span><span class="n">u_group</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="p">),</span><span class="w"> </span><span class="mo">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="kt">vec4</span><span class="w"> </span><span class="n">basis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BASIS</span><span class="p">[</span><span class="n">group</span><span class="p">];</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="kt">mat2</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">mat2</span><span class="p">(</span><span class="n">basis</span><span class="p">.</span><span class="n">xy</span><span class="p">,</span><span class="w"> </span><span class="n">basis</span><span class="p">.</span><span class="n">zw</span><span class="p">);</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="kt">vec2</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inverse</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="linenos">10</span><span class="w">    </span><span class="kt">vec3</span><span class="w"> </span><span class="n">place</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PLACE</span><span class="p">[</span><span class="n">group</span><span class="p">];</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="w">    </span><span class="kt">vec3</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">vec3</span><span class="p">(</span><span class="mf">0.97</span><span class="p">);</span>
+<span class="linenos">13</span><span class="w">    </span><span class="kt">ivec2</span><span class="w"> </span><span class="n">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RANGE</span><span class="p">[</span><span class="n">group</span><span class="p">];</span>
+<span class="linenos">14</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mo">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">15</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">range</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">16</span><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="linenos">17</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">18</span><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">range</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<span class="linenos">19</span><span class="w">        </span><span class="kt">vec2</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fract</span><span class="p">(</span><span class="n">W_INV</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">W_SHIFT</span><span class="p">[</span><span class="n">i</span><span class="p">]));</span>
+<span class="linenos">20</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">dx</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">dy</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">22</span><span class="w">                </span><span class="kt">vec2</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kt">vec2</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">));</span>
+<span class="linenos">23</span><span class="w">                </span><span class="kt">float</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motifDistance</span><span class="p">((</span><span class="n">c</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">place</span><span class="p">.</span><span class="n">xy</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">place</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">place</span><span class="p">.</span><span class="n">z</span><span class="p">;</span>
+<span class="linenos">24</span><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">25</span><span class="w">                    </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u_color</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">COLORS</span><span class="p">[</span><span class="n">COLOR_INDEX</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">COLORS</span><span class="p">[</span><span class="mo">0</span><span class="p">];</span>
+<span class="linenos">26</span><span class="w">                </span><span class="p">}</span>
+<span class="linenos">27</span><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">abs</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pixel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">28</span><span class="w">                    </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">vec3</span><span class="p">(</span><span class="mf">0.2</span><span class="p">);</span>
+<span class="linenos">29</span><span class="w">                </span><span class="p">}</span>
+<span class="linenos">30</span><span class="w">            </span><span class="p">}</span>
+<span class="linenos">31</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">32</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span><span class="w">    </span><span class="c1">// 単位胞の境界：分数座標の直線 x = 整数、y = 整数までの距離を通常の長さに直して調べる</span>
+<span class="linenos">35</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u_cell</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">36</span><span class="w">        </span><span class="kt">vec2</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fract</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
+<span class="linenos">37</span><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">determinant</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
+<span class="linenos">38</span><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">g</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">basis</span><span class="p">.</span><span class="n">zw</span><span class="p">);</span>
+<span class="linenos">39</span><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">g</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">basis</span><span class="p">.</span><span class="n">xy</span><span class="p">);</span>
+<span class="linenos">40</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">min</span><span class="p">(</span><span class="n">da</span><span class="p">,</span><span class="w"> </span><span class="n">db</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pixel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">41</span><span class="w">            </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">vec3</span><span class="p">(</span><span class="mf">0.35</span><span class="p">);</span>
+<span class="linenos">42</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">43</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">44</span><span class="w">    </span><span class="n">fragColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">vec4</span><span class="p">(</span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="linenos">45</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>シェーダーの中の変換の代表・基本ベクトル・モチーフの位置は、<code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code> の定義から計算した値を表にしたものなので、Python で描いた<a class="reference internal" href="#fig-ch10-wallpaper-17"><span class="std std-numref">図 25</span></a> と同じ模様になる。シェーダーの書き方の基本は<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>で説明する。</p>
+<p>関連するサンプルは次のとおりである。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code>：17 種類の壁紙群の定義、模様と対称要素の計算、群と基本領域の確認</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch10_wallpaper_patterns.py</span></code>：<a class="reference internal" href="#fig-ch10-wallpaper-17"><span class="std std-numref">図 25</span></a>、<a class="reference internal" href="#fig-ch10-wallpaper-17-elements"><span class="std std-numref">図 26</span></a> と、デモの代替画像を描く</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch10_fundamental_domain.py</span></code>：<a class="reference internal" href="#fig-ch10-fundamental-domain"><span class="std std-numref">図 27</span></a> と付録 B の図を描き、基本領域を確かめる</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch10_orbifold_count.py</span></code>：オービフォールドの値段による数え上げ</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch10_flowchart.py</span></code>：<a class="reference internal" href="#fig-ch10-flowchart"><span class="std std-numref">図 28</span></a> を Graphviz で描く</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch10_wallpaper_video.py</span></code>：上の動画を作る</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">glsl/wallpaper.frag</span></code>：WebGL デモのシェーダー</p></li>
+</ul>
+</section>
+</section>
+<section id="id16">
+<h2>まとめ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>壁紙群は、2 方向の平行移動を含む離散的な等長変換の群であり、17 種類ある。</p></li>
+<li><p>点群は結晶学的制限定理を満たす <span class="math notranslate nohighlight">\(C_n\)</span>、<span class="math notranslate nohighlight">\(D_n\)</span> （<span class="math notranslate nohighlight">\(n = 1, 2, 3, 4, 6\)</span>）で、格子の種類と整合する。同じ点群でも、鏡映と映進の組み合わせ方で異なる群になる。</p></li>
+<li><p>基本領域は群の作用で平面を埋め尽くす最小の領域で、その面積は単位胞の面積を代表の数で割ったものである。</p></li>
+<li><p>国際記法は格子と各方向の対称要素を、オービフォールド記法は本質的に異なる回転の中心・鏡映・映進を表す。オービフォールドの値段の合計が 2 になる記号は 17 個である。</p></li>
+<li><p>模様は、基本領域に置いたモチーフに格子の平行移動と代表を合成した変換を作用させて描ける。シェーダーでは、画素の位置に逆変換を作用させて判定する。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch09_lattices.html" class="btn btn-neutral float-left" title="第 9 章 格子と結晶学的制限" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch11_tiling_basics.html" class="btn btn-neutral float-right" title="第 11 章 タイリングの基礎" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

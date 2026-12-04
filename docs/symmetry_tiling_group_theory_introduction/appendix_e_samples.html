@@ -1,0 +1,596 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付録 E サンプルコード一覧 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="prev" title="付録 D 参考文献" href="appendix_d_references.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">付録 E サンプルコード一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">実行と検査の方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">本文の図と動画の作り直し</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">共通モジュール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">補助モジュール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#i">はじめに・第 I 部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ii">第 II 部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#iii">第 III 部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#iv">第 IV 部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#v-vi">第 V 部・第 VI 部</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#webgl">WebGL デモのシェーダー</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">付録 E サンプルコード一覧</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="e">
+<span id="appendix-e"></span><h1>付録 E サンプルコード一覧<a class="headerlink" href="#e" title="Link to this heading"></a></h1>
+<p>本書で使ったサンプルコードの一覧である。ファイル名をクリックすると、そのファイルをダウンロードできる。すべてのファイルをまとめた <a class="reference download internal" download="" href="_downloads/ace4bfd9cc9b9dec8a18a444e6dbe869/examples.zip"><code class="xref download docutils literal notranslate"><span class="pre">examples.zip</span></code></a> もある。ZIP ファイルを展開すると、<code class="docutils literal notranslate"><span class="pre">examples</span></code> フォルダーの中に次の構成でファイルが配置される。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>examples/
+<span class="linenos"> 2</span>├── setup.cfg          flake8 と mypy の設定
+<span class="linenos"> 3</span>├── make_figures.py    本文の図と動画をまとめて作り直す
+<span class="linenos"> 4</span>├── plot_utils.py      図と動画の描画の補助（共通モジュール）
+<span class="linenos"> 5</span>├── symmetry.py        等長変換と変換の群（共通モジュール）
+<span class="linenos"> 6</span>├── tiling.py          多角形と格子（共通モジュール）
+<span class="linenos"> 7</span>├── perm.py など       章ごとの補助モジュール
+<span class="linenos"> 8</span>├── ch00_*.py 〜 ch17_*.py  各章のサンプル
+<span class="linenos"> 9</span>└── glsl/
+<span class="linenos">10</span>    └── *.frag         WebGL デモのフラグメントシェーダー
+</pre></div>
+</div>
+<section id="id1">
+<h2>実行と検査の方法<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>サンプルは <code class="docutils literal notranslate"><span class="pre">examples</span></code> フォルダーで実行する。図を描くサンプルは画面に図を表示し、計算をするサンプルは結果を表示する。多くのサンプルは共通モジュールや補助モジュールを import するので、個別にダウンロードした場合は、一覧の「必要なもの」の列に示したファイルも同じフォルダーに置く。必要なパッケージは<a class="reference internal" href="ch00_introduction.html#ch00"><span class="std std-ref">はじめに</span></a>を参照。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>examples
+<span class="linenos">2</span><span class="gp">$ </span>python<span class="w"> </span>ch08_frieze_groups.py
+</pre></div>
+</div>
+<p>サンプルは、flake8（PEP 8 などのコーディング規約の検査）と mypy（型ヒントの検査）で違反がないことを確認している。<code class="docutils literal notranslate"><span class="pre">examples</span></code> フォルダーで次のコマンドを実行すると、<code class="docutils literal notranslate"><span class="pre">setup.cfg</span></code> の設定（行長 120 文字まで、mypy の strict モード）で検査できる。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>examples
+<span class="linenos">2</span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>flake8<span class="w"> </span>.
+<span class="linenos">3</span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>mypy<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>本文の図と動画の作り直し<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>本文の図（<code class="docutils literal notranslate"><span class="pre">source/images</span></code>）と動画（<code class="docutils literal notranslate"><span class="pre">source/_static/videos</span></code>）は、各章のサンプルが持つ関数 <code class="docutils literal notranslate"><span class="pre">make_figures()</span></code> で作ったものである。文書のビルドでは図を作らず、作っておいたものをそのまま使う。図を作り直すときは、プロジェクトの直下にある <code class="docutils literal notranslate"><span class="pre">make_figures.bat</span></code> を実行するか、<code class="docutils literal notranslate"><span class="pre">examples</span></code> フォルダーで <code class="docutils literal notranslate"><span class="pre">make_figures.py</span></code> を実行する。グラフの図には Graphviz（<code class="docutils literal notranslate"><span class="pre">dot</span></code> コマンド）、動画には ffmpeg が必要である。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>examples
+<span class="linenos">2</span><span class="gp">$ </span>python<span class="w"> </span>make_figures.py<span class="w">              </span><span class="c1"># すべての図と動画を作り直す</span>
+<span class="linenos">3</span><span class="gp">$ </span>python<span class="w"> </span>make_figures.py<span class="w"> </span>ch08<span class="w"> </span>ch10<span class="w">    </span><span class="c1"># 第 8 章と第 10 章の図と動画だけを作り直す</span>
+<span class="linenos">4</span><span class="gp">$ </span>python<span class="w"> </span>make_figures.py<span class="w"> </span>--no-video<span class="w">   </span><span class="c1"># 動画を作らない（時間を短くする）</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>共通モジュール<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 26 </span><span class="caption-text">共通モジュール</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/356e95798f5b7f57a10156bde8a2f701/plot_utils.py"><code class="xref download docutils literal notranslate"><span class="pre">plot_utils.py</span></code></a></p></td>
+<td><p>本書のサンプルで共通に使う、図と動画の描画の補助関数。</p></td>
+<td><p>NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/7ab346001fda1684620d7e4351f0bf84/symmetry.py"><code class="xref download docutils literal notranslate"><span class="pre">symmetry.py</span></code></a></p></td>
+<td><p>平面の等長変換と、変換の群を扱う共通モジュール。</p></td>
+<td><p>NumPy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/9b4ea060476ff4a89f1a8f141268000e/tiling.py"><code class="xref download docutils literal notranslate"><span class="pre">tiling.py</span></code></a></p></td>
+<td><p>多角形と格子を扱う共通モジュール。</p></td>
+<td><p>NumPy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/ef4a3296ee8254c9d92b25679f2d2c05/make_figures.py"><code class="xref download docutils literal notranslate"><span class="pre">make_figures.py</span></code></a></p></td>
+<td><p>本文で使う図と動画を、各章のサンプルから生成する。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/9a7d4e6baa469aeaeb4d02338f479f5a/setup.cfg"><code class="xref download docutils literal notranslate"><span class="pre">setup.cfg</span></code></a></p></td>
+<td><p>flake8 と mypy の設定。</p></td>
+<td><p>なし</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>補助モジュール<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>特定の章のサンプルで使う補助モジュールである。</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 27 </span><span class="caption-text">補助モジュール</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/440edc4c813063d43d9ac7f595340988/perm.py"><code class="xref download docutils literal notranslate"><span class="pre">perm.py</span></code></a></p></td>
+<td><p>置換（有限集合 {0, 1, ..., n-1} の並べ替え）を扱う補助モジュール。</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/da827b9ab0e7233bc752dce67660e42d/rosette.py"><code class="xref download docutils literal notranslate"><span class="pre">rosette.py</span></code></a></p></td>
+<td><p>巡回群・二面体群と、ロゼット模様を扱う補助モジュール。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/d34ebd8f5df3c36ad5958562da32f918/frieze.py"><code class="xref download docutils literal notranslate"><span class="pre">frieze.py</span></code></a></p></td>
+<td><p>フリーズ群（帯状模様の対称変換群）を扱うモジュール。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/1299defba847ef8c906d1d7739ec96cb/wallpaper.py"><code class="xref download docutils literal notranslate"><span class="pre">wallpaper.py</span></code></a></p></td>
+<td><p>壁紙群（平面の周期模様の対称変換群）17 種類を扱うモジュール。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b0765be1449ef20a192a87c6add12195/polytiles.py"><code class="xref download docutils literal notranslate"><span class="pre">polytiles.py</span></code></a></p></td>
+<td><p>正多角形によるタイリング（正則タイリングとアルキメデスタイリング）を扱う補助モジュール。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f2fff02969965bb72c9c4399bfde0ca6/penrose.py"><code class="xref download docutils literal notranslate"><span class="pre">penrose.py</span></code></a></p></td>
+<td><p>ペンローズタイリング（菱形の P3）を作る補助モジュール。</p></td>
+<td><p>NumPy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/bc21982577656a844d7d39abb8ec43e3/hyperbolic.py"><code class="xref download docutils literal notranslate"><span class="pre">hyperbolic.py</span></code></a></p></td>
+<td><p>ポアンカレ円板での双曲タイリングの計算をまとめた補助モジュール。</p></td>
+<td><p>NumPy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/2d383a52a3b52c833201fdaefaff28bf/farris.py"><code class="xref download docutils literal notranslate"><span class="pre">farris.py</span></code></a></p></td>
+<td><p>複素関数の和で対称な模様を作る（Farris の手法）補助モジュール。</p></td>
+<td><p>NumPy</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="i">
+<h2>はじめに・第 I 部<a class="headerlink" href="#i" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 28 </span><span class="caption-text">はじめに・第 I 部のサンプル</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/5b944a2fb08c41dc5d3145039be66082/ch00_structure.py"><code class="xref download docutils literal notranslate"><span class="pre">ch00_structure.py</span></code></a></p></td>
+<td><p>本書の構成図（各章の主な前提の関係）を Graphviz で描く。</p></td>
+<td><p>Graphviz</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f589059eeaa9238ffdabe7d4416a06b3/ch01_patterns.py"><code class="xref download docutils literal notranslate"><span class="pre">ch01_patterns.py</span></code></a></p></td>
+<td><p>身の回りの対称性を持つ図形（雪の結晶、和柄の文様、3 種類の対称性）を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/ecdcdb1166ff1c1f2fbefb2f5a106ff2/ch02_isometries.py"><code class="xref download docutils literal notranslate"><span class="pre">ch02_isometries.py</span></code></a></p></td>
+<td><p>平面の等長変換（平行移動・回転・鏡映・映進）とその合成。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ii">
+<h2>第 II 部<a class="headerlink" href="#ii" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 29 </span><span class="caption-text">第 II 部のサンプル</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/5721c5898c952afb032629daf26b8ec3/ch03_groups.py"><code class="xref download docutils literal notranslate"><span class="pre">ch03_groups.py</span></code></a></p></td>
+<td><p>有限集合と演算の組が群かどうかを、群の公理に従って調べる。</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/c77cc26c1fce87cb93bfb2a35bfa94fc/ch03_square_group.py"><code class="xref download docutils literal notranslate"><span class="pre">ch03_square_group.py</span></code></a></p></td>
+<td><p>正方形の 8 つの対称変換と、そのケーリー表（二面体群 D4）。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b507c8a1be37507190ff2587b3d6585d/ch04_cayley_graph.py"><code class="xref download docutils literal notranslate"><span class="pre">ch04_cayley_graph.py</span></code></a></p></td>
+<td><p>二面体群 D_n のケーリーグラフを Graphviz の dot 言語で書き出す。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rosette.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、Graphviz</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/8c14d1ec3331613bbf9653145e219bdd/ch04_subgroups.py"><code class="xref download docutils literal notranslate"><span class="pre">ch04_subgroups.py</span></code></a></p></td>
+<td><p>二面体群 D_4 の部分群と剰余類を調べる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ch04_cayley_graph.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">rosette.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib、Graphviz</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/f4996db9d8e988efdf2a7f37cdc1de4f/ch05_homomorphisms.py"><code class="xref download docutils literal notranslate"><span class="pre">ch05_homomorphisms.py</span></code></a></p></td>
+<td><p>準同型・同型・正規部分群・商群を、二面体群で確かめる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ch04_subgroups.py</span></code>、<code class="docutils literal notranslate"><span class="pre">perm.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">rosette.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/17dcfb50fc511b0ab5f3aea50dbe2c6d/ch06_burnside.py"><code class="xref download docutils literal notranslate"><span class="pre">ch06_burnside.py</span></code></a></p></td>
+<td><p>群作用による数え上げ：バーンサイドの補題を総当たりで確かめる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">perm.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">rosette.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="iii">
+<h2>第 III 部<a class="headerlink" href="#iii" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 30 </span><span class="caption-text">第 III 部のサンプル</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/1d614d17a7405b68c9827de8d06d752c/ch07_polyhedral_groups.py"><code class="xref download docutils literal notranslate"><span class="pre">ch07_polyhedral_groups.py</span></code></a></p></td>
+<td><p>正多面体の回転の群を求め、元の個数と回転の種類を数える。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">perm.py</span></code>、NumPy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/ac049321bf8e7d290de6a3cc2d8bcce8/ch07_rosettes.py"><code class="xref download docutils literal notranslate"><span class="pre">ch07_rosettes.py</span></code></a></p></td>
+<td><p>ロゼット模様（C_n と D_n の対称性を持つ模様）を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">rosette.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib、Pillow</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/bda5f21ba6e0d506af4171557416298c/ch08_flowchart.py"><code class="xref download docutils literal notranslate"><span class="pre">ch08_flowchart.py</span></code></a></p></td>
+<td><p>フリーズ群を判定するフローチャートを Graphviz で描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、Graphviz</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/a040104959163f0032e899ec42907c04/ch08_frieze_groups.py"><code class="xref download docutils literal notranslate"><span class="pre">ch08_frieze_groups.py</span></code></a></p></td>
+<td><p>7 種類のフリーズ群の模様を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/dc878b664692d10bab8318133e082800/ch08_frieze_video.py"><code class="xref download docutils literal notranslate"><span class="pre">ch08_frieze_video.py</span></code></a></p></td>
+<td><p>モチーフからフリーズ模様ができる過程を動画にする。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/07f25d94f0548d8b83caab8549b93a79/ch09_lattices.py"><code class="xref download docutils literal notranslate"><span class="pre">ch09_lattices.py</span></code></a></p></td>
+<td><p>格子と基本平行四辺形、平面のブラベー格子 5 種類を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、<code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/1d2a3f486430e1a36fabe2044a842137/ch09_restriction.py"><code class="xref download docutils literal notranslate"><span class="pre">ch09_restriction.py</span></code></a></p></td>
+<td><p>結晶学的制限定理（格子を保つ回転は 2・3・4・6 回に限る）を確かめる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/00c914d6d28c6043873d6eac9a74e7b8/ch10_flowchart.py"><code class="xref download docutils literal notranslate"><span class="pre">ch10_flowchart.py</span></code></a></p></td>
+<td><p>壁紙群を判定するフローチャートを Graphviz で描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、Graphviz</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/c009cfdbd3d8e9b7663db8628ef30d5f/ch10_fundamental_domain.py"><code class="xref download docutils literal notranslate"><span class="pre">ch10_fundamental_domain.py</span></code></a></p></td>
+<td><p>壁紙群の基本領域を描き、その正しさを確かめる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ch10_wallpaper_patterns.py</span></code>、<code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code>、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/2732af319ea52c10a171ee230b68128f/ch10_orbifold_count.py"><code class="xref download docutils literal notranslate"><span class="pre">ch10_orbifold_count.py</span></code></a></p></td>
+<td><p>オービフォールド記法の「値段」の合計が 2 になる記号を数え上げる。</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/70ad4bed897947c17449ed342a7c1e26/ch10_wallpaper_patterns.py"><code class="xref download docutils literal notranslate"><span class="pre">ch10_wallpaper_patterns.py</span></code></a></p></td>
+<td><p>17 種類の壁紙群の模様を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f47dbea23fbc7d1806e2ae66001efa0a/ch10_wallpaper_video.py"><code class="xref download docutils literal notranslate"><span class="pre">ch10_wallpaper_video.py</span></code></a></p></td>
+<td><p>基本領域から平面が埋まる過程を動画にする（壁紙群 p4g）。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frieze.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">wallpaper.py</span></code>、NumPy、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="iv">
+<h2>第 IV 部<a class="headerlink" href="#iv" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 31 </span><span class="caption-text">第 IV 部のサンプル</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/ba97c782f045246ed538a6dea43e1cc4/ch11_uniform_tilings.py"><code class="xref download docutils literal notranslate"><span class="pre">ch11_uniform_tilings.py</span></code></a></p></td>
+<td><p>正則タイリング 3 種類とアルキメデスタイリング 8 種類を描き、頂点配置を確かめる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">polytiles.py</span></code>、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/3bc07afac74574f707d4aeb073da30b6/ch11_vertex_types.py"><code class="xref download docutils literal notranslate"><span class="pre">ch11_vertex_types.py</span></code></a></p></td>
+<td><p>1 つの頂点のまわりに正多角形をすき間なく集める方法（頂点配置）を列挙する。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">polytiles.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/6013502f39c11e10d52179a27b8fc3a1/ch12_escher.py"><code class="xref download docutils literal notranslate"><span class="pre">ch12_escher.py</span></code></a></p></td>
+<td><p>正方形のタイルの辺を曲線に置き換えて、エッシャー風のタイルを作る。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/2b75980bf43a6afa9ad90972ddfc2576/ch12_simple_tiles.py"><code class="xref download docutils literal notranslate"><span class="pre">ch12_simple_tiles.py</span></code></a></p></td>
+<td><p>1 種類の多角形で平面をタイリングする例を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">polytiles.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/738381cba89d246684b499f5b2e04d3e/ch13_diffraction.py"><code class="xref download docutils literal notranslate"><span class="pre">ch13_diffraction.py</span></code></a></p></td>
+<td><p>ペンローズタイリングの頂点に原子を置いたときの回折像を、2 次元フーリエ変換で計算する。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">penrose.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/643b73d9bcd66596392a781e1eec7334/ch13_nonperiodic.py"><code class="xref download docutils literal notranslate"><span class="pre">ch13_nonperiodic.py</span></code></a></p></td>
+<td><p>非周期タイリングの例と、アインシュタイン・タイル「ハット」の形を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">polytiles.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/eac7680ff2c086c5ea0b93d0095548be/ch13_penrose_substitution.py"><code class="xref download docutils literal notranslate"><span class="pre">ch13_penrose_substitution.py</span></code></a></p></td>
+<td><p>置換（インフレーション）を繰り返してペンローズタイリングを作る。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">penrose.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、ffmpeg（動画を作る場合）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/742849a34f61ce13ac92e49b5b2799fa/ch13_pentagrid.py"><code class="xref download docutils literal notranslate"><span class="pre">ch13_pentagrid.py</span></code></a></p></td>
+<td><p>ド・ブラウンの五重格子法でペンローズタイリングを描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">penrose.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、Pillow</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/0c30303d602e5d8b709d1ff9bb0e72a3/ch14_disk.py"><code class="xref download docutils literal notranslate"><span class="pre">ch14_disk.py</span></code></a></p></td>
+<td><p>ポアンカレ円板の測地線、距離、円に関する鏡映を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hyperbolic.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/e5611c8323d16b2720b840a0e979eb8b/ch14_spherical.py"><code class="xref download docutils literal notranslate"><span class="pre">ch14_spherical.py</span></code></a></p></td>
+<td><p>正多面体を球面に投影し、球面タイリング {p, q} として描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/2dacd21406e690ca3b68f608a5e065f1/ch14_tiling.py"><code class="xref download docutils literal notranslate"><span class="pre">ch14_tiling.py</span></code></a></p></td>
+<td><p>ポアンカレ円板に双曲タイリング {p, q} を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hyperbolic.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、Pillow、ffmpeg（動画を作る場合）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="v-vi">
+<h2>第 V 部・第 VI 部<a class="headerlink" href="#v-vi" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 32 </span><span class="caption-text">第 V 部・第 VI 部のサンプル</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 47.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>必要なもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/e9bd5bfc21c4cfded60ee766980decc0/ch15_detect.py"><code class="xref download docutils literal notranslate"><span class="pre">ch15_detect.py</span></code></a></p></td>
+<td><p>画像の自己相関を FFT で求め、模様の格子と回転の対称性を調べる。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">farris.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、SciPy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/535743e060c1eb398afba4806ee77171/ch15_farris.py"><code class="xref download docutils literal notranslate"><span class="pre">ch15_farris.py</span></code></a></p></td>
+<td><p>複素関数の和で、ロゼット・壁紙・カラー対称性の模様を描く（Farris の手法）。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">farris.py</span></code>、<code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、Pillow、ffmpeg（動画を作る場合）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/b3ec4abd1ec53c0278369c8dcb53e2e5/ch15_generator.py"><code class="xref download docutils literal notranslate"><span class="pre">ch15_generator.py</span></code></a></p></td>
+<td><p>基本領域に置いた図形（モチーフ）と群の生成元から、対称な模様を作る。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、<code class="docutils literal notranslate"><span class="pre">tiling.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/73e49815fc56db64ab63743f9a86d74c/ch16_fold.py"><code class="xref download docutils literal notranslate"><span class="pre">ch16_fold.py</span></code></a></p></td>
+<td><p>シェーダーと同じ「座標の折り畳み」を numpy で行い、模様を描く。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、NumPy、matplotlib、Pillow</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/06a94e216e981a057f1fa5a33f188a25/ch17_applications.py"><code class="xref download docutils literal notranslate"><span class="pre">ch17_applications.py</span></code></a></p></td>
+<td><p>対称性の応用（分子の対称性、ルービックキューブの群、対称性の破れ、セルオートマトン）。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plot_utils.py</span></code>、<code class="docutils literal notranslate"><span class="pre">symmetry.py</span></code>、NumPy、matplotlib</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="webgl">
+<h2>WebGL デモのシェーダー<a class="headerlink" href="#webgl" title="Link to this heading"></a></h2>
+<p>本文の WebGL デモで実行しているフラグメントシェーダーである。GLSL ES 3.00（WebGL 2）で書いてあり、<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>で説明する仕組みで html に埋め込んでいる。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 33 </span><span class="caption-text">WebGL デモのシェーダー</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 52.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>使用箇所</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/98bea096da5a232c4cfd4f9896438256/farris.frag"><code class="xref download docutils literal notranslate"><span class="pre">farris.frag</span></code></a></p></td>
+<td><p>複素関数の和で対称な模様を描くフラグメントシェーダー（Farris の手法）。</p></td>
+<td><p><a class="reference internal" href="ch15_python_patterns.html#ch15"><span class="std std-ref">第 15 章</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/e2f77074d5604abb5ccbad3c0d530d44/fold_p4m.frag"><code class="xref download docutils literal notranslate"><span class="pre">fold_p4m.frag</span></code></a></p></td>
+<td><p>鏡映による折り畳みで、壁紙群 p1・pm・pmm・p4m の模様を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/f7e0ea4640f01ec91709eb43c5420d11/hex_p6m.frag"><code class="xref download docutils literal notranslate"><span class="pre">hex_p6m.frag</span></code></a></p></td>
+<td><p>六角格子の座標と回転の折り畳みで、壁紙群 p6・p6m の模様を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/62a24915e610267d216850abd605322e/hyperbolic.frag"><code class="xref download docutils literal notranslate"><span class="pre">hyperbolic.frag</span></code></a></p></td>
+<td><p>ポアンカレ円板に双曲タイリング {p, q} を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch14_spherical_hyperbolic.html#ch14"><span class="std std-ref">第 14 章</span></a>、<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/e91f2b5c7e472e88a173309cb8c113e0/kaleidoscope.frag"><code class="xref download docutils literal notranslate"><span class="pre">kaleidoscope.frag</span></code></a></p></td>
+<td><p>万華鏡：ロゼット群 <span class="math notranslate nohighlight">\(C_n\)</span> と <span class="math notranslate nohighlight">\(D_n\)</span> の模様を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/4e2f43d6fde0276c2b2af7f8eaa8c1da/penrose.frag"><code class="xref download docutils literal notranslate"><span class="pre">penrose.frag</span></code></a></p></td>
+<td><p>ド・ブラウンの五重格子法で、ペンローズタイリング（太い菱形と細い菱形）を描く。</p></td>
+<td><p><a class="reference internal" href="ch13_aperiodic_tilings.html#ch13"><span class="std std-ref">第 13 章</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/1cd075651158bab8cba9b6744607bba1/rotate_fold.frag"><code class="xref download docutils literal notranslate"><span class="pre">rotate_fold.frag</span></code></a></p></td>
+<td><p>回転の折り畳みの仕組みを示すフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/881175015cc8482084f4bc0a37f2000b/translate.frag"><code class="xref download docutils literal notranslate"><span class="pre">translate.frag</span></code></a></p></td>
+<td><p>fract による平行移動の繰り返し（壁紙群 p1）を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/9e06a9cb85d7750be716cd000264a71a/wallpaper.frag"><code class="xref download docutils literal notranslate"><span class="pre">wallpaper.frag</span></code></a></p></td>
+<td><p>壁紙群 17 種類の模様を描くフラグメントシェーダー。</p></td>
+<td><p><a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_d_references.html" class="btn btn-neutral float-left" title="付録 D 参考文献" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

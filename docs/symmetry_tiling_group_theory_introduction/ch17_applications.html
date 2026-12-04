@@ -1,0 +1,325 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 17 章 対称性の応用と広がり &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="付録 A 線形代数と複素数の補足" href="appendix_a_linear_algebra.html" />
+    <link rel="prev" title="第 16 章 GLSL によるタイリング" href="ch16_glsl_tiling.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 17 章 対称性の応用と広がり</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-crystallography">結晶学</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-molecules">分子の対称性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-physics">物理の対称性とネーターの定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-rubik">ルービックキューブと群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-emergence">セルオートマトン・創発と対称性の破れ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch17-further">さらに学ぶために</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id26">まとめ</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 17 章 対称性の応用と広がり</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch17">
+<span id="id1"></span><h1>第 17 章 対称性の応用と広がり<a class="headerlink" href="#ch17" title="Link to this heading"></a></h1>
+<p>この章では、本書で学んだ対称性と群の考え方が、平面の模様の外でどのように使われているかを紹介する。結晶学、分子の対称性、物理法則の対称性、ルービックキューブ、セルオートマトンと対称性の破れを取り上げる。いずれも入口だけを示すので、興味を持った話題は参考文献で学んでほしい。</p>
+<section id="ch17-crystallography">
+<span id="id2"></span><h2>結晶学<a class="headerlink" href="#ch17-crystallography" title="Link to this heading"></a></h2>
+<p>壁紙群（<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>）の 3 次元版が、結晶の対称性を表す<a class="reference internal" href="appendix_c_glossary.html#term-19"><span class="xref std std-term">空間群</span></a>である。結晶では原子が 3 次元の格子状に並び、平行移動・回転・鏡映に加えて、らせん軸（回転と軸方向の平行移動の合成）や映進面（面に関する鏡映と面に平行な平行移動の合成）などが対称変換になる。</p>
+<p>平面の場合と同じように、3 次元でも結晶学的制限定理（<a class="reference internal" href="ch09_lattices.html#ch09"><span class="std std-ref">第 9 章</span></a>）が成り立ち、格子と両立する回転は 2 回・3 回・4 回・6 回回転に限られる。その結果、3 次元の対称性は次のように分類される。</p>
+<table class="docutils align-default" id="id27">
+<caption><span class="caption-number">表 23 </span><span class="caption-text">平面と空間の対称性の分類</span><a class="headerlink" href="#id27" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>平面（2 次元）</p></th>
+<th class="head"><p>空間（3 次元）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ブラベー格子</p></td>
+<td><p>5 種類</p></td>
+<td><p>14 種類</p></td>
+</tr>
+<tr class="row-odd"><td><p>結晶学的な点群</p></td>
+<td><p>10 種類</p></td>
+<td><p>32 種類</p></td>
+</tr>
+<tr class="row-even"><td><p>周期的な模様の対称変換群</p></td>
+<td><p>17 種類（壁紙群）</p></td>
+<td><p>230 種類（空間群）</p></td>
+</tr>
+</tbody>
+</table>
+<p>空間群の 230 種類という数は、鏡像の関係にある 11 組を区別した数で、同型なものを同じとみなすと 219 種類になる。空間群の分類は 1891 年ごろにフェドロフとシェーンフリースがそれぞれ独立に完成させた。空間群の一覧と各群の対称要素の図は、結晶学の標準的な資料<a class="reference internal" href="appendix_d_references.html#ita2016" id="id3"><span>[ITA2016]</span></a>にまとめられている。X 線回折で物質の結晶構造を決めるときには、まず回折像の対称性から空間群を絞り込む。</p>
+<p>1982 年に発見された（論文は 1984 年）準結晶<a class="reference internal" href="appendix_d_references.html#shechtman1984" id="id4"><span>[Shechtman1984]</span></a>は、結晶学的制限定理で許されない 10 回対称の回折像を示し、「結晶は周期的である」という当時の常識を覆した。準結晶の原子配列は、<a class="reference internal" href="ch13_aperiodic_tilings.html#ch13"><span class="std std-ref">第 13 章</span></a>で扱ったペンローズタイリングのような非周期的な秩序を持つ。</p>
+</section>
+<section id="ch17-molecules">
+<span id="id5"></span><h2>分子の対称性<a class="headerlink" href="#ch17-molecules" title="Link to this heading"></a></h2>
+<p>分子の形の対称性は、3 次元の<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>で表される。<a class="reference internal" href="#fig-ch17-molecules"><span class="std std-numref">図 57</span></a> は、アンモニア（<span class="math notranslate nohighlight">\(\mathrm{NH_3}\)</span>）を真上から見た図と、ベンゼン（<span class="math notranslate nohighlight">\(\mathrm{C_6H_6}\)</span>）の図である。</p>
+<figure class="align-default" id="fig-ch17-molecules">
+<a class="reference internal image-reference" href="_images/ch17_molecules.svg"><img alt="_images/ch17_molecules.svg" src="_images/ch17_molecules.svg" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 57 </span><span class="caption-text">アンモニア（左）とベンゼン（右）の原子の配置。朱色の直線は、紙面に垂直な鏡映面の位置を表す</span><a class="headerlink" href="#fig-ch17-molecules" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>アンモニアは、N を頂点とする三角錐の形をしている。N を通る縦の軸のまわりの 120° の回転と、この軸と 1 つの N−H 結合を含む 3 枚の鏡映面に関する鏡映が対称変換で、対称変換群は位数 6 の <span class="math notranslate nohighlight">\(C_{3v}\)</span> である。真上から見た図の対称性は、平面の二面体群 <span class="math notranslate nohighlight">\(D_3\)</span> （<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>）と同じ構造を持つ。水（<span class="math notranslate nohighlight">\(\mathrm{H_2O}\)</span>）の対称変換群は位数 4 の <span class="math notranslate nohighlight">\(C_{2v}\)</span> である。ベンゼンは平面の正六角形の分子で、紙面内の 6 本の軸に沿った鏡映面に加え、分子の面そのものに関する鏡映も対称変換になる。対称変換群は位数 24 の <span class="math notranslate nohighlight">\(D_{6h}\)</span> である。ここで使った <span class="math notranslate nohighlight">\(C_{3v}\)</span> などの名前は、化学で使われるシェーンフリース記号である。</p>
+<p>分子の対称性が分かると、分子の振動のうち赤外線を吸収するものや、電子の軌道どうしが結合できるかどうかを、群の性質（主に表現論）から判定できる。化学への応用は<a class="reference internal" href="appendix_d_references.html#cotton1990" id="id6"><span>[Cotton1990]</span></a>が詳しい。鏡像と重ならない分子（キラルな分子）は、対称変換群が鏡映などの向きを反転する変換を含まない分子であり、医薬品では鏡像体どうしで作用が異なることがある。</p>
+</section>
+<section id="ch17-physics">
+<span id="id7"></span><h2>物理の対称性とネーターの定理<a class="headerlink" href="#ch17-physics" title="Link to this heading"></a></h2>
+<p>物理法則にも対称性がある。例えば、実験を行う場所を移しても、時刻をずらしても、装置の向きを変えても、同じ条件なら同じ結果が得られる。これは、物理法則が空間の平行移動、時間の平行移動、空間の回転という変換で変わらないことを意味する。</p>
+<p>ネーターは 1918 年に、物理法則が連続的な対称性を持つと、それに対応する保存量が存在することを示した<a class="reference internal" href="appendix_d_references.html#noether1918" id="id8"><span>[Noether1918]</span></a>。これを<a class="reference internal" href="appendix_c_glossary.html#term-69"><span class="xref std std-term">ネーターの定理</span></a>という。</p>
+<table class="docutils align-default" id="id28">
+<caption><span class="caption-number">表 24 </span><span class="caption-text">対称性と保存量の対応</span><a class="headerlink" href="#id28" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>対称性（法則を変えない変換）</p></th>
+<th class="head"><p>保存量</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>時間の平行移動</p></td>
+<td><p>エネルギー</p></td>
+</tr>
+<tr class="row-odd"><td><p>空間の平行移動</p></td>
+<td><p>運動量</p></td>
+</tr>
+<tr class="row-even"><td><p>空間の回転</p></td>
+<td><p>角運動量</p></td>
+</tr>
+</tbody>
+</table>
+<p>本書で扱った対称変換群は、有限群や、平行移動を含む離散的な群であった。ネーターの定理が扱うのは、回転角を連続的に変えられるような連続的な群（リー群）である。素粒子物理学では、さらに抽象的な内部空間の対称性（ゲージ対称性）が、基本的な力を記述する枠組みになっている。</p>
+</section>
+<section id="ch17-rubik">
+<span id="id9"></span><h2>ルービックキューブと群<a class="headerlink" href="#ch17-rubik" title="Link to this heading"></a></h2>
+<p>ルービックキューブの面を回す操作は、54 枚のステッカーの並べ替え、つまり<a class="reference internal" href="appendix_c_glossary.html#term-60"><span class="xref std std-term">置換</span></a>である。面を回す操作を続けて行うことは置換の合成にあたるので、操作全体は<a class="reference internal" href="appendix_c_glossary.html#term-62"><span class="xref std std-term">置換群</span></a>をなす。この群は、6 つの面を 90° 回す操作 <span class="math notranslate nohighlight">\(R, L, U, D, F, B\)</span> を生成元とする群で、その位数（キューブがとりうる状態の数）は</p>
+<div class="math notranslate nohighlight">
+\[|G| = 2^{27} \cdot 3^{14} \cdot 5^{3} \cdot 7^{2} \cdot 11 = 43{,}252{,}003{,}274{,}489{,}856{,}000\]</div>
+<p>である。すべての状態は、半回転も 1 手と数えれば 20 手以内でそろえられることが、2010 年に計算機を使って示された。</p>
+<p><code class="docutils literal notranslate"><span class="pre">examples/ch17_applications.py</span></code> では、ステッカーを「小立方体の位置」と「面の外向きの法線」という 2 つの整数ベクトルの組で表し、面の回転を 3 次元の回転行列で計算して置換を作る。そのうえで、手順の<a class="reference internal" href="appendix_c_glossary.html#term-2"><span class="xref std std-term">位数</span></a>（何回繰り返すと元に戻るか）を、置換を巡回置換に分解したときの長さの最小公倍数として求める。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">perm_order</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Perm</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;置換の位数（巡回置換の長さの最小公倍数）を返す.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">seen</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="linenos"> 4</span>    <span class="n">lengths</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 5</span>    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)):</span>
+<span class="linenos"> 6</span>        <span class="k">if</span> <span class="n">seen</span><span class="p">[</span><span class="n">start</span><span class="p">]:</span>
+<span class="linenos"> 7</span>            <span class="k">continue</span>
+<span class="linenos"> 8</span>        <span class="n">length</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">start</span>
+<span class="linenos"> 9</span>        <span class="k">while</span> <span class="ow">not</span> <span class="n">seen</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+<span class="linenos">10</span>            <span class="n">seen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">11</span>            <span class="n">i</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="linenos">12</span>            <span class="n">length</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">13</span>        <span class="n">lengths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">lcm</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>実行結果は次のとおりである。<span class="math notranslate nohighlight">\(R\)</span> の後に <span class="math notranslate nohighlight">\(U\)</span> を回す手順は 105 回繰り返すと元に戻る。<span class="math notranslate nohighlight">\(R\)</span> の後に <span class="math notranslate nohighlight">\(U\)</span> を 180° 回し、<span class="math notranslate nohighlight">\(D\)</span> を逆に回し、<span class="math notranslate nohighlight">\(B\)</span> を回し、<span class="math notranslate nohighlight">\(D\)</span> を逆に回す手順の位数 1260 は、キューブの群の元の位数として最大の値である。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ステッカーの数: 54
+手順 R              の位数: 4
+手順 R U            の位数: 105
+手順 R U R&#39; U&#39;      の位数: 6
+手順 R U2 D&#39; B D&#39;   の位数: 1260
+手順 R2 U2          の位数: 6
+</pre></div>
+</div>
+<p>キューブの解法でよく使う「交換子」 <span class="math notranslate nohighlight">\(ghg^{-1}h^{-1}\)</span> （上の <span class="math notranslate nohighlight">\(R U R' U'\)</span>）や「共役」 <span class="math notranslate nohighlight">\(ghg^{-1}\)</span> は、群論の基本的な概念そのものである。ルービックキューブを題材にした群論の入門書に<a class="reference internal" href="appendix_d_references.html#joyner2008" id="id10"><span>[Joyner2008]</span></a>がある。</p>
+</section>
+<section id="ch17-emergence">
+<span id="id11"></span><h2>セルオートマトン・創発と対称性の破れ<a class="headerlink" href="#ch17-emergence" title="Link to this heading"></a></h2>
+<p>1 次元のセルオートマトンは、0 と 1 の値を持つセルを一列に並べ、各セルの次の値を「左隣・自分・右隣」の 3 つの値から決める規則で、全体を一斉に更新するモデルである。3 つの値の組み合わせは 8 通りあり、それぞれに 0 か 1 を割り当てる規則は <span class="math notranslate nohighlight">\(2^8 = 256\)</span> 通りある。これらはエレメンタリー・セルオートマトンと呼ばれ、規則に 0〜255 の番号が付けられている。単純な規則の繰り返しから複雑な模様が現れる様子は、創発の典型的な例である。</p>
+<p>左右を入れ替える変換（鏡映）は、規則の集合に作用する。規則 <span class="math notranslate nohighlight">\(f\)</span> の鏡像を <span class="math notranslate nohighlight">\(f'(a, b, c) = f(c, b, a)\)</span> と定めると、<a class="reference internal" href="#fig-ch17-automaton"><span class="std std-numref">図 58</span></a> のように、規則 30 の鏡像は規則 86 で、規則 86 の時間発展は規則 30 の時間発展を左右反転したものになる。規則 90 は鏡像が自分自身に等しい左右対称な規則で、左右対称な初期状態から出発すると、時間発展も左右対称のまま保たれる。</p>
+<figure class="align-default" id="fig-ch17-automaton">
+<a class="reference internal image-reference" href="_images/ch17_automaton.svg"><img alt="_images/ch17_automaton.svg" src="_images/ch17_automaton.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 58 </span><span class="caption-text">中央の 1 セルだけが 1 の状態から出発した、規則 30、規則 86、規則 90 の時間発展（上から下へ時間が進む）</span><a class="headerlink" href="#fig-ch17-automaton" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>0 と 1 を入れ替える変換も規則の集合に作用し、鏡映と合わせて位数 4 の群になる。この群で移り合う規則を同じとみなすと、256 個の規則は何種類に分かれるだろうか。<a class="reference internal" href="ch06_group_actions.html#ch06"><span class="std std-ref">第 6 章</span></a>で学んだ<a class="reference internal" href="appendix_c_glossary.html#term-70"><span class="xref std std-term">バーンサイドの補題</span></a>を使うと、4 つの変換それぞれで変わらない規則の数 256、64、16、16 の平均として <span class="math notranslate nohighlight">\((256 + 64 + 16 + 16)/4 = 88\)</span> 種類と求まる。サンプルの関数 <code class="docutils literal notranslate"><span class="pre">count_rule_classes</span></code> は、256 個の規則を直接分類した結果も 88 種類になることを確かめている。</p>
+<p>法則が対称でも、実際に現れる状態が対称とは限らない。<a class="reference internal" href="#fig-ch17-pitchfork"><span class="std std-numref">図 59</span></a> は、左右対称なポテンシャル <span class="math notranslate nohighlight">\(V(x) = x^4/4 - \mu x^2/2\)</span> の形を、<span class="math notranslate nohighlight">\(\mu\)</span> の値を変えて描いたものである。<span class="math notranslate nohighlight">\(\mu \le 0\)</span> では谷底は <span class="math notranslate nohighlight">\(x = 0\)</span> の 1 つで、ボールは対称な位置に止まる。<span class="math notranslate nohighlight">\(\mu &gt; 0\)</span> になると <span class="math notranslate nohighlight">\(x = 0\)</span> は山の頂上になり、谷底が <span class="math notranslate nohighlight">\(x = \pm\sqrt{\mu}\)</span> の 2 つに分かれる。ボールはどちらか一方の谷に落ちるので、止まった状態は左右対称ではなくなる。法則は対称なままなのに、状態の対称性が失われるこの現象を<a class="reference internal" href="appendix_c_glossary.html#term-55"><span class="xref std std-term">対称性の破れ</span></a>という。</p>
+<figure class="align-default" id="fig-ch17-pitchfork">
+<a class="reference internal image-reference" href="_images/ch17_pitchfork.svg"><img alt="_images/ch17_pitchfork.svg" src="_images/ch17_pitchfork.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 59 </span><span class="caption-text">左右対称なポテンシャルと対称性の破れ。<span class="math notranslate nohighlight">\(\mu &gt; 0\)</span> では、ボールは 2 つの谷のどちらかに落ちる（破線の円はもう一方の可能性）</span><a class="headerlink" href="#fig-ch17-pitchfork" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>対称性の破れは、磁石の磁化の向き、水を下から熱したときに現れる対流の六角形のセル、化学反応と拡散が作る動物の体表のような模様（チューリング・パターン）など、自然のさまざまな模様の起源になっている。一様な状態（あらゆる平行移動と回転で変わらない状態）から対称性の一部が破れると、壁紙群のような離散的な対称性を持つ模様が現れる。ジェネラティブアートで、単純な規則と小さな乱れから豊かな模様を作るときにも、この仕組みが働いている。</p>
+</section>
+<section id="ch17-further">
+<span id="id12"></span><h2>さらに学ぶために<a class="headerlink" href="#ch17-further" title="Link to this heading"></a></h2>
+<p>本書の内容をさらに深めるための文献を挙げる。書誌情報は<a class="reference internal" href="appendix_d_references.html#appendix-d"><span class="std std-ref">付録 D</span></a> にまとめた。</p>
+<ul class="simple">
+<li><p><strong>対称性の考え方全般</strong>：ワイルの古典<a class="reference internal" href="appendix_d_references.html#weyl1952" id="id13"><span>[Weyl1952]</span></a>。</p></li>
+<li><p><strong>群論</strong>：対称性を題材にした<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id14"><span>[Armstrong1988]</span></a>、図の多い<a class="reference internal" href="appendix_d_references.html#carter2009" id="id15"><span>[Carter2009]</span></a>、標準的な教科書<a class="reference internal" href="appendix_d_references.html#gallian2021" id="id16"><span>[Gallian2021]</span></a>。</p></li>
+<li><p><strong>対称性の分類</strong>：オービフォールド記法による<a class="reference internal" href="appendix_d_references.html#conway2008" id="id17"><span>[Conway2008]</span></a>、壁紙群の判定法をまとめた<a class="reference internal" href="appendix_d_references.html#schattschneider1978" id="id18"><span>[Schattschneider1978]</span></a>。</p></li>
+<li><p><strong>タイリング</strong>：網羅的な<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id19"><span>[Grunbaum1987]</span></a>、コンピューターで扱うための<a class="reference internal" href="appendix_d_references.html#kaplan2009" id="id20"><span>[Kaplan2009]</span></a>。</p></li>
+<li><p><strong>可視化</strong>：複素関数で対称な模様を作る<a class="reference internal" href="appendix_d_references.html#farris2015" id="id21"><span>[Farris2015]</span></a>、シェーダーの入門<a class="reference internal" href="appendix_d_references.html#bookofshaders" id="id22"><span>[BookOfShaders]</span></a>。</p></li>
+<li><p><strong>応用</strong>：結晶学の<a class="reference internal" href="appendix_d_references.html#ita2016" id="id23"><span>[ITA2016]</span></a>、化学の<a class="reference internal" href="appendix_d_references.html#cotton1990" id="id24"><span>[Cotton1990]</span></a>、ルービックキューブの<a class="reference internal" href="appendix_d_references.html#joyner2008" id="id25"><span>[Joyner2008]</span></a>。</p></li>
+</ul>
+</section>
+<section id="id26">
+<h2>まとめ<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>結晶の対称性は空間群で表され、3 次元では 230 種類（同型なものを同じとみなすと 219 種類）ある。</p></li>
+<li><p>分子の形の対称性は 3 次元の点群で表され、分子の性質の判定に使われる。</p></li>
+<li><p>ネーターの定理により、物理法則の連続的な対称性には保存量が対応する。</p></li>
+<li><p>ルービックキューブの操作は置換群をなし、手順の位数は巡回置換の長さの最小公倍数で求まる。</p></li>
+<li><p>規則の集合に働く対称性を使うと、規則の種類をバーンサイドの補題で数えられる。</p></li>
+<li><p>法則が対称でも状態の対称性が失われる「対称性の破れ」は、自然の多くの模様の起源である。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch16_glsl_tiling.html" class="btn btn-neutral float-left" title="第 16 章 GLSL によるタイリング" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_a_linear_algebra.html" class="btn btn-neutral float-right" title="付録 A 線形代数と複素数の補足" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

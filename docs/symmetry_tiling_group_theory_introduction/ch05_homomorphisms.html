@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 5 章 準同型と商群 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 6 章 群作用と数え上げ" href="ch06_group_actions.html" />
+    <link rel="prev" title="第 4 章 部分群と生成元" href="ch04_subgroups.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 5 章 準同型と商群</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">準同型と同型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">正三角形の対称変換群と 3 文字の置換</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">同型でない群の見分け方</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">核と像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">正規部分群と商群</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">商群</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">準同型定理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">ケーリーの定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 5 章 準同型と商群</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch05">
+<span id="id1"></span><h1>第 5 章 準同型と商群<a class="headerlink" href="#ch05" title="Link to this heading"></a></h1>
+<p>正三角形の対称変換群 <span class="math notranslate nohighlight">\(D_3\)</span> と、3 文字の置換全体がなす対称群 <span class="math notranslate nohighlight">\(S_3\)</span> は、もともとは別のものとして定義されている。しかし、元の名前を付け替えると積の表がぴったり一致し、群としては「同じ」ものと見なせる。この章では、群と群を比べるための写像である<a class="reference internal" href="appendix_c_glossary.html#term-42"><span class="xref std std-term">準同型</span></a>と<a class="reference internal" href="appendix_c_glossary.html#term-65"><span class="xref std std-term">同型</span></a>を学ぶ。さらに、準同型の<a class="reference internal" href="appendix_c_glossary.html#term-9"><span class="xref std std-term">核</span></a>から自然に現れる<a class="reference internal" href="appendix_c_glossary.html#term-46"><span class="xref std std-term">正規部分群</span></a>と、群を正規部分群で「割る」<a class="reference internal" href="appendix_c_glossary.html#term-44"><span class="xref std std-term">商群</span></a>を説明する。商群は、<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>で壁紙群を点群と平行移動に分けて理解するときの基礎になる。</p>
+<section id="id2">
+<h2>準同型と同型<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> から群 <span class="math notranslate nohighlight">\(H\)</span> への写像 <span class="math notranslate nohighlight">\(f\)</span> が、すべての <span class="math notranslate nohighlight">\(a, b \in G\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-hom">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ch05-hom" title="Link to this equation"></a></span>\[f(ab) = f(a) f(b)\]</div>
+<p>を満たすとき、<span class="math notranslate nohighlight">\(f\)</span> を<a class="reference internal" href="appendix_c_glossary.html#term-42"><span class="xref std std-term">準同型</span></a>という。左辺の積は <span class="math notranslate nohighlight">\(G\)</span> の積、右辺の積は <span class="math notranslate nohighlight">\(H\)</span> の積である。準同型は「積の構造を保つ写像」であり、<span class="math notranslate nohighlight">\(G\)</span> で成り立つ計算の関係が <span class="math notranslate nohighlight">\(H\)</span> にそのまま写される。式 <a class="reference internal" href="#equation-eq-ch05-hom">(3)</a> から、<span class="math notranslate nohighlight">\(f(e_G) = e_H\)</span> と <span class="math notranslate nohighlight">\(f(a^{-1}) = f(a)^{-1}\)</span> も導ける（<span class="math notranslate nohighlight">\(f(e) = f(ee) = f(e)f(e)\)</span> の両辺に <span class="math notranslate nohighlight">\(f(e)^{-1}\)</span> を掛ければ <span class="math notranslate nohighlight">\(f(e) = e_H\)</span>、さらに <span class="math notranslate nohighlight">\(f(a)f(a^{-1}) = f(e) = e_H\)</span> から <span class="math notranslate nohighlight">\(f(a^{-1}) = f(a)^{-1}\)</span>）。</p>
+<p>準同型の例を挙げる。</p>
+<ul class="simple">
+<li><p><strong>向きの符号</strong>：<span class="math notranslate nohighlight">\(D_n\)</span> の各元に、向きを保つ変換（回転）なら <span class="math notranslate nohighlight">\(+1\)</span>、向きを反転する変換（鏡映）なら <span class="math notranslate nohighlight">\(-1\)</span> を対応させる写像は、<span class="math notranslate nohighlight">\(D_n\)</span> から乗法の群 <span class="math notranslate nohighlight">\(\{+1, -1\}\)</span> への準同型である。これは変換の行列の左上 2 行 2 列の行列式であり、行列式は積を積に移す（<span class="math notranslate nohighlight">\(\det(AB) = \det A \det B\)</span>）からである。「裏返しを 2 回すると表に戻る」ことが <span class="math notranslate nohighlight">\((-1) \times (-1) = +1\)</span> に対応している。</p></li>
+<li><p><strong>剰余</strong>：整数 <span class="math notranslate nohighlight">\(k\)</span> を <span class="math notranslate nohighlight">\(n\)</span> で割った余りに対応させる写像は、加法群 <span class="math notranslate nohighlight">\(\ZZ\)</span> から <span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> への準同型である。</p></li>
+<li><p><strong>回転</strong>：整数 <span class="math notranslate nohighlight">\(k\)</span> に回転 <span class="math notranslate nohighlight">\(r^k\)</span> （<span class="math notranslate nohighlight">\(r\)</span> は <span class="math notranslate nohighlight">\(2\pi/n\)</span> の回転）を対応させる写像は、<span class="math notranslate nohighlight">\(\ZZ\)</span> から <span class="math notranslate nohighlight">\(C_n\)</span> への準同型である。<span class="math notranslate nohighlight">\(r^{k+l} = r^k r^l\)</span> だからである。</p></li>
+<li><p><strong>指数関数</strong>：実数 <span class="math notranslate nohighlight">\(x\)</span> に <span class="math notranslate nohighlight">\(e^x\)</span> を対応させる写像は、加法の群 <span class="math notranslate nohighlight">\((\RR, +)\)</span> から正の実数の乗法の群 <span class="math notranslate nohighlight">\((\RR_{&gt;0}, \times)\)</span> への準同型である。<span class="math notranslate nohighlight">\(e^{x+y} = e^x e^y\)</span> だからである。</p></li>
+</ul>
+<p>準同型 <span class="math notranslate nohighlight">\(f\)</span> が全単射のとき、<span class="math notranslate nohighlight">\(f\)</span> を<a class="reference internal" href="appendix_c_glossary.html#term-65"><span class="xref std std-term">同型</span></a>（同型写像）といい、<span class="math notranslate nohighlight">\(G\)</span> と <span class="math notranslate nohighlight">\(H\)</span> は同型であるといって <span class="math notranslate nohighlight">\(G \cong H\)</span> と書く。同型な群は、元の名前が違うだけで、積の表は同じである。例えば、上の 3 つ目の例で <span class="math notranslate nohighlight">\(k\)</span> を <span class="math notranslate nohighlight">\(0 \le k &lt; n\)</span> に限ると、<span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> から <span class="math notranslate nohighlight">\(C_n\)</span> への同型 <span class="math notranslate nohighlight">\(k \mapsto r^k\)</span> が得られる。<span class="math notranslate nohighlight">\(n\)</span> 回回転の群と、<span class="math notranslate nohighlight">\(n\)</span> で割った余りの足し算は同じ構造を持つ。</p>
+<section id="id3">
+<h3>正三角形の対称変換群と 3 文字の置換<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>正三角形の頂点に 1、2、3 と番号を付けると、<span class="math notranslate nohighlight">\(D_3\)</span> の各元は頂点の番号の並べ替え、つまり 3 文字の<a class="reference internal" href="appendix_c_glossary.html#term-60"><span class="xref std std-term">置換</span></a>を引き起こす。<a class="reference internal" href="#fig-ch05-d3-s3"><span class="std std-numref">図 13</span></a> は、6 つの元が頂点をどこへ移すかを示したものである。各頂点の位置に書いた番号は、その位置に移ってきた頂点の元の番号である。</p>
+<figure class="align-default" id="fig-ch05-d3-s3">
+<a class="reference internal image-reference" href="_images/ch05_d3_s3.svg"><img alt="_images/ch05_d3_s3.svg" src="_images/ch05_d3_s3.svg" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 13 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_3\)</span> の元と、それが引き起こす頂点の置換（赤い線は鏡映の軸）</span><a class="headerlink" href="#fig-ch05-d3-s3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>置換は巡回置換の記法で書いている。例えば <span class="math notranslate nohighlight">\((1\ 2\ 3)\)</span> は 1 を 2 へ、2 を 3 へ、3 を 1 へ移す置換、<span class="math notranslate nohighlight">\((2\ 3)\)</span> は 2 と 3 を入れ替える置換である。元に置換を対応させる写像は準同型であり（2 つの変換を続けて行えば、頂点の並べ替えも続けて行われる）、6 つの元が 3 文字の置換 6 通りすべてに 1 対 1 に対応している。したがって</p>
+<div class="math notranslate nohighlight">
+\[D_3 \cong S_3\]</div>
+<p>である。サンプル <code class="docutils literal notranslate"><span class="pre">ch05_homomorphisms.py</span></code> は、この写像が準同型であることを 36 通りの積すべてについて確かめている。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">check_d3_s3</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;D_3 の元を頂点の置換に移す写像が、D_3 から S_3 への同型（全単射な準同型）かを返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">images</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">vertex_permutation</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">D3</span><span class="p">}</span>
+<span class="linenos">4</span>    <span class="n">homomorphism</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">vertex_permutation</span><span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">perm</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">vertex_permutation</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">vertex_permutation</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="linenos">5</span>                       <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">D3</span><span class="p">,</span> <span class="n">D3</span><span class="p">))</span>
+<span class="linenos">6</span>    <span class="n">bijective</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">images</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">perm</span><span class="o">.</span><span class="n">symmetric_group</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="linenos">7</span>    <span class="k">return</span> <span class="n">homomorphism</span> <span class="ow">and</span> <span class="n">bijective</span>
+</pre></div>
+</div>
+<p>置換の計算には、補助モジュール <code class="docutils literal notranslate"><span class="pre">perm.py</span></code> を使っている。置換をタプル <span class="math notranslate nohighlight">\((p_0, p_1, \dots, p_{n-1})\)</span> （<span class="math notranslate nohighlight">\(p_i\)</span> は <span class="math notranslate nohighlight">\(i\)</span> の移り先）で表し、合成 <code class="docutils literal notranslate"><span class="pre">compose(p,</span> <span class="pre">q)</span></code> は本書の約束どおり <span class="math notranslate nohighlight">\(q\)</span> を先に作用させる。</p>
+</section>
+<section id="id4">
+<h3>同型でない群の見分け方<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>同型写像は積を保つので、元の位数、可換かどうか、部分群の個数など、積だけで決まる性質はすべて保たれる。これを使うと、同型でないことを示せる。例えば、位数 4 の群 <span class="math notranslate nohighlight">\(C_4\)</span> と <span class="math notranslate nohighlight">\(D_2 = \{e, r^2, s, r^2s\}\)</span> （長方形の対称変換群）は同型ではない。<span class="math notranslate nohighlight">\(C_4\)</span> には位数 4 の元 <span class="math notranslate nohighlight">\(r\)</span> があるが、<span class="math notranslate nohighlight">\(D_2\)</span> の単位元以外の元の位数はどれも 2 だからである。位数 4 の群は、この 2 つのどちらかと同型であることが知られている。</p>
+<p>同型は群を「抽象的な構造」として比べる。一方、模様の対称性を分類するときは、もう少し細かい区別が必要になることがある。例えば、<a class="reference internal" href="ch08_frieze_groups.html#ch08"><span class="std std-ref">第 8 章</span></a>で扱うフリーズ群のうち、平行移動だけを持つ <code class="docutils literal notranslate"><span class="pre">p1</span></code> と、映進を持つ <code class="docutils literal notranslate"><span class="pre">p11g</span></code> は、どちらも 1 つの元で生成される無限巡回群で、<span class="math notranslate nohighlight">\(\ZZ\)</span> と同型である。しかし、生成元が平行移動か映進かという幾何学的な違いがあるので、模様の分類では別の種類として扱う。</p>
+</section>
+</section>
+<section id="id5">
+<h2>核と像<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>準同型 <span class="math notranslate nohighlight">\(f\colon G \to H\)</span> に対して、<span class="math notranslate nohighlight">\(H\)</span> の単位元に移る <span class="math notranslate nohighlight">\(G\)</span> の元全体</p>
+<div class="math notranslate nohighlight">
+\[\Ker f = \{\, g \in G \mid f(g) = e_H \,\}\]</div>
+<p>を <span class="math notranslate nohighlight">\(f\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-9"><span class="xref std std-term">核</span></a>、<span class="math notranslate nohighlight">\(f\)</span> の値全体 <span class="math notranslate nohighlight">\(\Img f = \{\, f(g) \mid g \in G \,\}\)</span> を <span class="math notranslate nohighlight">\(f\)</span> の像という。核は <span class="math notranslate nohighlight">\(G\)</span> の部分群、像は <span class="math notranslate nohighlight">\(H\)</span> の部分群になる。</p>
+<p>核は「<span class="math notranslate nohighlight">\(f\)</span> で見えなくなる部分」を表す。例えば、向きの符号 <span class="math notranslate nohighlight">\(D_n \to \{+1, -1\}\)</span> の核は回転全体 <span class="math notranslate nohighlight">\(C_n\)</span> である。この準同型は「表か裏か」だけを見ていて、回転の違いは区別しない。剰余 <span class="math notranslate nohighlight">\(\ZZ \to \ZZ/n\ZZ\)</span> の核は <span class="math notranslate nohighlight">\(n\)</span> の倍数全体 <span class="math notranslate nohighlight">\(n\ZZ\)</span> である。</p>
+<p>準同型 <span class="math notranslate nohighlight">\(f\)</span> が単射であることと、<span class="math notranslate nohighlight">\(\Ker f = \{e\}\)</span> であることは同値である。<span class="math notranslate nohighlight">\(f(a) = f(b)\)</span> なら <span class="math notranslate nohighlight">\(f(a^{-1}b) = e_H\)</span> なので、核が単位元だけなら <span class="math notranslate nohighlight">\(a = b\)</span> となるからである。</p>
+</section>
+<section id="id6">
+<h2>正規部分群と商群<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="ch04_subgroups.html#ch04"><span class="std std-ref">第 4 章</span></a>で、<span class="math notranslate nohighlight">\(D_4\)</span> の部分群 <span class="math notranslate nohighlight">\(H = \{e, s\}\)</span> では左剰余類 <span class="math notranslate nohighlight">\(gH\)</span> と右剰余類 <span class="math notranslate nohighlight">\(Hg\)</span> が一致しないことを見た。一方、回転の部分群 <span class="math notranslate nohighlight">\(C_4\)</span> では一致していた。群 <span class="math notranslate nohighlight">\(G\)</span> の部分群 <span class="math notranslate nohighlight">\(N\)</span> が、すべての <span class="math notranslate nohighlight">\(g \in G\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-normal">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ch05-normal" title="Link to this equation"></a></span>\[gNg^{-1} = N \qquad \bigl(\text{同じことだが } gN = Ng\bigr)\]</div>
+<p>を満たすとき、<span class="math notranslate nohighlight">\(N\)</span> を <span class="math notranslate nohighlight">\(G\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-46"><span class="xref std std-term">正規部分群</span></a>といい、<span class="math notranslate nohighlight">\(N \trianglelefteq G\)</span> と書く。<span class="math notranslate nohighlight">\(gNg^{-1}\)</span> は「<span class="math notranslate nohighlight">\(g\)</span> で座標を変えてから <span class="math notranslate nohighlight">\(N\)</span> の元を作用させ、座標を元に戻す」操作の集まりである。正規部分群は、どの元で座標を変えても全体として変わらない部分群である。</p>
+<p>正規部分群の例を挙げる。</p>
+<ul class="simple">
+<li><p>可換群では、すべての部分群が正規部分群である。</p></li>
+<li><p>準同型の核は正規部分群である。<span class="math notranslate nohighlight">\(f(gng^{-1}) = f(g) e f(g)^{-1} = e\)</span> だからである。</p></li>
+<li><p>指数 2 の部分群は正規部分群である。剰余類が 2 つしかないので、左剰余類も右剰余類も「<span class="math notranslate nohighlight">\(N\)</span> 自身」と「<span class="math notranslate nohighlight">\(N\)</span> 以外の元全体」になり、一致するからである。例えば <span class="math notranslate nohighlight">\(C_n\)</span> は <span class="math notranslate nohighlight">\(D_n\)</span> の正規部分群である。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">ch05_homomorphisms.py</span></code> で <span class="math notranslate nohighlight">\(D_4\)</span> の 10 個の部分群を調べると、次のようになる。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_4 の部分群と、正規部分群かどうか:
+  {e}                                    正規
+  {e, r^2}                               正規
+  {e, s}                                 正規でない
+  {e, rs}                                正規でない
+  {e, r^2 s}                             正規でない
+  {e, r^3 s}                             正規でない
+  {e, r, r^2, r^3}                       正規
+  {e, r^2, s, r^2 s}                     正規
+  {e, r^2, rs, r^3 s}                    正規
+  {e, r, r^2, r^3, s, rs, r^2 s, r^3 s}  正規
+</pre></div>
+</div>
+<p>1 本の鏡映の軸だけからなる部分群 <span class="math notranslate nohighlight">\(\{e, s\}\)</span> が正規でないのは、90° 回転で座標を変えると <span class="math notranslate nohighlight">\(x\)</span> 軸の鏡映が <span class="math notranslate nohighlight">\(y\)</span> 軸の鏡映に移る（<span class="math notranslate nohighlight">\(rsr^{-1} = r^2s\)</span>）からである。一方、180° の回転からなる <span class="math notranslate nohighlight">\(\{e, r^2\}\)</span> は、どの元で座標を変えても 180° の回転のままなので正規である。</p>
+<section id="id7">
+<h3>商群<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(N\)</span> が正規部分群のとき、剰余類どうしの積を</p>
+<div class="math notranslate nohighlight">
+\[(aN)(bN) = (ab)N\]</div>
+<p>と定めることができる。この定義は代表元 <span class="math notranslate nohighlight">\(a\)</span>、<span class="math notranslate nohighlight">\(b\)</span> の選び方によらない。<span class="math notranslate nohighlight">\(aN = a'N\)</span>、<span class="math notranslate nohighlight">\(bN = b'N\)</span> なら <span class="math notranslate nohighlight">\(a' = an_1\)</span>、<span class="math notranslate nohighlight">\(b' = bn_2\)</span> （<span class="math notranslate nohighlight">\(n_1, n_2 \in N\)</span>）と書けて、<span class="math notranslate nohighlight">\(a'b' = a n_1 b n_2 = ab (b^{-1} n_1 b) n_2\)</span> となり、正規性から <span class="math notranslate nohighlight">\(b^{-1} n_1 b \in N\)</span> なので <span class="math notranslate nohighlight">\(a'b'N = abN\)</span> となるからである。この積によって、剰余類全体は群になる。これを <span class="math notranslate nohighlight">\(G\)</span> の <span class="math notranslate nohighlight">\(N\)</span> による<a class="reference internal" href="appendix_c_glossary.html#term-44"><span class="xref std std-term">商群</span></a>といい、<span class="math notranslate nohighlight">\(G/N\)</span> と書く。<span class="math notranslate nohighlight">\(G/N\)</span> の位数は指数 <span class="math notranslate nohighlight">\([G : N]\)</span> に等しい。</p>
+<p>商群は「<span class="math notranslate nohighlight">\(N\)</span> の違いを無視して <span class="math notranslate nohighlight">\(G\)</span> を見る」ことに相当する。例を挙げる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> は、<span class="math notranslate nohighlight">\(\ZZ\)</span> を <span class="math notranslate nohighlight">\(n\ZZ\)</span> で割った商群である。<span class="math notranslate nohighlight">\(n\)</span> の倍数の違いを無視すると、整数は余り <span class="math notranslate nohighlight">\(0, 1, \dots, n-1\)</span> で区別されるだけになる。<span class="math notranslate nohighlight">\(\ZZ/n\ZZ\)</span> という記号はここから来ている。</p></li>
+<li><p><span class="math notranslate nohighlight">\(D_n / C_n\)</span> は位数 2 の群で、<span class="math notranslate nohighlight">\(\ZZ/2\ZZ\)</span> と同型である。回転の違いを無視すると、「表向き」か「裏返し」かだけが残る。</p></li>
+</ul>
+<p>もう少し複雑な例として、<span class="math notranslate nohighlight">\(D_4\)</span> を <span class="math notranslate nohighlight">\(Z = \{e, r^2\}\)</span> で割った商群を求める。剰余類は <span class="math notranslate nohighlight">\([0] = \{e, r^2\}\)</span>、<span class="math notranslate nohighlight">\([1] = \{r, r^3\}\)</span>、<span class="math notranslate nohighlight">\([2] = \{s, r^2s\}\)</span>、<span class="math notranslate nohighlight">\([3] = \{rs, r^3s\}\)</span> の 4 つで、積の表は次のようになる。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 5 </span><span class="caption-text">商群 <span class="math notranslate nohighlight">\(D_4/Z\)</span> の積の表</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>積</p></th>
+<th class="head"><p>[0]</p></th>
+<th class="head"><p>[1]</p></th>
+<th class="head"><p>[2]</p></th>
+<th class="head"><p>[3]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>[0]</p></th>
+<td><p>[0]</p></td>
+<td><p>[1]</p></td>
+<td><p>[2]</p></td>
+<td><p>[3]</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>[1]</p></th>
+<td><p>[1]</p></td>
+<td><p>[0]</p></td>
+<td><p>[3]</p></td>
+<td><p>[2]</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>[2]</p></th>
+<td><p>[2]</p></td>
+<td><p>[3]</p></td>
+<td><p>[0]</p></td>
+<td><p>[1]</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>[3]</p></th>
+<td><p>[3]</p></td>
+<td><p>[2]</p></td>
+<td><p>[1]</p></td>
+<td><p>[0]</p></td>
+</tr>
+</tbody>
+</table>
+<p>対角線がすべて [0] なので、単位元以外の元の位数はどれも 2 である。したがって <span class="math notranslate nohighlight">\(D_4/Z\)</span> は <span class="math notranslate nohighlight">\(C_4\)</span> ではなく、<span class="math notranslate nohighlight">\(D_2\)</span> と同型である。180° の回転を無視すると、正方形の対称性は長方形の対称性と同じ構造になる。</p>
+</section>
+<section id="id8">
+<h3>準同型定理<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>準同型 <span class="math notranslate nohighlight">\(f\colon G \to H\)</span> があると、核 <span class="math notranslate nohighlight">\(\Ker f\)</span> による商群と、像 <span class="math notranslate nohighlight">\(\Img f\)</span> は同型になる。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch05-first-iso">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ch05-first-iso" title="Link to this equation"></a></span>\[G / \Ker f \cong \Img f\]</div>
+<p>対応は <span class="math notranslate nohighlight">\(g \Ker f \mapsto f(g)\)</span> で与えられる。同じ剰余類の元は <span class="math notranslate nohighlight">\(f\)</span> で同じ値に移り、異なる剰余類の元は異なる値に移るからである。これを準同型定理という。例えば、向きの符号では <span class="math notranslate nohighlight">\(D_n / C_n \cong \{+1, -1\}\)</span>、剰余では、<span class="math notranslate nohighlight">\(\ZZ\)</span> を <span class="math notranslate nohighlight">\(n\ZZ\)</span> で割った商群が、余りの足し算の群（<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>）と同型になる。</p>
+<p>準同型定理は、模様の対称性を理解するうえでも重要である。壁紙群 <span class="math notranslate nohighlight">\(G\)</span> の各元 <span class="math notranslate nohighlight">\(x \mapsto Ax + \mathbf{b}\)</span> に、その回転・鏡映の部分 <span class="math notranslate nohighlight">\(A\)</span> を対応させる写像は準同型であり、その核は平行移動の部分群 <span class="math notranslate nohighlight">\(T\)</span> である。したがって <span class="math notranslate nohighlight">\(G/T\)</span> は、<span class="math notranslate nohighlight">\(A\)</span> 全体がなす有限群（模様の点群）と同型になる。<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>では、この見方を使って 17 種類の壁紙群を整理する。</p>
+</section>
+</section>
+<section id="id9">
+<h2>ケーリーの定理<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(D_3 \cong S_3\)</span> のように、対称変換群を置換の群として表すと計算がしやすくなる。実は、どんな群も置換の群として表せる。</p>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> の元 <span class="math notranslate nohighlight">\(g\)</span> に対して、<span class="math notranslate nohighlight">\(G\)</span> の元を <span class="math notranslate nohighlight">\(x \mapsto gx\)</span> と移す写像 <span class="math notranslate nohighlight">\(\lambda_g\)</span> を考える。<span class="math notranslate nohighlight">\(\lambda_g\)</span> は <span class="math notranslate nohighlight">\(G\)</span> からそれ自身への全単射（逆写像は <span class="math notranslate nohighlight">\(\lambda_{g^{-1}}\)</span>）なので、<span class="math notranslate nohighlight">\(G\)</span> の元の置換である。さらに <span class="math notranslate nohighlight">\(\lambda_{gh}(x) = ghx = \lambda_g(\lambda_h(x))\)</span> なので、<span class="math notranslate nohighlight">\(g \mapsto \lambda_g\)</span> は <span class="math notranslate nohighlight">\(G\)</span> から <span class="math notranslate nohighlight">\(G\)</span> の元の置換全体の群への準同型であり、<span class="math notranslate nohighlight">\(\lambda_g\)</span> が恒等置換になるのは <span class="math notranslate nohighlight">\(g = e\)</span> のときだけなので単射である。したがって、次の定理が成り立つ。</p>
+<p><strong>ケーリーの定理</strong>：どんな群も、ある<a class="reference internal" href="appendix_c_glossary.html#term-62"><span class="xref std std-term">置換群</span></a>と同型である。特に、位数 <span class="math notranslate nohighlight">\(n\)</span> の群は<a class="reference internal" href="appendix_c_glossary.html#term-53"><span class="xref std std-term">対称群</span></a> <span class="math notranslate nohighlight">\(S_n\)</span> のある部分群と同型である。</p>
+<p>ケーリーグラフ（<a class="reference internal" href="ch04_subgroups.html#ch04"><span class="std std-ref">第 4 章</span></a>）で、各元をそれに左から <span class="math notranslate nohighlight">\(g\)</span> を掛けた元へ移す写像を考えると、それはグラフの頂点の並べ替えで、しかも辺の色と向きを保つ。ケーリーの定理は、ケーリーグラフの「対称性」として群を見ることでもある。</p>
+<p>ケーリーの定理が与える表し方では、位数 <span class="math notranslate nohighlight">\(n\)</span> の群を <span class="math notranslate nohighlight">\(n\)</span> 文字の置換で表すので、効率がよいとは限らない。例えば <span class="math notranslate nohighlight">\(D_3\)</span> は 6 文字の置換で表されるが、頂点の並べ替えを使えば 3 文字で済む。群がある集合をどのように並べ替えるかという考え方は、<a class="reference internal" href="ch06_group_actions.html#ch06"><span class="std std-ref">第 6 章</span></a>で群作用として一般化する。</p>
+</section>
+<section id="id10">
+<h2>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>積を保つ写像 <span class="math notranslate nohighlight">\(f(ab) = f(a)f(b)\)</span> を準同型、全単射な準同型を同型という。同型な群は名前が違うだけで同じ構造を持つ。<span class="math notranslate nohighlight">\(D_3 \cong S_3\)</span>、<span class="math notranslate nohighlight">\(C_n \cong \ZZ/n\ZZ\)</span> である。</p></li>
+<li><p>元の位数など積だけで決まる性質は同型で保たれるので、同型でないことの証明に使える。模様の分類では、同型よりも細かい幾何学的な区別も必要になる。</p></li>
+<li><p>準同型の核は正規部分群である。正規部分群 <span class="math notranslate nohighlight">\(N\)</span> は <span class="math notranslate nohighlight">\(gN = Ng\)</span> を満たし、剰余類の積 <span class="math notranslate nohighlight">\((aN)(bN) = abN\)</span> によって商群 <span class="math notranslate nohighlight">\(G/N\)</span> が作れる。</p></li>
+<li><p>準同型定理 <span class="math notranslate nohighlight">\(G/\Ker f \cong \Img f\)</span> が成り立つ。壁紙群を平行移動の部分群で割ると点群が得られる。</p></li>
+<li><p>どんな群も置換群と同型である（ケーリーの定理）。</p></li>
+</ul>
+<p>準同型と商群の詳しい説明は、代数学の教科書<a class="reference internal" href="appendix_d_references.html#gallian2021" id="id11"><span>[Gallian2021]</span></a>や<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id12"><span>[Armstrong1988]</span></a>にある。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch04_subgroups.html" class="btn btn-neutral float-left" title="第 4 章 部分群と生成元" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch06_group_actions.html" class="btn btn-neutral float-right" title="第 6 章 群作用と数え上げ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

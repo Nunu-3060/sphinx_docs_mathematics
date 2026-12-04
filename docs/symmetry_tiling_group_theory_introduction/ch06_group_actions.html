@@ -1,0 +1,415 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 6 章 群作用と数え上げ &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 7 章 点群（ロゼット群）" href="ch07_point_groups.html" />
+    <link rel="prev" title="第 5 章 準同型と商群" href="ch05_homomorphisms.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 6 章 群作用と数え上げ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">群作用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">軌道と固定部分群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">バーンサイドの補題</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">正方形の塗り分け</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">ネックレスとブレスレット</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ch06-polya">ポリアの数え上げ定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python">Python による総当たりでの確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">まとめ</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 6 章 群作用と数え上げ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch06">
+<span id="id1"></span><h1>第 6 章 群作用と数え上げ<a class="headerlink" href="#ch06" title="Link to this heading"></a></h1>
+<p>正方形の 4 つの頂点を白と黒で塗る方法は <span class="math notranslate nohighlight">\(2^4 = 16\)</span> 通りある。しかし、回したり裏返したりして重なるものを同じとみなすと、本質的に異なる塗り方は 6 通りしかない。このような「対称性で同じとみなしたものの個数」を数えるには、群が集合をどのように動かすかを調べればよい。この章では、群の元を集合の変換として働かせる<a class="reference internal" href="appendix_c_glossary.html#term-21"><span class="xref std std-term">群作用</span></a>を定義し、<a class="reference internal" href="appendix_c_glossary.html#term-12"><span class="xref std std-term">軌道</span></a>と<a class="reference internal" href="appendix_c_glossary.html#term-33"><span class="xref std std-term">固定部分群</span></a>の関係（<a class="reference internal" href="appendix_c_glossary.html#term-13"><span class="xref std std-term">軌道・固定部分群定理</span></a>）を学ぶ。その応用として、<a class="reference internal" href="appendix_c_glossary.html#term-70"><span class="xref std std-term">バーンサイドの補題</span></a>による数え上げを説明し、Python の総当たりで結果を確かめる。</p>
+<section id="id2">
+<h2>群作用<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> と集合 <span class="math notranslate nohighlight">\(X\)</span> があり、各 <span class="math notranslate nohighlight">\(g \in G\)</span> と <span class="math notranslate nohighlight">\(x \in X\)</span> に <span class="math notranslate nohighlight">\(X\)</span> の元 <span class="math notranslate nohighlight">\(g \cdot x\)</span> が対応していて、次の 2 つが成り立つとき、<span class="math notranslate nohighlight">\(G\)</span> は <span class="math notranslate nohighlight">\(X\)</span> に作用するという。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch06-action">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ch06-action" title="Link to this equation"></a></span>\[e \cdot x = x, \qquad (gh) \cdot x = g \cdot (h \cdot x)\]</div>
+<p>1 つ目は単位元が何も動かさないこと、2 つ目は「<span class="math notranslate nohighlight">\(h\)</span> で動かしてから <span class="math notranslate nohighlight">\(g\)</span> で動かす」ことが <span class="math notranslate nohighlight">\(gh\)</span> で動かすことと同じであることを表す。この対応を<a class="reference internal" href="appendix_c_glossary.html#term-21"><span class="xref std std-term">群作用</span></a>という。群作用があると、各元 <span class="math notranslate nohighlight">\(g\)</span> は <span class="math notranslate nohighlight">\(X\)</span> の置換 <span class="math notranslate nohighlight">\(x \mapsto g \cdot x\)</span> を引き起こし、<span class="math notranslate nohighlight">\(g\)</span> にこの置換を対応させる写像は、<span class="math notranslate nohighlight">\(G\)</span> から <span class="math notranslate nohighlight">\(X\)</span> の置換全体の群への準同型になる（<a class="reference internal" href="ch05_homomorphisms.html#ch05"><span class="std std-ref">第 5 章</span></a>）。</p>
+<p>群作用の例を挙げる。</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(D_4\)</span> は、正方形の 4 つの頂点の集合に作用する（<a class="reference internal" href="ch05_homomorphisms.html#fig-ch05-d3-s3"><span class="std std-numref">図 13</span></a> の <span class="math notranslate nohighlight">\(D_3\)</span> と同様である）。</p></li>
+<li><p><span class="math notranslate nohighlight">\(D_4\)</span> は、平面のすべての点の集合に作用する。<span class="math notranslate nohighlight">\(g \cdot x\)</span> は点 <span class="math notranslate nohighlight">\(x\)</span> を等長変換 <span class="math notranslate nohighlight">\(g\)</span> で移した点である。</p></li>
+<li><p><span class="math notranslate nohighlight">\(D_4\)</span> は、正方形の頂点の塗り方の集合に作用する。塗り方 <span class="math notranslate nohighlight">\(c\)</span> を頂点から色への対応と見ると、<span class="math notranslate nohighlight">\(g \cdot c\)</span> は「頂点 <span class="math notranslate nohighlight">\(v\)</span> の色を、<span class="math notranslate nohighlight">\(g\)</span> で移った先の頂点 <span class="math notranslate nohighlight">\(g(v)\)</span> に運んだ塗り方」である。式で書くと <span class="math notranslate nohighlight">\((g \cdot c)(v) = c(g^{-1}(v))\)</span> となる。</p></li>
+<li><p>どんな群 <span class="math notranslate nohighlight">\(G\)</span> も、左からの積 <span class="math notranslate nohighlight">\(g \cdot x = gx\)</span> によって <span class="math notranslate nohighlight">\(G\)</span> 自身に作用する。ケーリーの定理（<a class="reference internal" href="ch05_homomorphisms.html#ch05"><span class="std std-ref">第 5 章</span></a>）はこの作用から得られる。</p></li>
+</ul>
+<p>模様の対称性も群作用として理解できる。壁紙群は平面に作用し、さらに模様のタイルの集合や、模様の色の集合にも作用する。</p>
+</section>
+<section id="id3">
+<h2>軌道と固定部分群<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> が集合 <span class="math notranslate nohighlight">\(X\)</span> に作用しているとする。<span class="math notranslate nohighlight">\(x \in X\)</span> に <span class="math notranslate nohighlight">\(G\)</span> のすべての元を作用させて得られる元の集まり</p>
+<div class="math notranslate nohighlight">
+\[\Orb(x) = \{\, g \cdot x \mid g \in G \,\}\]</div>
+<p>を <span class="math notranslate nohighlight">\(x\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-12"><span class="xref std std-term">軌道</span></a>という。<span class="math notranslate nohighlight">\(x\)</span> を動かさない <span class="math notranslate nohighlight">\(G\)</span> の元全体</p>
+<div class="math notranslate nohighlight">
+\[\Stab(x) = \{\, g \in G \mid g \cdot x = x \,\}\]</div>
+<p>を <span class="math notranslate nohighlight">\(x\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-33"><span class="xref std std-term">固定部分群</span></a>という。固定部分群は <span class="math notranslate nohighlight">\(G\)</span> の部分群である。</p>
+<p>「<span class="math notranslate nohighlight">\(y\)</span> が <span class="math notranslate nohighlight">\(x\)</span> の軌道に入る」という関係は同値関係なので、<span class="math notranslate nohighlight">\(X\)</span> は軌道に重なりなく分割される。軌道は「群で移り合うものを同じとみなしたときの 1 つの種類」であり、軌道の個数が、対称性で同じとみなしたものの個数である。</p>
+<p><a class="reference internal" href="#fig-ch06-orbits"><span class="std std-numref">図 14</span></a> は、<span class="math notranslate nohighlight">\(D_4\)</span> が平面に作用するときの、3 つの点の軌道である。</p>
+<figure class="align-default" id="fig-ch06-orbits">
+<a class="reference internal image-reference" href="_images/ch06_orbits.svg"><img alt="_images/ch06_orbits.svg" src="_images/ch06_orbits.svg" style="width: 360px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_4\)</span> の作用による平面の点の軌道（赤い線は鏡映の軸）</span><a class="headerlink" href="#fig-ch06-orbits" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>鏡映の軸の上にない一般の点（青い丸）は、8 つの元で 8 つの異なる点に移る。固定部分群は <span class="math notranslate nohighlight">\(\{e\}\)</span> である。</p></li>
+<li><p>鏡映の軸の上の点（緑の四角）は、その軸に関する鏡映で動かない。軌道は 4 点で、固定部分群は位数 2 である。</p></li>
+<li><p>中心（黒い菱形）はすべての元で動かない。軌道は 1 点で、固定部分群は <span class="math notranslate nohighlight">\(D_4\)</span> 全体である。</p></li>
+</ul>
+<p>いずれの場合も、軌道の大きさと固定部分群の位数の積は 8 になっている。これは一般に成り立つ。</p>
+<p><strong>軌道・固定部分群定理</strong>：有限群 <span class="math notranslate nohighlight">\(G\)</span> が集合 <span class="math notranslate nohighlight">\(X\)</span> に作用するとき、各 <span class="math notranslate nohighlight">\(x \in X\)</span> について</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch06-orbit-stabilizer">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-ch06-orbit-stabilizer" title="Link to this equation"></a></span>\[|G| = |\Orb(x)| \, |\Stab(x)|\]</div>
+<p>が成り立つ。</p>
+<p>証明の要点は次のとおりである。<span class="math notranslate nohighlight">\(H = \Stab(x)\)</span> とおく。<span class="math notranslate nohighlight">\(g \cdot x = g' \cdot x\)</span> は <span class="math notranslate nohighlight">\(g^{-1}g' \in H\)</span>、つまり <span class="math notranslate nohighlight">\(gH = g'H\)</span> と同値である。したがって、剰余類 <span class="math notranslate nohighlight">\(gH\)</span> に点 <span class="math notranslate nohighlight">\(g \cdot x\)</span> を対応させる写像は、剰余類全体から軌道への全単射になる。剰余類の個数は <span class="math notranslate nohighlight">\(|G| / |H|\)</span> （ラグランジュの定理、<a class="reference internal" href="ch04_subgroups.html#ch04"><span class="std std-ref">第 4 章</span></a>）なので、<span class="math notranslate nohighlight">\(|\Orb(x)| = |G| / |H|\)</span> が得られる。</p>
+<p>この定理は、対称性の大きさを数えるときにも使える。例えば立方体の回転の群は、6 つの面の集合に推移的に（軌道が 1 つになるように）作用し、1 つの面を動かさない回転は、その面の中心を通る軸のまわりの 4 つの回転である。したがって、立方体の回転の群の位数は <span class="math notranslate nohighlight">\(6 \times 4 = 24\)</span> である（<a class="reference internal" href="ch07_point_groups.html#ch07"><span class="std std-ref">第 7 章</span></a>）。</p>
+</section>
+<section id="id4">
+<h2>バーンサイドの補題<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>軌道の個数を、軌道を 1 つずつ調べずに求める方法がある。群の元 <span class="math notranslate nohighlight">\(g\)</span> で動かない <span class="math notranslate nohighlight">\(X\)</span> の元全体を <span class="math notranslate nohighlight">\(\Fix(g) = \{\, x \in X \mid g \cdot x = x \,\}\)</span> とおく。</p>
+<p><strong>バーンサイドの補題</strong>：有限群 <span class="math notranslate nohighlight">\(G\)</span> が有限集合 <span class="math notranslate nohighlight">\(X\)</span> に作用するとき、軌道の個数は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch06-burnside">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-ch06-burnside" title="Link to this equation"></a></span>\[\frac{1}{|G|} \sum_{g \in G} |\Fix(g)|\]</div>
+<p>に等しい。つまり、軌道の個数は「各元で動かない元の個数」の平均である。</p>
+<p>証明は、<span class="math notranslate nohighlight">\(g \cdot x = x\)</span> を満たす組 <span class="math notranslate nohighlight">\((g, x)\)</span> の個数を 2 通りに数えればよい。<span class="math notranslate nohighlight">\(g\)</span> ごとに数えると <span class="math notranslate nohighlight">\(\sum_g |\Fix(g)|\)</span>、<span class="math notranslate nohighlight">\(x\)</span> ごとに数えると <span class="math notranslate nohighlight">\(\sum_x |\Stab(x)|\)</span> である。軌道・固定部分群定理から <span class="math notranslate nohighlight">\(|\Stab(x)| = |G| / |\Orb(x)|\)</span> なので、1 つの軌道 <span class="math notranslate nohighlight">\(O\)</span> に属する元についての和は <span class="math notranslate nohighlight">\(|O| \times |G| / |O| = |G|\)</span> となる。したがって <span class="math notranslate nohighlight">\(\sum_x |\Stab(x)| = |G| \times (\text{軌道の個数})\)</span> であり、両辺を <span class="math notranslate nohighlight">\(|G|\)</span> で割れば式 <a class="reference internal" href="#equation-eq-ch06-burnside">(8)</a> が得られる。</p>
+<section id="id5">
+<h3>正方形の塗り分け<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>正方形の頂点を白と黒の 2 色で塗る方法に、バーンサイドの補題を使う。塗り方が元 <span class="math notranslate nohighlight">\(g\)</span> で動かないのは、<span class="math notranslate nohighlight">\(g\)</span> が引き起こす頂点の置換の各巡回の中で、すべての頂点が同じ色のときである。したがって、<span class="math notranslate nohighlight">\(g\)</span> の置換が <span class="math notranslate nohighlight">\(c(g)\)</span> 個の巡回に分かれるなら（長さ 1 の巡回も数える）、<span class="math notranslate nohighlight">\(|\Fix(g)| = 2^{c(g)}\)</span> である。頂点に反時計回りに 1〜4 の番号を付けると、<span class="math notranslate nohighlight">\(D_4\)</span> の各元は次のようになる（<span class="math notranslate nohighlight">\(x\)</span> 軸は辺の中点を通り、<span class="math notranslate nohighlight">\(rs\)</span> と <span class="math notranslate nohighlight">\(r^3s\)</span> の軸は対角線である）。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 6 </span><span class="caption-text"><span class="math notranslate nohighlight">\(D_4\)</span> の各元で動かない塗り方の個数</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 36.0%" />
+<col style="width: 20.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>元</p></th>
+<th class="head"><p>頂点の置換</p></th>
+<th class="head"><p>巡回の個数</p></th>
+<th class="head"><p>動かない塗り方</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e\)</span></p></td>
+<td><p>恒等置換</p></td>
+<td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^4 = 16\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(r\)</span>、<span class="math notranslate nohighlight">\(r^3\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1\ 2\ 3\ 4)\)</span>、<span class="math notranslate nohighlight">\((1\ 4\ 3\ 2)\)</span></p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^1 = 2\)</span> （各）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(r^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((1\ 3)(2\ 4)\)</span></p></td>
+<td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^2 = 4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(s\)</span>、<span class="math notranslate nohighlight">\(r^2s\)</span> （辺の中点を通る軸）</p></td>
+<td><p><span class="math notranslate nohighlight">\((1\ 4)(2\ 3)\)</span>、<span class="math notranslate nohighlight">\((1\ 2)(3\ 4)\)</span></p></td>
+<td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^2 = 4\)</span> （各）</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(rs\)</span>、<span class="math notranslate nohighlight">\(r^3s\)</span> （対角線の軸）</p></td>
+<td><p><span class="math notranslate nohighlight">\((2\ 4)\)</span>、<span class="math notranslate nohighlight">\((1\ 3)\)</span></p></td>
+<td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^3 = 8\)</span> （各）</p></td>
+</tr>
+</tbody>
+</table>
+<p>合計は <span class="math notranslate nohighlight">\(16 + 2 \times 2 + 4 + 2 \times 4 + 2 \times 8 = 48\)</span> なので、軌道の個数は <span class="math notranslate nohighlight">\(48 / 8 = 6\)</span> である。<a class="reference internal" href="#fig-ch06-square-colorings"><span class="std std-numref">図 15</span></a> は、16 通りの塗り方を 6 つの軌道に分けて並べたものである。各軌道の大きさ（1、4、2、4、4、1）と固定部分群の位数の積は、どれも 8 になっている。</p>
+<figure class="align-default" id="fig-ch06-square-colorings">
+<a class="reference internal image-reference" href="_images/ch06_square_colorings.svg"><img alt="_images/ch06_square_colorings.svg" src="_images/ch06_square_colorings.svg" style="width: 440px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 15 </span><span class="caption-text">正方形の頂点の 2 色の塗り方 16 通りと、<span class="math notranslate nohighlight">\(D_4\)</span> の作用による 6 つの軌道</span><a class="headerlink" href="#fig-ch06-square-colorings" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h3>ネックレスとブレスレット<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><span class="math notranslate nohighlight">\(n\)</span> 個の玉を円形に並べ、それぞれを <span class="math notranslate nohighlight">\(k\)</span> 色のどれかで塗ったものを考える。回転で重なるものを同じとみなしたものをネックレス、回転と裏返しで重なるものを同じとみなしたものをブレスレットという。ネックレスは <span class="math notranslate nohighlight">\(C_n\)</span>、ブレスレットは <span class="math notranslate nohighlight">\(D_n\)</span> の作用の軌道である。</p>
+<p><span class="math notranslate nohighlight">\(j\)</span> 個分の回転（<span class="math notranslate nohighlight">\(0 \le j &lt; n\)</span>）が引き起こす置換は、<span class="math notranslate nohighlight">\(\gcd(j, n)\)</span> 個の巡回に分かれる。<span class="math notranslate nohighlight">\(\gcd(j, n) = n/d\)</span> となる <span class="math notranslate nohighlight">\(j\)</span> は <span class="math notranslate nohighlight">\(\varphi(d)\)</span> 個ある（<span class="math notranslate nohighlight">\(\varphi\)</span> はオイラーの関数で、<span class="math notranslate nohighlight">\(d\)</span> 以下で <span class="math notranslate nohighlight">\(d\)</span> と互いに素な正の整数の個数）ので、バーンサイドの補題から、ネックレスの個数は</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch06-necklace">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-ch06-necklace" title="Link to this equation"></a></span>\[N(n, k) = \frac{1}{n} \sum_{j=0}^{n-1} k^{\gcd(j, n)} = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d}\]</div>
+<p>となる。ブレスレットでは、さらに <span class="math notranslate nohighlight">\(n\)</span> 個の鏡映を加える。<span class="math notranslate nohighlight">\(n\)</span> が奇数なら、どの鏡映の軸も 1 個の玉を通り、置換は <span class="math notranslate nohighlight">\((n+1)/2\)</span> 個の巡回に分かれる。<span class="math notranslate nohighlight">\(n\)</span> が偶数なら、2 個の玉を通る軸（<span class="math notranslate nohighlight">\(n/2 + 1\)</span> 個の巡回）と、玉を通らない軸（<span class="math notranslate nohighlight">\(n/2\)</span> 個の巡回）が <span class="math notranslate nohighlight">\(n/2\)</span> 本ずつある。したがって、ブレスレットの個数は</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}B(n, k) = \begin{cases} \dfrac{1}{2} N(n, k) + \dfrac{1}{2} k^{(n+1)/2} &amp; (n \text{ が奇数}) \\[2ex] \dfrac{1}{2} N(n, k) + \dfrac{1}{4} \left( k^{n/2 + 1} + k^{n/2} \right) &amp; (n \text{ が偶数}) \end{cases}\end{split}\]</div>
+<p>となる。2 色（<span class="math notranslate nohighlight">\(k = 2\)</span>）の場合の値を次の表に示す。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 7 </span><span class="caption-text">2 色のネックレスとブレスレットの個数</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+<col style="width: 12.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>玉の個数 <span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p>3</p></th>
+<th class="head"><p>4</p></th>
+<th class="head"><p>5</p></th>
+<th class="head"><p>6</p></th>
+<th class="head"><p>7</p></th>
+<th class="head"><p>8</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ネックレス</p></td>
+<td><p>4</p></td>
+<td><p>6</p></td>
+<td><p>8</p></td>
+<td><p>14</p></td>
+<td><p>20</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-odd"><td><p>ブレスレット</p></td>
+<td><p>4</p></td>
+<td><p>6</p></td>
+<td><p>8</p></td>
+<td><p>13</p></td>
+<td><p>18</p></td>
+<td><p>30</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math notranslate nohighlight">\(n = 6\)</span> で初めて両者が異なる。<a class="reference internal" href="#fig-ch06-bracelets"><span class="std std-numref">図 16</span></a> は、6 個の玉のブレスレット 13 種類である。黒い玉が 3 個のブレスレットのうち、2 個が隣り合い 1 個が離れているものは、回転だけでは重ならない 2 つのネックレス（互いに鏡像の関係にある）を、裏返しで同じとみなしたものである。</p>
+<figure class="align-default" id="fig-ch06-bracelets">
+<a class="reference internal image-reference" href="_images/ch06_bracelets.svg"><img alt="_images/ch06_bracelets.svg" src="_images/ch06_bracelets.svg" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 16 </span><span class="caption-text">6 個の玉を白と黒で塗ったブレスレット 13 種類</span><a class="headerlink" href="#fig-ch06-bracelets" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch06-polya">
+<span id="id7"></span><h2>ポリアの数え上げ定理<a class="headerlink" href="#ch06-polya" title="Link to this heading"></a></h2>
+<p>バーンサイドの補題は軌道の総数を与えるが、「黒が 2 個の塗り方はいくつあるか」のように、色ごとの個数で分けて数えたいこともある。これには<a class="reference internal" href="appendix_c_glossary.html#term-82"><span class="xref std std-term">ポリアの数え上げ定理</span></a>を使う。ここでは考え方の概要を述べる。</p>
+<p>群 <span class="math notranslate nohighlight">\(G\)</span> の各元 <span class="math notranslate nohighlight">\(g\)</span> の置換が、長さ <span class="math notranslate nohighlight">\(\ell\)</span> の巡回を <span class="math notranslate nohighlight">\(c_\ell(g)\)</span> 個ずつ持つとする。変数 <span class="math notranslate nohighlight">\(x_1, x_2, \dots\)</span> を使って</p>
+<div class="math notranslate nohighlight">
+\[Z_G(x_1, x_2, \dots) = \frac{1}{|G|} \sum_{g \in G} x_1^{c_1(g)} x_2^{c_2(g)} \cdots\]</div>
+<p>とおき、これを巡回指数という。正方形の頂点に作用する <span class="math notranslate nohighlight">\(D_4\)</span> では、上の表から</p>
+<div class="math notranslate nohighlight">
+\[Z_{D_4} = \frac{1}{8} \left( x_1^4 + 2x_4 + 3x_2^2 + 2x_1^2 x_2 \right)\]</div>
+<p>である。<span class="math notranslate nohighlight">\(g\)</span> で動かない塗り方では、長さ <span class="math notranslate nohighlight">\(\ell\)</span> の巡回の <span class="math notranslate nohighlight">\(\ell\)</span> 個の頂点が同じ色になるので、その巡回は「黒 <span class="math notranslate nohighlight">\(\ell\)</span> 個」か「白 <span class="math notranslate nohighlight">\(\ell\)</span> 個」のどちらかを生む。そこで <span class="math notranslate nohighlight">\(x_\ell\)</span> に <span class="math notranslate nohighlight">\(b^\ell + w^\ell\)</span> を代入すると、各単項式 <span class="math notranslate nohighlight">\(b^i w^j\)</span> の係数が、黒 <span class="math notranslate nohighlight">\(i\)</span> 個・白 <span class="math notranslate nohighlight">\(j\)</span> 個の軌道の個数になる。これがポリアの数え上げ定理である。</p>
+<div class="math notranslate nohighlight">
+\[Z_{D_4}(b + w,\ b^2 + w^2,\ \dots) = b^4 + b^3 w + 2 b^2 w^2 + b w^3 + w^4\]</div>
+<p>黒が 2 個の塗り方は、対角の 2 頂点を黒くするもの（<a class="reference internal" href="#fig-ch06-square-colorings"><span class="std std-numref">図 15</span></a> の軌道 3）と、隣り合う 2 頂点を黒くするもの（軌道 4）の 2 種類である。<span class="math notranslate nohighlight">\(b = w = 1\)</span> を代入すれば、軌道の総数 6 が得られる。</p>
+<p>ポリアはこの方法を化学の異性体の数え上げに使った<a class="reference internal" href="appendix_d_references.html#polya1987" id="id8"><span>[Polya1987]</span></a>。分子の骨格の対称性で同じとみなせる置換基の付け方の数を、置換基の種類ごとに数えられる。</p>
+</section>
+<section id="python">
+<h2>Python による総当たりでの確認<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<p>サンプル <code class="docutils literal notranslate"><span class="pre">ch06_burnside.py</span></code> は、以上の結果を総当たりで確かめる。塗り方をタプル（頂点の順に、白を 0、黒を 1）で表し、置換による作用と軌道を次のように計算する。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">act</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">perm</span><span class="o">.</span><span class="n">Perm</span><span class="p">,</span> <span class="n">coloring</span><span class="p">:</span> <span class="n">Coloring</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Coloring</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;置換 p を塗り方に作用させる. 頂点 v の色を、p で移った先の頂点 p(v) に運ぶ.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">coloring</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coloring</span><span class="p">):</span>
+<span class="linenos">5</span>        <span class="n">result</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">=</span> <span class="n">color</span>
+<span class="linenos">6</span>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">orbits</span><span class="p">(</span><span class="n">colorings</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Coloring</span><span class="p">],</span> <span class="n">group</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">perm</span><span class="o">.</span><span class="n">Perm</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Coloring</span><span class="p">]]:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;塗り方の集合を軌道に分けて返す（総当たり）.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">remaining</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">colorings</span><span class="p">)</span>
+<span class="linenos"> 4</span>    <span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Coloring</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 5</span>    <span class="k">while</span> <span class="n">remaining</span><span class="p">:</span>
+<span class="linenos"> 6</span>        <span class="n">x</span> <span class="o">=</span> <span class="n">remaining</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos"> 7</span>        <span class="n">orbit</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">act</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">group</span><span class="p">},</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">orbit</span><span class="p">)</span>
+<span class="linenos"> 9</span>        <span class="n">remaining</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">remaining</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">orbit</span><span class="p">]</span>
+<span class="linenos">10</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">orbits()</span></code> は、まだどの軌道にも入っていない塗り方を 1 つ選び、群のすべての元を作用させて軌道を作る操作を繰り返す。一方、バーンサイドの補題の値は、各元で動かない塗り方の個数を数えて平均すればよい。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">burnside</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">perm</span><span class="o">.</span><span class="n">Perm</span><span class="p">],</span> <span class="n">colorings</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Coloring</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;バーンサイドの補題の右辺（動かない塗り方の個数の平均）を返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fixed_count</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">colorings</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">group</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>実行結果の一部を示す。総当たりで求めた軌道の個数と、バーンサイドの補題やネックレスの公式の値が一致している。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>バーンサイドの補題による軌道の個数: 6
+総当たりで求めた軌道の個数: 6
+軌道・固定部分群定理の確認（|軌道| × |固定部分群| = 8）:
+  代表 (0, 0, 0, 0): 1 × 8 = 8
+  代表 (1, 0, 0, 0): 4 × 2 = 8
+  代表 (1, 1, 0, 0): 4 × 2 = 8
+  代表 (1, 0, 1, 0): 2 × 4 = 8
+  代表 (1, 1, 1, 0): 4 × 2 = 8
+  代表 (1, 1, 1, 1): 1 × 8 = 8
+黒の個数 0〜4 ごとの軌道の個数（総当たり）: [1, 1, 2, 1, 1]
+黒の個数 0〜4 ごとの軌道の個数（ポリア）  : [1, 1, 2, 1, 1]
+ネックレス（C_n）とブレスレット（D_n）の個数（総当たり / 公式）:
+  k = 2, n = 6: ネックレス 14 / 14、ブレスレット 13 / 13
+  k = 3, n = 8: ネックレス 834 / 834、ブレスレット 498 / 498
+</pre></div>
+</div>
+<p>総当たりは <span class="math notranslate nohighlight">\(k^n\)</span> 通りの塗り方をすべて調べるので、<span class="math notranslate nohighlight">\(n\)</span> や <span class="math notranslate nohighlight">\(k\)</span> が大きくなるとすぐに計算できなくなる。バーンサイドの補題やポリアの数え上げ定理を使えば、群の元（<span class="math notranslate nohighlight">\(2n\)</span> 個）について和をとるだけで済む。対称性を使うと、数え上げの手間を大きく減らせる。</p>
+</section>
+<section id="id9">
+<h2>まとめ<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>群の元を集合の変換として働かせることを群作用という。<span class="math notranslate nohighlight">\(e \cdot x = x\)</span> と <span class="math notranslate nohighlight">\((gh) \cdot x = g \cdot (h \cdot x)\)</span> が成り立つ。</p></li>
+<li><p>元 <span class="math notranslate nohighlight">\(x\)</span> を群で動かした先全体を軌道、<span class="math notranslate nohighlight">\(x\)</span> を動かさない元全体を固定部分群という。集合は軌道に分割され、軌道の個数が「対称性で同じとみなしたものの個数」である。</p></li>
+<li><p>軌道・固定部分群定理 <span class="math notranslate nohighlight">\(|G| = |\Orb(x)|\,|\Stab(x)|\)</span> が成り立つ。</p></li>
+<li><p>バーンサイドの補題により、軌道の個数は各元で動かない元の個数の平均に等しい。正方形の頂点の 2 色の塗り方は 6 通り、6 個の玉の 2 色のネックレスは 14 通り、ブレスレットは 13 通りである。</p></li>
+<li><p>ポリアの数え上げ定理を使うと、色ごとの個数まで分けて数えられる。</p></li>
+</ul>
+<p>群作用と数え上げについては<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id10"><span>[Armstrong1988]</span></a>と<a class="reference internal" href="appendix_d_references.html#gallian2021" id="id11"><span>[Gallian2021]</span></a>に詳しい説明がある。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch05_homomorphisms.html" class="btn btn-neutral float-left" title="第 5 章 準同型と商群" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch07_point_groups.html" class="btn btn-neutral float-right" title="第 7 章 点群（ロゼット群）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

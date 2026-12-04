@@ -1,0 +1,383 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 12 章 タイルの形 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 13 章 非周期タイリング" href="ch13_aperiodic_tilings.html" />
+    <link rel="prev" title="第 11 章 タイリングの基礎" href="ch11_tiling_basics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 12 章 タイルの形</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-triangle-quadrilateral">任意の三角形と四角形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-hexagon">凸六角形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-pentagon">凸五角形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-isohedral">イソヘドラルタイリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch12-escher">エッシャー風の変形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 12 章 タイルの形</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch12">
+<span id="id1"></span><h1>第 12 章 タイルの形<a class="headerlink" href="#ch12" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="ch11_tiling_basics.html#ch11"><span class="std std-ref">第 11 章</span></a>では正多角形だけを使った。この章では、正多角形とは限らない 1 種類のタイルで平面を埋める問題を考える。任意の三角形と四角形は必ず平面を埋められること、凸六角形は 3 種類、凸五角形は 15 種類のタイプに限られること（五角形の分類が完了したのは 2017 年である）を見る。最後に、タイルの辺を曲線に置き換えて、エッシャーの版画のようなタイルを作る方法を説明する。</p>
+<section id="ch12-triangle-quadrilateral">
+<span id="id2"></span><h2>任意の三角形と四角形<a class="headerlink" href="#ch12-triangle-quadrilateral" title="Link to this heading"></a></h2>
+<p>どんな三角形も、合同なもの 1 種類で平面を埋められる。三角形 ABC を辺 BC の中点のまわりに 180° 回転すると、元の三角形と合わせて平行四辺形ができる。平行四辺形は、2 辺のベクトル <span class="math notranslate nohighlight">\(\overrightarrow{AB}\)</span>、<span class="math notranslate nohighlight">\(\overrightarrow{AC}\)</span> を基本ベクトルとする格子の平行移動で並べれば平面を埋める。</p>
+<p>四角形はもう少し面白い。凸でなくても（へこみがあっても）、自分自身と交わらない四角形なら、合同なもの 1 種類で必ず平面を埋められる。四角形 ABCD の 4 つの内角の和は 360° なので、A、B、C、D の角を 1 点に集めれば頂点のまわりがちょうど埋まる。これを実現するには、四角形を各辺の中点のまわりに 180° 回転したものを隣に置けばよい。</p>
+<p>辺の中点のまわりの 180° 回転を 2 回続けると平行移動になる。辺 AB の中点 <span class="math notranslate nohighlight">\(M_{AB}\)</span> と辺 BC の中点 <span class="math notranslate nohighlight">\(M_{BC}\)</span> のまわりの 180° 回転を続けて行うと、ベクトル <span class="math notranslate nohighlight">\(2(M_{BC} - M_{AB}) = C - A\)</span> の平行移動になる。同様に、辺 AB と辺 DA の中点の組からはベクトル <span class="math notranslate nohighlight">\(D - B\)</span> の平行移動が得られる。したがって、四角形 ABCD と、それを辺 AB の中点のまわりに 180° 回転した四角形の 2 枚を組にして、ベクトル <span class="math notranslate nohighlight">\(C - A\)</span> と <span class="math notranslate nohighlight">\(D - B\)</span> の格子で並べればよい。2 本の対角線のベクトルの外積の大きさは四角形の面積の 2 倍に等しいので、2 枚の面積の和は基本平行四辺形の面積にちょうど一致する。</p>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 3 </span><span class="caption-text">任意の四角形のタイリング（ch12_simple_tiles.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">quadrilateral_tiling</span><span class="p">(</span><span class="n">quad</span><span class="p">:</span> <span class="n">Points</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Points</span><span class="p">]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;四角形 ABCD と、辺 AB の中点のまわりに 180° 回転した四角形を、格子 AC、BD で並べる.</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="sd">    辺 AB の中点と辺 BC の中点のまわりの 180° 回転を続けて行うと、ベクトル C - A の</span>
+<span class="linenos">5</span><span class="sd">    平行移動になる。同様に、辺 AB と辺 DA の中点の組からはベクトル D - B の平行移動が得られる。</span>
+<span class="linenos">6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">7</span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">quad</span>
+<span class="linenos">8</span>    <span class="n">partner</span> <span class="o">=</span> <span class="n">half_turn</span><span class="p">(</span><span class="n">quad</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="linenos">9</span>    <span class="k">return</span> <span class="n">tile_by_lattice</span><span class="p">([</span><span class="n">quad</span><span class="p">,</span> <span class="n">partner</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">a</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">b</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-center" id="fig-ch12-triangle-quadrilateral">
+<a class="reference internal image-reference" href="_images/ch12_triangle_quadrilateral.svg"><img alt="_images/ch12_triangle_quadrilateral.svg" src="_images/ch12_triangle_quadrilateral.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 34 </span><span class="caption-text">任意の三角形、凸四角形、凹四角形によるタイリング（濃い色が元のタイル）</span><a class="headerlink" href="#fig-ch12-triangle-quadrilateral" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">ch12_simple_tiles.py</span></code> は、作ったタイリングの各頂点で、集まった角度の和が 360° になることを数値で確かめる。これらのタイリングの対称変換群は、タイルが特別な形（平行四辺形や対称性を持つ四角形など）でなければ、180° 回転と平行移動からなる p2 である。</p>
+</section>
+<section id="ch12-hexagon">
+<span id="id3"></span><h2>凸六角形<a class="headerlink" href="#ch12-hexagon" title="Link to this heading"></a></h2>
+<p>1 種類の凸多角形で平面を埋められるのは、辺の数が 6 以下の場合に限られる。凸七角形以上で平面を埋められないことは、頂点・辺・タイルの数の関係（オイラーの公式）から示せる。直感的には、凸七角形の内角の平均は 128° を超えるので、頂点のまわりに 3 枚ずつ集めることすら平均的にはできず、タイルが足りなくなる。</p>
+<p>凸六角形で平面を埋められるものは、次の 3 つのタイプのどれかに当てはまることを、ラインハルトが 1918 年に示した<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id4"><span>[Grunbaum1987]</span></a>。頂点を順に A、B、C、D、E、F とし、各頂点の内角も同じ文字で表す。</p>
+<table class="docutils align-default" id="tbl-ch12-hexagon">
+<caption><span class="caption-number">表 15 </span><span class="caption-text">平面を埋められる凸六角形の 3 つのタイプ</span><a class="headerlink" href="#tbl-ch12-hexagon" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>タイプ</p></th>
+<th class="head"><p>条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>向かい合う 1 組の辺が平行で長さが等しい（例えば AB と DE）。このとき、その 2 辺の間にある連続する 3 つの内角の和は 360° になる（B + C + D = 360°）。</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>連続する 2 つの内角と、それと隣り合わない 1 つの内角の和が 360° で、さらに 2 組の辺の長さがそれぞれ等しい。どの角とどの辺の組かは互いに関係して決まり、文献によって頂点の名前の付け方が異なるので、正確な条件は<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id5"><span>[Grunbaum1987]</span></a>を参照してほしい。</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>1 つおきの 3 つの内角が 120°（A = C = E = 120°）で、120° の頂点で接する 2 辺の長さが等しい（FA = AB、BC = CD、DE = EF）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>タイプ 3 のタイリングでは、120° の頂点 A、C、E のまわりに同じ頂点が 3 つずつ集まり、それぞれが 3 回回転の中心になる。逆に、頂点 A、B、C を自由に決め、A のまわりに B を 120° 回して F を、C のまわりに B を -120° 回して D を決め、最後に F を D に移す 120° 回転の中心として E を決めると、タイプ 3 の六角形ができる（<code class="docutils literal notranslate"><span class="pre">type3_hexagon()</span></code>）。<a class="reference internal" href="#fig-ch12-hexagon-pentagon"><span class="std std-numref">図 35</span></a> の左は、このように作った六角形を、A、C、E のまわりの 120° 回転で並べたものである。対称変換群は p3 になる。正六角形は、3 つのタイプのすべてに当てはまる。</p>
+<figure class="align-center" id="fig-ch12-hexagon-pentagon">
+<a class="reference internal image-reference" href="_images/ch12_hexagon_pentagon.svg"><img alt="_images/ch12_hexagon_pentagon.svg" src="_images/ch12_hexagon_pentagon.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 35 </span><span class="caption-text">タイプ 3 の凸六角形のタイリング（左）と、タイプ 1 の凸五角形のタイリング（右）</span><a class="headerlink" href="#fig-ch12-hexagon-pentagon" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch12-pentagon">
+<span id="id6"></span><h2>凸五角形<a class="headerlink" href="#ch12-pentagon" title="Link to this heading"></a></h2>
+<p>凸五角形の問題は、凸多角形の中で最も難しかった。正五角形は平面を埋められないが、形を変えれば埋められる五角形はたくさんある。平面を埋められる凸五角形は、辺の長さと角の条件で 15 のタイプに分類される。最も簡単なタイプ 1 は、「隣り合う 2 つの内角の和が 180° である」、つまり 1 組の辺が平行な五角形である。家の形の五角形（正方形の上に屋根を載せた形）はタイプ 1 に当たり、上向きの列と下向きの列を交互に重ねると平面を埋める（<a class="reference internal" href="#fig-ch12-hexagon-pentagon"><span class="std std-numref">図 35</span></a> の右）。</p>
+<p>15 のタイプが見つかるまでの歴史を<a class="reference internal" href="#tbl-ch12-pentagon"><span class="std std-numref">表 16</span></a> に示す。1968 年にカーシュナーは「これで全部である」と述べたが、その後もアマチュアを含む人々によって新しいタイプが見つかった。1975 年にマーティン・ガードナーが『サイエンティフィック・アメリカン』誌の連載でこの問題を紹介すると、それを読んだ計算機科学者のジェームズと、数学の専門教育を受けていない主婦のライスが、新しいタイプを発見した。15 番目のタイプは、2015 年にコンピューターによる探索で見つかった<a class="reference internal" href="appendix_d_references.html#mann2018" id="id7"><span>[Mann2018]</span></a>。そして 2017 年、ラオがコンピューターによる網羅的な探索で、平面を埋められる凸五角形はこの 15 タイプに限られることを示した<a class="reference internal" href="appendix_d_references.html#rao2017" id="id8"><span>[Rao2017]</span></a>。</p>
+<table class="docutils align-default" id="tbl-ch12-pentagon">
+<caption><span class="caption-number">表 16 </span><span class="caption-text">平面を埋められる凸五角形のタイプの発見</span><a class="headerlink" href="#tbl-ch12-pentagon" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 52.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>年</p></th>
+<th class="head"><p>発見者</p></th>
+<th class="head"><p>タイプ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1918</p></td>
+<td><p>ラインハルト（K. Reinhardt）</p></td>
+<td><p>1〜5</p></td>
+</tr>
+<tr class="row-odd"><td><p>1968</p></td>
+<td><p>カーシュナー（R. B. Kershner）</p></td>
+<td><p>6〜8</p></td>
+</tr>
+<tr class="row-even"><td><p>1975</p></td>
+<td><p>ジェームズ（R. James）</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>1976〜1977</p></td>
+<td><p>ライス（M. Rice）</p></td>
+<td><p>9、11、12、13</p></td>
+</tr>
+<tr class="row-even"><td><p>1985</p></td>
+<td><p>シュタイン（R. Stein）</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p>2015</p></td>
+<td><p>マン（C. Mann）、マクラウド＝マン（J. McLoud-Mann）、フォン・デラウ（D. Von Derau）</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>2017</p></td>
+<td><p>ラオ（M. Rao）</p></td>
+<td><p>15 タイプで全部であることを証明</p></td>
+</tr>
+</tbody>
+</table>
+<p>よく知られた五角形のタイリングに、カイロの街路の舗装に見られる「カイロ・タイリング」がある。これは<a class="reference internal" href="ch11_tiling_basics.html#ch11"><span class="std std-ref">第 11 章</span></a>のアルキメデスタイリング 3.3.4.3.4 の<a class="reference internal" href="appendix_c_glossary.html#term-51"><span class="xref std std-term">双対</span></a>として作れる。3.3.4.3.4 の各頂点のまわりにある 5 枚の正多角形の中心を順に結ぶと、合同な五角形が 1 枚できる（<a class="reference internal" href="#fig-ch12-cairo"><span class="std std-numref">図 36</span></a>）。カイロ・タイリングの五角形は、タイプ 2 とタイプ 4 の両方の条件を満たす。</p>
+<figure class="align-center" id="fig-ch12-cairo">
+<a class="reference internal image-reference" href="_images/ch12_cairo.svg"><img alt="_images/ch12_cairo.svg" src="_images/ch12_cairo.svg" style="width: 55%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 36 </span><span class="caption-text">カイロ・タイリング（緑の五角形）と、元になった 3.3.4.3.4 のタイリング（黒い線）</span><a class="headerlink" href="#fig-ch12-cairo" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch12-isohedral">
+<span id="id9"></span><h2>イソヘドラルタイリング<a class="headerlink" href="#ch12-isohedral" title="Link to this heading"></a></h2>
+<p>ここまでに見たタイリングには、共通の性質がある。どのタイルも、タイリング全体の対称変換によって、ほかのどのタイルにも重ねられる。つまり、どのタイルもタイリングの中で同じ立場にある。このようなタイリングを<a class="reference internal" href="appendix_c_glossary.html#term-3"><span class="xref std std-term">イソヘドラルタイリング</span></a>という。<a class="reference internal" href="ch06_group_actions.html#ch06"><span class="std std-ref">第 6 章</span></a>の言葉でいえば、対称変換群がタイルの集合に推移的に作用する（軌道が 1 つしかない）タイリングである。</p>
+<p>イソヘドラルタイリングでは、タイルの各辺が、隣のタイルとどのような対称変換で結ばれているかによって分類できる。辺の結ばれ方を表す記号として、次のものを使う。</p>
+<table class="docutils align-default" id="tbl-ch12-edge-types">
+<caption><span class="caption-number">表 17 </span><span class="caption-text">辺の結ばれ方を表す記号</span><a class="headerlink" href="#tbl-ch12-edge-types" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>T</p></td>
+<td><p>平行移動で移り合う 2 本の辺の組</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p>辺の中点のまわりの 180° 回転で、自分自身に重なる 1 本の辺</p></td>
+</tr>
+<tr class="row-even"><td><p>G</p></td>
+<td><p>映進で移り合う 2 本の辺の組</p></td>
+</tr>
+<tr class="row-odd"><td><p>C3、C4、C6</p></td>
+<td><p>頂点のまわりの 120°、90°、60° の回転で移り合う、隣り合う 2 本の辺の組</p></td>
+</tr>
+</tbody>
+</table>
+<p>辺の記号をタイルのまわりの順に並べたものを、タイリングの型として使う。例えば、平行四辺形を平行移動で並べたタイリングは TTTT、任意の三角形のタイリングは CCC、任意の四角形のタイリングは CCCC である。タイル自身が対称性を持たない場合のイソヘドラルタイリングは、ヘーシュによって 28 の型に分類された（ヘーシュ型）。タイルの対称性まで含めると、グリュンバウムとシェファードはイソヘドラルタイリングを 81 の型（タイルに印を付けて区別すると 93 の型）に分類している<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id10"><span>[Grunbaum1987]</span></a>。コンピューターでこれらの型を扱う方法は<a class="reference internal" href="appendix_d_references.html#kaplan2009" id="id11"><span>[Kaplan2009]</span></a>に詳しい。</p>
+</section>
+<section id="ch12-escher">
+<span id="id12"></span><h2>エッシャー風の変形<a class="headerlink" href="#ch12-escher" title="Link to this heading"></a></h2>
+<p>イソヘドラルタイリングの型が分かると、タイルの形を自由に変形できる。ある辺を曲線に置き換えたら、それと組になる辺も、同じ対称変換で移した曲線に置き換えればよい。組になる 2 本の辺は同じように変形するので、隣り合うタイルは、すき間も重なりもなくかみ合ったままになる。エッシャーは、このような方法でトカゲや鳥や魚の形のタイルをデザインした<a class="reference internal" href="appendix_d_references.html#schattschneider2004" id="id13"><span>[Schattschneider2004]</span></a>。</p>
+<p><strong>TTTT 型</strong>では、正方形 ABCD の辺 AB を曲線に置き換えたら、辺 DC はその曲線を上へ平行移動したものにする。辺 AD と辺 BC も同様である。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 4 </span><span class="caption-text">TTTT 型のタイル（ch12_escher.py）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">tttt_tile</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Points</span><span class="p">]]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;TTTT 型のタイルの輪郭と、組になる辺の曲線（色分け用）を返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">ab</span> <span class="o">=</span> <span class="n">edge_curve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">CURVE_1</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="n">dc</span> <span class="o">=</span> <span class="n">ab</span> <span class="o">+</span> <span class="p">(</span><span class="n">D</span> <span class="o">-</span> <span class="n">A</span><span class="p">)</span>                       <span class="c1"># AB を上へ平行移動したものが DC</span>
+<span class="linenos">5</span>    <span class="n">ad</span> <span class="o">=</span> <span class="n">edge_curve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">CURVE_2</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+<span class="linenos">6</span>    <span class="n">bc</span> <span class="o">=</span> <span class="n">ad</span> <span class="o">+</span> <span class="p">(</span><span class="n">B</span> <span class="o">-</span> <span class="n">A</span><span class="p">)</span>                       <span class="c1"># AD を右へ平行移動したものが BC</span>
+<span class="linenos">7</span>    <span class="n">outline</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">ab</span><span class="p">,</span> <span class="n">bc</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">dc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:],</span> <span class="n">ad</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="linenos">8</span>    <span class="k">return</span> <span class="n">outline</span><span class="p">,</span> <span class="p">[</span><span class="n">ab</span><span class="p">,</span> <span class="n">dc</span><span class="p">,</span> <span class="n">ad</span><span class="p">,</span> <span class="n">bc</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-center" id="fig-ch12-escher-tttt">
+<a class="reference internal image-reference" href="_images/ch12_escher_tttt.png"><img alt="_images/ch12_escher_tttt.png" src="_images/ch12_escher_tttt.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 37 </span><span class="caption-text">TTTT 型のタイル（左。同じ色の辺が組になる）と、そのタイリング（右）</span><a class="headerlink" href="#fig-ch12-escher-tttt" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>4 回回転型</strong>（C4C4C4C4 型）では、頂点 A で接する辺 AB と辺 AD を、A のまわりの 90° 回転で移り合う曲線にする。頂点 C で接する辺 CD と辺 CB も同様にする。できたタイルを A のまわりに 90° ずつ回転した 4 枚が A に集まり、平面全体は 90° 回転と平行移動で埋まる。対称変換群は p4 である。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 5 </span><span class="caption-text">4 回回転型のタイル（ch12_escher.py）</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">c4_tile</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Points</span><span class="p">]]:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;4 回回転型のタイルの輪郭と、組になる辺の曲線を返す.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">quarter</span> <span class="o">=</span> <span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="n">ab</span> <span class="o">=</span> <span class="n">edge_curve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">CURVE_1</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">ad</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">quarter</span><span class="p">,</span> <span class="n">ab</span><span class="p">)</span>                                  <span class="c1"># A のまわりに AB を 90° 回すと AD</span>
+<span class="linenos">6</span>    <span class="n">cd</span> <span class="o">=</span> <span class="n">edge_curve</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">CURVE_2</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+<span class="linenos">7</span>    <span class="n">cb</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">rotation</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span> <span class="n">cd</span><span class="p">)</span>      <span class="c1"># C のまわりに CD を 90° 回すと CB</span>
+<span class="linenos">8</span>    <span class="n">outline</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">ab</span><span class="p">,</span> <span class="n">cb</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:],</span> <span class="n">cd</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">ad</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="linenos">9</span>    <span class="k">return</span> <span class="n">outline</span><span class="p">,</span> <span class="p">[</span><span class="n">ab</span><span class="p">,</span> <span class="n">ad</span><span class="p">,</span> <span class="n">cd</span><span class="p">,</span> <span class="n">cb</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-center" id="fig-ch12-escher-c4">
+<a class="reference internal image-reference" href="_images/ch12_escher_c4.png"><img alt="_images/ch12_escher_c4.png" src="_images/ch12_escher_c4.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 38 </span><span class="caption-text">4 回回転型のタイル（左）と、そのタイリング（右）</span><a class="headerlink" href="#fig-ch12-escher-c4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>次の動画は、正方形のタイルが少しずつ変形していく様子である。どの瞬間にもタイルはすき間なくかみ合っている。</p>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch12_escher_morph.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">正方形のタイルが TTTT 型、4 回回転型のタイルに変形していく様子</p>
+</div>
+<p>曲線は自由に選べるが、変形したタイルの輪郭が自分自身と交わったり、組になっていない辺の曲線と交わったりしないように注意する。辺の曲線を、動物の輪郭などに見えるように工夫するのが、エッシャー風のタイルのデザインの面白いところである。</p>
+</section>
+<section id="id14">
+<h2>まとめ<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>任意の三角形と、自分自身と交わらない任意の四角形は、辺の中点のまわりの 180° 回転を使って平面を埋められる。</p></li>
+<li><p>平面を埋められる凸多角形は六角形以下に限られる。凸六角形は 3 タイプ、凸五角形は 15 タイプであり、五角形の分類は 2017 年にコンピューターによる探索で完了した。</p></li>
+<li><p>カイロ・タイリングは、アルキメデスタイリング 3.3.4.3.4 の双対として作れる。</p></li>
+<li><p>どのタイルも対称変換でほかのどのタイルにも重ねられるタイリングを、イソヘドラルタイリングという。辺の結ばれ方（T、C、G など）で型を分類できる。</p></li>
+<li><p>組になる辺を同じ対称変換で移した曲線に置き換えると、かみ合いを保ったままタイルを自由に変形できる。これがエッシャー風のタイルの作り方である。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch11_tiling_basics.html" class="btn btn-neutral float-left" title="第 11 章 タイリングの基礎" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch13_aperiodic_tilings.html" class="btn btn-neutral float-right" title="第 13 章 非周期タイリング" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

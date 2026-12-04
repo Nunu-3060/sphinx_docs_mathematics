@@ -1,0 +1,458 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 15 章 Python による対称パターン生成 &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 16 章 GLSL によるタイリング" href="ch16_glsl_tiling.html" />
+    <link rel="prev" title="第 14 章 球面・双曲平面のタイリング" href="ch14_spherical_hyperbolic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch07_point_groups.html">第 7 章 点群（ロゼット群）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 15 章 Python による対称パターン生成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ch15-generator">基本領域と生成元による模様生成器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch15-farris">複素関数による対称パターン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch15-color">カラー対称性の紹介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch15-detect">画像の対称性の検出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch15-summary">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 15 章 Python による対称パターン生成</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="python">
+<span id="ch15"></span><h1>第 15 章 Python による対称パターン生成<a class="headerlink" href="#python" title="Link to this heading"></a></h1>
+<p>これまでの章では、対称性を分類し、タイリングの性質を調べてきた。この章では向きを逆にして、群から模様を「作る」方法を扱う。最初に、基本領域に置いた図形に群の元を作用させて模様を作る素直な方法を示す。次に、複素関数の和で対称な模様を作る Farris の手法を説明する。この方法では、関数の式の形だけで対称性が決まり、係数を変えるだけで無数の模様が得られる。さらに、色の入れ替えを伴う<a class="reference internal" href="appendix_c_glossary.html#term-11"><span class="xref std std-term">カラー対称性</span></a>を紹介し、最後に逆の問題として、与えられた画像の対称性を FFT で調べる方法を示す。</p>
+<section id="ch15-generator">
+<span id="id1"></span><h2>基本領域と生成元による模様生成器<a class="headerlink" href="#ch15-generator" title="Link to this heading"></a></h2>
+<p>壁紙群の模様は、基本領域に置いた図形（モチーフ）に群のすべての元を作用させれば得られる。壁紙群は無限群なので、すべての元を作用させることはできないが、壁紙群の元は「回転の中心を固定する変換」と「格子の平行移動」の組み合わせで書けることが多い。そこで次の手順で模様を作る。</p>
+<ol class="arabic simple">
+<li><p>回転の中心を固定する対称変換の群（<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>）の<a class="reference internal" href="appendix_c_glossary.html#term-47"><span class="xref std std-term">生成元</span></a>から、群の元をすべて求める。これには<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>で使った <code class="docutils literal notranslate"><span class="pre">symmetry.generate_group</span></code> を使う。</p></li>
+<li><p>モチーフに点群の各元を作用させて、1 つの格子の点のまわりの模様を作る。</p></li>
+<li><p>それを格子の各点へ平行移動して並べる。</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">make_pattern</span><span class="p">(</span><span class="n">motif</span><span class="p">:</span> <span class="n">Points</span><span class="p">,</span> <span class="n">generators</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">symmetry</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="n">a</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+<span class="linenos">2</span>                 <span class="n">b</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Points</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="linenos">3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;モチーフに群の元と格子の平行移動を作用させた多角形と、使った群の元の番号の組の一覧を返す.&quot;&quot;&quot;</span>
+<span class="linenos">4</span>    <span class="n">group</span> <span class="o">=</span> <span class="n">symmetry</span><span class="o">.</span><span class="n">generate_group</span><span class="p">(</span><span class="n">generators</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">pattern</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">6</span>    <span class="k">for</span> <span class="n">offset</span> <span class="ow">in</span> <span class="n">tiling</span><span class="o">.</span><span class="n">lattice_offsets</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos">7</span>        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+<span class="linenos">8</span>            <span class="n">pattern</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tiling</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">symmetry</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">motif</span><span class="p">),</span> <span class="n">offset</span><span class="p">),</span> <span class="n">index</span><span class="p">))</span>
+<span class="linenos">9</span>    <span class="k">return</span> <span class="n">pattern</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">symmetry.apply</span></code> は<a class="reference internal" href="appendix_c_glossary.html#term-66"><span class="xref std std-term">同次座標</span></a>の行列で点を変換する関数、<code class="docutils literal notranslate"><span class="pre">tiling.lattice_offsets</span></code> は格子の点（平行移動のベクトル）の一覧を返す関数である。<a class="reference internal" href="#fig-ch15-generator"><span class="std std-numref">図 50</span></a> は、同じモチーフから 4 つの壁紙群の模様を作ったものである。点群の生成元として、p4 では 90° の回転、p4m ではそれに鏡映を加え、p6・p6m では 60° の回転（と鏡映）を使い、格子は p4・p4m では正方格子、p6・p6m では六方格子にした。色は、モチーフを移した点群の元ごとに変えてある。</p>
+<figure class="align-default" id="fig-ch15-generator">
+<img alt="_images/ch15_generator.svg" src="_images/ch15_generator.svg" />
+<figcaption>
+<p><span class="caption-number">図 50 </span><span class="caption-text">モチーフ（灰色の三角形は p6m の基本領域）と、それから作った p4・p4m・p6・p6m の模様</span><a class="headerlink" href="#fig-ch15-generator" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>モチーフが基本領域からはみ出すと、像どうしが重なってしまう。<a class="reference internal" href="#fig-ch15-generator"><span class="std std-numref">図 50</span></a> のモチーフは、4 つの群のうち基本領域が最も小さい p6m の基本領域（内角 30°・60°・90° の三角形）に収まるように作ってある。また、モチーフ自身が鏡像と区別できる形（鉤の形）なので、鏡映を含む群（p4m・p6m）では、向きの異なるモチーフが現れる。</p>
+<p>この方法がそのまま使えるのは、点群の元と格子の平行移動の組み合わせですべての元が書ける群（p4、p4m、p6、p6m など）である。映進を含む群（pg、pgg、p4g など）では、点群の元に格子の長さの半分の平行移動を組み合わせた変換を使う必要がある。壁紙群の各元の具体的な形は<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>を参照してほしい。</p>
+</section>
+<section id="ch15-farris">
+<span id="id2"></span><h2>複素関数による対称パターン<a class="headerlink" href="#ch15-farris" title="Link to this heading"></a></h2>
+<p>Farris は、複素関数の和を使って、ロゼット・フリーズ・壁紙の対称性を持つ模様を作る方法を体系的にまとめた<a class="reference internal" href="appendix_d_references.html#farris2015" id="id3"><span>[Farris2015]</span></a>。考え方は「対称性を持つ関数を作り、その値を色で表す」というものである。</p>
+<p><strong>色の付け方</strong>　平面の点を複素数 <span class="math notranslate nohighlight">\(z\)</span> で表し、関数 <span class="math notranslate nohighlight">\(f\)</span> の値 <span class="math notranslate nohighlight">\(f(z)\)</span>（複素数）を色に変換して点 <span class="math notranslate nohighlight">\(z\)</span> を塗る。本書では、<span class="math notranslate nohighlight">\(f(z)\)</span> の偏角を色相に、絶対値を明るさに対応させる（絶対値が 0 に近いほど暗い）。この描き方を domain coloring という。<span class="math notranslate nohighlight">\(f\)</span> がある変換 <span class="math notranslate nohighlight">\(T\)</span> について <span class="math notranslate nohighlight">\(f(T(z)) = f(z)\)</span> を満たせば、点 <span class="math notranslate nohighlight">\(z\)</span> と点 <span class="math notranslate nohighlight">\(T(z)\)</span> は同じ色になり、模様は <span class="math notranslate nohighlight">\(T\)</span> の対称性を持つ。</p>
+<p><strong>ロゼット</strong>　次の形の関数を考える。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch15-rosette">
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq-ch15-rosette" title="Link to this equation"></a></span>\[f(z) = \sum_{(n, m)} a_{n,m} \, z^n \bar{z}^m\]</div>
+<p><span class="math notranslate nohighlight">\(\omega = e^{2\pi i/p}\)</span> とすると、<span class="math notranslate nohighlight">\(z\)</span> を <span class="math notranslate nohighlight">\(\omega z\)</span>（<span class="math notranslate nohighlight">\(2\pi/p\)</span> の回転）に置き換えたとき、項 <span class="math notranslate nohighlight">\(z^n \bar{z}^m\)</span> は <span class="math notranslate nohighlight">\(\omega^n \bar{\omega}^m = \omega^{n - m}\)</span> 倍になる。したがって</p>
+<ul class="simple">
+<li><p>すべての項で <span class="math notranslate nohighlight">\(n - m\)</span> が <span class="math notranslate nohighlight">\(p\)</span> の倍数なら、<span class="math notranslate nohighlight">\(f(\omega z) = f(z)\)</span> となり、模様は <span class="math notranslate nohighlight">\(p\)</span> 回回転の対称性（巡回群 <span class="math notranslate nohighlight">\(C_p\)</span>）を持つ。</p></li>
+<li><p>さらに、すべての <span class="math notranslate nohighlight">\((n, m)\)</span> について <span class="math notranslate nohighlight">\(a_{n,m} = a_{m,n}\)</span> なら、<span class="math notranslate nohighlight">\(f(\bar{z}) = \sum a_{n,m} \bar{z}^n z^m = \sum a_{m,n} z^m \bar{z}^n = f(z)\)</span> となり、実軸に関する鏡映の対称性も持つ（二面体群 <span class="math notranslate nohighlight">\(D_p\)</span>）。</p></li>
+</ul>
+<p><a class="reference internal" href="#fig-ch15-rosette"><span class="std std-numref">図 51</span></a> は、この条件を満たす係数を選んで描いたロゼットである（<a class="reference download internal" download="" href="_downloads/535743e060c1eb398afba4806ee77171/ch15_farris.py"><code class="xref download docutils literal notranslate"><span class="pre">ch15_farris.py</span></code></a>）。例えば左の <span class="math notranslate nohighlight">\(C_5\)</span> の関数は <span class="math notranslate nohighlight">\(z^5 + 0.6i\,\bar{z}^5 - z\bar{z} + 0.5\,z^6\bar{z}\)</span> で、どの項も <span class="math notranslate nohighlight">\(n - m\)</span> が 5 の倍数（5、−5、0、5）である。<span class="math notranslate nohighlight">\(z\bar{z} = |z|^2\)</span> の項は回転に関係なく、中心からの距離に応じた変化を与える。</p>
+<figure class="align-default" id="fig-ch15-rosette">
+<img alt="_images/ch15_rosette.png" src="_images/ch15_rosette.png" />
+<figcaption>
+<p><span class="caption-number">図 51 </span><span class="caption-text">複素関数の和で作ったロゼット（左から <span class="math notranslate nohighlight">\(C_5\)</span>、<span class="math notranslate nohighlight">\(D_5\)</span>、<span class="math notranslate nohighlight">\(C_7\)</span>）</span><a class="headerlink" href="#fig-ch15-rosette" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="video-figure docutils container">
+<video class="book-video" src="_static/videos/ch15_farris.mp4" style="width: 100%" controls loop muted playsinline preload="metadata"></video><p class="video-caption">5 回回転のロゼットで、項 <span class="math notranslate nohighlight">\(\bar{z}^5\)</span> の係数 <span class="math notranslate nohighlight">\(a e^{i\varphi}\)</span> の大きさと偏角を変化させた様子（対称性は保たれたまま模様が変わる）</p>
+</div>
+<p><strong>壁紙</strong>　格子の平行移動で不変な関数を作るには、平面波 <span class="math notranslate nohighlight">\(E_{\mathbf{k}}(\mathbf{x}) = e^{2\pi i \mathbf{k} \cdot \mathbf{x}}\)</span> を使う。格子の基本ベクトルを <span class="math notranslate nohighlight">\(\mathbf{a}_1\)</span>、<span class="math notranslate nohighlight">\(\mathbf{a}_2\)</span> とし、<span class="math notranslate nohighlight">\(\mathbf{b}_i \cdot \mathbf{a}_j = \delta_{ij}\)</span>（<span class="math notranslate nohighlight">\(i = j\)</span> なら 1、それ以外は 0）を満たすベクトル <span class="math notranslate nohighlight">\(\mathbf{b}_1\)</span>、<span class="math notranslate nohighlight">\(\mathbf{b}_2\)</span> を<a class="reference internal" href="appendix_c_glossary.html#term-17"><span class="xref std std-term">逆格子</span></a>の基本ベクトルという。波数ベクトルを <span class="math notranslate nohighlight">\(\mathbf{k} = n\mathbf{b}_1 + m\mathbf{b}_2\)</span>（<span class="math notranslate nohighlight">\(n\)</span>、<span class="math notranslate nohighlight">\(m\)</span> は整数）とすると、<span class="math notranslate nohighlight">\(\mathbf{k} \cdot \mathbf{a}_j\)</span> は整数なので、<span class="math notranslate nohighlight">\(E_{\mathbf{k}}\)</span> は格子の平行移動で不変になる。</p>
+<p>次に、回転の対称性を持たせるため、<span class="math notranslate nohighlight">\(\mathbf{k}\)</span> を <span class="math notranslate nohighlight">\(2\pi/N\)</span> ずつ回転させた波を平均する。</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch15-wave">
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-ch15-wave" title="Link to this equation"></a></span>\[S_{\mathbf{k}}(\mathbf{x}) = \frac{1}{N} \sum_{j=0}^{N-1} E_{R^j \mathbf{k}}(\mathbf{x})\]</div>
+<p>ここで <span class="math notranslate nohighlight">\(R\)</span> は <span class="math notranslate nohighlight">\(2\pi/N\)</span> の回転である。<span class="math notranslate nohighlight">\(E_{R\mathbf{k}}(\mathbf{x}) = e^{2\pi i R\mathbf{k} \cdot \mathbf{x}} = e^{2\pi i \mathbf{k} \cdot R^{-1}\mathbf{x}} = E_{\mathbf{k}}(R^{-1}\mathbf{x})\)</span> なので、<span class="math notranslate nohighlight">\(S_{\mathbf{k}}(R^{-1}\mathbf{x})\)</span> は和の順番が入れ替わるだけで <span class="math notranslate nohighlight">\(S_{\mathbf{k}}(\mathbf{x})\)</span> に等しい。格子が <span class="math notranslate nohighlight">\(R\)</span> で自分自身に移るなら（正方格子で <span class="math notranslate nohighlight">\(N = 4\)</span>、六方格子で <span class="math notranslate nohighlight">\(N = 3, 6\)</span>）、回転させた <span class="math notranslate nohighlight">\(R^j\mathbf{k}\)</span> も逆格子のベクトルなので、<span class="math notranslate nohighlight">\(S_{\mathbf{k}}\)</span> は平行移動でも不変である。こうして、<span class="math notranslate nohighlight">\(S_{\mathbf{k}}\)</span> の線形結合は p4（<span class="math notranslate nohighlight">\(N = 4\)</span>）、p3（<span class="math notranslate nohighlight">\(N = 3\)</span>）、p6（<span class="math notranslate nohighlight">\(N = 6\)</span>）の対称性を持つ。鏡映 <span class="math notranslate nohighlight">\((x, y) \mapsto (x, -y)\)</span> で移した波数ベクトルの項を同じ係数で加えると、p4m・p6m になる。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">wave_sum</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="n">Complex</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Complex</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;波数ベクトル k の平面波 e^{2πi k·x} を、k を 2π/order ずつ回転させて平均した値を返す.</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="sd">    k が格子の逆格子のベクトルなら、回転させた k も逆格子のベクトルなので、</span>
+<span class="linenos"> 5</span><span class="sd">    結果は格子の平行移動で不変になる。さらに 2π/order の回転で不変になる。</span>
+<span class="linenos"> 6</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span>
+<span class="linenos"> 8</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="n">angle</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">j</span> <span class="o">/</span> <span class="n">order</span>
+<span class="linenos">11</span>        <span class="n">kx</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">-</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+<span class="linenos">12</span>        <span class="n">ky</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">+</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="n">result</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">kx</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">ky</span> <span class="o">*</span> <span class="n">y</span><span class="p">))</span>
+<span class="linenos">14</span>    <span class="n">result</span> <span class="o">/=</span> <span class="n">order</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<figure class="align-default" id="fig-ch15-wallpaper">
+<img alt="_images/ch15_wallpaper.png" src="_images/ch15_wallpaper.png" />
+<figcaption>
+<p><span class="caption-number">図 52 </span><span class="caption-text">平面波の和で作った壁紙群 p4・p4m・p6・p6m の模様</span><a class="headerlink" href="#fig-ch15-wallpaper" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>ここで注意がある。式の形が保証するのは「少なくともその対称性を持つ」ことであり、選んだ項によっては、意図したより対称性が高くなる。例えば、六方格子で波数ベクトルを <span class="math notranslate nohighlight">\(\mathbf{k} = \mathbf{b}_1\)</span> だけにすると、<span class="math notranslate nohighlight">\(\mathbf{b}_1\)</span> の方向が鏡映の軸の方向と重なるため、p6 のつもりで作った模様が鏡映の対称性も持ち、p6m になってしまう。<a class="reference internal" href="#fig-ch15-wallpaper"><span class="std std-numref">図 52</span></a> の p6 では、鏡映の軸の方向から外れた <span class="math notranslate nohighlight">\(\mathbf{k} = 3\mathbf{b}_1 + \mathbf{b}_2\)</span> の項を加えて、鏡映の対称性を壊している。作った模様の対称性は、<span class="math notranslate nohighlight">\(f(T(z)) = f(z)\)</span> を数値で確かめるとよい（<a class="reference download internal" download="" href="_downloads/2d383a52a3b52c833201fdaefaff28bf/farris.py"><code class="xref download docutils literal notranslate"><span class="pre">farris.py</span></code></a> の <code class="docutils literal notranslate"><span class="pre">main</span></code> 関数を参照）。</p>
+<p>次のデモでは、ロゼットと 4 つの壁紙群を切り替え、2 つ目の項の係数 <span class="math notranslate nohighlight">\(a e^{i\varphi}\)</span> を変えられる。ドラッグで移動、ホイールで拡大・縮小できる。</p>
+<div class="glsl-demo-figure docutils container">
+<div class="glsl-demo" data-config="{&quot;height&quot;: 400, &quot;animate&quot;: false, &quot;pan&quot;: true, &quot;controls&quot;: [{&quot;type&quot;: &quot;select&quot;, &quot;name&quot;: &quot;type&quot;, &quot;value&quot;: 0.0, &quot;options&quot;: [&quot;\u30ed\u30bc\u30c3\u30c8&quot;, &quot;p4&quot;, &quot;p4m&quot;, &quot;p6&quot;, &quot;p6m&quot;], &quot;label&quot;: &quot;\u7a2e\u985e&quot;}, {&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;n&quot;, &quot;min&quot;: 2.0, &quot;max&quot;: 9.0, &quot;value&quot;: 5.0, &quot;step&quot;: 1.0, &quot;label&quot;: &quot;\u30ed\u30bc\u30c3\u30c8\u306e\u56de\u8ee2\u306e\u4f4d\u6570 n&quot;}, {&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;a&quot;, &quot;min&quot;: 0.0, &quot;max&quot;: 1.5, &quot;value&quot;: 0.5, &quot;step&quot;: 0.01, &quot;label&quot;: &quot;\u4fc2\u6570\u306e\u5927\u304d\u3055 a&quot;}, {&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;phase&quot;, &quot;min&quot;: 0.0, &quot;max&quot;: 6.283, &quot;value&quot;: 0.0, &quot;step&quot;: 0.01, &quot;label&quot;: &quot;\u4fc2\u6570\u306e\u504f\u89d2 \u03c6&quot;}]}" data-fallback="images/ch15_farris_demo.png">
+<div class="glsl-demo-view"></div>
+<div class="glsl-demo-controls"></div>
+<script type="x-shader/x-fragment">
+#version 300 es
+// 複素関数の和で対称な模様を描くフラグメントシェーダー（Farris の手法）.
+//
+// 画素の位置 z での関数の値 f(z)（複素数）を、偏角を色相、絶対値を明るさとして色にする。
+//
+//   ロゼット : f(z) = z^n + a e^{iφ} conj(z)^n - z conj(z) + 0.4 z^{2n} conj(z)^n
+//              （どの項も「z の指数 - conj(z) の指数」が n の倍数なので、n 回回転の対称性を持つ）
+//   壁紙     : 平面波 e^{2πi k·x} を k の回転で平均したもの S_k を 2 つ使い、
+//              f = S_{k1} + a e^{iφ} S_{k2} とする（p4m・p6m では鏡映した k の項も加える）
+//
+// uniform 変数
+//   u_resolution : canvas の大きさ（画素）
+//   u_view       : 表示の中心 (x, y) と倍率 z（ドラッグで移動、ホイールで拡大・縮小）
+//   u_type       : 0 ロゼット、1 p4、2 p4m、3 p6、4 p6m
+//   u_n          : ロゼットの回転の位数 n
+//   u_a          : 2 つ目の項の係数の大きさ a
+//   u_phase      : 2 つ目の項の係数の偏角 φ（ラジアン）
+precision highp float;
+
+uniform vec2 u_resolution;
+uniform vec3 u_view;
+uniform float u_type;
+uniform float u_n;
+uniform float u_a;
+uniform float u_phase;
+
+out vec4 fragColor;
+
+const float PI = 3.14159265358979;
+
+vec2 cmul(vec2 a, vec2 b) {
+    return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
+}
+
+// 複素数 z の整数乗（極形式で計算する）
+vec2 cpow(vec2 z, float n) {
+    float r = length(z);
+    if (r == 0.0) {
+        return vec2(0.0);
+    }
+    float t = atan(z.y, z.x);
+    return pow(r, n) * vec2(cos(n * t), sin(n * t));
+}
+
+// 波数ベクトル k の平面波を、k を 2π/order ずつ回転させて平均する
+vec2 waveSum(vec2 x, vec2 k, int order) {
+    vec2 sum = vec2(0.0);
+    for (int j = 0; j < 6; j++) {
+        if (j >= order) {
+            break;
+        }
+        float a = 2.0 * PI * float(j) / float(order);
+        vec2 kr = vec2(k.x * cos(a) - k.y * sin(a), k.x * sin(a) + k.y * cos(a));
+        float phase = 2.0 * PI * dot(kr, x);
+        sum += vec2(cos(phase), sin(phase));
+    }
+    return sum / float(order);
+}
+
+// HSV（各成分 0〜1）から RGB への変換
+vec3 hsv2rgb(vec3 c) {
+    vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+    return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
+}
+
+void main() {
+    vec2 x = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
+    x = x / u_view.z + u_view.xy;
+    int type = int(u_type + 0.5);
+    vec2 coef = u_a * vec2(cos(u_phase), sin(u_phase));
+    vec2 f;
+
+    if (type == 0) {
+        // ロゼット：表示範囲を -1.3〜1.3 程度にする
+        vec2 z = 2.6 * x;
+        float n = floor(u_n + 0.5);
+        vec2 zc = vec2(z.x, -z.y);
+        f = cpow(z, n) + cmul(coef, cpow(zc, n)) - cmul(z, zc) + 0.4 * cmul(cpow(z, 2.0 * n), cpow(zc, n));
+    } else {
+        // 壁紙：格子の周期 1 が画面に 4 つほど並ぶようにする
+        vec2 p = 4.0 * x;
+        vec2 k1;
+        vec2 k2;
+        int order;
+        if (type <= 2) {
+            // 正方格子の逆格子：b1 = (1, 0)、b2 = (0, 1)
+            k1 = vec2(1.0, 0.0);
+            k2 = vec2(2.0, 1.0);
+            order = 4;
+        } else {
+            // 六方格子の逆格子：b1 = (1, -1/√3)、b2 = (0, 2/√3)
+            vec2 b1 = vec2(1.0, -1.0 / sqrt(3.0));
+            vec2 b2 = vec2(0.0, 2.0 / sqrt(3.0));
+            k1 = b1;
+            k2 = 3.0 * b1 + b2;
+            order = 6;
+        }
+        f = waveSum(p, k1, order) + cmul(coef, waveSum(p, k2, order));
+        if (type == 2 || type == 4) {
+            // 鏡映 (x, y) -> (x, -y) で移した波数ベクトルの項も加える
+            f += waveSum(p, vec2(k1.x, -k1.y), order) + cmul(coef, waveSum(p, vec2(k2.x, -k2.y), order));
+        }
+        f *= 2.0;
+    }
+
+    float hue = fract(atan(f.y, f.x) / (2.0 * PI));
+    float m = length(f);
+    float value = 0.15 + 0.85 * pow(m / (1.0 + m), 0.7);
+    fragColor = vec4(hsv2rgb(vec3(hue, 0.85, value)), 1.0);
+}
+
+</script>
+</div><p class="glsl-demo-caption">Farris の手法による対称パターンの WebGL デモ。ロゼットは <span class="math notranslate nohighlight">\(f(z) = z^n + a e^{i\varphi}\bar{z}^n - z\bar{z} + 0.4 z^{2n}\bar{z}^n\)</span>、壁紙は <span class="math notranslate nohighlight">\(f = S_{\mathbf{k}_1} + a e^{i\varphi} S_{\mathbf{k}_2}\)</span></p>
+</div>
+</section>
+<section id="ch15-color">
+<span id="id4"></span><h2>カラー対称性の紹介<a class="headerlink" href="#ch15-color" title="Link to this heading"></a></h2>
+<p>市松模様を 1 マスずらすと、模様の形は重なるが、白と黒が入れ替わる。このように、変換の後で色を入れ替えると元の模様に一致する性質をカラー対称性という。2 色の場合は、色を入れ替える変換と入れ替えない変換に分かれ、入れ替えない変換の全体は、対称変換群の指数 2 の部分群になる。色の数を増やしたカラー対称性の分類は、タイリングの理論の重要な話題の 1 つである<a class="reference internal" href="appendix_d_references.html#grunbaum1987" id="id5"><span>[Grunbaum1987]</span></a> <a class="reference internal" href="appendix_d_references.html#conway2008" id="id6"><span>[Conway2008]</span></a>。</p>
+<p>Farris の手法では、カラー対称性も式の形で作れる。domain coloring では、値を <span class="math notranslate nohighlight">\(-1\)</span> 倍すると偏角に <span class="math notranslate nohighlight">\(\pi\)</span> が加わり、色相が反対の色（補色）に変わる。そこで、ロゼットの関数のすべての項で <span class="math notranslate nohighlight">\(n - m\)</span> を 4 で割った余りを 2 にすると、<span class="math notranslate nohighlight">\(z\)</span> を <span class="math notranslate nohighlight">\(iz\)</span>（90° の回転）に置き換えたとき各項は <span class="math notranslate nohighlight">\(i^{n-m} = -1\)</span> 倍になり</p>
+<div class="math notranslate nohighlight">
+\[f(iz) = -f(z)\]</div>
+<p>が成り立つ。つまり、模様を 90° 回転すると、形は重なるが色が補色に入れ替わる。180° 回転では <span class="math notranslate nohighlight">\((-1)^2 = 1\)</span> 倍なので、色も含めて元に戻る。<a class="reference internal" href="#fig-ch15-color"><span class="std std-numref">図 53</span></a> の右がその例で、関数は <span class="math notranslate nohighlight">\(z^2 + 0.5i\,\bar{z}^2 - 0.6\,z^3\bar{z} + 0.4\,z^6\)</span> である（<span class="math notranslate nohighlight">\(n - m\)</span> は 2、−2、2、6）。</p>
+<figure class="align-default" id="fig-ch15-color">
+<a class="reference internal image-reference" href="_images/ch15_color_symmetry.png"><img alt="_images/ch15_color_symmetry.png" src="_images/ch15_color_symmetry.png" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 53 </span><span class="caption-text">普通の 4 回回転の対称性（左）と、90° 回転で色が補色に入れ替わるカラー対称性（右）</span><a class="headerlink" href="#fig-ch15-color" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ch15-detect">
+<span id="id7"></span><h2>画像の対称性の検出<a class="headerlink" href="#ch15-detect" title="Link to this heading"></a></h2>
+<p>最後に、逆の問題を考える。与えられた模様の画像から、格子と回転の対称性を調べたい。画像の中で回転の中心がどこにあるかは分からないので、画像そのものを回転させて比べるのは難しい。そこで、画像 <span class="math notranslate nohighlight">\(f\)</span> の<a class="reference internal" href="appendix_c_glossary.html#term-35"><span class="xref std std-term">自己相関</span></a></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch15-autocorrelation">
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-ch15-autocorrelation" title="Link to this equation"></a></span>\[A(\mathbf{s}) = \sum_{\mathbf{x}} f(\mathbf{x})\, f(\mathbf{x} + \mathbf{s})\]</div>
+<p>を使う。<span class="math notranslate nohighlight">\(A(\mathbf{s})\)</span> は、画像を <span class="math notranslate nohighlight">\(\mathbf{s}\)</span> だけずらして元の画像と重ねたときの「似ている度合い」である。自己相関には、次の 2 つの性質がある。</p>
+<ul class="simple">
+<li><p>模様が平行移動 <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> で不変なら、<span class="math notranslate nohighlight">\(A(\mathbf{t}) = A(\mathbf{0})\)</span> となり、<span class="math notranslate nohighlight">\(\mathbf{t}\)</span> の位置に原点と同じ高さの山ができる。山の並びから格子が分かる。</p></li>
+<li><p>模様が等長変換 <span class="math notranslate nohighlight">\(\mathbf{x} \mapsto R\mathbf{x} + \mathbf{c}\)</span>（<span class="math notranslate nohighlight">\(R\)</span> は回転、<span class="math notranslate nohighlight">\(\mathbf{c}\)</span> は平行移動）で不変なら、<span class="math notranslate nohighlight">\(A(R\mathbf{s}) = A(\mathbf{s})\)</span> となる。回転の中心がどこにあっても、自己相関は<strong>原点のまわりで</strong>同じ回転の対称性を持つ。</p></li>
+</ul>
+<p>2 つ目の性質は次のように確かめられる。<span class="math notranslate nohighlight">\(f(R\mathbf{x} + \mathbf{c}) = f(\mathbf{x})\)</span> のとき、<span class="math notranslate nohighlight">\(\mathbf{y} = R\mathbf{x} + \mathbf{c}\)</span> と置き換えると <span class="math notranslate nohighlight">\(A(R\mathbf{s}) = \sum_{\mathbf{y}} f(\mathbf{y}) f(\mathbf{y} + R\mathbf{s}) = \sum_{\mathbf{x}} f(R\mathbf{x} + \mathbf{c}) f(R(\mathbf{x} + \mathbf{s}) + \mathbf{c}) = \sum_{\mathbf{x}} f(\mathbf{x}) f(\mathbf{x} + \mathbf{s}) = A(\mathbf{s})\)</span> となる（和は画像全体にわたるので、変数を置き換えても範囲は変わらないとみなす）。</p>
+<p>自己相関は、FFT を使うと高速に求められる。ウィーナー・ヒンチンの定理により、自己相関はパワースペクトル（フーリエ変換の絶対値の 2 乗）の逆フーリエ変換に等しい。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">autocorrelation</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Floats</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Floats</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;画像の自己相関を FFT で求め、ずらし量 0 が中央に来るように並べ替えて返す（最大値で正規化する）.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="n">f</span> <span class="o">=</span> <span class="n">image</span> <span class="o">-</span> <span class="n">image</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="linenos">4</span>    <span class="n">spectrum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft2</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">corr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">spectrum</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+<span class="linenos">6</span>    <span class="n">corr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">corr</span><span class="p">)</span>
+<span class="linenos">7</span>    <span class="n">result</span><span class="p">:</span> <span class="n">Floats</span> <span class="o">=</span> <span class="n">corr</span> <span class="o">/</span> <span class="n">corr</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="linenos">8</span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>求めた自己相関を中央（ずらし量 0）のまわりに回転させ、元の自己相関との相関係数を計算すれば、その角度の回転の対称性があるかどうかが分かる（<a class="reference download internal" download="" href="_downloads/e9bd5bfc21c4cfded60ee766980decc0/ch15_detect.py"><code class="xref download docutils literal notranslate"><span class="pre">ch15_detect.py</span></code></a> の <code class="docutils literal notranslate"><span class="pre">rotation_score</span></code>）。<a class="reference internal" href="#fig-ch15-detect"><span class="std std-numref">図 54</span></a> は、p4 と p6 の模様に雑音を加えた画像と、そのパワースペクトル、自己相関である。</p>
+<figure class="align-default" id="fig-ch15-detect">
+<img alt="_images/ch15_detect.png" src="_images/ch15_detect.png" />
+<figcaption>
+<p><span class="caption-number">図 54 </span><span class="caption-text">雑音を加えた p4（上）と p6（下）の模様、パワースペクトル、自己相関</span><a class="headerlink" href="#fig-ch15-detect" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>自己相関を回転させたときの相関係数は次のようになった。p4 では 90° と 180° で、p6 では 60°・120°・180° で 1 に近く、それ以外の角度では小さい。雑音を加えた画像からでも、回転の対称性を正しく読み取れている。</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 21 </span><span class="caption-text">自己相関を回転させたときの相関係数</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>模様</p></th>
+<th class="head"><p>60°</p></th>
+<th class="head"><p>90°</p></th>
+<th class="head"><p>120°</p></th>
+<th class="head"><p>180°</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>p4</p></td>
+<td><p>0.038</p></td>
+<td><p>0.996</p></td>
+<td><p>0.036</p></td>
+<td><p>0.993</p></td>
+</tr>
+<tr class="row-odd"><td><p>p6</p></td>
+<td><p>0.961</p></td>
+<td><p>0.256</p></td>
+<td><p>0.955</p></td>
+<td><p>0.987</p></td>
+</tr>
+</tbody>
+</table>
+<p>p6 のパワースペクトルには縦の筋が見える。FFT は画像が周期的につながっていると仮定するが、六方格子の周期は画素の正方形の並びと合わないため、画像の端で模様がずれて、スペクトルが周囲に漏れ出すからである。p4 の画像は、幅に格子の周期がちょうど 4 つ入るように作ったので、この漏れが起きない。実際の写真の解析では、窓関数を掛けて漏れを抑えるのが普通である。</p>
+<p>なお、自己相関は <span class="math notranslate nohighlight">\(A(-\mathbf{s}) = A(\mathbf{s})\)</span> を常に満たすので、180° の回転の対称性は、模様が持たなくても自己相関には必ず現れる。また、自己相関からは鏡映と映進の区別などの情報が失われる。壁紙群を完全に判定するには、<a class="reference internal" href="ch10_wallpaper_groups.html#ch10"><span class="std std-ref">第 10 章</span></a>の判定フローチャートのように、鏡映の軸や映進の軸を個別に調べる必要がある。</p>
+</section>
+<section id="ch15-summary">
+<span id="id8"></span><h2>まとめ<a class="headerlink" href="#ch15-summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>点群の生成元から群の元をすべて求め、モチーフに作用させて格子で並べると、壁紙群の模様が作れる。映進を含む群では、格子の長さの半分の平行移動を組み合わせる。</p></li>
+<li><p>Farris の手法では、<span class="math notranslate nohighlight">\(\sum a_{n,m} z^n\bar{z}^m\)</span> の項を <span class="math notranslate nohighlight">\(n - m\)</span> が <span class="math notranslate nohighlight">\(p\)</span> の倍数のものに限ると <span class="math notranslate nohighlight">\(p\)</span> 回回転の対称性を持ち、<span class="math notranslate nohighlight">\(a_{n,m} = a_{m,n}\)</span> なら鏡映の対称性も持つ。</p></li>
+<li><p>逆格子のベクトルの平面波を回転で平均すると、壁紙群の対称性を持つ関数が作れる。項の選び方によっては、意図より対称性が高くなることに注意する。</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(iz) = -f(z)\)</span> のような条件で、変換によって色が入れ替わるカラー対称性も作れる。</p></li>
+<li><p>画像の自己相関（パワースペクトルの逆フーリエ変換）は、回転の中心の位置によらず、原点のまわりに模様と同じ回転の対称性を持つ。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch14_spherical_hyperbolic.html" class="btn btn-neutral float-left" title="第 14 章 球面・双曲平面のタイリング" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch16_glsl_tiling.html" class="btn btn-neutral float-right" title="第 16 章 GLSL によるタイリング" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

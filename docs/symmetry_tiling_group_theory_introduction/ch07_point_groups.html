@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 7 章 点群（ロゼット群） &mdash; 対称性・タイリング・群論入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=15247f85" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=58315b28"></script>
+      <script src="_static/glsl_demo.js?v=402b48f4"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "ZZ": "\\mathbb{Z}", "CC": "\\mathbb{C}", "QQ": "\\mathbb{Q}", "id": "\\mathrm{id}", "Stab": "\\operatorname{Stab}", "Orb": "\\operatorname{Orb}", "Fix": "\\operatorname{Fix}", "Ker": "\\operatorname{Ker}", "Img": "\\operatorname{Im}", "tr": "\\operatorname{tr}", "Iso": "\\operatorname{Isom}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="第 8 章 フリーズ群" href="ch08_frieze_groups.html" />
+    <link rel="prev" title="第 6 章 群作用と数え上げ" href="ch06_group_actions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            対称性・タイリング・群論入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch00_introduction.html">はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 I 部 対称性とは何か</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_symmetry_around_us.html">第 1 章 身の回りの対称性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_isometries.html">第 2 章 平面の等長変換</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 II 部 群論の基礎</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch03_groups.html">第 3 章 群の定義と例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_subgroups.html">第 4 章 部分群と生成元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_homomorphisms.html">第 5 章 準同型と商群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_group_actions.html">第 6 章 群作用と数え上げ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 III 部 対称性の分類</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 7 章 点群（ロゼット群）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">有限な対称変換群</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ch07-leonardo">レオナルドの定理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">ロゼット模様の作り方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">万華鏡</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">立体の点群の紹介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_frieze_groups.html">第 8 章 フリーズ群</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_lattices.html">第 9 章 格子と結晶学的制限</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_wallpaper_groups.html">第 10 章 壁紙群</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 IV 部 タイリング</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch11_tiling_basics.html">第 11 章 タイリングの基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_tile_shapes.html">第 12 章 タイルの形</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_aperiodic_tilings.html">第 13 章 非周期タイリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_spherical_hyperbolic.html">第 14 章 球面・双曲平面のタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 V 部 可視化</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch15_python_patterns.html">第 15 章 Python による対称パターン生成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_glsl_tiling.html">第 16 章 GLSL によるタイリング</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">第 VI 部 発展</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch17_applications.html">第 17 章 対称性の応用と広がり</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_linear_algebra.html">付録 A 線形代数と複素数の補足</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_wallpaper_table.html">付録 B 壁紙群一覧表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_c_glossary.html">付録 C 用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_d_references.html">付録 D 参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_e_samples.html">付録 E サンプルコード一覧</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">対称性・タイリング・群論入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">第 7 章 点群（ロゼット群）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ch07">
+<span id="id1"></span><h1>第 7 章 点群（ロゼット群）<a class="headerlink" href="#ch07" title="Link to this heading"></a></h1>
+<p>花や雪の結晶、家紋のように、大きさが有限の図形の対称性には、平行移動が含まれない。このような図形の対称変換群はどれも有限群で、回転と鏡映だけからなる。この章では、平面の有限な対称変換群が<a class="reference internal" href="appendix_c_glossary.html#term-39"><span class="xref std std-term">巡回群</span></a> <span class="math notranslate nohighlight">\(C_n\)</span> と<a class="reference internal" href="appendix_c_glossary.html#term-68"><span class="xref std std-term">二面体群</span></a> <span class="math notranslate nohighlight">\(D_n\)</span> に限られること（<a class="reference internal" href="appendix_c_glossary.html#term-87"><span class="xref std std-term">レオナルドの定理</span></a>）を示し、群の元を図形に作用させてロゼット模様を作る方法を学ぶ。WebGL の万華鏡のデモで <span class="math notranslate nohighlight">\(C_n\)</span> と <span class="math notranslate nohighlight">\(D_n\)</span> の模様を確かめた後、立体の点群として正多面体の回転の群を紹介する。</p>
+<section id="id2">
+<h2>有限な対称変換群<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>1 点を動かさない対称変換だけからなる群を<a class="reference internal" href="appendix_c_glossary.html#term-64"><span class="xref std std-term">点群</span></a>という。平面の有限な対称変換群は、後で見るようにどれも点群であり、<a class="reference internal" href="appendix_c_glossary.html#term-88"><span class="xref std std-term">ロゼット群</span></a>ともいう（ロゼットはバラの花の形の装飾のことである）。ロゼット群には次の 2 種類がある。</p>
+<ul class="simple">
+<li><p><strong>巡回群</strong> <span class="math notranslate nohighlight">\(C_n\)</span>：中心のまわりの <span class="math notranslate nohighlight">\(360^\circ / n\)</span> の回転で生成される、位数 <span class="math notranslate nohighlight">\(n\)</span> の群。<span class="math notranslate nohighlight">\(n\)</span> 回回転の対称性を持ち、鏡映の対称性を持たない図形の対称変換群である。三つ巴の家紋（<span class="math notranslate nohighlight">\(C_3\)</span>）や風車（<span class="math notranslate nohighlight">\(C_4\)</span>）が例である。</p></li>
+<li><p><strong>二面体群</strong> <span class="math notranslate nohighlight">\(D_n\)</span>：<span class="math notranslate nohighlight">\(C_n\)</span> に、中心を通る <span class="math notranslate nohighlight">\(n\)</span> 本の鏡映の軸を加えた、位数 <span class="math notranslate nohighlight">\(2n\)</span> の群。正 <span class="math notranslate nohighlight">\(n\)</span> 角形の対称変換群である。雪の結晶（<span class="math notranslate nohighlight">\(D_6\)</span>）、ヒトデ（<span class="math notranslate nohighlight">\(D_5\)</span>）、桔梗紋（<span class="math notranslate nohighlight">\(D_5\)</span>）が例である。</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(n = 1\)</span> の場合、<span class="math notranslate nohighlight">\(C_1\)</span> は恒等変換だけからなる群（対称性がない図形）、<span class="math notranslate nohighlight">\(D_1\)</span> は 1 本の鏡映の軸だけを持つ群（左右対称な図形）である。<span class="math notranslate nohighlight">\(D_1\)</span> と <span class="math notranslate nohighlight">\(C_2\)</span> はどちらも位数 2 で、群としては同型であるが、鏡映か 180° の回転かという幾何学的な違いがあるので、ロゼット群としては区別する。また、円の対称変換群のように、任意の角度の回転を含む無限群もある。本書ではこれを扱わない。</p>
+<p>大きさが有限の図形の対称変換群には、平行移動や映進が含まれない。平行移動を何回も繰り返すと、図形の点はいくらでも遠くへ移ってしまうからである。</p>
+</section>
+<section id="ch07-leonardo">
+<span id="id3"></span><h2>レオナルドの定理<a class="headerlink" href="#ch07-leonardo" title="Link to this heading"></a></h2>
+<p><strong>レオナルドの定理</strong>：平面の等長変換の有限群は、ある点のまわりの巡回群 <span class="math notranslate nohighlight">\(C_n\)</span> か、その点を通る鏡映の軸を持つ二面体群 <span class="math notranslate nohighlight">\(D_n\)</span> のどちらかである。</p>
+<p>レオナルド・ダ・ヴィンチが、建物の平面図にどのような対称性を持たせられるかを調べ、本質的にこの 2 種類しかないことに気付いていたことから、この名前がある<a class="reference internal" href="appendix_d_references.html#weyl1952" id="id4"><span>[Weyl1952]</span></a>。証明の要点は次の 3 段階である。</p>
+<ol class="arabic simple">
+<li><p><strong>共通の固定点がある</strong>：有限群 <span class="math notranslate nohighlight">\(G\)</span> と点 <span class="math notranslate nohighlight">\(p\)</span> をとり、軌道 <span class="math notranslate nohighlight">\(\Orb(p)\)</span> の点の重心を <span class="math notranslate nohighlight">\(c\)</span> とする。等長変換は点の重心を重心に移し（等長変換は <span class="math notranslate nohighlight">\(x \mapsto Ax + \mathbf{b}\)</span> の形の変換なので、平均をとる操作と順序を入れ替えられる）、<span class="math notranslate nohighlight">\(G\)</span> の元は軌道を軌道自身に並べ替えるだけなので、<span class="math notranslate nohighlight">\(c\)</span> はすべての元で動かない。したがって <span class="math notranslate nohighlight">\(G\)</span> は点群であり、平行移動と映進（固定点を持たない）は含まれず、元は <span class="math notranslate nohighlight">\(c\)</span> のまわりの回転か、<span class="math notranslate nohighlight">\(c\)</span> を通る直線に関する鏡映である。</p></li>
+<li><p><strong>回転は巡回群をなす</strong>：<span class="math notranslate nohighlight">\(G\)</span> の回転全体 <span class="math notranslate nohighlight">\(R\)</span> は部分群である。<span class="math notranslate nohighlight">\(R\)</span> の回転の角度のうち、正で最小のものを <span class="math notranslate nohighlight">\(\theta\)</span> とする。ほかの回転の角度 <span class="math notranslate nohighlight">\(\alpha\)</span> が <span class="math notranslate nohighlight">\(\theta\)</span> の整数倍でないとすると、<span class="math notranslate nohighlight">\(\alpha\)</span> から <span class="math notranslate nohighlight">\(\theta\)</span> の整数倍を引いて <span class="math notranslate nohighlight">\(0 &lt; \alpha - k\theta &lt; \theta\)</span> となる回転が作れてしまい、<span class="math notranslate nohighlight">\(\theta\)</span> の最小性に反する。したがって <span class="math notranslate nohighlight">\(R\)</span> は <span class="math notranslate nohighlight">\(\theta\)</span> の回転で生成され、<span class="math notranslate nohighlight">\(\theta = 360^\circ / n\)</span> の形になる。つまり <span class="math notranslate nohighlight">\(R = C_n\)</span> である。</p></li>
+<li><p><strong>鏡映があれば二面体群</strong>：<span class="math notranslate nohighlight">\(G\)</span> に鏡映 <span class="math notranslate nohighlight">\(s\)</span> が 1 つでもあれば、2 つの鏡映の合成は回転なので、すべての鏡映は剰余類 <span class="math notranslate nohighlight">\(sR\)</span> に入る。したがって <span class="math notranslate nohighlight">\(G = R \cup sR\)</span> で、位数は <span class="math notranslate nohighlight">\(2n\)</span> となり、<span class="math notranslate nohighlight">\(G = D_n\)</span> である。</p></li>
+</ol>
+<p>段階 3 では、2 本の鏡映の軸のなす角が <span class="math notranslate nohighlight">\(\varphi\)</span> なら、それらの合成は角度 <span class="math notranslate nohighlight">\(2\varphi\)</span> の回転になることを使っている（<a class="reference internal" href="ch02_isometries.html#ch02"><span class="std std-ref">第 2 章</span></a>）。この事実は、次の万華鏡の仕組みでもある。</p>
+</section>
+<section id="id5">
+<h2>ロゼット模様の作り方<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>ロゼット群 <span class="math notranslate nohighlight">\(G\)</span> の対称性を持つ模様は、対称性を持たない図形（モチーフ）に <span class="math notranslate nohighlight">\(G\)</span> のすべての元を作用させ、像を重ねれば作れる。<a class="reference internal" href="#fig-ch07-rosettes"><span class="std std-numref">図 17</span></a> は、花びらの形のモチーフから作った <span class="math notranslate nohighlight">\(C_3\)</span>、<span class="math notranslate nohighlight">\(C_4\)</span>、<span class="math notranslate nohighlight">\(C_6\)</span> （上の行）と <span class="math notranslate nohighlight">\(D_3\)</span>、<span class="math notranslate nohighlight">\(D_4\)</span>、<span class="math notranslate nohighlight">\(D_6\)</span> （下の行）のロゼット模様である。下の行では、回転で移った像を青、鏡映で移った像を橙で塗っている。</p>
+<figure class="align-default" id="fig-ch07-rosettes">
+<a class="reference internal image-reference" href="_images/ch07_rosettes.svg"><img alt="_images/ch07_rosettes.svg" src="_images/ch07_rosettes.svg" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 17 </span><span class="caption-text">ロゼット模様（上：<span class="math notranslate nohighlight">\(C_n\)</span>、下：<span class="math notranslate nohighlight">\(D_n\)</span>、朱の線は鏡映の軸）</span><a class="headerlink" href="#fig-ch07-rosettes" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>この模様を描く関数は次のとおりである。モチーフを群のすべての元で移した像の一覧は、補助モジュール <code class="docutils literal notranslate"><span class="pre">rosette.py</span></code> の <code class="docutils literal notranslate"><span class="pre">orbit_polygons()</span></code> が求める。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">draw_rosette</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">mirror</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ax に、C_n または D_n の対称性を持つロゼット模様を描く.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="c1"># 花びらを基本領域（中心角 π/n の扇形）の中に収まるように細くし、扇形の中央の向きに回す。</span>
+<span class="linenos"> 4</span>    <span class="c1"># 花びらの各点の偏角の絶対値が、扇形の半分の角度の 85% 以下になるように縦方向を縮める</span>
+<span class="linenos"> 5</span>    <span class="n">half</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="n">petal</span> <span class="o">=</span> <span class="n">petal_motif</span><span class="p">()</span>
+<span class="linenos"> 7</span>    <span class="n">widest</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">petal</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">petal</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]))</span>
+<span class="linenos"> 8</span>    <span class="n">scale</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="mf">0.85</span> <span class="o">*</span> <span class="n">half</span><span class="p">)</span> <span class="o">/</span> <span class="n">widest</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">motif</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">rotation</span><span class="p">(</span><span class="n">half</span><span class="p">),</span> <span class="n">petal</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">]))</span>
+<span class="linenos">10</span>    <span class="n">group</span> <span class="o">=</span> <span class="n">rosette_group</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">mirror</span><span class="p">)</span>
+<span class="linenos">11</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">polygon</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">orbit_polygons</span><span class="p">(</span><span class="n">motif</span><span class="p">,</span> <span class="n">group</span><span class="p">)):</span>
+<span class="linenos">12</span>        <span class="c1"># 回転で移った像は青、鏡映で移った像は橙で塗る</span>
+<span class="linenos">13</span>        <span class="n">color</span> <span class="o">=</span> <span class="n">plot_utils</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="k">else</span> <span class="n">plot_utils</span><span class="o">.</span><span class="n">PALETTE</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="linenos">14</span>        <span class="n">plot_utils</span><span class="o">.</span><span class="n">draw_polygon</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">polygon</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;0.2&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">if</span> <span class="n">mirror</span><span class="p">:</span>
+<span class="linenos">16</span>        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">17</span>            <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span>
+<span class="linenos">18</span>            <span class="n">d</span> <span class="o">=</span> <span class="mf">1.35</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)])</span>
+<span class="linenos">19</span>            <span class="n">plot_utils</span><span class="o">.</span><span class="n">draw_mirror</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;$D_</span><span class="se">{{</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="se">}}</span><span class="s2">$&quot;</span> <span class="k">if</span> <span class="n">mirror</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;$C_</span><span class="se">{{</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="se">}}</span><span class="s2">$&quot;</span>
+<span class="linenos">21</span>    <span class="n">plot_utils</span><span class="o">.</span><span class="n">setup_plane</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>モチーフは、<a class="reference internal" href="appendix_c_glossary.html#term-15"><span class="xref std std-term">基本領域</span></a>に収まるように置いている。<span class="math notranslate nohighlight">\(C_n\)</span> の基本領域は中心角 <span class="math notranslate nohighlight">\(360^\circ / n\)</span> の扇形、<span class="math notranslate nohighlight">\(D_n\)</span> の基本領域はその半分の中心角 <span class="math notranslate nohighlight">\(180^\circ / n\)</span> の扇形（2 本の隣り合う鏡映の軸に挟まれた部分）である。基本領域の中の模様を決めれば、群の作用によって模様全体が決まる。逆に、基本領域からはみ出したモチーフを使うと、像どうしが重なり合う。</p>
+</section>
+<section id="id6">
+<h2>万華鏡<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>万華鏡は、筒の中に 2 枚の鏡を角度 <span class="math notranslate nohighlight">\(180^\circ / n\)</span> で組み合わせたものである。2 枚の鏡による鏡映を <span class="math notranslate nohighlight">\(s_1\)</span>、<span class="math notranslate nohighlight">\(s_2\)</span> とすると、<span class="math notranslate nohighlight">\(s_2 s_1\)</span> は角度 <span class="math notranslate nohighlight">\(360^\circ / n\)</span> の回転になるので、<span class="math notranslate nohighlight">\(s_1\)</span> と <span class="math notranslate nohighlight">\(s_2\)</span> は二面体群 <span class="math notranslate nohighlight">\(D_n\)</span> を生成する。鏡に挟まれた扇形がちょうど <span class="math notranslate nohighlight">\(D_n\)</span> の基本領域になり、そこに入れたビーズの像が <span class="math notranslate nohighlight">\(2n\)</span> 個並んで <span class="math notranslate nohighlight">\(D_n\)</span> の対称性を持つ模様ができる。</p>
+<p>次のデモは、この仕組みを GPU で再現したものである。スライダーで回転の位数 <span class="math notranslate nohighlight">\(n\)</span> を変え、「鏡映を含める」の切り替えで <span class="math notranslate nohighlight">\(C_n\)</span> と <span class="math notranslate nohighlight">\(D_n\)</span> を比べられる。ドラッグで表示を移動し、マウスのホイールで拡大・縮小できる。</p>
+<div class="glsl-demo-figure docutils container">
+<div class="glsl-demo" data-config="{&quot;height&quot;: 360, &quot;animate&quot;: true, &quot;pan&quot;: true, &quot;controls&quot;: [{&quot;type&quot;: &quot;slider&quot;, &quot;name&quot;: &quot;n&quot;, &quot;min&quot;: 2.0, &quot;max&quot;: 12.0, &quot;value&quot;: 6.0, &quot;step&quot;: 1.0, &quot;label&quot;: &quot;\u56de\u8ee2\u306e\u4f4d\u6570 n&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;mirror&quot;, &quot;value&quot;: 1.0, &quot;label&quot;: &quot;\u93e1\u6620\u3092\u542b\u3081\u308b&quot;}, {&quot;type&quot;: &quot;checkbox&quot;, &quot;name&quot;: &quot;lines&quot;, &quot;value&quot;: 1.0, &quot;label&quot;: &quot;\u93e1\u6620\u306e\u8ef8\u30fb\u57fa\u672c\u9818\u57df\u306e\u5883\u754c\u3092\u8868\u793a&quot;}]}" data-fallback="images/ch07_kaleidoscope.png">
+<div class="glsl-demo-view"></div>
+<div class="glsl-demo-controls"></div>
+<script type="x-shader/x-fragment">
+#version 300 es
+// 万華鏡：ロゼット群 C_n と D_n の模様を描くフラグメントシェーダー（第 7 章）
+//
+// 画素の位置を、回転（と鏡映）で「基本領域」（中心角 2π/n の扇形、
+// 鏡映を含めるならその半分の中心角 π/n の扇形）に折り畳んでから、
+// 対称性を持たない模様（円と円弧）の色を調べる。どの画素も基本領域の
+// 同じ模様を参照するので、出来上がる模様は C_n または D_n の対称性を持つ。
+//
+// uniform 変数
+//   u_resolution  canvas の大きさ（画素）
+//   u_time        経過時間（秒）。模様の円をゆっくり動かす
+//   u_view        表示の中心 (x, y) と倍率 z（ドラッグで移動、ホイールで拡大・縮小）
+//   u_n           回転の位数 n（2〜12）
+//   u_mirror      1 なら鏡映を含める（D_n）、0 なら回転だけ（C_n）
+//   u_lines       1 なら鏡映の軸と基本領域の境界を表示する
+precision highp float;
+
+uniform vec2 u_resolution;
+uniform float u_time;
+uniform vec3 u_view;
+uniform float u_n;
+uniform float u_mirror;
+uniform float u_lines;
+
+out vec4 fragColor;
+
+const float PI = 3.14159265358979;
+
+// 模様に使う色（Okabe-Ito の配色）
+const vec3 BLUE = vec3(0.0, 0.447, 0.698);
+const vec3 ORANGE = vec3(0.902, 0.624, 0.0);
+const vec3 GREEN = vec3(0.0, 0.620, 0.451);
+const vec3 PURPLE = vec3(0.800, 0.475, 0.655);
+const vec3 BACKGROUND = vec3(0.97, 0.96, 0.93);
+
+// 点 p（基本領域に折り畳んだ後の位置）の模様の色を返す。
+// 模様そのものは対称性を持たないように、円の位置と大きさをばらばらにしてある。
+vec3 motif(vec2 p, float t) {
+    vec3 color = BACKGROUND;
+    // 中心が少しずつ動く 4 つの円
+    vec2 c1 = vec2(0.30 + 0.04 * sin(t * 0.7), 0.06 + 0.03 * cos(t * 0.5));
+    vec2 c2 = vec2(0.17 + 0.03 * cos(t * 0.6), 0.10 + 0.02 * sin(t * 0.9));
+    vec2 c3 = vec2(0.40 + 0.03 * sin(t * 0.4), 0.17 + 0.03 * sin(t * 0.8));
+    vec2 c4 = vec2(0.08, 0.02 + 0.015 * sin(t * 1.1));
+    float aa = 0.004;  // 輪郭をなめらかにする幅
+    color = mix(color, BLUE, smoothstep(0.075 + aa, 0.075, length(p - c1)));
+    color = mix(color, ORANGE, smoothstep(0.045 + aa, 0.045, length(p - c2)));
+    color = mix(color, GREEN, smoothstep(0.05 + aa, 0.05, length(p - c3)));
+    color = mix(color, PURPLE, smoothstep(0.03 + aa, 0.03, length(p - c4)));
+    // 円弧の線（中心 (0.25, -0.05)、半径 0.2 の円の一部）
+    float arc = abs(length(p - vec2(0.25, -0.05)) - 0.2);
+    color = mix(color, vec3(0.15), smoothstep(0.007 + aa, 0.007, arc));
+    return color;
+}
+
+void main() {
+    // 画面の座標（高さが -0.5〜0.5）を、表示の中心と倍率で変換する
+    vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
+    p = p / u_view.z + u_view.xy;
+
+    float n = floor(u_n + 0.5);
+    float sector = 2.0 * PI / n;  // 回転の角度 2π/n
+    float r = length(p);
+    float a = atan(p.y, p.x);  // -π〜π
+
+    // 回転で、偏角を 0〜2π/n の範囲に折り畳む（C_n）
+    a = mod(a, sector);
+    // 鏡映を含めるなら、さらに扇形の二等分線で折り返して 0〜π/n にする（D_n）
+    if (u_mirror > 0.5) {
+        a = min(a, sector - a);
+    }
+    vec2 q = r * vec2(cos(a), sin(a));
+    vec3 color = motif(q, u_time);
+
+    // 鏡映の軸（D_n）または基本領域の境界（C_n）を細い線で描く
+    if (u_lines > 0.5) {
+        float pixel = 1.0 / (u_resolution.y * u_view.z);
+        float width = u_mirror > 0.5 ? sector * 0.5 : sector;
+        float b = mod(atan(p.y, p.x), width);
+        float d = r * sin(min(b, width - b));  // 最も近い境界の半直線までの距離
+        vec3 lineColor = u_mirror > 0.5 ? vec3(0.835, 0.369, 0.0) : vec3(0.4);
+        color = mix(color, lineColor, smoothstep(1.5 * pixel, 0.5 * pixel, d));
+    }
+    fragColor = vec4(color, 1.0);
+}
+
+</script>
+</div><p class="glsl-demo-caption">万華鏡のデモ（<span class="math notranslate nohighlight">\(n = 6\)</span>、鏡映を含めると <span class="math notranslate nohighlight">\(D_6\)</span>）</p>
+</div>
+<p>このデモのシェーダーは、各画素の位置を基本領域に「折り畳んで」から模様の色を調べている。偏角を <span class="math notranslate nohighlight">\(360^\circ / n\)</span> で割った余りにすると回転の対称性（<span class="math notranslate nohighlight">\(C_n\)</span>）が、さらに扇形の二等分線で折り返すと鏡映の対称性（<span class="math notranslate nohighlight">\(D_n\)</span>）が得られる。</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="linenos">61</span><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">floor</span><span class="p">(</span><span class="n">u_n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span>
+<span class="linenos">62</span><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">sector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">  </span><span class="c1">// 回転の角度 2π/n</span>
+<span class="linenos">63</span><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="linenos">64</span><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atan</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="p">);</span><span class="w">  </span><span class="c1">// -π〜π</span>
+<span class="linenos">65</span>
+<span class="linenos">66</span><span class="w">    </span><span class="c1">// 回転で、偏角を 0〜2π/n の範囲に折り畳む（C_n）</span>
+<span class="linenos">67</span><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">sector</span><span class="p">);</span>
+<span class="linenos">68</span><span class="w">    </span><span class="c1">// 鏡映を含めるなら、さらに扇形の二等分線で折り返して 0〜π/n にする（D_n）</span>
+<span class="linenos">69</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u_mirror</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">70</span><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">sector</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
+<span class="linenos">71</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">72</span><span class="w">    </span><span class="kt">vec2</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">vec2</span><span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
+<span class="linenos">73</span><span class="w">    </span><span class="kt">vec3</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motif</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">u_time</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>どの画素も、基本領域の同じ模様を参照するので、出来上がる模様は自動的に <span class="math notranslate nohighlight">\(C_n\)</span> または <span class="math notranslate nohighlight">\(D_n\)</span> の対称性を持つ。この「群の作用で基本領域に折り畳む」方法は、<a class="reference internal" href="ch16_glsl_tiling.html#ch16"><span class="std std-ref">第 16 章</span></a>で壁紙群や双曲タイリングの描画にも使う。</p>
+</section>
+<section id="id7">
+<h2>立体の点群の紹介<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>空間の図形についても、1 点を動かさない対称変換の有限群（空間の点群）を考えられる。空間では回転の軸がいろいろな向きをとれるので、平面よりも種類が多い。ここでは、正多面体の回転の群を紹介するにとどめる。</p>
+<p><a class="reference internal" href="appendix_c_glossary.html#term-49"><span class="xref std std-term">正多面体</span></a>は 5 種類あり、回転の群は次の 3 種類に分かれる。立方体と正八面体、正十二面体と正二十面体は、面の中心と頂点を入れ替える関係（<a class="reference internal" href="appendix_c_glossary.html#term-51"><span class="xref std std-term">双対</span></a>）にあるので、同じ回転の群を持つ。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 8 </span><span class="caption-text">正多面体の回転の群</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>正多面体</p></th>
+<th class="head"><p>位数</p></th>
+<th class="head"><p>数え方（面の数 × 1 つの面を保つ回転の数）</p></th>
+<th class="head"><p>同型な群</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>正四面体</p></td>
+<td><p>12</p></td>
+<td><p><span class="math notranslate nohighlight">\(4 \times 3\)</span></p></td>
+<td><p>交代群 <span class="math notranslate nohighlight">\(A_4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>立方体、正八面体</p></td>
+<td><p>24</p></td>
+<td><p><span class="math notranslate nohighlight">\(6 \times 4\)</span>、<span class="math notranslate nohighlight">\(8 \times 3\)</span></p></td>
+<td><p>対称群 <span class="math notranslate nohighlight">\(S_4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>正十二面体、正二十面体</p></td>
+<td><p>60</p></td>
+<td><p><span class="math notranslate nohighlight">\(12 \times 5\)</span>、<span class="math notranslate nohighlight">\(20 \times 3\)</span></p></td>
+<td><p>交代群 <span class="math notranslate nohighlight">\(A_5\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>位数は、軌道・固定部分群定理（<a class="reference internal" href="ch06_group_actions.html#ch06"><span class="std std-ref">第 6 章</span></a>）で数えられる。回転の群は面の集合に推移的に作用し、1 つの面を保つ回転は、その面の中心を通る軸のまわりの回転だからである。同型な群は、回転が何を並べ替えるかを見ると分かる。正四面体の回転は 4 つの頂点の偶置換を引き起こし（<a class="reference internal" href="appendix_c_glossary.html#term-29"><span class="xref std std-term">交代群</span></a> <span class="math notranslate nohighlight">\(A_4\)</span>）、立方体の回転は 4 本の対角線の置換をすべて引き起こす（<a class="reference internal" href="appendix_c_glossary.html#term-53"><span class="xref std std-term">対称群</span></a> <span class="math notranslate nohighlight">\(S_4\)</span>）。正十二面体の回転は、正十二面体に内接する 5 つの立方体の偶置換を引き起こす（<span class="math notranslate nohighlight">\(A_5\)</span>）。</p>
+<p>サンプル <code class="docutils literal notranslate"><span class="pre">ch07_polyhedral_groups.py</span></code> は、2 つの回転を生成元として、それぞれの回転の群を求める。空間の回転は 3 行 3 列の直交行列で表し、<a class="reference internal" href="ch03_groups.html#ch03"><span class="std std-ref">第 3 章</span></a>の <code class="docutils literal notranslate"><span class="pre">generate_group()</span></code> と同じく、既に見つかった元に生成元を掛ける操作を新しい元が出なくなるまで繰り返して元を列挙している。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>正四面体の回転の群: 位数 12（位数 1 の元 1 個、位数 2 の元 3 個、位数 3 の元 8 個）
+  頂点の置換は 12 通りで、すべて偶置換か: True
+立方体の回転の群: 位数 24（位数 1 の元 1 個、位数 2 の元 9 個、位数 3 の元 8 個、位数 4 の元 6 個）
+  4 本の対角線の置換は 24 通り（S_4 の位数 24 と一致するか: True）
+正二十面体の回転の群: 位数 60（位数 1 の元 1 個、位数 2 の元 15 個、位数 3 の元 20 個、位数 5 の元 24 個）
+  すべての元が 12 個の頂点の集合を保つか: True
+</pre></div>
+</div>
+<p>例えば正二十面体では、頂点を通る 6 本の軸のまわりの 72° 刻みの回転（位数 5 の元 24 個）、面の中心を通る 10 本の軸のまわりの 120° 刻みの回転（位数 3 の元 20 個）、辺の中点を通る 15 本の軸のまわりの 180° の回転（位数 2 の元 15 個）がある。</p>
+<p>鏡映（と、回転と鏡映を組み合わせた回映）も含めた正多面体の対称変換群は、回転の群の 2 倍の位数を持つ。空間の有限な回転の群は、<span class="math notranslate nohighlight">\(C_n\)</span>、<span class="math notranslate nohighlight">\(D_n\)</span> （空間では、軸に垂直な 2 回回転の軸を加えた群）と、上の 3 種類に限られることが知られている<a class="reference internal" href="appendix_d_references.html#armstrong1988" id="id8"><span>[Armstrong1988]</span></a> <a class="reference internal" href="appendix_d_references.html#coxeter1973" id="id9"><span>[Coxeter1973]</span></a>。結晶の対称性（空間群）については<a class="reference internal" href="ch17_applications.html#ch17"><span class="std std-ref">第 17 章</span></a>で紹介する。</p>
+</section>
+<section id="id10">
+<h2>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>大きさが有限の図形の対称変換群は有限群で、平行移動や映進を含まない。</p></li>
+<li><p>平面の有限な対称変換群は、巡回群 <span class="math notranslate nohighlight">\(C_n\)</span> か二面体群 <span class="math notranslate nohighlight">\(D_n\)</span> に限られる（レオナルドの定理）。証明の鍵は、軌道の重心が共通の固定点になることである。</p></li>
+<li><p>モチーフに群のすべての元を作用させるとロゼット模様ができる。モチーフを基本領域（<span class="math notranslate nohighlight">\(C_n\)</span> では中心角 <span class="math notranslate nohighlight">\(360^\circ/n\)</span>、<span class="math notranslate nohighlight">\(D_n\)</span> では <span class="math notranslate nohighlight">\(180^\circ/n\)</span> の扇形）に置くと、像が重ならない。</p></li>
+<li><p>角度 <span class="math notranslate nohighlight">\(180^\circ / n\)</span> の 2 枚の鏡は <span class="math notranslate nohighlight">\(D_n\)</span> を生成する。これが万華鏡の原理であり、シェーダーでは画素の位置を基本領域に折り畳んで模様を描ける。</p></li>
+<li><p>正多面体の回転の群は、位数 12（<span class="math notranslate nohighlight">\(A_4\)</span>）、24（<span class="math notranslate nohighlight">\(S_4\)</span>）、60（<span class="math notranslate nohighlight">\(A_5\)</span>）の 3 種類である。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch06_group_actions.html" class="btn btn-neutral float-left" title="第 6 章 群作用と数え上げ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch08_frieze_groups.html" class="btn btn-neutral float-right" title="第 8 章 フリーズ群" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
